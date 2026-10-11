@@ -1,0 +1,113 @@
+#!/usr/bin/env python3
+"""Mine candidate bug-fix PRs for an APR benchmark."""
+
+import os, csv, time, requests
+from datetime import datetime
+from dotenv import load_dotenv
+
+
+load_dotenv()
+TOKEN = os.environ["GITHUB_TOKEN"]
+HEADERS = {"Authorization": f"token {TOKEN}",
+           "Accept": "application/vnd.github+json"}
+
+REPOS = ["pallets/click", "arrow-py/arrow", "encode/httpx",
+         "Textualize/rich", "psf/requests"]
+
+SINCE = datetime(2026, 1, 1)
+MAX_SOURCE_LINES = 50
+
+
+def get(url, **params):
+    while True:
+        r = requests.get(url, headers=HEADERS, params=params)
+        if r.status_code == 403 and "rate limit" in r.text.lower():
+            print("  rate limited, sleeping 60s")
+            time.sleep(60)
+            continue
+        r.raise_for_status()
+        return r
+
+def merged_prs(repo):
+    page = 1
+    while True:
+        r = get(f"https://api.github.com/repos/{repo}/pulls",
+                state="closed", sort="updated", direction="desc",
+                per_page=100, page=page)
+        prs = r.json()
+        if not prs:
+            return
+        for pr in prs:
+            updated = datetime.strptime(pr["updated_at"], "%Y-%m-%dT%H:%M:%SZ")
+            if updated < SINCE:
+                return  # everything after this is older too
+            if not pr.get("merged_at"):
+                continue
+            merged = datetime.strptime(pr["merged_at"], "%Y-%m-%dT%H:%M:%SZ")
+            if merged < SINCE:
+                continue  # old PR with recent activity; skip it, keep going
+            yield pr
+        page += 1
+
+def classify(repo, pr):
+    files = get(f"https://api.github.com/repos/{repo}/pulls/{pr['number']}/files",
+                per_page=100).json()
+    test_files, src_files, src_lines = [], [], 0
+    for f in files:
+        name = f["filename"]
+        if not name.endswith(".py"):
+            continue
+        if "test" in name.lower():
+            test_files.append(name)
+        else:
+            src_files.append(name)
+            src_lines += f.get("additions", 0) + f.get("deletions", 0)
+    return test_files, src_files, src_lines
+
+def main():
+    rows = []
+    for repo in REPOS:
+        repo = repo.strip().lstrip("~")  # cleans stray characters
+        print(f"\n{repo}")
+        kept = 0
+        try:
+            for pr in merged_prs(repo):
+                try:
+                    tests, src, lines = classify(repo, pr)
+                except requests.exceptions.HTTPError as e:
+                    print(f"  skipping PR #{pr['number']}: {e}")
+                    continue
+                if not tests or not src or lines > MAX_SOURCE_LINES:
+                    continue
+                rows.append({
+                    "repo": repo,
+                    "pr_number": pr["number"],
+                    "title": pr["title"][:120],
+                    "merged_at": pr["merged_at"],
+                    "merge_commit": pr["merge_commit_sha"],
+                    "test_files": "; ".join(tests),
+                    "source_files": "; ".join(src),
+                    "source_lines_changed": lines,
+                    "url": pr["html_url"],
+                })
+                kept += 1
+        except requests.exceptions.HTTPError as e:
+            print(f"  ERROR, skipping repo: {e}")
+        print(f"  kept {kept}")
+
+    if not rows:
+        print("No candidates found.")
+        return
+
+    with open("candidates.csv", "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=rows[0].keys())
+        w.writeheader()
+        w.writerows(rows)
+
+    print(f"\nTotal: {len(rows)} candidates -> candidates.csv")
+    for repo in sorted({r["repo"] for r in rows}):
+        print(f"  {repo}: {sum(1 for r in rows if r['repo'] == repo)}")
+
+
+if __name__ == "__main__":
+    main()
