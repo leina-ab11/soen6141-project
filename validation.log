@@ -1,0 +1,249 @@
+
+[1/2] pallets/click #3860: Always list all positional arguments
+  cloning pallets/click (one time)
+  creating venv for pallets/click
+  -> validated: fail_to_pass
+
+[2/2] pallets/click #3821: Add `Option.get_help_spec` to extract the help's left part o
+  -> validated: fail_to_pass
+
+============================================================
+Done in 0.9 min
+Validated: 2
+Dropped:   0
+
+Validated per repo:
+    2  pallets/click
+
+[3/72] pallets/click #3858: Make `click.Path` generic on `path_type`
+  -> dropped: tests_not_passing_after_fix(collect)
+
+[4/72] pallets/click #3805: Fix `copy`, `deepcopy` and `pickle` of `Sentinel` members
+
+[4/72] pallets/click #3805: Fix `copy`, `deepcopy` and `pickle` of `Sentinel` members
+  -> validated: fail_to_pass
+
+[5/72] pallets/click #3781: Add support of `pathlib.Path` to `edit`
+  -> dropped: tests_not_passing_after_fix(collect)
+
+[6/72] pallets/click #3764: Fix error reporting on Windows when an error is raised in th
+  -> dropped: tests_pass_before_fix
+
+[7/72] pallets/click #3769: Settles progress bar on its final position
+  -> validated: fail_to_pass
+
+[8/72] pallets/click #3739: Changed `tempfile.NamedTemporaryFile` mode to `w`
+  -> dropped: tests_pass_before_fix
+
+[9/72] pallets/click #3728: Sort help args to make them reproducible
+  -> validated: fail_to_pass
+
+[10/72] pallets/click #3534: Support incremental output in the pager
+  -> validated: fail_to_pass
+
+[11/72] pallets/click #3493: Handle empty bytes in echo
+  -> validated: fail_to_pass
+
+[12/72] pallets/click #3373: add codespell pre-commit hook
+  -> dropped: tests_pass_before_fix
+
+[13/72] pallets/click #3363: Auto-detect `type=UNPROCESSED` when `flag_value` has non-bas
+  -> validated: fail_to_pass
+
+[14/72] pallets/click #3479: Merge stable into main
+  -> validated: fail_to_pass_via_collection_error
+
+[15/72] pallets/click #3582: Fix `package_name` resolution when module differs from distr
+  -> dropped: tests_not_passing_after_fix(collect)
+
+[16/72] pallets/click #3509: Fix deprecated label formatting
+  -> validated: fail_to_pass
+
+[17/72] pallets/click #3484: Fix `get_parameter_source()` during type conversion and eage
+  -> validated: fail_to_pass
+
+[18/72] pallets/click #3473: Add help parameter to arguments
+  -> validated: fail_to_pass
+
+[19/72] pallets/click #3364: Split string values from `default_map` for multi-value param
+  -> validated: fail_to_pass
+
+[20/72] pallets/click #3240: Reduce blast-radius of `UNSET` in `default_map`
+  -> validated: fail_to_pass
+
+[21/72] pallets/click #3239: Reconcile default value passing and default activation
+  -> validated: fail_to_pass
+
+[22/72] pallets/click #3225: Fix callable ``flag_value`` being instantiated when used as 
+  -> validated: fail_to_pass
+
+[23/72] pallets/click #3224: Hide `Sentinel.UNSET` values as `None` in `lookup_default()`
+  -> validated: fail_to_pass
+
+[24/72] pallets/click #3507: Mark commands as optional in the synopsis
+  -> validated: fail_to_pass
+
+[25/72] pallets/click #3256: Show custom error message in prompt with `hide_input=True`
+  -> validated: fail_to_pass
+
+[26/72] pallets/click #3405: `click.get_pager_file`: add tests (#1572 followup)
+  -> validated: fail_to_pass
+
+[27/72] pallets/click #3678: Fix parsing when a parameter is named `help`
+  -> validated: fail_to_pass
+
+[28/72] pallets/click #3434: Fix `HelpFormatter.write_usage` producing spurious character
+  -> validated: fail_to_pass
+
+[29/72] pallets/click #3466: apply Unix line endings for shell completion output for wind
+  -> validated: fail_to_pass
+
+[30/72] pallets/click #3470: fix: Skip flaky pager test on macOS with free-threaded Pytho
+  -> validated: fail_to_pass_via_collection_error
+
+[31/72] pallets/click #3471: shell autocomplete uses normalize_choice() 
+  -> validated: fail_to_pass
+
+[32/72] pallets/click #3504: Properly support multiline help string and fix broken fish c
+  -> validated: fail_to_pass
+
+[33/72] pallets/click #3482: fix I/O operation on closed file error with CliRunner and ec
+  -> validated: fail_to_pass
+
+[34/72] pallets/click #3508: Backport #3504 from `main` to `stable` branch
+  -> validated: fail_to_pass
+
+[35/72] pallets/click #3499: Fix pager test flackiness and add stress tests for `echo_via
+  -> dropped: tests_pass_before_fix
+
+[36/72] pallets/click #3681: Strip all ANSI sequences
+  -> validated: fail_to_pass
+
+[37/72] pallets/click #3578: Fix double-bracketing of choices in synopsis
+  -> dropped: tests_not_passing_after_fix(collect)
+
+[38/72] pallets/click #3642: Do not trigger a `BytesWarning` under `python -bb`
+  -> validated: fail_to_pass
+
+[39/72] pallets/click #3653: Strip ANSI from `confirm()` and `prompt()`
+  -> validated: fail_to_pass
+
+[40/72] pallets/click #3677: Validate `style()` color arguments
+  -> validated: fail_to_pass
+
+[41/72] pallets/click #3211: `FuncParamType` should use `ValueError` message in `self.fai
+  -> validated: fail_to_pass
+
+[42/72] pallets/click #3126: Fix: Ensure fish completion handles multiline help strings c
+  -> validated: fail_to_pass
+
+[43/72] pallets/click #3208: fix help hint showing shadowed option name
+  -> validated: fail_to_pass
+
+[44/72] pallets/click #2969: Fix readline backspace/line-wrapping on linux
+  -> dropped: tests_pass_before_fix
+
+[45/72] pallets/click #3343: Apply format guidelines to commits since latest 8.3.2 releas
+  -> dropped: no_tests_collected
+
+[46/72] pallets/click #3328: Show default string in prompt
+  -> validated: fail_to_pass
+
+[47/72] pallets/click #3330: Path normalization documentation clean-up + `shlex.split` ex
+  -> dropped: tests_pass_before_fix
+
+[48/72] pallets/click #3299: Fix speculative empty string check
+  -> validated: fail_to_pass
+
+[49/72] Textualize/rich #4077: proxy isatty
+  cloning Textualize/rich (one time)
+  creating venv for Textualize/rich
+  -> validated: fail_to_pass
+
+[50/72] Textualize/rich #4079: Inline table code
+  -> dropped: tests_not_passing_after_fix(fail)
+
+[51/72] Textualize/rich #4076: preserve newlines
+  -> validated: fail_to_pass
+
+[52/72] Textualize/rich #4075: empty with end
+  -> validated: fail_to_pass
+
+[53/72] Textualize/rich #3934: empty live
+  -> validated: fail_to_pass
+
+[54/72] Textualize/rich #4006: fix for infinite loop in split_graphemes
+  -> dropped: error_running_tests_prefix
+
+[55/72] Textualize/rich #3953: Fix ZWJ and edge cases
+  -> validated: fail_to_pass
+
+[56/72] Textualize/rich #3944: fix fonts
+  -> validated: fail_to_pass
+
+[57/72] Textualize/rich #3938: fix background style with soft wrap
+  -> validated: fail_to_pass
+
+[58/72] Textualize/rich #3937: don't strip whitespace when soft_wrap is True
+  -> dropped: tests_pass_before_fix
+
+[59/72] Textualize/rich #3882: Fix raw markup printed on prompt errors sometimes
+  -> validated: fail_to_pass
+
+[60/72] Textualize/rich #3894: Handle unusual __qualname__ in inspect
+  -> validated: fail_to_pass
+
+[61/72] Textualize/rich #3935: fix for padding width
+  -> validated: fail_to_pass
+
+[62/72] Textualize/rich #3905: Update progress.py
+  -> validated: fail_to_pass
+
+[63/72] psf/requests #7505: Add hasattr checks for remaining protocol isinstance checks
+  cloning psf/requests (one time)
+  creating venv for psf/requests
+  -> dropped: tests_not_passing_after_fix(fail)
+
+[64/72] psf/requests #7502: Fix `_encode_files` detection for `__getattr__`-based file w
+  -> dropped: tests_not_passing_after_fix(fail)
+
+[65/72] psf/requests #7433: Fix `prepare_body` stream detection for `__getattr__`-based 
+  -> dropped: tests_not_passing_after_fix(fail)
+
+[66/72] psf/requests #7427: Port bpo-39057 to Requests
+  -> validated: fail_to_pass
+
+[67/72] psf/requests #7315: Preserve leading slashes in request path_url
+  -> validated: fail_to_pass
+
+[68/72] psf/requests #7395: Fix typos
+  -> dropped: tests_not_passing_after_fix(fail)
+
+[69/72] psf/requests #7328: Prevent Response self-reference in redirect history
+  -> dropped: tests_not_passing_after_fix(fail)
+
+[70/72] psf/requests #7309: Fix malformed value parsing for Content-Type
+  -> validated: fail_to_pass
+
+[71/72] psf/requests #7308: Fix cosmetic header validity parsing regex
+  -> dropped: tests_not_passing_after_fix(fail)
+
+[72/72] psf/requests #7205: Fix empty netrc entry usage
+  -> validated: fail_to_pass
+
+============================================================
+Done in 20.0 min
+Validated: 50
+Dropped:   19
+
+Drop reasons:
+    7  tests_pass_before_fix
+    7  tests_not_passing_after_fix(fail)
+    3  tests_not_passing_after_fix(collect)
+    1  no_tests_collected
+    1  error_running_tests_prefix
+
+Validated per repo:
+   11  Textualize/rich
+   35  pallets/click
+    4  psf/requests

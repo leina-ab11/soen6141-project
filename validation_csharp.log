@@ -1,0 +1,294 @@
+.NET SDK 8.0.426
+
+[1/2] FluentValidation/FluentValidation #2372: Fix PropertyChain.IsChildChainOf for sibling chains that sha
+  cloning FluentValidation/FluentValidation (one time)
+  -> dropped: restore_failed_prefix
+
+[2/2] FluentValidation/FluentValidation #2363: PropertyPath is incorrect in .When() on RuleForEach
+  -> dropped: restore_failed_prefix
+
+============================================================
+Done in 0.2 min
+Validated: 0
+Dropped:   2
+
+Drop reasons:
+    2  restore_failed_prefix
+.NET SDK 10.0.402
+
+============================================================
+Done in 0.0 min
+Validated: 0
+Dropped:   0
+.NET SDK 10.0.402
+
+[1/2] FluentValidation/FluentValidation #2372: Fix PropertyChain.IsChildChainOf for sibling chains that sha
+  -> dropped: tests_not_passing_after_fix(error)
+
+[2/2] FluentValidation/FluentValidation #2363: PropertyPath is incorrect in .When() on RuleForEach
+  -> dropped: error_running_tests_prefix
+
+============================================================
+Done in 0.8 min
+Validated: 0
+Dropped:   2
+
+Drop reasons:
+    1  tests_not_passing_after_fix(error)
+    1  error_running_tests_prefix
+.NET SDK 10.0.402
+
+============================================================
+Done in 0.0 min
+Validated: 0
+Dropped:   0
+.NET SDK 10.0.402   runtimes installed: 6, 8, 10
+
+[1/2] FluentValidation/FluentValidation #2372: Fix PropertyChain.IsChildChainOf for sibling chains that sha
+  project: FluentValidation.Tests.csproj  framework: net10.0
+  -> validated: fail_to_pass
+
+[2/2] FluentValidation/FluentValidation #2363: PropertyPath is incorrect in .When() on RuleForEach
+  project: FluentValidation.Tests.csproj  framework: net10.0
+  -> dropped: tests_pass_before_fix
+
+============================================================
+Done in 0.3 min
+Validated: 1
+Dropped:   1
+
+Drop reasons:
+    1  tests_pass_before_fix
+
+Validated per repo:
+    1  FluentValidation/FluentValidation
+.NET SDK 10.0.402   runtimes installed: 6, 8, 10
+
+[3/23] FluentValidation/FluentValidation #2370: fix: reject an inverted range when the comparer returns a ne
+  project: FluentValidation.Tests.csproj  framework: net10.0
+  -> validated: fail_to_pass
+
+[4/23] FluentValidation/FluentValidation #2364: Fix spelling typos in code comments and test names
+  project: FluentValidation.Tests.csproj  framework: net10.0
+  -> dropped: tests_pass_before_fix
+
+[5/23] FluentValidation/FluentValidation #2362: Fix ArgumentNullException in TestValidationResult when a fai
+  project: FluentValidation.Tests.csproj  framework: net10.0
+  -> validated: fail_to_pass
+
+[6/23] FluentValidation/FluentValidation #2358: feat(PropertyChain): add GetParentChain() to PropertyChain.c
+  project: FluentValidation.Tests.csproj  framework: net10.0
+  -> dropped: build_failed_prefix
+
+[7/23] App-vNext/Polly #3140: feat(extensions): add EnableReloads overload accepting custo
+  cloning App-vNext/Polly (one time)
+  project: Polly.Extensions.Tests.csproj  framework: net10.0
+  -> dropped: build_failed_prefix
+
+[8/23] App-vNext/Polly #3220: Return null from FaultGenerator when no fault is generated
+  project: Polly.Core.Tests.csproj  framework: net10.0
+  -> dropped: tests_not_passing_after_fix(error)
+
+[9/23] App-vNext/Polly #3231: Fix flaky test
+  project: Polly.Core.Tests.csproj  framework: net10.0
+  -> dropped: build_failed_prefix
+
+[10/23] App-vNext/Polly #3190: Bump SonarAnalyzer.CSharp from 10.29.0.143774 to 10.31.0.145
+  project: Polly.Core.Tests.csproj  framework: net10.0
+  -> dropped: error_running_tests_prefix
+
+[11/23] App-vNext/Polly #3134: Avoid test flakiness
+  project: Polly.Extensions.Tests.csproj  framework: net10.0
+  -> dropped: error_running_tests_prefix
+
+[12/23] App-vNext/Polly #3127: Bump dotnet-stryker from 4.14.2 to 4.15.0
+  project: Polly.Specs.csproj  framework: net10.0
+  -> dropped: error_running_tests_prefix
+
+[13/23] App-vNext/Polly #3094: Adds caller cancellation token propagation in hedging and ti
+  project: Polly.Core.Tests.csproj  framework: net10.0
+  -> dropped: build_failed_prefix
+
+[14/23] App-vNext/Polly #2953: Fix `ScheduledTaskExecutor` deadlock when `TrySetResult` run
+  project: Polly.Core.Tests.csproj  framework: net10.0
+  -> dropped: tests_not_passing_after_fix(error)
+
+[15/23] App-vNext/Polly #2932: .NET 11 preparation
+  project: Polly.Specs.csproj  framework: net10.0
+  -> dropped: no_test_methods_parsed
+
+[16/23] serilog/serilog #2247: fix: avoid OverflowException when alignment width is int.Min
+  cloning serilog/serilog (one time)
+  project: Serilog.Tests.csproj  framework: net10.0
+  -> dropped: restore_failed_prefix
+
+[17/23] serilog/serilog #2234: Route optional interfaces through OptionalInterfaceForwardin
+  project: Serilog.Tests.csproj  framework: net10.0
+  -> dropped: restore_failed_prefix
+
+[18/23] serilog/serilog #2222: Emit SelfLog warning when extra arguments are provided
+  project: Serilog.Tests.csproj  framework: net10.0
+  -> dropped: restore_failed_prefix
+
+[19/23] serilog/serilog #2215: Inline TraceId and SpanId JSON string formatting
+  project: Serilog.Tests.csproj  framework: net10.0
+  -> dropped: restore_failed_prefix
+
+[20/23] serilog/serilog #2221: 4.3.1 Release
+  project: Serilog.Tests.csproj  framework: net8.0
+  -> dropped: restore_failed_prefix
+
+[21/23] AutoMapper/AutoMapper #4634: Support LicenseKey via environment variable fallback
+  cloning AutoMapper/AutoMapper (one time)
+  project: AutoMapper.UnitTests.csproj  framework: net10.0
+  -> dropped: build_failed_prefix
+
+[22/23] AutoMapper/AutoMapper #4645: Run license validation off the construction path (fixes #464
+  project: AutoMapper.UnitTests.csproj  framework: net10.0
+  -> validated: fail_to_pass
+
+[23/23] AutoMapper/AutoMapper #4601: Fix review feedback: double semicolon, DI condition integrat
+  project: AutoMapper.DI.Tests.csproj  framework: (project default)
+  -> dropped: tests_pass_before_fix
+
+============================================================
+Done in 5.2 min
+Validated: 3
+Dropped:   18
+
+Drop reasons:
+    5  build_failed_prefix
+    5  restore_failed_prefix
+    3  error_running_tests_prefix
+    2  tests_pass_before_fix
+    2  tests_not_passing_after_fix(error)
+    1  no_test_methods_parsed
+
+Validated per repo:
+    1  AutoMapper/AutoMapper
+    2  FluentValidation/FluentValidation
+.NET SDK 10.0.402   runtimes installed: 6, 8, 10
+
+[2/30] FluentValidation/FluentValidation #2363: PropertyPath is incorrect in .When() on RuleForEach
+  project: FluentValidation.Tests.csproj  framework: net10.0
+  -> dropped: tests_pass_before_fix
+
+[4/30] FluentValidation/FluentValidation #2364: Fix spelling typos in code comments and test names
+  project: FluentValidation.Tests.csproj  framework: net10.0
+  -> dropped: tests_pass_before_fix
+
+[6/30] FluentValidation/FluentValidation #2358: feat(PropertyChain): add GetParentChain() to PropertyChain.c
+  project: FluentValidation.Tests.csproj  framework: net10.0
+  -> dropped: build_failed_prefix
+
+[7/30] App-vNext/Polly #3140: feat(extensions): add EnableReloads overload accepting custo
+  project: Polly.Extensions.Tests.csproj  framework: net10.0
+  -> dropped: build_failed_prefix
+
+[8/30] App-vNext/Polly #3220: Return null from FaultGenerator when no fault is generated
+  project: Polly.Core.Tests.csproj  framework: net10.0
+  -> validated: fail_to_pass
+
+[9/30] App-vNext/Polly #3231: Fix flaky test
+  project: Polly.Core.Tests.csproj  framework: net10.0
+  -> dropped: build_failed_prefix
+
+[10/30] App-vNext/Polly #3190: Bump SonarAnalyzer.CSharp from 10.29.0.143774 to 10.31.0.145
+  project: Polly.Core.Tests.csproj  framework: net10.0
+  -> dropped: tests_pass_before_fix
+
+[11/30] App-vNext/Polly #3134: Avoid test flakiness
+  project: Polly.Extensions.Tests.csproj  framework: net10.0
+  -> dropped: tests_pass_before_fix
+
+[12/30] App-vNext/Polly #3127: Bump dotnet-stryker from 4.14.2 to 4.15.0
+  project: Polly.Specs.csproj  framework: net10.0
+  -> dropped: tests_pass_before_fix
+
+[13/30] App-vNext/Polly #3094: Adds caller cancellation token propagation in hedging and ti
+  project: Polly.Core.Tests.csproj  framework: net10.0
+  -> dropped: build_failed_prefix
+
+[14/30] App-vNext/Polly #2953: Fix `ScheduledTaskExecutor` deadlock when `TrySetResult` run
+  project: Polly.Core.Tests.csproj  framework: net10.0
+  -> validated: fail_to_pass
+
+[15/30] App-vNext/Polly #2932: .NET 11 preparation
+  project: Polly.Specs.csproj  framework: net10.0
+  -> dropped: no_test_methods_parsed
+
+[16/30] App-vNext/Polly #2531: Update to .NET 10 SDK
+  project: Polly.Specs.csproj  framework: net8.0
+  -> dropped: no_test_methods_parsed
+
+[17/30] App-vNext/Polly #2831: Refactor property-based tests
+  project: Polly.Core.Tests.csproj  framework: net8.0
+  -> dropped: tests_pass_before_fix
+
+[18/30] App-vNext/Polly #2827: Pass timeout to TimeoutRejectedException
+  project: Polly.Specs.csproj  framework: net8.0
+  -> validated: fail_to_pass
+
+[19/30] App-vNext/Polly #2723: xunit v3 preparation
+  project: Polly.Core.Tests.csproj  framework: net8.0
+  -> dropped: build_failed_prefix
+
+[20/30] App-vNext/Polly #2715: Use collection expressions
+  project: Polly.Core.Tests.csproj  framework: net8.0
+  -> dropped: tests_pass_before_fix
+
+[21/30] App-vNext/Polly #2638: Update maxQueuingCompounded in BulkheadSemaphoreFactory
+  project: Polly.Specs.csproj  framework: net8.0
+  -> validated: fail_to_pass
+
+[22/30] serilog/serilog #2247: fix: avoid OverflowException when alignment width is int.Min
+  project: Serilog.Tests.csproj  framework: net10.0
+  -> validated: fail_to_pass
+
+[23/30] serilog/serilog #2234: Route optional interfaces through OptionalInterfaceForwardin
+  project: Serilog.Tests.csproj  framework: net10.0
+  -> dropped: tests_pass_before_fix
+
+[24/30] serilog/serilog #2222: Emit SelfLog warning when extra arguments are provided
+  project: Serilog.Tests.csproj  framework: net10.0
+  -> validated: fail_to_pass
+
+[25/30] serilog/serilog #2215: Inline TraceId and SpanId JSON string formatting
+  project: Serilog.Tests.csproj  framework: net10.0
+  -> dropped: tests_pass_before_fix
+
+[26/30] serilog/serilog #2221: 4.3.1 Release
+  project: Serilog.Tests.csproj  framework: net8.0
+  -> dropped: tests_pass_before_fix
+
+[27/30] AutoMapper/AutoMapper #4634: Support LicenseKey via environment variable fallback
+  project: AutoMapper.UnitTests.csproj  framework: net10.0
+  -> dropped: build_failed_prefix
+
+[29/30] AutoMapper/AutoMapper #4601: Fix review feedback: double semicolon, DI condition integrat
+  project: AutoMapper.DI.Tests.csproj  framework: (project default)
+  -> dropped: tests_pass_before_fix
+
+[30/30] AutoMapper/AutoMapper #4583: Fix release pipelines
+  project: AutoMapper.UnitTests.csproj  framework: (project default)
+  -> dropped: build_failed_prefix
+
+============================================================
+Done in 6.3 min
+Validated: 6
+Dropped:   20
+
+Drop reasons:
+   11  tests_pass_before_fix
+    7  build_failed_prefix
+    2  no_test_methods_parsed
+
+Validated per repo:
+    4  App-vNext/Polly
+    2  serilog/serilog
+.NET SDK 10.0.402   runtimes installed: 6, 8, 10
+
+============================================================
+Done in 0.0 min
+Validated: 0
+Dropped:   0
