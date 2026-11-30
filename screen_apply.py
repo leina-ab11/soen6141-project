@@ -27,6 +27,7 @@ import argparse
 import collections
 import csv
 import random
+import re
 import sys
 
 IN = "screening.csv"
@@ -58,6 +59,21 @@ def main():
     args = ap.parse_args()
 
     rows = load()
+
+    # Numbers exports integers as floats ("2638.0") and verdicts are
+    # sometimes annotated ("drop (enhancement)"). Normalise both so a
+    # spreadsheet round-trip does not break the gate.
+    for r in rows:
+        n = str(r.get("pr_number", "")).strip()
+        if re.fullmatch(r"\d+\.0+", n):
+            r["pr_number"] = str(int(float(n)))
+        v = str(r.get("verdict", "")).strip().lower()
+        if v.startswith("drop"):
+            if v != "drop" and not r.get("why", "").strip():
+                r["why"] = v[4:].strip(" ()") or "not a bug fix"
+            r["verdict"] = "drop"
+        elif v.startswith("keep"):
+            r["verdict"] = "keep"
 
     # --- completeness check -------------------------------------------------
     blank = [r for r in rows if r["verdict"].strip().lower()
@@ -129,7 +145,12 @@ def main():
                 balanced.extend(group)
             kept = balanced
 
-    kept.sort(key=lambda r: (r["lang"], r["repo"], int(r["pr_number"])))
+    def _n(v):
+        try:
+            return int(float(str(v)))
+        except ValueError:
+            return 0
+    kept.sort(key=lambda r: (r["lang"], r["repo"], _n(r["pr_number"])))
     all_dropped = dropped + excluded_by_cap
 
     write(KEPT, kept)
