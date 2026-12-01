@@ -1,0 +1,11 @@
+<<<<<<< SEARCH
+    def __getattr__(self, name: str) -> Any:
+        return getattr(self.__file, name)
+>>>>>>> REPLACE
+=======
+
+    def __getattr__(self, name: str) -> Any:
+        if name == "isatty":
+            return False
+        return getattr(self.__file, name)
+>>>>>>> REPLACE

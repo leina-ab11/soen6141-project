@@ -1,0 +1,13 @@
+<<<<<<< SEARCH
+    def get_help_record(self, ctx: Context) -> tuple[str, str] | None:
+        if self.hidden:
+            return None
+=======
+    def get_help_record(self, ctx: Context) -> tuple[str, str] | None:
+        if self.hidden:
+            return self.get_help_spec(ctx), ""
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    def get_help_extra(self, ctx: Context) -> types.OptionHelpExtra:
+        extra: types.OptionHelpExtra =

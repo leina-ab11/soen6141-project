@@ -1,0 +1,17 @@
+<<<<<<< SEARCH
+        if value is UNSET:
+            return value
+
+        if call and callable(value):
+            value = value()
+
+        return value
+=======
+        if value is UNSET:
+            return None
+
+        if call and callable(value):
+            value = value()
+
+        return value
+>>>>>>> REPLACE

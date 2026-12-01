@@ -1,0 +1,88 @@
+```diff
+<<<<<<< SEARCH
+def __init__(
+    self,
+    renderable: RenderableType,
+    style: StyleType = "",
+    vertical_overflow: VerticalOverflowMethod = "ellipsis",
+) -> None:
+    self.renderable = renderable
+    self.style = style
+    self.vertical_overflow = vertical_overflow
+    self._shape: Optional[Tuple[int, int]] = None
+=======
+def __init__(
+    self,
+    renderable: RenderableType,
+    style: StyleType = "",
+    vertical_overflow: VerticalOverflowMethod = "ellipsis",
+) -> None:
+    self.renderable = renderable
+    self.style = style
+    self.vertical_overflow = vertical_overflow
+    self._shape: Optional[Tuple[int, int]] = None
+    self._control_sequence: Optional[str] = None  # Add this line
+>>>>>>> REPLACE
+```
+
+```diff
+<<<<<<< SEARCH
+if self._shape is not None:
+    _, height = self._shape
+    return Control(
+        ControlType.CARRIAGE_RETURN,
+        (ControlType.ERASE_IN_LINE, 2),
+        *(
+            (
+                (ControlType.CURSOR_UP, 1),
+                (ControlType.ERASE_IN_LINE, 2),
+            )
+            * (height - 1)
+        )
+    )
+return Control()
+=======
+if self._shape is not None:
+    _, height = self._shape
+    if self._control_sequence is None:
+        self._control_sequence = (
+            ControlType.CARRIAGE_RETURN,
+            (ControlType.ERASE_IN_LINE, 2),
+        )
+    return Control(
+        *self._control_sequence,
+        *(
+            (
+                (ControlType.CURSOR_UP, 1),
+                (ControlType.ERASE_IN_LINE, 2),
+            )
+            * (height - 1)
+        )
+    )
+return Control()
+>>>>>>> REPLACE
+```
+
+```diff
+<<<<<<< SEARCH
+if self._shape is not None:
+    _, height = self._shape
+    return Control(
+        ControlType.CARRIAGE_RETURN,
+        *((ControlType.CURSOR_UP, 1), (ControlType.ERASE_IN_LINE, 2)) * height
+    )
+return Control()
+=======
+if self._shape is not None:
+    _, height = self._shape
+    if self._control_sequence is None:
+        self._control_sequence = (
+            ControlType.CARRIAGE_RETURN,
+        )
+    return Control(
+        *self._control_sequence,
+        *((ControlType.CURSOR_UP, 1), (ControlType.ERASE_IN_LINE, 2)) * height
+    )
+return Control()
+>>>>>>> REPLACE
+```

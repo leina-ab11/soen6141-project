@@ -1,0 +1,17 @@
+<<<<<<< SEARCH
+        existing_source = ctx.get_parameter_source(self.name)
+=======
+        existing_source = ctx.get_parameter_source(self.name) or ParameterSource.DEFAULT
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        more_explicit = existing_source is not None and source < existing_source
+=======
+        more_explicit = source < existing_source
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        same_source = existing_source is not None and source == existing_source
+=======
+        same_source = source == existing_source
+>>>>>>> REPLACE

@@ -1,0 +1,5 @@
+<<<<<<< SEARCH
+line = line.rsplit("\r", 1)[-1]
+=======
+line = line.rsplit("\r", 1)[-1].replace("\n", "")
+>>>>>>> REPLACE

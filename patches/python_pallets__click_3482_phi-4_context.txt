@@ -1,0 +1,26 @@
+To address the bug described, we need to ensure that the `stdin` is properly closed in the `_pipepager` function to prevent the "I/O operation on closed file" error. The issue arises because the `stdin` is closed in the `finally` block, but the `BrokenPipeError` is not handled correctly when the pager process exits unexpectedly.
+
+Here's the edit block to fix the bug:
+
+```diff
+<<<<<<< SEARCH
+            try:
+                stdin.close()
+            # Close implies flush, so it might throw a BrokenPipeError if the pager
+            # process exited already.
+            except BrokenPipeError:
+                pass
+=======
+            try:
+                stdin.close()
+            except BrokenPipeError:
+                # If the pager process has already exited, ignore the BrokenPipeError.
+                pass
+            except Exception as e:
+                # Handle any other exceptions that might occur during stdin.close()
+                c.terminate()
+                raise e
+>>>>>>> REPLACE
+```
+
+This change ensures that any exceptions other than `BrokenPipeError` during the `stdin.close()` call are properly handled by terminating the subprocess and re-raising the exception. This prevents the pager from continuing to run and potentially leaving the terminal in a broken state.

@@ -1,0 +1,17 @@
+<<<<<<< SEARCH
+            if soft_wrap:
+                if no_wrap is None:
+                    no_wrap = True
+                if overflow is None:
+                    overflow = "ignore"
+                crop = False
+=======
+            if soft_wrap:
+                if no_wrap is None:
+                    no_wrap = True
+                if overflow is None:
+                    overflow = "ignore"
+                crop = False
+                if style is not None:
+                    style = style + Style(bgcolor="default")
+>>>>>>> REPLACE

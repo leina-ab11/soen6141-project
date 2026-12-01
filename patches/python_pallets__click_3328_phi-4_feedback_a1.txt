@@ -1,0 +1,11 @@
+```diff
+<<<<<<< SEARCH
+            if show_default_is_str:
+                default_string = f"({self.show_default})"
+=======
+            if show_default_is_str:
+                default_string = self.show_default
+>>>>>>> REPLACE
+```
+
+This change ensures that when `show_default` is a string, it is used directly as the default string in the prompt, rather than being wrapped in parentheses.

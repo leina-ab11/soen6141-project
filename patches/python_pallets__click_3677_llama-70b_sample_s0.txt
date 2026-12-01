@@ -1,0 +1,35 @@
+<<<<<<< SEARCH
+    if fg:
+        try:
+            bits.append(f"\033[{_interpret_color(fg)}m")
+        except KeyError:
+            raise TypeError(_("Unknown color {colour!r}").format(colour=fg)) from None
+
+    if bg:
+        try:
+            bits.append(f"\033[{_interpret_color(bg, 10)}m")
+        except KeyError:
+            raise TypeError(_("Unknown color {colour!r}").format(colour=bg)) from None
+=======
+    if fg:
+        if isinstance(fg, str):
+            try:
+                bits.append(f"\033[{_interpret_color(fg)}m")
+            except KeyError:
+                raise TypeError(_("Unknown color {colour!r}").format(colour=fg)) from None
+        elif isinstance(fg, (int, tuple)):
+            bits.append(f"\033[{_interpret_color(fg)}m")
+        else:
+            raise TypeError(_("Invalid color type {colour!r}").format(colour=fg)) from None
+
+    if bg:
+        if isinstance(bg, str):
+            try:
+                bits.append(f"\033[{_interpret_color(bg, 10)}m")
+            except KeyError:
+                raise TypeError(_("Unknown color {colour!r}").format(colour=bg)) from None
+        elif isinstance(bg, (int, tuple)):
+            bits.append(f"\033[{_interpret_color(bg, 10)}m")
+        else:
+            raise TypeError(_("Invalid color type {colour!r}").format(colour=bg)) from None
+>>>>>>> REPLACE

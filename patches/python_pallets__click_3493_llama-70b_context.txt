@@ -1,0 +1,15 @@
+```python
+<<<<<<< 
+    if not out:
+        file.flush()
+        return
+=======
+    if not out:
+        if isinstance(out, (bytes, bytearray)):
+            file.write(b'')
+        else:
+            file.write('')
+        file.flush()
+        return
+>>>>>>> REPLACE
+```

@@ -1,0 +1,59 @@
+<<<<<<< SEARCH
+            if hostname.endswith(host) or host_with_port.endswith(host):
+                # The URL does match something in no_proxy, so we don't want
+                # to apply the proxies on this URL.
+                return True
+>>>>>>> REPLACE
+=======
+
+            if hostname.endswith(host) or host_with_port.endswith(host):
+                # The URL does match something in no_proxy, so we don't want
+                # to apply the proxies on this URL.
+                # Check if host is a valid domain name
+                if not host.startswith("."):
+                    return True
+                # If host starts with a dot, only match if the hostname ends with the host
+                if hostname.endswith(host):
+                    return True
+>>>>>>> REPLACE
+
+
+<<<<<<< SEARCH
+        if is_ipv4_address(hostname):
+            for proxy_ip in no_proxy_hosts:
+                if is_valid_cidr(proxy_ip):
+                    if address_in_network(hostname, proxy_ip):
+                        return True
+                elif hostname == proxy_ip:
+                    # If no_proxy ip was defined in plain IP notation instead of cidr notation &
+                    # matches the IP of the index
+                    return True
+        else:
+            host_with_port = hostname
+            if parsed.port:
+                host_with_port += f":{parsed.port}"
+>>>>>>> REPLACE
+=======
+
+        if is_ipv4_address(hostname):
+            for proxy_ip in no_proxy_hosts:
+                if is_valid_cidr(proxy_ip):
+                    if address_in_network(hostname, proxy_ip):
+                        return True
+                elif hostname == proxy_ip:
+                    # If no_proxy ip was defined in plain IP notation instead of cidr notation &
+                    # matches the IP of the index
+                    return True
+        else:
+            host_with_port = hostname
+            if parsed.port:
+                host_with_port += f":{parsed.port}"
+            # Check if no_proxy is a domain name
+            for host in no_proxy_hosts:
+                if host.startswith("."):
+                    if hostname.endswith(host):
+                        return True
+                else:
+                    if hostname == host:
+                        return True
+>>>>>>> REPLACE

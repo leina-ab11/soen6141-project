@@ -1,0 +1,32 @@
+<<<<<<< SEARCH
+    def make_parser(self, ctx: Context) -> ArgumentParser:
+        """Creates the argument parser for this command."""
+        parser = ArgumentParser(
+            ctx=ctx,
+            prog=self.get_usage(ctx),
+            usage=f"{self.get_usage(ctx)}%s" % self.subcommand_metavar,
+            description=self.get_short_help(ctx),
+            epilog=self.get_epilog(ctx),
+            add_help=False,
+            help=self.get_help(ctx),
+        )
+>>>>>>> REPLACE
+=======
+
+    def make_parser(self, ctx: Context) -> ArgumentParser:
+        """Creates the argument parser for this command."""
+        if self.invoke_without_command:
+            subcommand_metavar = f"[{self.subcommand_metavar}]"
+        else:
+            subcommand_metavar = self.subcommand_metavar
+
+        parser = ArgumentParser(
+            ctx=ctx,
+            prog=self.get_usage(ctx),
+            usage=f"{self.get_usage(ctx)}%s" % subcommand_metavar,
+            description=self.get_short_help(ctx),
+            epilog=self.get_epilog(ctx),
+            add_help=False,
+            help=self.get_help(ctx),
+        )
+>>>>>>> REPLACE

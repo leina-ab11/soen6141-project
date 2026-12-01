@@ -1,0 +1,15 @@
+<<<<<<< SEARCH
+        for param in self.get_params(ctx):
+            rv.extend(param.get_usage_pieces(ctx))
+=======
+        for param in sorted(self.get_params(ctx), key=lambda p: (p.is_argument, p.name)):
+            rv.extend(param.get_usage_pieces(ctx))
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        for param in self.get_params(ctx):
+            param.add_to_parser(parser, ctx)
+=======
+        for param in sorted(self.get_params(ctx), key=lambda p: (p.is_argument, p.name)):
+            param.add_to_parser(parser, ctx)
+>>>>>>> REPLACE

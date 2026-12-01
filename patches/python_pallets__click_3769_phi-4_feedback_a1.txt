@@ -1,0 +1,21 @@
+```diff
+<<<<<<< SEARCH
+        if file is None:
+            file = _default_text_stdout()
+
+            # There are no standard streams attached to write to. For example,
+            # pythonw on Windows.
+            if file is None:
+                file = StringIO()
+=======
+        if file is None:
+            file = _default_text_stdout()
+
+            # There are no standard streams attached to write to. For example,
+            # pythonw on Windows.
+            if file is None:
+                file = sys.stderr
+>>>>>>> REPLACE
+```
+
+This change ensures that if no file is provided and the default text stdout is not available, the progress bar will write to `sys.stderr` instead of `StringIO()`. This should help in environments where standard output streams are not attached.

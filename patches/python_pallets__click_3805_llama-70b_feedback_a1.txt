@@ -1,0 +1,55 @@
+<<<<<<< SEARCH
+class Sentinel(enum.Enum):
+    """Enum used to define sentinel values.
+
+    .. seealso::
+
+        `PEP 661 - Sentinel Values <https://peps.python.org/pep-0661/>`_.
+    """
+>>>>>>> REPLACE
+=======
+class Sentinel:
+    """Enum used to define sentinel values.
+
+    .. seealso::
+
+        `PEP 661 - Sentinel Values <https://peps.python.org/pep-0661/>`_.
+    """
+    UNSET = object()
+    FLAG_NEEDS_VALUE = object()
+
+    def __new__(cls):
+        raise TypeError("Cannot instantiate Sentinel")
+
+    def __repr__(self):
+        return f"Sentinel.{self.__class__.__name__}"
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    UNSET = object()
+    FLAG_NEEDS_VALUE = object()
+>>>>>>> REPLACE
+=======
+    @classmethod
+    def UNSET(cls):
+        return cls.__dict__["UNSET"]
+
+    @classmethod
+    def FLAG_NEEDS_VALUE(cls):
+        return cls.__dict__["FLAG_NEEDS_VALUE"]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    def __repr__(self) -> str:
+        return f"{self.__class__.__name__}.{self.name}"
+>>>>>>> REPLACE
+=======
+    def __reduce__(self):
+        return self.__class__, ()
+
+    def __copy__(self):
+        return self
+
+    def __deepcopy__(self, memo):
+        return self
+>>>>>>> REPLACE

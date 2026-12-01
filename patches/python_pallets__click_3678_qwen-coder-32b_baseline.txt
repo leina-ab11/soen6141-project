@@ -1,0 +1,6 @@
+<<<<<<< SEARCH
+        if help_option_names or not self.add_help_option:
+            return None
+=======
+        if not help_option_names or not self.add_help_option:
+>>>>>>> REPLACE

@@ -1,0 +1,33 @@
+<<<<<<< SEARCH
+            c = subprocess.Popen(
+                [str(cmd_path)] + cmd_params,
+                shell=False,
+                stdin=subprocess.PIPE,
+                env=env,
+                errors="replace",
+                text=True,
+            )
+=======
+            c = subprocess.Popen(
+                [str(cmd_path)] + cmd_params,
+                shell=False,
+                stdin=subprocess.PIPE,
+                env=env,
+                errors="replace",
+                text=True,
+                close_fds=True,  # Add close_fds=True to prevent file descriptor inheritance
+            )
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+            c = subprocess.Popen(
+                args=shlex.split(editor) + list(filenames),
+                env=environ,
+            )
+=======
+            c = subprocess.Popen(
+                args=shlex.split(editor) + list(filenames),
+                env=environ,
+                close_fds=True,  # Add close_fds=True to prevent file descriptor inheritance
+            )
+>>>>>>> REPLACE

@@ -1,0 +1,19 @@
+To address the bug described as "empty live," we need to ensure that the `Live` class handles cases where the renderable is empty without writing a newline character. This involves modifying the `refresh` method to check if there is anything to render before attempting to print.
+
+Here's the edit block to fix the issue:
+
+```diff
+--- rich/live.py ---
+@@ -243,6 +243,9 @@ def refresh(self) -> None:
+             self._live_render.set_renderable(self.renderable)
+             if self._nested:
+                 if self.console._live_stack:
++                    if not self.renderable:
++                        return
+                     self.console._live_stack[0].refresh()
+                 return
+
+             if self.console.is_jupyter:  # pragma: no cover
+```
+
+This change ensures that if the `renderable` is empty, the `refresh` method exits early, preventing any unnecessary output.

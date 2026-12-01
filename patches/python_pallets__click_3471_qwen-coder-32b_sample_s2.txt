@@ -1,0 +1,5 @@
+<<<<<<< SEARCH
+        str_choices = map(str, self.choices)
+=======
+        str_choices = self._normalized_mapping(ctx=ctx).values()
+>>>>>>> REPLACE

@@ -1,0 +1,28 @@
+To address the bug related to background style with soft wrap in the `rich` library, we need to ensure that the `soft_wrap` option correctly handles the `no_wrap` and `overflow` settings. The issue seems to be that when `soft_wrap` is enabled, the `no_wrap` and `overflow` settings are not being set as expected, leading to incorrect behavior.
+
+Here's the edit block to fix the bug:
+
+```diff
+<<<<<<< SEARCH
+            if soft_wrap is None:
+                soft_wrap = self.soft_wrap
+            if soft_wrap:
+                if no_wrap is None:
+                    no_wrap = True
+                if overflow is None:
+                    overflow = "ignore"
+                crop = False
+=======
+            if soft_wrap is None:
+                soft_wrap = self.soft_wrap
+            if soft_wrap:
+                no_wrap = True
+                overflow = "ignore"
+                crop = False
+>>>>>>> REPLACE
+```
+
+### Explanation:
+
+- The original code checks if `no_wrap` and `overflow` are `None` before setting them when `soft_wrap` is enabled. This can lead to unexpected behavior if these values are explicitly set elsewhere.
+- The fix directly sets `no_wrap` to `True` and `overflow` to `"ignore"` when `soft_wrap` is enabled, ensuring consistent behavior regardless of their initial values. This aligns with the intended behavior of soft wrapping, which should disable word wrapping and cropping.

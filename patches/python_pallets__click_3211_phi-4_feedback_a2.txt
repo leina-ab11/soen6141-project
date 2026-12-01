@@ -1,0 +1,9 @@
+```diff
+<<<<<<< SEARCH
+        self.fail(value, param, ctx)
+=======
+        raise ValueError(f"Invalid value: {value!r}")
+>>>>>>> REPLACE
+```
+
+If the above still doesn't work, ensure that the `ValueError` is being raised with the correct message format expected by the test. Adjust the message if necessary to match the test's expectations.

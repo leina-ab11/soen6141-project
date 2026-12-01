@@ -1,0 +1,49 @@
+```diff
+<<<<<<< SEARCH
+def out(
+    self,
+    *objects: Any,
+    sep: str = " ",
+    end: str = "\n",
+    style: Optional[Union[str, Style]] = None,
+    highlight: Optional[bool] = None,
+) -> None:
+    raw_output: str = sep.join(str(_object) for _object in objects)
+    self.print(
+        raw_output,
+        style=style,
+        highlight=highlight,
+        emoji=False,
+        markup=False,
+        no_wrap=True,
+        overflow="ignore",
+        crop=False,
+        end=end,
+    )
+=======
+def out(
+    self,
+    *objects: Any,
+    sep: str = " ",
+    end: str = "\n",
+    style: Optional[Union[str, Style]] = None,
+    highlight: Optional[bool] = None,
+) -> None:
+    if not objects:
+        objects = (NewLine(),)
+    raw_output: str = sep.join(str(_object) for _object in objects)
+    self.print(
+        raw_output,
+        style=style,
+        highlight=highlight,
+        emoji=False,
+        markup=False,
+        no_wrap=True,
+        overflow="ignore",
+        crop=False,
+        end=end,
+    )
+>>>>>>> REPLACE
+```
+
+This fix ensures that the `out` method handles an empty input by adding a `NewLine()` object, which corrects the issue with the empty `end` parameter.

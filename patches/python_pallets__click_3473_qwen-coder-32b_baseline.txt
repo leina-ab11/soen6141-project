@@ -1,0 +1,22 @@
+<<<<<<< SEARCH
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        **attrs: t.Any,
+    ) -> None:
+=======
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        help: str | None = None,
+        **attrs: t.Any,
+    ) -> None:
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        super().__init__(param_decls, required=required, **attrs)
+=======
+        super().__init__(param_decls, required=required, help=help, **attrs)
+>>>>>>> REPLACE

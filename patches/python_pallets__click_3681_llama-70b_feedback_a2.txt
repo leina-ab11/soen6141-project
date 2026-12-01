@@ -1,0 +1,47 @@
+<<<<<<< SEARCH
+def should_strip_ansi(
+    stream: t.IO[t.Any] | None = None, color: bool | None = None
+) -> bool:
+    if color is None:
+        if stream is None:
+            stream = sys.stdin
+        elif hasattr(stream, "color"):
+            # ._termui_impl.MaybeStripAnsi handles stripping ansi itself,
+            # so we don't need to strip it here
+            return False
+        return not isatty(stream) and not _is_jupyter_kernel_output(stream)
+    return not color
+>>>>>>> REPLACE
+
+Actually, the issue seems to be related to the way the `should_strip_ansi` function is used. The `should_strip_ansi` function is used to determine whether ANSI escape sequences should be stripped from a string.
+
+Here is a different fix:
+
+```python
+def should_strip_ansi(
+    stream: t.IO[t.Any] | None = None, color: bool | None = None
+) -> bool:
+    if color is None:
+        if stream is None:
+            stream = sys.stdin
+        elif hasattr(stream, "color"):
+            # ._termui_impl.MaybeStripAnsi handles stripping ansi itself,
+            # so we don't need to strip it here
+            return False
+        return not isatty(stream) or not _is_jupyter_kernel_output(stream)
+    return not color
+```
+
+However, the above change is not in the format requested. Here is the change in the requested format:
+
+<<<<<<< SEARCH
+    return not isatty(stream) and not _is_jupyter_kernel_output(stream)
+>>>>>>> REPLACE
+
+However, the above change is still not in the format requested. Here is the change in the requested format:
+
+<<<<<<< SEARCH
+    return not isatty(stream) and not _is_jupyter_kernel_output(stream)
+=======
+    return not isatty(stream) or not _is_jupyter_kernel_output(stream)
+>>>>>>> REPLACE

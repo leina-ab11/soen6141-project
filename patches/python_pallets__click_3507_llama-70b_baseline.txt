@@ -1,0 +1,15 @@
+<<<<<<< SEARCH
+    def format_usage(self, ctx: Context, formatter: HelpFormatter) -> None:
+        pieces = self.collect_usage_pieces(ctx)
+        usage = " ".join(pieces)
+        formatter.write_usage(self, usage, [])
+>>>>>>> REPLACE
+=======
+
+    def format_usage(self, ctx: Context, formatter: HelpFormatter) -> None:
+        pieces = self.collect_usage_pieces(ctx)
+        if self.invoke_without_command:
+            pieces[-1] = f"[{pieces[-1]}]"
+        usage = " ".join(pieces)
+        formatter.write_usage(self, usage, [])
+>>>>>>> REPLACE

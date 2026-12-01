@@ -1,0 +1,27 @@
+To address the issue where raw markup is printed on prompt errors, we need to ensure that the error messages are properly formatted using the console's markup capabilities. The problem lies in the `on_validate_error` method, where the error message is printed without enabling markup.
+
+Here's the edit block to fix the issue:
+
+```plaintext
+<<<<<<< SEARCH
+    def on_validate_error(self, value: str, error: InvalidResponse) -> None:
+        """Called to handle validation error.
+
+        Args:
+            value (str): String entered by user.
+            error (InvalidResponse): Exception instance the initiated the error.
+        """
+        self.console.print(error)
+=======
+    def on_validate_error(self, value: str, error: InvalidResponse) -> None:
+        """Called to handle validation error.
+
+        Args:
+            value (str): String entered by user.
+            error (InvalidResponse): Exception instance the initiated the error.
+        """
+        self.console.print(error, markup=True)
+>>>>>>> REPLACE
+```
+
+This change ensures that the error messages are printed with markup enabled, preventing raw markup from being displayed.

@@ -1,0 +1,7 @@
+<<<<<<< SEARCH
+    if sys.platform.startswith("win") and WIN:
+        from ._winconsole import _get_windows_console_stream
+=======
+    if sys.platform.startswith("win") and WIN and not (sys.platform.startswith("darwin") and sys.version_info >= (3, 14)):
+        from ._winconsole import _get_windows_console_stream
+>>>>>>> REPLACE

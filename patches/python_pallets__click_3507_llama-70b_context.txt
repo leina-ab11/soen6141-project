@@ -1,0 +1,95 @@
+<<<<<<< SEARCH
+    def get_usage(self, ctx: Context) -> str:
+        pieces: list[str] = [self.name]
+
+        # Add all the parameters.  The order of the parameters does not
+        # matter here except that options come first and in the order they
+        # were added, and then arguments.
+        for param in self.get_params(ctx):
+            if isinstance(param, Argument):
+                if param.required:
+                    pieces.append(param.get_metavar_for_usage(ctx))
+                else:
+                    pieces.append(f"[{param.get_metavar_for_usage(ctx)}]")
+            elif isinstance(param, Option):
+                # Options are added as a single string in the form /--long
+                # or -s/--long.  If the internal value does not match the
+                # external value, then both are added.
+                if param._long_prefix is not None:
+                    if param._short_prefix is not None and param._short_prefix != param._long_prefix:
+                        pieces.append(f"{param._short_prefix}/{param._long_prefix}")
+                    else:
+                        pieces.append(param._long_prefix)
+                else:
+                    pieces.append(param._short_prefix)
+
+        # Add help options last if they are enabled.
+        if self.context_settings["help_option_names"]:
+            if self.context_settings["help_option_names"] == ["-h", "--help"]:
+                pieces.append("[--help]")
+            else:
+                pieces.append(f"[{self.context_settings['help_option_names'][0]}]")
+
+        # Add subcommand information if a group.
+        if isinstance(self, Group):
+            if self.chain:
+                pieces.append("COMMAND1 [ARGS]... [COMMAND2 [ARGS]...]...")
+            elif self.invoke_without_command:
+                pieces.append(f"[{self.subcommand_metavar}]")
+            else:
+                pieces.append(self.subcommand_metavar)
+
+        # Add epilog if it exists.
+        if self.epilog:
+            pieces.append(self.epilog)
+
+        return " ".join(pieces)
+>>>>>>> REPLACE
+=======
+
+    def get_usage(self, ctx: Context) -> str:
+        pieces: list[str] = [self.name]
+
+        # Add all the parameters.  The order of the parameters does not
+        # matter here except that options come first and in the order they
+        # were added, and then arguments.
+        for param in self.get_params(ctx):
+            if isinstance(param, Argument):
+                if param.required:
+                    pieces.append(param.get_metavar_for_usage(ctx))
+                else:
+                    pieces.append(f"[{param.get_metavar_for_usage(ctx)}]")
+            elif isinstance(param, Option):
+                # Options are added as a single string in the form /--long
+                # or -s/--long.  If the internal value does not match the
+                # external value, then both are added.
+                if param._long_prefix is not None:
+                    if param._short_prefix is not None and param._short_prefix != param._long_prefix:
+                        pieces.append(f"{param._short_prefix}/{param._long_prefix}")
+                    else:
+                        pieces.append(param._long_prefix)
+                else:
+                    pieces.append(param._short_prefix)
+
+        # Add help options last if they are enabled.
+        if self.context_settings["help_option_names"]:
+            if self.context_settings["help_option_names"] == ["-h", "--help"]:
+                pieces.append("[--help]")
+            else:
+                pieces.append(f"[{self.context_settings['help_option_names'][0]}]")
+
+        # Add subcommand information if a group.
+        if isinstance(self, Group):
+            if self.chain:
+                pieces.append("COMMAND1 [ARGS]... [COMMAND2 [ARGS]...]...")
+            elif self.invoke_without_command:
+                pieces.append(f"[{self.subcommand_metavar}]")
+            else:
+                pieces.append(self.subcommand_metavar)
+
+        # Add epilog if it exists.
+        if self.epilog:
+            pieces.append(self.epilog)
+
+        return " ".join(pieces)
+>>>>>>> REPLACE

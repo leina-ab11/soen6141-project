@@ -1,0 +1,36 @@
+<<<<<<< SEARCH
+        value = ctx.lookup_default(self.name, call=False)  # type: ignore
+
+        if value is UNSET:
+            value = self.default
+
+        if call and callable(value):
+            value = value()
+=======
+        value = ctx.lookup_default(self.name, call=False)  # type: ignore
+
+        if value is UNSET:
+            value = None
+
+        if call and callable(value):
+            value = value()
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+            value = self.default_map.get(name, UNSET)
+
+            if call and callable(value):
+                return value()
+
+            return value
+=======
+            value = self.default_map.get(name, UNSET)
+
+            if value is UNSET:
+                return None
+
+            if call and callable(value):
+                return value()
+
+            return value
+>>>>>>> REPLACE

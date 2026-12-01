@@ -1,0 +1,9 @@
+<<<<<<< SEARCH
+    if show_default_is_str:
+        default_string = f"({self.show_default})"
+>>>>>>> REPLACE
+=======
+
+    if show_default_is_str:
+        default_string = self.show_default
+>>>>>>> REPLACE

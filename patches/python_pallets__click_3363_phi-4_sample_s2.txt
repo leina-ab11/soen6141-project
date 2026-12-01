@@ -1,0 +1,17 @@
+```diff
+<<<<<<< SEARCH
+        if flag_value is UNSET:
+            self.type: types.ParamType[t.Any] = types.BoolParamType()
+        elif isinstance(flag_value, bool):
+            self.type = types.BoolParamType()
+        else:
+            self.type = types.convert_type(None, flag_value)
+=======
+        if flag_value is UNSET:
+            self.type: types.ParamType[t.Any] = types.BoolParamType()
+        elif isinstance(flag_value, bool):
+            self.type = types.BoolParamType()
+        else:
+            self.type = types.convert_type(None, flag_value, default=types.UNPROCESSED)
+>>>>>>> REPLACE
+```

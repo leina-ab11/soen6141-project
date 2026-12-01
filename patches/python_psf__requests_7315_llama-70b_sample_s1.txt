@@ -1,0 +1,20 @@
+<<<<<<< SEARCH
+        url = request.path_url
+        if url.startswith("//"):  # Don't confuse urllib3
+            url = f"/{url.lstrip('/')}"
+
+        if is_proxied_http_request and not using_socks_proxy:
+            url = urldefragauth(request.url)
+>>>>>>> SEARCH
+=======
+
+        url = request.path_url
+        if url.startswith("//"):  # Don't confuse urllib3
+            url = url.lstrip('/')
+
+        if is_proxied_http_request and not using_socks_proxy:
+            url = urldefragauth(request.url)
+
+        if not url.startswith('/'):
+            url = '/' + url
+>>>>>>> REPLACE

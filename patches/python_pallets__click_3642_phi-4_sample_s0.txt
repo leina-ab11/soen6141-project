@@ -1,0 +1,35 @@
+To address the `BytesWarning` issue in the `click` library when running with the `-bb` flag in Python, the goal is to ensure that any byte strings are properly decoded to strings using UTF-8. This involves modifying the `coerce_path_result` method to handle byte strings appropriately.
+
+Here's the necessary edit block:
+
+```diff
+<<<<<<< SEARCH
+    def coerce_path_result(
+        self, value: str | os.PathLike[str]
+    ) -> str | bytes | os.PathLike[str]:
+        if self.type is not None and not isinstance(value, self.type):
+            if self.type is str:
+                return os.fsdecode(value)
+            elif self.type is bytes:
+                return os.fsencode(value)
+            else:
+                return t.cast("os.PathLike[str]", self.type(value))
+
+        return value
+=======
+    def coerce_path_result(
+        self, value: str | os.PathLike[str] | bytes
+    ) -> str | bytes | os.PathLike[str]:
+        if self.type is not None and not isinstance(value, self.type):
+            if self.type is str:
+                return os.fsdecode(value) if isinstance(value, bytes) else value
+            elif self.type is bytes:
+                return os.fsencode(value) if isinstance(value, str) else value
+            else:
+                return t.cast("os.PathLike[str]", self.type(value))
+
+        return os.fsdecode(value) if isinstance(value, bytes) else value
+>>>>>>> REPLACE
+```
+
+This edit ensures that byte strings are decoded to strings, preventing the `BytesWarning` when running with `-bb`.

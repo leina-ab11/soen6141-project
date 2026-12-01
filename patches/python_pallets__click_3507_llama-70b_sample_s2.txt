@@ -1,0 +1,12 @@
+<<<<<<< SEARCH
+        if invoke_without_command:
+            self.usage = f"{self.name} [{self.subcommand_metavar}] [OPTIONS]"
+        else:
+            self.usage = f"{self.name} {self.subcommand_metavar} [OPTIONS]"
+>>>>>>> REPLACE
+======= 
+        if invoke_without_command:
+            self.usage = f"{self.name} [{self.subcommand_metavar} [ARGS]...]" + (" [OPTIONS]" if self.params else "")
+        else:
+            self.usage = f"{self.name} {self.subcommand_metavar} [ARGS]..." + (" [OPTIONS]" if self.params else "")
+>>>>>>> REPLACE

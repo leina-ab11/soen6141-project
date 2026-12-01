@@ -1,0 +1,7 @@
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+            existing_default_explicit = ctx._param_default_explicit.get(self.name, False)
+=======
+            existing_source = ctx.get_parameter_source(self.name) or ParameterSource.DEFAULT
+            existing_default_explicit = ctx._param_default_explicit.get(self.name, False)
+>>>>>>> REPLACE

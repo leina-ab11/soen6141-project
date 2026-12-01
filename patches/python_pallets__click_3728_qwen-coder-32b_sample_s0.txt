@@ -1,0 +1,7 @@
+<<<<<<< SEARCH
+        for param in self.get_params(ctx):
+            rv.extend(param.get_usage_pieces(ctx))
+=======
+        for param in sorted(self.get_params(ctx), key=lambda p: p.name):
+            rv.extend(param.get_usage_pieces(ctx))
+>>>>>>> REPLACE

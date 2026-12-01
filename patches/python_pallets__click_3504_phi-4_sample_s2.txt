@@ -1,0 +1,41 @@
+To address the bug related to multiline help strings in shell completion for Fish, particularly ensuring that newlines are correctly escaped, we need to ensure that the `format_completion` method in the `FishComplete` class is properly escaping newlines in both the completion item value and help text.
+
+Here is the fix:
+
+```diff
+<<<<<<< SEARCH
+    def format_completion(self, item: CompletionItem) -> str:
+        """
+        .. versionchanged:: 8.4.0
+            Escape newlines in value and help to fix completion errors with
+            multi-line help strings.
+        """
+        # The fish completion script splits each response line on literal
+        # newlines, so any newline in the value or help would corrupt the
+        # frame. Replace them with the two-character escape "\n" so the text
+        # round-trips through fish without breaking the format. The "_"
+        # sentinel for missing help mirrors :class:`ZshComplete`.
+        help_ = item.help or "_"
+        value = item.value.replace("\n", r"\n")
+        help_escaped = help_.replace("\n", r"\n")
+        return f"{item.type}\n{value}\n{help_escaped}"
+=======
+    def format_completion(self, item: CompletionItem) -> str:
+        """
+        .. versionchanged:: 8.4.0
+            Escape newlines in value and help to fix completion errors with
+            multi-line help strings.
+        """
+        # The fish completion script splits each response line on literal
+        # newlines, so any newline in the value or help would corrupt the
+        # frame. Replace them with the two-character escape "\\n" so the text
+        # round-trips through fish without breaking the format. The "_"
+        # sentinel for missing help mirrors :class:`ZshComplete`.
+        help_ = item.help or "_"
+        value = item.value.replace("\n", r"\\n")
+        help_escaped = help_.replace("\n", r"\\n")
+        return f"{item.type}\n{value}\n{help_escaped}"
+>>>>>>> REPLACE
+```
+
+This change ensures that newlines in the `value` and `help_` fields are properly escaped using `\\n`, which is necessary for correct processing within the Fish shell completion script.

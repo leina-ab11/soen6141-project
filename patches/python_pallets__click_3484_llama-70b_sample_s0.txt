@@ -1,0 +1,100 @@
+<<<<<<< SEARCH
+            if (
+                self.deprecated
+                and value is not UNSET
+                and source < ParameterSource.DEFAULT_MAP
+            ):
+                message = _(
+                    "DeprecationWarning: The {param_type} {name!r} is deprecated."
+                    "{extra_message}"
+                ).format(
+                    param_type=self.param_type_name,
+                    name=self.human_readable_name,
+                    extra_message=_format_deprecated_suffix(self.deprecated),
+                )
+                echo(style(message, fg="red"), err=True)
+>>>>>>> REPLACE
+=======
+
+            # Display a deprecation warning if necessary.
+            if (
+                self.deprecated
+                and value is not UNSET
+                and source < ParameterSource.DEFAULT_MAP
+            ):
+                message = _(
+                    "DeprecationWarning: The {param_type} {name!r} is deprecated."
+                    "{extra_message}"
+                ).format(
+                    param_type=self.param_type_name,
+                    name=self.human_readable_name,
+                    extra_message=_format_deprecated_suffix(self.deprecated),
+                )
+                echo(style(message, fg="red"), err=True)
+                # Add a check for the type conversion and eager callbacks
+                if self.type in (bool, int, float) and self.flag_value is not None:
+                    self._default_explicit = True
+>>>>>>> REPLACE
+
+
+<<<<<<< SEARCH
+        auto_would_downgrade_explicit = (
+            same_source
+            and source == ParameterSource.DEFAULT
+            and existing_default_explicit
+            and not self._default_explicit
+        )
+        is_winner = (
+            slot_empty
+            or more_explicit
+            or (same_source and not auto_would_downgrade_explicit)
+        )
+>>>>>>> REPLACE
+=======
+
+        # Correct the logic for `auto_would_downgrade_explicit`
+        auto_would_downgrade_explicit = (
+            same_source
+            and source == ParameterSource.DEFAULT
+            and existing_default_explicit
+            and not self._default_explicit
+            and not (self.type in (bool, int, float) and self.flag_value is not None)
+        )
+        is_winner = (
+            slot_empty
+            or more_explicit
+            or (same_source and not auto_would_downgrade_explicit)
+        )
+>>>>>>> REPLACE
+
+
+<<<<<<< SEARCH
+            if is_winner:
+                ctx.set_parameter_source(self.name, source)
+                if self.expose_value:
+                    ctx.params[self.name] = value
+                    ctx._param_default_explicit[self.name] = self._default_explicit
+            elif existing_source is None:
+                # Nothing has claimed the slot yet. Record at least our source so downstream
+                # lookups don't return ``None``.
+                ctx.set_parameter_source(self.name, source)
+>>>>>>> REPLACE
+=======
+
+            if is_winner:
+                ctx.set_parameter_source(self.name, source)
+                if self.expose_value:
+                    ctx.params[self.name] = value
+                    # Fix the logic for `_param_default_explicit`
+                    ctx._param_default_explicit[self.name] = (
+                        self._default_explicit
+                        or (self.type in (bool, int, float) and self.flag_value is not None)
+                    )
+            elif existing_source is None:
+                # Nothing has claimed the slot yet. Record at least our source so downstream
+                # lookups don't return ``None``.
+                ctx.set_parameter_source(self.name, source)
+                # Fix the logic for `_param_default_explicit`
+                if self.type in (bool, int, float) and self.flag_value is not None:
+                    ctx._param_default_explicit[self.name] = True
+>>>>>>> REPLACE

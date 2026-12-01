@@ -1,0 +1,7 @@
+<<<<<<< SEARCH
+    UNSET = object()
+    FLAG_NEEDS_VALUE = object()
+=======
+    UNSET = "UNSET"
+    FLAG_NEEDS_VALUE = "FLAG_NEEDS_VALUE"
+>>>>>>> REPLACE

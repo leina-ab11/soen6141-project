@@ -1,0 +1,63 @@
+```diff
+<<<<<<< SEARCH
+class NoSuchOption(UsageError):
+    """Raised if click attempted to handle an option that does not
+    exist.
+ 
+    .. versionadded:: 4.0
+    """
+ 
+    def __init__(
+        self,
+        option_name: str,
+        message: str | None = None,
+        possibilities: cabc.Sequence[str] | None = None,
+        ctx: Context | None = None,
+    ) -> None:
+        if message is None:
+            message = _("No such option: {name}").format(name=option_name)
+ 
+        super().__init__(message, ctx)
+        self.option_name = option_name
+        self.possibilities = possibilities
+ 
+    def format_message(self) -> str:
+        if not self.possibilities:
+            return self.message
+ 
+        possibility_str = ", ".join(sorted(self.possibilities))
+        suggest = ngettext(
+=======
+class NoSuchOption(UsageError):
+    """Raised if click attempted to handle an option that does not
+    exist.
+
+    .. versionadded:: 4.0
+    """
+
+    def __init__(
+        self,
+        option_name: str,
+        message: str | None = None,
+        possibilities: cabc.Sequence[str] | None = None,
+        ctx: Context | None = None,
+    ) -> None:
+        if message is None:
+            # Handle shadowing of `-h` correctly by checking context
+            if ctx and ctx.protected and option_name in ('-h', '--help'):
+                # Use the context's help option name if it's -h or --help
+                option_name = ctx.help_option_names[0]
+            message = _("No such option: {name}").format(name=option_name)
+
+        super().__init__(message, ctx)
+        self.option_name = option_name
+        self.possibilities = possibilities
+
+    def format_message(self) -> str:
+        if not self.possibilities:
+            return self.message
+
+        possibility_str = ", ".join(sorted(self.possibilities))
+        suggest = ngettext(
+>>>>>>> REPLACE
+```

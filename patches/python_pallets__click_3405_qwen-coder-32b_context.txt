@@ -1,0 +1,11 @@
+<<<<<<< SEARCH
+    if not cmd_filepath:
+        stdout = _default_text_stdout() or StringIO()
+        yield stdout, "utf-8", False
+        return
+=======
+    if not cmd_filepath:
+        stdout = _default_text_stdout() or StringIO()
+        yield stdout, get_best_encoding(stdout), False
+        return
+>>>>>>> REPLACE

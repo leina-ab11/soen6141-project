@@ -1,0 +1,5 @@
+<<<<<<< SEARCH
+qualname = name or getattr(obj, "__qualname__", name)
+=======
+qualname = getattr(obj, "__qualname__", name) or name
+>>>>>>> REPLACE

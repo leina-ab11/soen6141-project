@@ -1,0 +1,17 @@
+<<<<<<< SEARCH
+            header_style=header_style or "",
+=======
+            header_style=header_style or Style.null(),
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+            footer_style=footer_style or "",
+=======
+            footer_style=footer_style or Style.null(),
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+            style=style or "",
+=======
+            style=style or Style.null(),
+>>>>>>> REPLACE

@@ -1,0 +1,7 @@
+```diff
+<<<<<<< SEARCH
+    for plain_text, sgr, osc in _ansi_tokenize(line):
+=======
+    for plain_text, sgr, osc in _ansi_tokenize(line.replace("\r\n", "\n").replace("\r", "\n")):
+>>>>>>> REPLACE
+```

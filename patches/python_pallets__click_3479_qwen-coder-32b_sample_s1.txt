@@ -1,0 +1,22 @@
+<<<<<<< SEARCH
+        args = ["open"]
+        if wait:
+            args.append("-W")
+        if locate:
+            args.append("-R")
+        args.append(_unquote_file(url))
+        null = open("/dev/null", "w")
+        try:
+            return subprocess.Popen(args, stderr=null).wait()
+        finally:
+            null.close()
+=======
+        args = ["open"]
+        if wait:
+            args.append("-W")
+        if locate:
+            args.append("-R")
+        args.append(_unquote_file(url))
+        with open(os.devnull, "w") as null:
+            return subprocess.Popen(args, stderr=null).wait()
+>>>>>>> REPLACE

@@ -1,0 +1,116 @@
+```diff
+<<<<<<< SEARCH
+    if not cmd_parts:
+        stdout = _default_text_stdout() or StringIO()
+        yield stdout, "utf-8", False
+        return
+    import shutil
+    cmd = cmd_parts[0]
+    cmd_params = cmd_parts[1:]
+    cmd_filepath = shutil.which(cmd)
+    if not cmd_filepath:
+        stdout = _default_text_stdout() or StringIO()
+        yield stdout, "utf-8", False
+        return
+    cmd_path = Path(cmd_filepath).absolute()
+    cmd_name = cmd_path.name
+    import subprocess
+    env = dict(os.environ)
+    if color is None and cmd_name == "less":
+        less_flags = f"{os.environ.get('LESS', '')}{' '.join(cmd_params)}"
+        if not less_flags:
+            env["LESS"] = "-R"
+            color = True
+        elif "r" in less_flags or "R" in less_flags:
+            color = True
+    if color is None:
+        color = False
+    c = subprocess.Popen(
+        [str(cmd_path)] + cmd_params,
+        shell=False,
+        stdin=subprocess.PIPE,
+        env=env,
+        errors="replace",
+        text=True,
+    )
+    stdin = t.cast(t.BinaryIO, c.stdin)
+    encoding = get_best_encoding(stdin)
+    try:
+        yield stdin, encoding, color
+    except BrokenPipeError:
+        pass
+    except Exception as e:
+        c.terminate()
+        raise e
+    finally:
+        try:
+            stdin.close()
+        except BrokenPipeError:
+            pass
+        while True:
+            try:
+                c.wait()
+            except KeyboardInterrupt:
+                pass
+            else:
+                break
+=======
+    if not cmd_parts:
+        stdout = _default_text_stdout() or StringIO()
+        yield stdout, "utf-8", False
+        return
+    import shutil
+    cmd = cmd_parts[0]
+    cmd_params = cmd_parts[1:]
+    cmd_filepath = shutil.which(cmd)
+    if not cmd_filepath:
+        stdout = _default_text_stdout() or StringIO()
+        yield stdout, "utf-8", False
+        return
+    cmd_path = Path(cmd_filepath).absolute()
+    cmd_name = cmd_path.name
+    import subprocess
+    env = dict(os.environ)
+    if color is None and cmd_name == "less":
+        less_flags = f"{os.environ.get('LESS', '')}{' '.join(cmd_params)}"
+        if not less_flags:
+            env["LESS"] = "-R"
+            color = True
+        elif "r" in less_flags or "R" in less_flags:
+            color = True
+    if color is None:
+        color = False
+    c = subprocess.Popen(
+        [str(cmd_path)] + cmd_params,
+        shell=False,
+        stdin=subprocess.PIPE,
+        env=env,
+        errors="replace",
+        text=True,
+    )
+    stdin = t.cast(t.BinaryIO, c.stdin)
+    encoding = get_best_encoding(stdin)
+    try:
+        yield stdin, encoding, color
+    except BrokenPipeError:
+        pass
+    except Exception as e:
+        c.terminate()
+        raise e
+    finally:
+        try:
+            stdin.close()
+        except BrokenPipeError:
+            pass
+        while True:
+            try:
+                c.wait()
+            except KeyboardInterrupt:
+                pass
+            except FileNotFoundError:
+                # Handle the case where the command is not found
+                break
+            else:
+                break
+>>>>>>> REPLACE
+```

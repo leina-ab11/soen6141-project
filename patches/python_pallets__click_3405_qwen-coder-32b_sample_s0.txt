@@ -1,0 +1,13 @@
+<<<<<<< SEARCH
+    cmd_filepath = shutil.which(cmd)
+    if not cmd_filepath:
+        stdout = _default_text_stdout() or StringIO()
+        yield stdout, "utf-8", False
+        return
+=======
+    cmd_filepath = shutil.which(cmd)
+    if not cmd_filepath:
+        stdout = _default_text_stdout() or sys.stdout
+        yield stdout, "utf-8", False
+        return
+>>>>>>> REPLACE

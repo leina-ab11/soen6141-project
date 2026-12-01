@@ -1,0 +1,38 @@
+To address the bug related to handling unusual `__qualname__` in the `inspect` module, we need to ensure that the `__qualname__` attribute is correctly handled, especially when it is included in `__slots__`. The issue arises when `__qualname__` is part of `__slots__`, which can lead to an `AttributeError` when trying to access it.
+
+Here's the edit block to fix the issue:
+
+```diff
+<<<<<<< SEARCH
+        if inspect.isclass(obj):
+            prefix = "class"
+        elif inspect.iscoroutinefunction(obj):
+            prefix = "async def"
+        else:
+            prefix = "def"
+        qualname = name or getattr(obj, "__qualname__", name)
+        qual_signature = Text.assemble(
+            (f"{prefix} ", f"inspect.{prefix.replace(' ', '_')}"),
+            (qualname, "inspect.callable"),
+            signature_text,
+        )
+        return qual_signature
+=======
+        if inspect.isclass(obj):
+            prefix = "class"
+        elif inspect.iscoroutinefunction(obj):
+            prefix = "async def"
+        else:
+            prefix = "def"
+        qualname = name or getattr(obj, "__qualname__", None) or name
+        qual_signature = Text.assemble(
+            (f"{prefix} ", f"inspect.{prefix.replace(' ', '_')}"),
+            (qualname, "inspect.callable"),
+            signature_text,
+        )
+        return qual_signature
+>>>>>>> REPLACE
+```
+
+### Explanation:
+- The change ensures that if `__qualname__` is not accessible (e.g., due to being in `__slots__`), it falls back to using the `name` variable. This prevents an `AttributeError` when `__qualname__` is not directly accessible.

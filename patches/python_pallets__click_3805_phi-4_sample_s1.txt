@@ -1,0 +1,47 @@
+```diff
+<<<<<<< SEARCH
+    def __repr__(self) -> str:
+        return f"{self.__class__.__name__}.{self.name}"
+=======
+    def __repr__(self) -> str:
+        return f"{self.__class__.__name__}.{self.name}({self.value!r})"
+
+    def __copy__(self):
+        return self
+
+    def __deepcopy__(self, memo):
+        return self
+>>>>>>> REPLACE
+```
+
+```diff
+<<<<<<< SEARCH
+UNSET: t.Literal[Sentinel.UNSET] = Sentinel.UNSET
+=======
+from copy import copy, deepcopy
+import pickle
+
+UNSET = Sentinel.UNSET
+Sentinel.UNSET = UNSET
+Sentinel.FLAG_NEEDS_VALUE = FLAG_NEEDS_VALUE
+
+def _make_sentinel_hashable(cls):
+    cls._sentinel_dict = {
+        sentinel.name: sentinel
+        for sentinel in cls
+    }
+    cls.__hash__ = lambda self: hash(self.name)
+    cls.__reduce__ = lambda self: (cls, (self.name,))
+
+_make_sentinel_hashable(Sentinel)
+>>>>>>> REPLACE
+```
+
+```diff
+<<<<<<< SEARCH
+T_UNSET: t.TypeAlias = t.Literal[Sentinel.UNSET]
+=======
+T_UNSET: t.TypeAlias = UNSET
+T_FLAG_NEEDS_VALUE: t.TypeAlias = FLAG_NEEDS_VALUE
+>>>>>>> REPLACE
+```

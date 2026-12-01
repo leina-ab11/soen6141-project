@@ -1,0 +1,47 @@
+I'm happy to help you with the bug. However, the code snippet you provided does not contain the bug, and the error message does not match the code. 
+
+The error message `COMMAND NOT FOUND: [Errno 2] No such file or directory: 'work/Textualize__rich__venv/bin/python'` suggests that the issue is with the Python executable path, which is not related to the provided code snippet.
+
+If you could provide the relevant code snippet and the exact test case that's failing, I'd be happy to help you identify the issue and provide the necessary edit blocks to fix the bug. 
+
+Please provide the correct code snippet and test case, and I'll do my best to assist you. 
+
+For now, I don't have enough information to provide a solution. 
+
+If you are trying to fix the `end` parameter in the `print` function, here's a possible edit block:
+
+<<<<<<< SEARCH
+        if new_line_start:
+            if (
+                len("".join(segment.text for segment in new_segments).splitlines())
+                > 1
+            ):
+                new_segments.insert(0, Segment.line())
+        if crop:
+            buffer_extend = self._buffer.extend
+            for line in Segment.split_and_crop_lines(
+                new_segments, self.width, pad=False
+            ):
+                buffer_extend(line)
+        else:
+            self._buffer.extend(new_segments)
+>>>>>>> REPLACE
+=======
+
+        if end:
+            new_segments.append(Segment(text=end))
+        if new_line_start:
+            if (
+                len("".join(segment.text for segment in new_segments).splitlines())
+                > 1
+            ):
+                new_segments.insert(0, Segment.line())
+        if crop:
+            buffer_extend = self._buffer.extend
+            for line in Segment.split_and_crop_lines(
+                new_segments, self.width, pad=False
+            ):
+                buffer_extend(line)
+        else:
+            self._buffer.extend(new_segments)
+>>>>>>> REPLACE

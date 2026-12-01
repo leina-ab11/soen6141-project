@@ -1,0 +1,207 @@
+<<<<<<< SEARCH
+        def handle_parse_result(
+            self, ctx: Context, opts: cabc.Mapping[str, t.Any], args: list[str]
+        ) -> tuple[t.Any, list[str]]:
+            """Process the value produced by the parser from user input.
+
+            Always process the value through the Parameter's :attr:`type`, wherever it
+            comes from.
+
+            If the parameter is deprecated, this method warn the user about it. But only if
+            the value has been explicitly set by the user (and as such, is not coming from
+            a default).
+
+            :meta private:
+            """
+            # Capture the slot's existing state before we mutate
+            # ``_parameter_source`` so the write decision below can compare our
+            # incoming source against the source of the option that already wrote
+            # the slot (if any).
+            existing_value = ctx.params.get(self.name, UNSET)
+            existing_source = ctx.get_parameter_source(self.name)
+            existing_default_explicit = ctx._param_default_explicit.get(self.name, False)
+
+            with augment_usage_errors(ctx, param=self):
+                value, source = self.consume_value(ctx, opts)
+
+                # Display a deprecation warning if necessary.
+                if (
+                    self.deprecated
+                    and value is not UNSET
+                    and source < ParameterSource.DEFAULT_MAP
+                ):
+                    message = _(
+                        "DeprecationWarning: The {param_type} {name!r} is deprecated."
+                        "{extra_message}"
+                    ).format(
+                        param_type=self.param_type_name,
+                        name=self.human_readable_name,
+                        extra_message=_format_deprecated_suffix(self.deprecated),
+                    )
+                    echo(style(message, fg="red"), err=True)
+
+                # Process the value through the parameter's type.
+                try:
+                    value = self.process_value(ctx, value)
+                except Exception:
+                    if not ctx.resilient_parsing:
+                        raise
+                    # In resilient parsing mode, we do not want to fail the command if the
+                    # value is incompatible with the parameter type, so we reset the value
+                    # to UNSET, which will be interpreted as a missing value.
+                    value = UNSET
+
+            # Arbitrate the slot when several parameters target the same variable
+            # name (feature-switch groups). See: https://github.com/pallets/click/issues/3403
+            slot_empty = existing_value is UNSET
+            more_explicit = existing_source is not None and source < existing_source
+            same_source = existing_source is not None and source == existing_source
+            auto_would_downgrade_explicit = (
+                same_source
+                and source == ParameterSource.DEFAULT
+                and existing_default_explicit
+                and not self._default_explicit
+            )
+            is_winner = (
+                slot_empty
+                or more_explicit
+                or (same_source and not auto_would_downgrade_explicit)
+            )
+
+            if is_winner:
+                ctx.set_parameter_source(self.name, source)
+                if self.expose_value:
+                    ctx.params[self.name] = value
+                    ctx._param_default_explicit[self.name] = self._default_explicit
+            elif existing_source is None:
+                # Nothing has claimed the slot yet. Record at least our source so downstream
+                # lookups don't return ``None``.
+                ctx.set_parameter_source(self.name, source)
+
+            return value, args
+>>>>>>> REPLACE
+
+should be updated to:
+
+<<<<<<< SEARCH
+        def handle_parse_result(
+            self, ctx: Context, opts: cabc.Mapping[str, t.Any], args: list[str]
+        ) -> tuple[t.Any, list[str]]:
+            """Process the value produced by the parser from user input.
+
+            Always process the value through the Parameter's :attr:`type`, wherever it
+            comes from.
+
+            If the parameter is deprecated, this method warn the user about it. But only if
+            the value has been explicitly set by the user (and as such, is not coming from
+            a default).
+
+            :meta private:
+            """
+            # Capture the slot's existing state before we mutate
+            # ``_parameter_source`` so the write decision below can compare our
+            # incoming source against the source of the option that already wrote
+            # the slot (if any).
+            existing_value = ctx.params.get(self.name, UNSET)
+            existing_source = ctx.get_parameter_source(self.name)
+            existing_default_explicit = ctx._param_default_explicit.get(self.name, False)
+
+            with augment_usage_errors(ctx, param=self):
+                value, source = self.consume_value(ctx, opts)
+
+                # Display a deprecation warning if necessary.
+                if (
+                    self.deprecated
+                    and value is not UNSET
+                    and source < ParameterSource.DEFAULT_MAP
+                ):
+                    message = _(
+                        "DeprecationWarning: The {param_type} {name!r} is deprecated."
+                        "{extra_message}"
+                    ).format(
+                        param_type=self.param_type_name,
+                        name=self.human_readable_name,
+                        extra_message=_format_deprecated_suffix(self.deprecated),
+                    )
+                    echo(style(message, fg="red"), err=True)
+
+                # Process the value through the parameter's type.
+                try:
+                    value = self.type.convert(value, ctx, self)
+                except Exception:
+                    if not ctx.resilient_parsing:
+                        raise
+                    # In resilient parsing mode, we do not want to fail the command if the
+                    # value is incompatible with the parameter type, so we reset the value
+                    # to UNSET, which will be interpreted as a missing value.
+                    value = UNSET
+
+            # Arbitrate the slot when several parameters target the same variable
+            # name (feature-switch groups). See: https://github.com/pallets/click/issues/3403
+            slot_empty = existing_value is UNSET
+            more_explicit = existing_source is not None and source < existing_source
+            same_source = existing_source is not None and source == existing_source
+            auto_would_downgrade_explicit = (
+                same_source
+                and source == ParameterSource.DEFAULT
+                and existing_default_explicit
+                and not self._default_explicit
+            )
+            is_winner = (
+                slot_empty
+                or more_explicit
+                or (same_source and not auto_would_downgrade_explicit)
+            )
+
+            if is_winner:
+                ctx.set_parameter_source(self.name, source)
+                if self.expose_value:
+                    ctx.params[self.name] = value
+                    ctx._param_default_explicit[self.name] = self._default_explicit
+            elif existing_source is None:
+                # Nothing has claimed the slot yet. Record at least our source so downstream
+                # lookups don't return ``None``.
+                ctx.set_parameter_source(self.name, source)
+
+            return value, args
+>>>>>>> REPLACE
+
+Additionally, the `get_parameter_source` method should be updated to handle the case when the parameter is not found:
+
+<<<<<<< SEARCH
+        def get_parameter_source(self, name: str) -> ParameterSource:
+            """Get the source of a parameter.
+
+            :meta private:
+            """
+            return self._parameter_source.get(name, ParameterSource.DEFAULT)
+>>>>>>> REPLACE
+
+should be updated to:
+
+<<<<<<< SEARCH
+        def get_parameter_source(self, name: str) -> ParameterSource | None:
+            """Get the source of a parameter.
+
+            :meta private:
+            """
+            return self._parameter_source.get(name)
+>>>>>>> REPLACE
+
+And the `handle_parse_result` method should be updated to handle the case when the `get_parameter_source` method returns `None`:
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+            existing_default_explicit = ctx._param_default_explicit.get(self.name, False)
+>>>>>>> REPLACE
+
+should be updated to:
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+            if existing_source is None:
+                existing_source = ParameterSource.DEFAULT
+            existing_default_explicit = ctx._param_default_explicit.get(self.name, False)
+>>>>>>> REPLACE
+
+This should fix the bug.

@@ -1,0 +1,46 @@
+Let's try a different approach. The issue seems to be related to the formatting of the completion items in the `FishComplete` class.
+
+Here's a possible fix:
+
+<<<<<<< SEARCH
+    def format_completion(self, item: CompletionItem) -> str:
+        """
+        .. versionchanged:: 8.4.0
+            Escape newlines in value and help to fix completion errors with
+            multi-line help strings.
+        """
+        # The fish completion script splits each response line on literal
+        # newlines, so any newline in the value or help would corrupt the
+        # frame. Replace them with the two-character escape "\n" so the text
+        # round-trips through fish without breaking the format. The "_"
+        # sentinel for missing help mirrors :class:`ZshComplete`.
+        help_ = item.help or "_"
+        value = item.value.replace("\n", r"\n")
+        help_escaped = help_.replace("\n", r"\n")
+        return f"{item.type}\n{value}\n{help_escaped}"
+>>>>>>> REPLACE
+
+We can modify this method to also handle the case where the help string is empty:
+
+<<<<<<< SEARCH
+    def format_completion(self, item: CompletionItem) -> str:
+        """
+        .. versionchanged:: 8.4.0
+            Escape newlines in value and help to fix completion errors with
+            multi-line help strings.
+        """
+        # The fish completion script splits each response line on literal
+        # newlines, so any newline in the value or help would corrupt the
+        # frame. Replace them with the two-character escape "\n" so the text
+        # round-trips through fish without breaking the format. The "_"
+        # sentinel for missing help mirrors :class:`ZshComplete`.
+        help_ = item.help or "_"
+        if help_ == "_":
+            return f"{item.type}\n{item.value.replace('\n', r'\n')}"
+        else:
+            value = item.value.replace("\n", r"\n")
+            help_escaped = help_.replace("\n", r"\n")
+            return f"{item.type}\n{value}\n{help_escaped}"
+>>>>>>> REPLACE
+
+This should fix the issue with the block2_no_match test.

@@ -1,0 +1,63 @@
+To address the bug described, where the `console.print` method does not handle the case of an empty `end` parameter correctly, we need to ensure that the `end` parameter defaults to an empty string when no objects are provided. This will prevent the unintended newline character from being added when `console.out` is called with no arguments.
+
+Here is the edit block to fix the issue:
+
+```diff
+<<<<<<< SEARCH
+    def out(
+        self,
+        *objects: Any,
+        sep: str = " ",
+        end: str = "\n",
+        style: Optional[Union[str, Style]] = None,
+        highlight: Optional[bool] = None,
+    ) -> None:
+        """Output to the terminal. This is a low-level way of writing to the terminal which unlike
+        :meth:`~rich.console.Console.print` won't pretty print, wrap text, or apply markup, but will
+        optionally apply highlighting and a basic style.
+        """
+        raw_output: str = sep.join(str(_object) for _object in objects)
+        self.print(
+            raw_output,
+            style=style,
+            highlight=highlight,
+            emoji=False,
+            markup=False,
+            no_wrap=True,
+            overflow="ignore",
+            crop=False,
+            end=end,
+        )
+=======
+    def out(
+        self,
+        *objects: Any,
+        sep: str = " ",
+        end: str = "",
+        style: Optional[Union[str, Style]] = None,
+        highlight: Optional[bool] = None,
+    ) -> None:
+        """Output to the terminal. This is a low-level way of writing to the terminal which unlike
+        :meth:`~rich.console.Console.print` won't pretty print, wrap text, or apply markup, but will
+        optionally apply highlighting and a basic style.
+        """
+        if not objects:
+            end = ""
+        raw_output: str = sep.join(str(_object) for _object in objects)
+        self.print(
+            raw_output,
+            style=style,
+            highlight=highlight,
+            emoji=False,
+            markup=False,
+            no_wrap=True,
+            overflow="ignore",
+            crop=False,
+            end=end,
+        )
+>>>>>>> REPLACE
+```
+
+### Explanation:
+- The `end` parameter in the `out` method is changed to default to an empty string `""` instead of `"\n"`.
+- An additional check is added to set `end` to an empty string if no objects are provided, ensuring that no newline is added when `console.out()` is called without arguments.

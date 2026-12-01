@@ -1,0 +1,26 @@
+```plaintext
+<<<<<<< SEARCH
+    def convert(
+        self, value: t.Any, param: Parameter | None, ctx: Context | None
+    ) -> ParamTypeValue:
+        try:
+            return self.func(value)
+        except ValueError:
+            try:
+                value = str(value)
+            except UnicodeError:
+                value = value.decode("utf-8", "replace")
+
+            self.fail(value, param, ctx)
+=======
+    def convert(
+        self, value: t.Any, param: Parameter | None, ctx: Context | None
+    ) -> ParamTypeValue:
+        try:
+            return self.func(value)
+        except ValueError:
+            self.fail(f"ValueError: {value}", param, ctx)
+>>>>>>> REPLACE
+```
+
+This edit updates the `convert` method in the `FuncParamType` class to use a more informative `ValueError` message in the call to `self.fail`.

@@ -1,0 +1,25 @@
+<<<<<<< SEARCH
+        if self.is_bool_flag:
+            if self.default is UNSET and not self.required:
+                self.default = False
+=======
+        if self.is_bool_flag and self.flag_value is not UNSET:
+            if self.default is UNSET and not self.required:
+                self.default = not self.flag_value
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        if self.flag_value is UNSET:
+            if self.is_flag:
+                self.flag_value = True
+            else:
+                self.flag_value = None
+=======
+        if self.flag_value is UNSET:
+            if self.is_flag and self.default is not UNSET and isinstance(self.default, bool):
+                self.flag_value = not self.default
+            elif self.is_flag:
+                self.flag_value = True
+            else:
+                self.flag_value = None
+>>>>>>> REPLACE

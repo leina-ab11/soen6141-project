@@ -1,0 +1,27 @@
+```diff
+<<<<<<< SEARCH
+    def format_usage(self, ctx: Context) -> str:
+        """Format the usage string for this command."""
+        prog = ctx.find_root().info_name
+        if self.name:
+            prog += ' ' + self.name
+        if self.parent:
+            prog += ' ' + self.parent.name
+        if self.invoked_subcommand:
+            prog += ' ' + self.invoked_subcommand
+        return prog
+=======
+    def format_usage(self, ctx: Context) -> str:
+        """Format the usage string for this command."""
+        prog = ctx.find_root().info_name
+        if self.name:
+            prog += ' ' + self.name
+        if self.parent:
+            prog += ' ' + self.parent.name
+        if self.invoked_subcommand:
+            prog += ' ' + self.invoked_subcommand
+        if self.invoke_without_command:
+            prog += ' [COMMAND]'
+        return prog
+>>>>>>> REPLACE
+```

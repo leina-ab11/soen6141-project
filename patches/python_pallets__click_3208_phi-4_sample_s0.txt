@@ -1,0 +1,10 @@
+```python
+<<<<<<< SEARCH
+            hint = _("Try '{command} {option}' for help.").format(
+=======
+            hint = _("Try '{command} {option}' for help.").format(
+                command=self.ctx.command_path, option=self.ctx.help_option_names[0] or '-h'
+>>>>>>> REPLACE
+            )
+            hint = f"{hint}\n"
+```

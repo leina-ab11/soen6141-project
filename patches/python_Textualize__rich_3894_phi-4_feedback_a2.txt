@@ -1,0 +1,17 @@
+```diff
+<<<<<<< SEARCH
+        try:
+            source_filename = getfile(obj)
+        except (OSError, TypeError):
+            # OSError is raised if obj has no source file, e.g. when defined in REPL.
+            pass
+=======
+        try:
+            source_filename = getfile(obj)
+            if source_filename:
+                source_filename = source_filename.replace("\\", "/")
+        except (OSError, TypeError):
+            # OSError is raised if obj has no source file, e.g. when defined in REPL.
+            source_filename = None
+>>>>>>> REPLACE
+```

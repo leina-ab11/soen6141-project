@@ -5,3 +5,10 @@ __pycache__/
 venv/
 work/
 work_csharp/
+
+# model response cache - regenerates, duplicates patches/
+cache/
+# transient run state
+progress.json
+progress_title_only.json
+.DS_Store

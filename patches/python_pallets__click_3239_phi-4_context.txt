@@ -1,0 +1,22 @@
+To address the bug described in the issue, we need to ensure that the default value for boolean flags is correctly handled, especially when the default is set to `UNSET`. The issue arises because the logic for setting the default flag value is not correctly distinguishing between unset and explicitly set defaults.
+
+Here's the edit block to fix the bug:
+
+```diff
+<<<<<<< SEARCH
+        if self.is_bool_flag:
+            if self.default is UNSET and not self.required:
+                self.default = False
+=======
+        if self.is_bool_flag:
+            if self.default is UNSET:
+                self.default = False
+            elif self.default is True and not self.required:
+                self.default = False
+>>>>>>> REPLACE
+```
+
+### Explanation:
+
+- The original code sets the default to `False` only if `self.default` is `UNSET` and the flag is not required. This logic fails when `self.default` is explicitly set to `True` but the flag is not required, as it should default to `False` in such cases.
+- The fix ensures that if `self.default` is `UNSET`, it defaults to `False`. Additionally, if `self.default` is explicitly `True` and the flag is not required, it is set to `False` to align with the expected behavior.

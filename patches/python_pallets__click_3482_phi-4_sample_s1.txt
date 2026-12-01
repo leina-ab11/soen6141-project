@@ -1,0 +1,56 @@
+```diff
+<<<<<<< SEARCH
+def _pipepager(
+    cmd_parts: list[str], color: bool | None = None
+) -> t.Iterator[tuple[t.BinaryIO | t.TextIO, str, bool]]:
+    # ... existing code ...
+    c = subprocess.Popen(
+        [str(cmd_path)] + cmd_params,
+        shell=False,
+        stdin=subprocess.PIPE,
+        env=env,
+        errors="replace",
+        text=True,
+    )
+    stdin = t.cast(t.BinaryIO, c.stdin)
+    encoding = get_best_encoding(stdin)
+    try:
+        yield stdin, encoding, color
+    except BrokenPipeError:
+=======
+def _pipepager(
+    cmd_parts: list[str], color: bool | None = None
+) -> t.Iterator[tuple[t.BinaryIO | t.TextIO, str, bool]]:
+    # ... existing code ...
+    c = subprocess.Popen(
+        [str(cmd_path)] + cmd_params,
+        shell=False,
+        stdin=subprocess.PIPE,
+        env=env,
+        errors="replace",
+        text=True,
+    )
+    stdin = t.cast(t.BinaryIO, c.stdin)
+    encoding = get_best_encoding(stdin)
+    try:
+        yield stdin, encoding, color
+    except BrokenPipeError:
+        stdin.close()
+>>>>>>> REPLACE
+    except Exception as e:
+        c.terminate()
+        raise e
+    finally:
+        try:
+            stdin.close()
+        except BrokenPipeError:
+            pass
+
+        while True:
+            try:
+                c.wait()
+            except KeyboardInterrupt:
+                pass
+            else:
+                break
+```

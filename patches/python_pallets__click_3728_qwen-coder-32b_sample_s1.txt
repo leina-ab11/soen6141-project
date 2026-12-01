@@ -1,0 +1,13 @@
+<<<<<<< SEARCH
+        rv = [self.options_metavar] if self.options_metavar else []
+=======
+        rv = sorted([self.options_metavar] if self.options_metavar else [])
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        for param in self.get_params(ctx):
+            rv.extend(param.get_usage_pieces(ctx))
+=======
+        for param in sorted(self.get_params(ctx), key=lambda p: p.name):
+            rv.extend(param.get_usage_pieces(ctx))
+>>>>>>> REPLACE

@@ -1,0 +1,25 @@
+To address the bug described, we need to update the deprecated label formatting in the `get_short_help_str` method and the `format_help_text` method of the `Command` class. The issue is related to the formatting function `_format_deprecated_label`, which likely needs to be updated to a new or correct format.
+
+Here are the edit blocks to fix the deprecated label formatting:
+
+```plaintext
+<<<<<<< SEARCH
+            text = f"{_(text)} {_format_deprecated_label(self.deprecated)}"
+=======
+            text = f"{_(text)}\n{_format_deprecated_label(self.deprecated)}"
+>>>>>>> REPLACE
+
+```
+
+```plaintext
+<<<<<<< SEARCH
+        if self.deprecated:
+            text = f"{_(text)} {_format_deprecated_label(self.deprecated)}"
+=======
+        if self.deprecated:
+            text = f"{_(text)}\n{_format_deprecated_label(self.deprecated)}"
+>>>>>>> REPLACE
+
+```
+
+These changes ensure that the deprecated label is formatted correctly, likely by adding a newline for better readability or to match the expected output format.

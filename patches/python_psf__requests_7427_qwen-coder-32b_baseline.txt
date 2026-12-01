@@ -1,0 +1,5 @@
+<<<<<<< SEARCH
+if hostname.endswith(host) or host_with_port.endswith(host):
+=======
+if hostname.endswith(host) or (parsed.port and host_with_port.endswith(host)):
+>>>>>>> REPLACE

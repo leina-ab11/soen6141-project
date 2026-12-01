@@ -1,0 +1,15 @@
+```diff
+<<<<<<< SEARCH
+    if "\u200d" not in text and "\ufe0f" not in text:
+        # Simplest case with no unicode stuff that changes the size
+        return sum(
+            get_character_cell_size(character, unicode_version) for character in text
+        )
+=======
+    if "\u200d" not in text and "\ufe0f" not in text:
+        # Simplest case with no unicode stuff that changes the size
+        return len(text) if _is_single_cell_widths(text) else sum(
+            get_character_cell_size(character, unicode_version) for character in text
+        )
+>>>>>>> REPLACE
+```

@@ -1,0 +1,21 @@
+<<<<<<< SEARCH
+            value = ctx.lookup_default(self.name, call=False) if name is not None else None
+=======
+            value = ctx.lookup_default(self.name) if name is not None else None
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+            if default_map_value is not None or (
+                ctx.default_map is not None and self.name in ctx.default_map
+            ):
+=======
+            if default_map_value is not None:
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+                value = default_map_value
+                source = ParameterSource.DEFAULT_MAP
+=======
+                value = default_map_value if default_map_value is not UNSET else None
+                source = ParameterSource.DEFAULT_MAP
+>>>>>>> REPLACE

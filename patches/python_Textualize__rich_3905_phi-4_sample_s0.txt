@@ -1,0 +1,28 @@
+```diff
+<<<<<<< SEARCH
+        if self.live.auto_refresh:
+            with _TrackThread(self, task_id, update_period) as track_thread:
+                for value in sequence:
+                    yield value
+                    track_thread.completed += 1
+        else:
+            advance = self.advance
+            refresh = self.refresh
+            for value in sequence:
+                yield value
+                advance(task_id, 1)
+                refresh()
+=======
+        if self.live.auto_refresh:
+            with _TrackThread(self, task_id, update_period) as track_thread:
+                for value in sequence:
+                    yield value
+                    track_thread.completed += 1
+                    track_thread.refresh()
+        else:
+            advance = self.advance
+            for value in sequence:
+                yield value
+                advance(task_id, 1)
+>>>>>>> REPLACE
+```

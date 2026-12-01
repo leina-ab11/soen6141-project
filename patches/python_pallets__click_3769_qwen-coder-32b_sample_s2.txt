@@ -1,0 +1,7 @@
+<<<<<<< SEARCH
+        if self.finished:
+            return1      return min(self.pos / (float(self.length or 1) or 1), 1.0)
+=======
+        if self.finished:
+            return1      return min(self.pos / (self.length or 1), 1.0)
+>>>>>>> REPLACE

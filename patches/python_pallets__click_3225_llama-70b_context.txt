@@ -1,0 +1,9 @@
+```python
+<<<<<<< SEARCH
+        if flag_value is not UNSET:
+            is_flag = True
+=======
+        if flag_value is not UNSET and not callable(flag_value):
+            is_flag = True
+>>>>>>> REPLACE
+```

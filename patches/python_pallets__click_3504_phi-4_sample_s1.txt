@@ -1,0 +1,35 @@
+To address the issue with multiline help strings and broken fish completion, we need to ensure that the Fish shell script handles multiline help text correctly. The key part of the fix involves properly escaping newlines in the completion output. Let's focus on the relevant parts of the `FishComplete` class to ensure this behavior is consistent.
+
+Here's the edit block to fix the issue:
+
+```plaintext
+<<<<<<< SEARCH
+def format_completion(self, item: CompletionItem) -> str:
+    """
+    .. versionchanged:: 8.4.0
+        Escape newlines in value and help to fix completion errors with
+        multi-line help strings.
+    """
+    # The fish completion script splits each response line on literal
+    # newlines, so any newline in the value or help would corrupt the
+    # frame. Replace them with the two-character escape "\n" so the text
+    # round-trips through fish without breaking the format. The "_"
+    # sentinel for missing help mirrors :class:`ZshComplete`.
+    help_ = item.help or "_"
+    value = item.value.replace("\n", r"\n")
+    help_escaped = help_.replace("\n", r"\n")
+    return f"{item.type}\n{value}\n{help_escaped}"
+=======
+def format_completion(self, item: CompletionItem) -> str:
+    """
+    Escape newlines in value and help to fix completion errors with
+    multi-line help strings.
+    """
+    help_ = item.help or "_"
+    value = item.value.replace("\n", r"\n")
+    help_escaped = help_.replace("\n", r"\n")
+    return f"{item.type}\n{value}\n{help_escaped}"
+>>>>>>> REPLACE
+```
+
+This modification ensures that any newlines in the help text or value are properly escaped, preventing issues with multiline help strings in Fish shell completions.

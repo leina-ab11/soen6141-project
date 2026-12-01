@@ -40,7 +40,7 @@ REPOS = [
 ]
 
 MAX_SOURCE_LINES = 50
-OUTFILE = "candidates_csharp.csv"
+OUTFILE = "candidates_csharp.csv"   # default; --out overrides
 
 # A .cs file is a test file if its path looks like a test project.
 # .NET convention is strong here: Foo.Tests/ , FooTests.cs , *.Test.cs
@@ -63,11 +63,29 @@ SKIP_SOURCE_RE = re.compile(
 
 
 def get(url, **params):
-    """GET with rate-limit backoff."""
+    """
+    GET with rate-limit backoff AND a request timeout.
+
+    Without a timeout, requests waits forever on a stalled connection -
+    which is what made earlier mining runs appear to hang indefinitely.
+    A stalled request is retried rather than killing the whole run.
+    """
+    attempt = 0
     while True:
-        r = requests.get(url, headers=HEADERS, params=params)
+        try:
+            r = requests.get(url, headers=HEADERS, params=params, timeout=30)
+        except requests.exceptions.RequestException as e:
+            attempt += 1
+            if attempt > 5:
+                raise
+            wait = min(60, 5 * attempt)
+            print(f"  network issue ({type(e).__name__}), retry {attempt}/5 in {wait}s",
+                  flush=True)
+            time.sleep(wait)
+            continue
+        attempt = 0
         if r.status_code == 403 and "rate limit" in r.text.lower():
-            print("  rate limited, sleeping 60s")
+            print("  rate limited, sleeping 60s", flush=True)
             time.sleep(60)
             continue
         r.raise_for_status()
@@ -84,6 +102,7 @@ def merged_prs(repo, since):
         prs = r.json()
         if not prs:
             return
+        print(f"  ...page {page}, {len(prs)} PRs", flush=True)
         for pr in prs:
             updated = datetime.strptime(pr["updated_at"], "%Y-%m-%dT%H:%M:%SZ")
             if updated < since:
@@ -129,11 +148,19 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--since", default="2026-01-01",
                     help="earliest merge date, YYYY-MM-DD (default 2026-01-01)")
+    ap.add_argument("--repo", action="append", metavar="OWNER/NAME",
+                    help="mine this repository instead of the built-in list; "
+                         "repeat for several")
+    ap.add_argument("--out", default=OUTFILE,
+                    help="where to write the candidates (default "
+                         "candidates_csharp.csv). Use a different file to "
+                         "extend the benchmark without touching the frozen one.")
     args = ap.parse_args()
     since = datetime.strptime(args.since, "%Y-%m-%d")
 
+    repos = args.repo or REPOS
     rows = []
-    for repo in REPOS:
+    for repo in repos:
         repo = repo.strip().lstrip("~")
         pinned = has_global_json(repo)
         print(f"\n{repo}  (global.json: {'yes' if pinned else 'no'})")
@@ -169,7 +196,7 @@ def main():
         print("\nNo candidates found. Try --since 2025-06-01 to widen the window.")
         return
 
-    with open(OUTFILE, "w", newline="", encoding="utf-8") as fh:
+    with open(args.out, "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=rows[0].keys())
         w.writeheader()
         w.writerows(rows)

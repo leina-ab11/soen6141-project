@@ -1,0 +1,29 @@
+<<<<<<< SEARCH
+            raw_output: str = sep.join(str(_object) for _object in objects)
+            self.print(
+                raw_output,
+                style=style,
+                highlight=highlight,
+                emoji=False,
+                markup=False,
+                no_wrap=True,
+                overflow="ignore",
+                crop=False,
+                end=end,
+            )
+>>>>>>> REPLACE
+=======
+
+            raw_output: str = sep.join(str(_object) for _object in objects)
+            self.print(
+                raw_output,
+                style=style,
+                highlight=highlight,
+                emoji=False,
+                markup=False,
+                no_wrap=True,
+                overflow="ignore",
+                crop=False,
+                end=end if end else "",
+            )
+>>>>>>> REPLACE

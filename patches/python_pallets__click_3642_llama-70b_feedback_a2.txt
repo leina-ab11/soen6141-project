@@ -1,0 +1,20 @@
+<<<<<<< SEARCH
+    def convert(
+        self,
+        value: str | os.PathLike[str],
+        param: Parameter | None,
+        ctx: Context | None,
+    ) -> str | bytes | os.PathLike[str]:
+        rv = value
+>>>>>>> REPLACE
+=======
+    def convert(
+        self,
+        value: str | bytes | os.PathLike[str],
+        param: Parameter | None,
+        ctx: Context | None,
+    ) -> str | bytes | os.PathLike[str]:
+        if isinstance(value, bytes):
+            value = os.fsdecode(value)
+        rv = value
+>>>>>>> REPLACE

@@ -1,0 +1,7 @@
+<<<<<<< SEARCH
+            elif default_value == "":
+                default_string = '""'
+=======
+            elif default_value == "":
+                default_string = '""' if self.show_default else ""
+>>>>>>> REPLACE

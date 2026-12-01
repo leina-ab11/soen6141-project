@@ -1,0 +1,9 @@
+```diff
+<<<<<<< SEARCH
+def strip_ansi(value: str) -> str:
+    return _ansi_re.sub("", value)
+=======
+def strip_ansi(value: str) -> str:
+    return _ansi_re.sub("", value).replace("\x1b[?25l", "").replace("\x1b[?25h", "")
+>>>>>>> REPLACE
+```

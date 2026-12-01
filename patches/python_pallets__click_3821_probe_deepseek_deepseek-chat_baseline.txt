@@ -1,0 +1,43 @@
+Based on the bug description, we need to add a `get_help_spec` method to the `Option` class to extract the help's left part of a hidden option. Here's the edit block:
+
+<<<<<<< SEARCH
+    def get_help_record(self, ctx: Context) -> tuple[str, str] | None:
+        if self.hidden:
+            return None
+
+        any_prefix_is_slash = False
+=======
+    def get_help_spec(self, ctx: Context) -> tuple[str, str] | None:
+        if self.hidden:
+            return None
+
+        any_prefix_is_slash = False
+
+        def _write_opts(opts: cabc.Sequence[str]) -> str:
+            nonlocal any_prefix_is_slash
+
+            rv, any_slashes = join_options(opts)
+
+            if any_slashes:
+                any_prefix_is_slash = True
+
+            if not self.is_flag and not self.count:
+                rv += f" {self.make_metavar(ctx=ctx)}"
+
+            return rv
+
+        rv = [_write_opts(self.opts)]
+
+        if self.secondary_opts:
+            rv.append(_write_opts(self.secondary_opts))
+
+        return ("; " if any_prefix_is_slash else " / ").join(rv), ""
+
+    def get_help_record(self, ctx: Context) -> tuple[str, str] | None:
+        if self.hidden:
+            return None
+
+        any_prefix_is_slash = False
+>>>>>>> REPLACE
+
+This adds the new `get_help_spec` method that extracts just the option specification part (left side) of the help text, without the actual help description or extra information. It returns a tuple of (specification, "") where the second element is an empty string since we only want the left part. The method is placed just before `get_help_record` since they are closely related.

@@ -1,0 +1,27 @@
+<<<<<<< SEARCH
+    def format_completion(self, item: CompletionItem) -> str:
+        help_ = item.help or "_"
+        value = item.value.replace(":", r"\:") if help_ != "_" else item.value
+        return f"{item.type}\n{value}\n{help_}"
+=======
+    def format_completion(self, item: CompletionItem) -> str:
+        help_ = item.help or "_"
+        value = item.value.replace("\n", r"\n").replace(":", r"\:") if help_ != "_" else item.value.replace("\n", r"\n")
+        help_ = help_.replace("\n", r"\n")
+        return f"{item.type}\n{value}\n{help_}"
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    def format_completion(self, item: CompletionItem) -> str:
+        """
+        .. versionchanged:: 8.4.0
+            Escape newlines in value and help to fix completion errors with
+            multi-line help strings.
+        """
+        help_ = item.help or "_"
+        value = item.value.replace("\n", r"\n")
+        help_escaped = help_.replace("\n", r"\n")
+        return f"{item.type}\n{value}\n{help_escaped}"
+>>>>>>> REPLACE is not needed as the FishComplete already escapes the newlines. However the ZshComplete needs to escape the newlines in both value and help.
+
+Note that we only need to modify the ZshComplete class to fix the bug, as the FishComplete class already escapes newlines in both value and help.

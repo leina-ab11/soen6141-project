@@ -1,0 +1,33 @@
+<<<<<<< SEARCH
+            value = prompt_func(prompt)
+            if value:
+                break
+            elif default is not None:
+                value = default
+                break
+=======
+            value = strip_ansi(prompt_func(prompt))
+            if value:
+                break
+            elif default is not None:
+                value = default
+                break
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+            value2 = prompt_func(confirmation_prompt)
+            is_empty = not value and not value2
+            if value2 or is_empty:
+                break
+>>>>>>> REPLACE
+<<<<<<< SEARCH
+            value2 = prompt_func(confirmation_prompt)
+            is_empty = not value and not value2
+            if value2 or is_empty:
+                break
+=======
+            value2 = strip_ansi(prompt_func(confirmation_prompt))
+            is_empty = not value and not value2
+            if value2 or is_empty:
+                break
+>>>>>>> REPLACE

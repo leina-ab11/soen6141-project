@@ -1,0 +1,11 @@
+```diff
+<<<<<<< SEARCH
+        url = parsed.geturl()
+        conn = self.poolmanager.connection_from_url(url)
+=======
+        url = parsed.path
+        if parsed.netloc:
+            url = f"{parsed.path}"
+        conn = self.poolmanager.connection_from_url(url)
+>>>>>>> REPLACE
+```

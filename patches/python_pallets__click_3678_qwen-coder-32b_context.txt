@@ -1,0 +1,30 @@
+<<<<<<< SEARCH
+        help_option(*help_option_names)(self)
+        self._help_option = self.params.pop()  # type: ignore[assignment]
+=======
+        help_option(*help_option_names)(_click_default_help=self)(self)
+        self._help_option = self.params.pop()  # type: ignore[assignment]
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        help_option_names = self.get_help_option_names(ctx)
+
+        if not help_option_names or not self.add_help_option:
+            return None
+=======
+        help_option_names = self.get_help_option_names(ctx)
+
+        if not help_option_names or not self.add_help_option:
+            return None
+
+        # Avoid circular import.
+        from .decorators import help_option
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        help_option(*help_option_names)(self)
+        self._help_option = self.params.pop()  # type: ignore[assignment]
+=======
+        help_option(*help_option_names)(_click_default_help=self)(self)
+        self._help_option = self.params.pop()  # type: ignore[assignment]
+>>>>>>> REPLACE

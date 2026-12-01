@@ -1,0 +1,7 @@
+```diff
+<<<<<<< SEARCH
+                    help = f"{help} {label}" if help is not None else label
+=======
+                    help = f"{_(help)} {label}" if help is not None else label
+>>>>>>> REPLACE
+```

@@ -1,0 +1,17 @@
+<<<<<<< SEARCH
+    echo(comp.source())
+    return 0
+
+    if instruction == "complete":
+        echo(comp.complete())
+        return 0
+>>>>>>> REPLACE
+=======
+
+    echo(comp.source().replace('\n', '\r\n'))
+    return 0
+
+    if instruction == "complete":
+        echo(comp.complete().replace('\n', '\r\n'))
+        return 0
+>>>>>>> REPLACE

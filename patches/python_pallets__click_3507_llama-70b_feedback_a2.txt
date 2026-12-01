@@ -1,0 +1,13 @@
+<<<<<<< SEARCH
+    def get_usage(self, ctx: Context) -> str:
+        pieces = self.collect_usage_pieces(ctx)
+        return " ".join(pieces)
+>>>>>>> REPLACE
+=======
+
+    def get_usage(self, ctx: Context) -> str:
+        pieces = self.collect_usage_pieces(ctx)
+        if self.invoke_without_command and len(pieces) > 1:
+            pieces[-1] = f"[{pieces[-1]}]"
+        return " ".join(pieces)
+>>>>>>> REPLACE

@@ -1,0 +1,43 @@
+<<<<<<< SEARCH
+        if subcommand_metavar is None:
+            if chain:
+                subcommand_metavar = "COMMAND1 [ARGS]... [COMMAND2 [ARGS]...]..."
+            else:
+                subcommand_metavar = "COMMAND [ARGS]..."
+=======
+        if subcommand_metavar is None:
+            if chain:
+                subcommand_metavar = "COMMAND1 [ARGS]... [COMMAND2 [ARGS]...]..."
+            else:
+                subcommand_metavar = "[COMMAND] [ARGS]..." if self.invoke_without_command else "COMMAND [ARGS]..."
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    def get_usage(self, ctx: Context) -> str:
+        pieces = [super().get_usage(ctx)]
+        commands = self.list_commands(ctx)
+        if commands:
+            pieces.append(f"\n\nCommands:\n")
+            for name in commands:
+                command = self.get_command(ctx, name)
+                if command is None:
+                    continue
+                pieces.append(f"  {name.ljust(30)}  {command.short_help or ''}")
+        return
+.join(pieces)
+=======
+    def get_usage(self, ctx: Context) -> str:
+        pieces = [super().get_usage(ctx)]
+        commands = self.list_commands(ctx)
+        if commands:
+            pieces.append(f"\n\nCommands:\n")
+            for name in commands:
+                command = self.get_command(ctx, name)
+                if command is None:
+                    continue
+                pieces.append(f"  {name.ljust(30)}  {command.short_help or ''}")
+        if self.invoke_without_command:
+            pieces[0] = pieces[0].replace("COMMAND, [COMMAND]")
+        return
+.join(pieces)
+>>>>>>> REPLACE

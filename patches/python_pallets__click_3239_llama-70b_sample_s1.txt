@@ -1,0 +1,22 @@
+<<<<<<< SEARCH
+        if self.is_bool_flag:
+            if self.default is UNSET and not self.required:
+                self.default = False
+=======
+        if self.is_bool_flag and self.default is UNSET:
+            self.default = not self.flag_value if self.flag_value is not UNSET else False
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        if self.flag_value is UNSET:
+            if self.is_flag:
+                self.flag_value = True
+            else:
+                self.flag_value = None
+>>>>>>> REPLACE
+
+Note: There are no changes made to the second block, as the flag_value should be set to True for boolean flags when it is not provided, and the original code handles this case correctly.
+
+However, the first block needs to be updated to handle the case when the flag_value is provided but the default is not. In this case, the default should be set to the opposite of the flag_value. 
+
+This ensures that when the flag is used without a value, it will be treated as its opposite (e.g., --flag will be treated as --flag=False if the flag_value is True).

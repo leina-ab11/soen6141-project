@@ -1,0 +1,27 @@
+<<<<<<< SEARCH
+            if crop:
+                buffer_extend = self._buffer.extend
+                for line in Segment.split_and_crop_lines(
+                    new_segments, self.width, pad=False
+                ):
+                    buffer_extend(line)
+            else:
+                self._buffer.extend(new_segments)
+=======
+            if crop:
+                buffer_extend = self._buffer.extend
+                for line in Segment.split_and_crop_lines(
+                    new_segments, self.width, pad=False
+                ):
+                    buffer_extend(line)
+            else:
+                for segment in new_segments:
+                    if segment.style and segment.style.bgcolor:
+                        self._buffer.extend(segment)
+                    else:
+                        self._buffer.extend(
+                            Segment.apply_style(
+                                [segment], style=Style(bgcolor="default")
+                            )
+                        )
+>>>>>>> REPLACE

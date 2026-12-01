@@ -1,0 +1,32 @@
+To address the bug related to malformed value parsing for the `Content-Type` header, we need to ensure that the `_parse_content_type_header` function correctly handles cases where the `charset` parameter might be malformed or missing. The issue seems to be with how the `params` dictionary is populated and how the `charset` is extracted.
+
+Here's the edit block to fix the bug:
+
+```plaintext
+<<<<<<< SEARCH
+    for param in params:
+        param = param.strip()
+        if param:
+            key, value = param, True
+            index_of_equals = param.find("=")
+            if index_of_equals != -1:
+                key = param[:index_of_equals].strip(items_to_strip)
+                value = param[index_of_equals + 1 :].strip(items_to_strip)
+            params_dict[key.lower()] = value
+    return content_type, params_dict
+=======
+    for param in params:
+        param = param.strip()
+        if param:
+            key, value = param.split("=", 1) if "=" in param else (param, True)
+            key = key.strip(items_to_strip)
+            value = value.strip(items_to_strip) if value is not True else value
+            params_dict[key.lower()] = value
+    return content_type, params_dict
+>>>>>>> REPLACE
+```
+
+### Explanation:
+- The original code used `param.find("=")` to determine if an equals sign was present, which could lead to incorrect parsing if the `=` was not found.
+- The updated code uses `param.split("=", 1)` to split the parameter into a key and value, ensuring that the split happens at most once. This handles cases where the value might contain additional `=` signs.
+- The `strip(items_to_strip)` is applied to both the key and value to remove any unwanted characters, ensuring that the `charset` is correctly extracted even if it is malformed.

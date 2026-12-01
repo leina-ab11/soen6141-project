@@ -1,0 +1,7 @@
+<<<<<<< SEARCH
+        self.flag_value: t.Any = flag_value
+>>>>>>> REPLACE
+=======
+
+        self.flag_value: t.Any = None if callable(flag_value) else flag_value
+>>>>>>> REPLACE

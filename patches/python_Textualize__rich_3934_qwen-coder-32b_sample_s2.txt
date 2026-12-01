@@ -1,0 +1,9 @@
+<<<<<<< SEARCH
+        self._live_render = LiveRender(
+            self.get_renderable(), vertical_overflow=vertical_overflow
+        )
+=======
+        self._live_render = LiveRender(
+            self.get_renderable() or "", vertical_overflow=vertical_overflow
+        )
+>>>>>>> REPLACE

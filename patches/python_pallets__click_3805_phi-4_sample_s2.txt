@@ -1,0 +1,36 @@
+To fix the issue with `copy`, `deepcopy`, and `pickle` for `Sentinel` members, you need to implement the `__reduce__` method. This method is used by the `pickle` module to define how objects are serialized and deserialized. Here's the edit block to fix the bug:
+
+```diff
+<<<<<<< SEARCH
+class Sentinel(enum.Enum):
+    """Enum used to define sentinel values.
+
+    .. seealso::
+
+        `PEP 661 - Sentinel Values <https://peps.python.org/pep-0661/>`_.
+    """
+
+    UNSET = object()
+    FLAG_NEEDS_VALUE = object()
+
+    def __repr__(self) -> str:
+        return f"{self.__class__.__name__}.{self.name}"
+=======
+class Sentinel(enum.Enum):
+    """Enum used to define sentinel values.
+
+    .. seealso::
+
+        `PEP 661 - Sentinel Values <https://peps.python.org/pep-0661/>`_.
+    """
+
+    UNSET = object()
+    FLAG_NEEDS_VALUE = object()
+
+    def __repr__(self) -> str:
+        return f"{self.__class__.__name__}.{self.name}"
+
+    def __reduce__(self):
+        return (self.__class__, (self.name,))
+>>>>>>> REPLACE
+```

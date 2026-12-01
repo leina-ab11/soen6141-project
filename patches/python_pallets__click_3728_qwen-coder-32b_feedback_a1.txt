@@ -1,0 +1,7 @@
+<<<<<<< SEARCH
+        for param in self.get_params(ctx):
+            param.add_to_parser(parser, ctx)
+=======
+        for param in sorted(self.get_params(ctx), key=lambda p: p.name):
+            param.add_to_parser(parser, ctx)
+>>>>>>> REPLACE

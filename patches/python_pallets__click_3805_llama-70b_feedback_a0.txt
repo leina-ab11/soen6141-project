@@ -1,0 +1,14 @@
+<<<<<<< SEARCH
+    def __repr__(self) -> str:
+        return f"{self.__class__.__name__}.{self.name}"
+>>>>>>> REPLACE
+=======
+    def __reduce__(self):
+        return self.__class__, (self.name,)
+
+    def __copy__(self):
+        return self
+
+    def __deepcopy__(self, memo):
+        return self
+>>>>>>> REPLACE

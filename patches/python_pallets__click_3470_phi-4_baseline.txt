@@ -1,0 +1,15 @@
+```diff
+<<<<<<< SEARCH
+def _get_windows_console_stream(
+    f: t.TextIO, encoding: str | None, errors: str | None
+) -> t.TextIO | None:
+    return None
+=======
+def _get_windows_console_stream(
+    f: t.TextIO, encoding: str | None, errors: str | None
+) -> t.TextIO | None:
+    if sys.platform == "darwin" and "free-threaded" in sys.version:
+        return None
+    return None
+>>>>>>> REPLACE
+```

@@ -1,0 +1,21 @@
+To address the bug related to supporting incremental output in the pager, we need to modify the `echo_via_pager` function to handle generators more effectively. The current implementation does not support incremental output because it writes the entire generator content at once. We need to ensure that each item from the generator is written to the pager as it is produced.
+
+Here's the edit block to fix the issue:
+
+```plaintext
+<<<<<<< SEARCH
+    with get_pager_file(color=color) as pager:
+        for text in itertools.chain(text_generator, "\n"):
+            pager.write(text)
+=======
+    with get_pager_file(color=color) as pager:
+        for text in text_generator:
+            pager.write(text)
+            pager.flush()
+>>>>>>> REPLACE
+```
+
+### Explanation:
+
+- **Original Code**: The original code uses `itertools.chain` to append a newline after the generator, which is not necessary for incremental output.
+- **Modified Code**: The modified code iterates directly over `text_generator` and writes each item to the pager immediately, followed by a `flush()` to ensure the output is displayed incrementally. This change allows the pager to update as each item is processed, supporting incremental output.

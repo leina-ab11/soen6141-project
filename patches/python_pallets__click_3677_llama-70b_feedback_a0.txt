@@ -1,0 +1,45 @@
+<<<<<<< SEARCH
+    if fg:
+        try:
+            bits.append(f"\033[{_interpret_color(fg)}m")
+        except KeyError:
+            raise TypeError(_("Unknown color {colour!r}").format(colour=fg)) from None
+
+    if bg:
+        try:
+            bits.append(f"\033[{_interpret_color(bg, 10)}m")
+        except KeyError:
+            raise TypeError(_("Unknown color {colour!r}").format(colour=bg)) from None
+=======
+    if fg:
+        try:
+            if isinstance(fg, str):
+                if fg not in _ansi_colors:
+                    raise TypeError(_("Unknown color {colour!r}").format(colour=fg))
+                bits.append(f"\033[{_ansi_colors[fg]}m")
+            elif isinstance(fg, int) and 0 <= fg <= 255:
+                bits.append(f"\033[{38};5;{fg}m")
+            elif isinstance(fg, (tuple, list)) and len(fg) == 3 and all(0 <= x <= 255 for x in fg):
+                r, g, b = fg
+                bits.append(f"\033[{38};2;{r};{g};{b}m")
+            else:
+                raise TypeError(_("Invalid color {colour!r}").format(colour=fg))
+        except Exception as e:
+            raise TypeError(_("Invalid color {colour!r}: {error}").format(colour=fg, error=str(e))) from None
+
+    if bg:
+        try:
+            if isinstance(bg, str):
+                if bg not in _ansi_colors:
+                    raise TypeError(_("Unknown color {colour!r}").format(colour=bg))
+                bits.append(f"\033[{_ansi_colors[bg] + 10}m")
+            elif isinstance(bg, int) and 0 <= bg <= 255:
+                bits.append(f"\033[{48};5;{bg}m")
+            elif isinstance(bg, (tuple, list)) and len(bg) == 3 and all(0 <= x <= 255 for x in bg):
+                r, g, b = bg
+                bits.append(f"\033[{48};2;{r};{g};{b}m")
+            else:
+                raise TypeError(_("Invalid color {colour!r}").format(colour=bg))
+        except Exception as e:
+            raise TypeError(_("Invalid color {colour!r}: {error}").format(colour=bg, error=str(e))) from None
+>>>>>>> REPLACE

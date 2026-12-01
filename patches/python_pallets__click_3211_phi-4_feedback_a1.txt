@@ -1,0 +1,7 @@
+```diff
+<<<<<<< SEARCH
+        self.fail(value, param, ctx)
+=======
+        raise ValueError(f"Invalid value: {value!r}")
+>>>>>>> REPLACE
+```

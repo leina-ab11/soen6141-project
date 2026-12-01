@@ -1,0 +1,18 @@
+<<<<<<< SEARCH
+    if not out:
+        file.flush()
+        return
+>>>>>>> REPLACE
+=======
+
+    if not out:
+        if isinstance(out, (bytes, bytearray)):
+            binary_file = _find_binary_writer(file)
+            if binary_file is not None:
+                binary_file.write(out)
+                binary_file.flush()
+        else:
+            file.write(out)  # type: ignore
+            file.flush()
+        return
+>>>>>>> REPLACE

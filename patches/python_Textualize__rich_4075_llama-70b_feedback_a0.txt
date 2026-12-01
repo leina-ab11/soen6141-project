@@ -1,0 +1,38 @@
+<<<<<<< SEARCH
+            if end == "":
+                self.print(
+                    raw_output,
+                    style=style,
+                    highlight=highlight,
+                    emoji=False,
+                    markup=False,
+                    no_wrap=True,
+                    overflow="ignore",
+                    crop=False,
+                    end=end,
+                )
+            else:
+                self.print(
+                    raw_output,
+                    style=style,
+                    highlight=highlight,
+                    emoji=False,
+                    markup=False,
+                    no_wrap=True,
+                    overflow="ignore",
+                    crop=False,
+                    end=end,
+                )
+=======
+            self.print(
+                raw_output,
+                style=style,
+                highlight=highlight,
+                emoji=False,
+                markup=False,
+                no_wrap=True,
+                overflow="ignore",
+                crop=False,
+                end=end if end else "\n",
+            )
+>>>>>>> REPLACE

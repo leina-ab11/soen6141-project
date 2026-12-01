@@ -1,0 +1,26 @@
+<<<<<<< SEARCH
+            if (
+                self.ctx is not None
+                and self.ctx.command.get_help_option(self.ctx) is not None
+            ):
+                hint = _("Try '{command} {option}' for help.").format(
+                    command=self.ctx.command_path, option=self.ctx.help_option_names[0]
+                )
+                hint = f"{hint}\n"
+>>>>>>> REPLACE
+=======
+
+            if (
+                self.ctx is not None
+                and self.ctx.command.get_help_option(self.ctx) is not None
+            ):
+                if self.ctx.parent:
+                    hint = _("Try '{command} {option}' for help.").format(
+                        command=self.ctx.parent.command_path, option=self.ctx.parent.help_option_names[0]
+                    )
+                else:
+                    hint = _("Try '{command} {option}' for help.").format(
+                        command=self.ctx.command_path, option=self.ctx.help_option_names[0]
+                    )
+                hint = f"{hint}\n"
+>>>>>>> REPLACE

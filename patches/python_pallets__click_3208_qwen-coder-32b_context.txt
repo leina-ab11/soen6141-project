@@ -1,0 +1,13 @@
+<<<<<<< SEARCH
+            hint = _("Try '{command} {option}' for help.").format(
+                command=self.ctx.command_path, option=self.ctx.help_option_names[0]
+            )
+            hint = f"{hint}\n"
+=======
+            visible_help_names = [name for name in self.ctx.help_option_names if name not in self.ctx.params]
+            if visible_help_names:
+                hint = _("Try '{command} {option}' for help.").format(
+                    command=self.ctx.command_path, option=visible_help_names[0]
+                )
+                hint = f"{hint}\n"
+>>>>>>> REPLACE

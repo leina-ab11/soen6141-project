@@ -1,0 +1,106 @@
+<<<<<<< SEARCH
+        if is_flag:
+            # Set missing default for flags if not explicitly required or prompted.
+            if self.default is UNSET and not self.required and not self.prompt:
+                if multiple:
+                    self.default = ()
+                # Auto-detect the type of the flag based on the flag_value.
+                if type is None:
+                    # A flag without a flag_value is a boolean flag.
+                    if flag_value is UNSET:
+                        self.type: types.ParamType = types.BoolParamType()
+                    # If the flag value is a boolean, use BoolParamType.
+                    elif isinstance(flag_value, bool):
+                        self.type = types.BoolParamType()
+                    # Otherwise, guess the type from the flag value.
+                    else:
+                        self.type = types.convert_type(None, flag_value)
+=======
+        if is_flag:
+            # Set missing default for flags if not explicitly required or prompted.
+            if self.default is UNSET and not self.required and not self.prompt:
+                if multiple:
+                    self.default = ()
+                # Auto-detect the type of the flag based on the flag_value.
+                if type is None:
+                    # A flag without a flag_value is a boolean flag.
+                    if flag_value is UNSET:
+                        self.type: types.ParamType = types.BoolParamType()
+                    # If the flag value is a boolean, use BoolParamType.
+                    elif isinstance(flag_value, bool):
+                        self.type = types.BoolParamType()
+                    # Otherwise, guess the type from the flag value, but do not instantiate it.
+                    else:
+                        self.type = types.convert_type(None, flag_value, instantiate=False)
+>>>>>>> REPLACE
+
+
+<<<<<<< SEARCH
+            # Auto-detect the type of the flag based on the flag_value.
+            if type is None:
+                # A flag without a flag_value is a boolean flag.
+                if flag_value is UNSET:
+                    self.type: types.ParamType = types.BoolParamType()
+                # If the flag value is a boolean, use BoolParamType.
+                elif isinstance(flag_value, bool):
+                    self.type = types.BoolParamType()
+                # Otherwise, guess the type from the flag value.
+                else:
+                    self.type = types.convert_type(None, flag_value)
+>>>>>>> SEARCH
+is replaced with 
+<<<<<<< SEARCH
+            # Auto-detect the type of the flag based on the flag_value.
+            if type is None:
+                # A flag without a flag_value is a boolean flag.
+                if flag_value is UNSET:
+                    self.type: types.ParamType = types.BoolParamType()
+                # If the flag value is a boolean, use BoolParamType.
+                elif isinstance(flag_value, bool):
+                    self.type = types.BoolParamType()
+                # Otherwise, guess the type from the flag value, but do not instantiate it.
+                else:
+                    self.type = types.convert_type(None, flag_value, instantiate=False)
+>>>>>>> REPLACE
+
+
+Add the `instantiate=False` argument to `types.convert_type()` to prevent instantiation of the type when it's a callable. 
+
+Add a new argument `instantiate` to `types.convert_type()` function to control whether the type should be instantiated or not.
+
+<<<<<<< SEARCH
+def convert_type(cls: type | str | None, value: t.Any, **kwargs: t.Any) -> type:
+    if cls is None:
+        if isinstance(value, (str, bytes, bytearray)):
+            return str
+        # ... lines 53-63 omitted ...
+>>>>>>> SEARCH
+replaced with 
+<<<<<<< SEARCH
+def convert_type(cls: type | str | None, value: t.Any, instantiate: bool = True, **kwargs: t.Any) -> type:
+    if cls is None:
+        if isinstance(value, (str, bytes, bytearray)):
+            return str
+        # ... lines 53-63 omitted ...
+>>>>>>> REPLACE
+
+
+Add a check in `types.convert_type()` to prevent instantiation of the type when `instantiate` is `False`.
+
+<<<<<<< SEARCH
+def convert_type(cls: type | str | None, value: t.Any, instantiate: bool = True, **kwargs: t.Any) -> type:
+    if cls is None:
+        if isinstance(value, (str, bytes, bytearray)):
+            return str
+        # ... lines 53-63 omitted ...
+>>>>>>> SEARCH
+replaced with 
+<<<<<<< SEARCH
+def convert_type(cls: type | str | None, value: t.Any, instantiate: bool = True, **kwargs: t.Any) -> type:
+    if cls is None:
+        if isinstance(value, (str, bytes, bytearray)):
+            return str
+        # ... lines 53-63 omitted ...
+    elif not instantiate and callable(value):
+        return type(value)
+>>>>>>> REPLACE

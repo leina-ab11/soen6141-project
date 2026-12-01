@@ -1,0 +1,15 @@
+```diff
+<<<<<<< SEARCH
+    if not isinstance(message, (bytes, bytearray)):
+        message = style(message, **styles)
+
+    return echo(message, file=file, nl=nl, err=err, color=color)
+=======
+    if isinstance(message, (bytes, bytearray)):
+        return echo(message, file=file, nl=nl, err=err, color=color)
+    if not isinstance(message, str):
+        message = str(message)
+    message = style(message, **styles)
+    return echo(message, file=file, nl=nl, err=err, color=color)
+>>>>>>> REPLACE
+```

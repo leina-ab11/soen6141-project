@@ -1,0 +1,21 @@
+```diff
+<<<<<<< SEARCH
+    echo(_("Error: {message}").format(message=message), err=err)
+    continue
+=======
+    message = strip_ansi(message)
+    echo(_("Error: {message}").format(message=message), err=err)
+    continue
+>>>>>>> REPLACE
+```
+
+```diff
+<<<<<<< SEARCH
+            message = _mask_hidden_input(e.message, value) if hide_input else e.message
+            echo(_("Error: {message}").format(message=message), err=err)
+=======
+            message = _mask_hidden_input(strip_ansi(e.message), value) if hide_input else e.message
+            message = strip_ansi(message)
+            echo(_("Error: {message}").format(message=message), err=err)
+>>>>>>> REPLACE
+```

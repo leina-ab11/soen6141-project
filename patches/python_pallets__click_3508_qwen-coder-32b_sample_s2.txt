@@ -1,0 +1,46 @@
+<<<<<<< SEARCH
+    def __init__(
+        self,
+        cli: Command,
+        ctx_args: cabc.MutableMapping[str, t.Any],
+        prog_name: str,
+        complete_var: str,
+    ) -> None:
+        self.cli = cli
+        self.ctx_args = ctx_args
+        self.prog_name = prog_name
+        self.complete_var = complete_var
+=======
+    def __init__(
+        self,
+        cli: Command,
+        prog_name: str,
+        complete_var: str,
+    ) -> None:
+        self.cli = cli
+        self.ctx_args = {}
+        self.prog_name = prog_name
+        self.complete_var = complete_var
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    def get_completion_args(self) -> tuple[list[str], str]:
+        cwords = split_arg_string(os.environ["COMP_WORDS"])
+        cword = int(os.environ["COMP_CWORD"])
+        args = cwords[1:cword]
+
+        try:
+            incomplete = cwords[cword]
+        except IndexError:
+            incomplete =      return args, incomplete
+=======
+    def get_completion_args(self) -> tuple[list[str], str]:
+        cwords = split_arg_string(os.environ.get("COMP_WORDS", ))
+        cword = int(os.environ.get("COMP_CWORD", 0))
+        args = cwords[1:cword]
+
+        try:
+            incomplete = cwords[cword]
+        except IndexError:
+            incomplete =      return args, incomplete
+>>>>>>> REPLACE

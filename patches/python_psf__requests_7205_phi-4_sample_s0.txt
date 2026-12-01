@@ -1,0 +1,7 @@
+```diff
+<<<<<<< SEARCH
+    return
+=======
+    return None
+>>>>>>> REPLACE
+```

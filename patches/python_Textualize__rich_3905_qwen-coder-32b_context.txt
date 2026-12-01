@@ -1,0 +1,5 @@
+<<<<<<< SEARCH
+        self.columns = columns or self.get_default_columns()
+=======
+        self.columns = list(columns) if columns else self.get_default_columns()
+>>>>>>> REPLACE

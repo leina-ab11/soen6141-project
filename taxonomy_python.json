@@ -1,0 +1,5 @@
+{
+  "C. right lines, wrong fix": 41,
+  "B. applied, but edited lines the developer never touched": 60,
+  "A. patch would not apply": 31
+}

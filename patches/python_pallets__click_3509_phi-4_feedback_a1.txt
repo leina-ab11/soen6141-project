@@ -1,0 +1,22 @@
+```diff
+<<<<<<< SEARCH
+        if self.deprecated:
+            text = f"{_(text)} {_format_deprecated_label(self.deprecated)}"
+=======
+        if self.deprecated:
+            text = f"{_(text)} {self._format_deprecated_label(self.deprecated)}"
+>>>>>>> REPLACE
+```
+
+```diff
+<<<<<<< SEARCH
+        if self.deprecated:
+            text = f"{_(text)} {_format_deprecated_label(self.deprecated)}"
+=======
+        def _format_deprecated_label(self, deprecated, style='deprecated'):
+            return f"[{style.upper()}] {deprecated}"
+
+        if self.deprecated:
+            text = f"{_(text)} {self._format_deprecated_label(self.deprecated)}"
+>>>>>>> REPLACE
+```

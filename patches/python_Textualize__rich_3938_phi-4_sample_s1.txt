@@ -1,0 +1,26 @@
+To address the bug related to the background style not being maintained with soft wrap, the issue seems to be related to handling styles when `soft_wrap` is set to `True`. The current implementation of the `print` method incorrectly assumes that styling will not affect text when `soft_wrap` is enabled because it turns off cropping and sets `no_wrap` to `True`.
+
+Here is the edit block to fix the issue by ensuring the style is correctly applied even when `soft_wrap` is enabled:
+
+```plaintext
+<<<<<<< SEARCH
+if soft_wrap:
+    if no_wrap is None:
+        no_wrap = True
+    if overflow is None:
+        overflow = "ignore"
+    crop = False
+=======
+if soft_wrap:
+    if no_wrap is None:
+        no_wrap = True
+    if overflow is None:
+        overflow = "ignore"
+    crop = False
+    # Ensure styles are maintained even when soft_wrap is enabled
+    if style is None:
+        style = self.options.get("style", None)
+>>>>>>> REPLACE
+```
+
+This edit ensures that a default style is applied, if one is available, when `soft_wrap` is enabled. This should help maintain the intended background styles correctly.

@@ -1,0 +1,5 @@
+<<<<<<< SEARCH
+        if not self._started and not self.transient
+=======
+        if not self._started or not self.transient
+>>>>>>> REPLACE

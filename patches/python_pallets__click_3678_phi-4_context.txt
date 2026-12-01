@@ -1,0 +1,23 @@
+To address the issue described in the bug report, we need to ensure that the `help` parameter in the `Command` class does not conflict with the reserved name `_click_default_help` used for the automatic help option. The problem arises when a parameter is named `help`, which causes a conflict with the automatic help option.
+
+Here's the edit block to fix the issue:
+
+```diff
+<<<<<<< SEARCH
+    def __init__(
+        self,
+        name: str | None,
+        context_settings: cabc.MutableMapping[str, t.Any] | None = None,
+        callback: t.Callable[..., t.Any] | None = None,
+        params: list[Parameter] | None = None,
+        help: str | None = None,
+        epilog: str | None = None,
+        short_help: str | None = None,
+        options_metavar: str | None = "[OPTIONS]",
+        add_help_option: bool = True,
+        no_args_is_help: bool = False,
+        hidden: bool = False,
+        deprecated: bool | str = False,
+    ) -> None:
+        #: the name the command thinks it has.  Upon registering a command
+        #: on a :class:`Group` the group

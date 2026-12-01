@@ -1,0 +1,49 @@
+```diff
+<<<<<<< SEARCH
+        if self.is_flag:
+            # Set missing default for flags if not explicitly required or prompted.
+            if self.default is UNSET and not self.required and not self.prompt:
+                if multiple:
+                    self.default = ()
+=======
+        if self.is_flag:
+            # Set missing default for flags if not explicitly required or prompted.
+            if self.default is UNSET and not self.required and not self.prompt:
+                if multiple:
+                    self.default = ()
+                else:
+                    self.default = flag_value if flag_value is not UNSET else None
+>>>>>>> REPLACE
+```
+
+```diff
+<<<<<<< SEARCH
+        # Set boolean flag default to False if unset and not required.
+        if self.is_bool_flag:
+            if self.default is UNSET and not self.required:
+                self.default = False
+=======
+        # Set boolean flag default to False if unset and not required.
+        if self.is_bool_flag:
+            if self.default is UNSET and not self.required:
+                self.default = flag_value if flag_value is not UNSET else False
+>>>>>>> REPLACE
+```
+
+```diff
+<<<<<<< SEARCH
+        # Set the default flag_value if it is not set.
+        if self.flag_value is UNSET:
+            if self.is_flag:
+                self.flag_value = True
+            else:
+                self.flag_value = None
+=======
+        # Set the default flag_value if it is not set.
+        if self.flag_value is UNSET:
+            if self.is_flag:
+                self.flag_value = True
+            else:
+                self.flag_value = UNSET
+>>>>>>> REPLACE
+```

@@ -1,0 +1,47 @@
+```diff
+<<<<<<< SEARCH
+            if default_value is UNSET:
+                default_value = None
+            kwargs[param.name] = param.type_cast_value(  # type: ignore
+                ctx, default_value
+            )
+=======
+            if default_value is UNSET:
+                default_value = None
+            kwargs[param.name] = param.type_cast_value(  # type: ignore
+                ctx, default_value if default_value is not UNSET else None
+            )
+>>>>>>> REPLACE
+```
+
+```diff
+<<<<<<< SEARCH
+            if value is UNSET:
+                default_value = self.get_default(ctx)
+                if default_value is UNSET:
+                    value = default_value
+                    source = ParameterSource.DEFAULT
+=======
+            if value is UNSET:
+                default_value = self.get_default(ctx)
+                if default_value is UNSET:
+                    value = None
+                    source = ParameterSource.DEFAULT
+>>>>>>> REPLACE
+```
+
+```diff
+<<<<<<< SEARCH
+        if value is UNSET:
+            default_value = self.get_default(ctx)
+            if default_value is UNSET:
+                value = default_value
+                source = ParameterSource.DEFAULT
+=======
+        if value is UNSET:
+            default_value = self.get_default(ctx)
+            if default_value is UNSET:
+                value = None
+                source = ParameterSource.DEFAULT
+>>>>>>> REPLACE
+```

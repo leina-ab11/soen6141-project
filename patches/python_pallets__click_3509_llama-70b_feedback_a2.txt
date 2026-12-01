@@ -1,0 +1,51 @@
+<<<<<<< SEARCH
+    def get_short_help_str(self, limit: int = 45) -> str:
+        if self.short_help:
+            text = inspect.cleandoc(self.short_help)
+        elif self.help:
+            text = make_default_short_help(self.help, limit)
+        else:
+            text = ""
+
+        if self.deprecated:
+            text = f"{_(text)} {_format_deprecated_label(self.deprecated)}"
+
+        return text.strip()
+>>>>>>> SEARCH
+=======
+
+    def get_short_help_str(self, limit: int = 45) -> str:
+        if self.short_help:
+            text = inspect.cleandoc(self.short_help)
+        elif self.help:
+            text = make_default_short_help(self.help, limit)
+        else:
+            text = ""
+
+        if self.deprecated:
+            text = _(text) + " " + _format_deprecated_label(self.deprecated)
+
+        return text.strip()
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        if self.deprecated:
+            text = f"{_(text)} {_format_deprecated_label(self.deprecated)}"
+>>>>>>> SEARCH
+=======
+
+        if self.deprecated:
+            text = _(text) + " " + _format_deprecated_label(self.deprecated)
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        if self.deprecated:
+            label = _format_deprecated_label(deprecated)
+            help = f"{help} {label}" if help is not None else label
+>>>>>>> SEARCH
+=======
+
+        if self.deprecated:
+            label = _format_deprecated_label(deprecated)
+            help = _(help) + " " + label if help is not None else label
+>>>>>>> REPLACE

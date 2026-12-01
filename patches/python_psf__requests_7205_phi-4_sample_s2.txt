@@ -1,0 +1,19 @@
+To fix the bug related to handling empty netrc entries, we need to ensure that the `get_netrc_auth` function does not return partially filled authentication tuples. Specifically, it should return `None` when the `_netrc` list does not contain both login and password.
+
+Here is the edit block that addresses this issue:
+
+```diff
+<<<<<<< SEARCH
+                if _netrc:
+                    # Return with login / password
+                    login_i = 0 if _netrc[0] else 1
+                    return (_netrc[login_i], _netrc[2])
+=======
+                if _netrc and len(_netrc) > 2:
+                    # Return with login / password
+                    login_i = 0 if _netrc[0] else 1
+                    return (_netrc[login_i], _netrc[2])
+>>>>>>> REPLACE
+```
+
+This change ensures that the function only returns an authentication tuple when both the login and password are present in the `_netrc` list.

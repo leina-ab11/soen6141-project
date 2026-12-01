@@ -1,0 +1,9 @@
+To address the issue of making help arguments reproducible by sorting them, we need to modify the `get_params` method to sort the parameters before returning them. Here's the edit block that implements this change:
+
+```diff
+<<<<<<< SEARCH
+        return params
+=======
+        return sorted(params, key=lambda p: p.name)
+>>>>>>> REPLACE
+```

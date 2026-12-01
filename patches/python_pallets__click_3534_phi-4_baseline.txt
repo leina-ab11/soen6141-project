@@ -1,0 +1,16 @@
+To address the issue of supporting incremental output in the pager, we need to modify the `echo_via_pager` function to handle incremental writes. This involves writing each line to the pager as it is generated, rather than waiting for the entire content to be ready. Here's the edit block to fix the bug:
+
+```diff
+<<<<<<< SEARCH
+    with get_pager_file(color=color) as pager:
+        for text in itertools.chain(text_generator, "\n"):
+            pager.write(text)
+=======
+    with get_pager_file(color=color) as pager:
+        for text in text_generator:
+            pager.write(text + "\n")
+        pager.write("\n")
+>>>>>>> REPLACE
+```
+
+This change ensures that each piece of text is written to the pager immediately, followed by a newline, and finally, an additional newline is written after all text has been processed. This should support incremental output effectively.

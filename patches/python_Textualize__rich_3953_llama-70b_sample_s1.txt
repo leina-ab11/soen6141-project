@@ -1,0 +1,81 @@
+Unfortunately, the provided test output does not contain any information about the actual error in the `rich/cells.py` file. It appears to be a system error related to a missing Python executable.
+
+However, based on the bug description "Fix ZWJ and edge cases", I'm assuming that the issue is related to the handling of Zero-Width Joiner (ZWJ) characters and other edge cases in the `cells.py` file.
+
+After reviewing the code, I found a potential issue in the `_cell_len` function. The function does not handle the case where a ZWJ character is followed by a character that is not a single-cell character. 
+
+Here's a potential fix:
+
+```python
+<<<<<<< 
+    if character in SPECIAL:
+        if character == "\u200d":
+            next(iter_characters)
+        elif last_measured_character:
+            total_width += last_measured_character in cell_table.narrow_to_wide
+            last_measured_character = None
+>>>>>>> 
+=======
+    if character in SPECIAL:
+        if character == "\u200d":
+            next(iter_characters)
+            if last_measured_character:
+                total_width += last_measured_character in cell_table.narrow_to_wide
+                last_measured_character = None
+        elif last_measured_character:
+            total_width += last_measured_character in cell_table.narrow_to_wide
+            last_measured_character = None
+>>>>>>> REPLACE
+```
+
+This change ensures that when a ZWJ character is encountered, the previous character's width is added to the total width before resetting the `last_measured_character` variable.
+
+Additionally, the `split_graphemes` function may also need to be updated to handle ZWJ characters correctly. Here's a potential fix:
+
+```python
+<<<<<<< 
+    if (character := text[index]) in SPECIAL:
+        if character == "\u200d":
+            # zero width joiner
+            index += 2
+            if spans:
+                start, _end, cell_length = spans[-1]
+                spans[-1] = (start, index, cell_length)
+        elif last_measured_character:
+            # variation selector 16
+            index += 1
+            if spans:
+                start, _end, cell_length = spans[-1]
+                if last_measured_character in cell_table.narrow_to_wide:
+                    last_measured_character = None
+                    cell_length += 1
+                    total_width += 1
+                spans[-1] = (start, index, cell_length)
+        continue
+>>>>>>> 
+=======
+    if (character := text[index]) in SPECIAL:
+        if character == "\u200d":
+            # zero width joiner
+            index += 2
+            if spans:
+                start, _end, cell_length = spans[-1]
+                if last_measured_character and last_measured_character in cell_table.narrow_to_wide:
+                    cell_length += 1
+                    total_width += 1
+                spans[-1] = (start, index, cell_length)
+        elif last_measured_character:
+            # variation selector 16
+            index += 1
+            if spans:
+                start, _end, cell_length = spans[-1]
+                if last_measured_character in cell_table.narrow_to_wide:
+                    last_measured_character = None
+                    cell_length += 1
+                    total_width += 1
+                spans[-1] = (start, index, cell_length)
+        continue
+>>>>>>> REPLACE
+```
+
+This change ensures that when a ZWJ character is encountered, the previous character's width is added to the total width and the span's cell length is updated correctly.

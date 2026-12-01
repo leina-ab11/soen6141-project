@@ -1,0 +1,32 @@
+To address the bug related to padding width in the `rich` library, we need to focus on the `_collapse_widths` method. The issue seems to be with how the widths are reduced when the total width exceeds the maximum allowed width. The current logic might not be correctly handling the reduction of column widths, especially when some columns are not allowed to wrap.
+
+Here's the edit block that fixes the bug:
+
+```diff
+<<<<<<< SEARCH
+            if any(wrapable):
+                while total_width and excess_width > 0:
+                    max_column = max(
+                        width for width, allow_wrap in zip(widths, wrapable) if allow_wrap
+                    )
+                    second_max_column = max(
+                        width if allow_wrap and width != max_column else 0
+                        for width, allow_wrap in zip(widths, wrapable)
+                    )
+                    column_difference = max_column - second_max_column
+                    ratios = [
+                        (1 if (width == max_column and allow_wrap) else 0)
+                        for width, allow_wrap in zip(widths, wrapable)
+                    ]
+                    if not any(ratios) or not column_difference:
+                        break
+                    max_reduce = [min(excess_width, column_difference)] * len(widths)
+                    widths = ratio_reduce(excess_width, ratios, max_reduce, widths)
+
+                    total_width = sum(widths)
+                    excess_width = total_width - max_width
+=======
+            if any(wrapable):
+                while total_width and excess_width > 0:
+                    max_column = max(
+                        width for width, allow_wrap in zip(widths

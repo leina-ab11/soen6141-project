@@ -1,0 +1,21 @@
+```diff
+<<<<<<< SEARCH
+        if file is None:
+            file = _default_text_stdout()
+
+            # There are no standard streams attached to write to. For example,
+            # pythonw on Windows.
+            if file is None:
+                file = StringIO()
+=======
+        if file is None:
+            file = _default_text_stdout()
+
+            # There are no standard streams attached to write to. For example,
+            # pythonw on Windows.
+            if file is None:
+                file = sys.stdout if sys.stdout.isatty() else sys.stderr
+>>>>>>> REPLACE
+```
+
+This change ensures that the progress bar writes to `sys.stdout` if it is a TTY, otherwise it defaults to `sys.stderr`. This should address issues in environments where the standard output is not a TTY, such as when running scripts in certain CI environments or with `pythonw`.

@@ -1,0 +1,7 @@
+```diff
+<<<<<<< SEARCH
+    for line in terminal_text.splitlines():
+=======
+    for line in terminal_text.replace("\r\n", "\n").splitlines():
+>>>>>>> REPLACE
+```

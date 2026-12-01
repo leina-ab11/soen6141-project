@@ -1,0 +1,31 @@
+To address the bug related to handling multiline help strings in Fish shell completion, the primary change should be in the Fish shell's completion script template. Specifically, the script should ensure that multiline help text is correctly formatted and handled.
+
+Here's the edit block to fix the issue:
+
+```diff
+<<<<<<< SEARCH
+    if test $metadata[1] = "plain";
+        echo $metadata[2];
+    end;
+end;
+
+complete --no-files --command %(prog_name)s --arguments \
+"(%(complete_func)s)";
+=======
+    if test $metadata[1] = "plain";
+        echo "$metadata[2]";
+    end;
+end;
+
+complete --no-files --command %(prog_name)s --arguments \
+"$(env %(complete_var)s=fish_complete COMP_WORDS=(commandline -cp) \
+COMP_CWORD=(commandline -t) %(prog_name)s)";
+>>>>>>> REPLACE
+```
+
+### Explanation:
+
+- **Quoting `$metadata[2]`**: Ensures that multiline help strings are correctly handled by treating them as a single argument.
+- **Using `$(...)`**: Replaces backticks to ensure the command substitution is correctly evaluated, which is more modern and avoids issues with multiline strings.
+
+These changes should resolve the issue with multiline help strings in Fish shell completions.

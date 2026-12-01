@@ -1,0 +1,21 @@
+```plaintext
+<<<<<<< SEARCH
+    if isinstance(out, (bytes, bytearray)):
+        binary_file = _find_binary_writer(file)
+
+        if binary_file is not None:
+            file.flush()
+            binary_file.write(out)
+            binary_file.flush()
+            return
+=======
+    if isinstance(out, (bytes, bytearray)):
+        binary_file = _find_binary_writer(file)
+
+        if binary_file is not None:
+            file.flush()
+            binary_file.write(out or b"")
+            binary_file.flush()
+            return
+>>>>>>> REPLACE
+```

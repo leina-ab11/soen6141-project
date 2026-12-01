@@ -1,0 +1,10 @@
+<<<<<<< SEARCH
+        if source_filename:
+            callable_name.stylize(f"link file://{source_filename}")
+>>>>>>> REPLACE
+=======
+
+        # Check if the source filename is a valid path
+        if source_filename and '/' in source_filename:
+            callable_name.stylize(f"link file://{source_filename}")
+>>>>>>> REPLACE

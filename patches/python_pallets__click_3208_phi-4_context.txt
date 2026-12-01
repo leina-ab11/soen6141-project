@@ -1,0 +1,30 @@
+```diff
+<<<<<<< SEARCH
+        if (
+            self.ctx is not None
+            and self.ctx.command.get_help_option(self.ctx) is not None
+        ):
+            hint = _("Try '{command} {option}' for help.").format(
+                command=self.ctx.command_path, option=self.ctx.help_option_names[0]
+            )
+            hint = f"{hint}\n"
+=======
+        if (
+            self.ctx is not None
+            and self.ctx.command.get_help_option(self.ctx) is not None
+        ):
+            # Pick the longest non-shadowed help option name for the hint.
+            help_option_names = [
+                name for name in self.ctx.help_option_names
+                if not any(
+                    opt.opts == [name] or opt.secondary_opts == [name]
+                    for opt in self.ctx.command.get_options(ctx=self.ctx)
+                )
+            ]
+            if help_option_names:
+                hint = _("Try '{command} {option}' for help.").format(
+                    command=self.ctx.command_path, option=help_option_names[-1]
+                )
+                hint = f"{hint}\n"
+>>>>>>> REPLACE
+```

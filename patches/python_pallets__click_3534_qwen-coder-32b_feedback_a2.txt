@@ -1,0 +1,7 @@
+<<<<<<< SEARCH
+        for text in itertools.chain(text_generator, "\n"):
+            pager.write(text)
+=======
+        for text in text_generator:
+            pager.write(text + "\n")
+>>>>>>> REPLACE

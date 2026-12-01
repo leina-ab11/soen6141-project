@@ -1,0 +1,24 @@
+Based on the bug description "Settles progress bar on its final position", the issue appears to be that the progress bar doesn't properly render its final state when finished. Looking at the code, the `render_finish()` method only writes AFTER_BAR but doesn't render the final progress state.
+
+Here's the fix:
+
+<<<<<<< SEARCH
+    def render_finish(self) -> None:
+        if self.hidden or not self._is_atty:
+            return
+        self.file.write(AFTER_BAR)
+        self.file.flush()
+=======
+    def render_finish(self) -> None:
+        if self.hidden or not self._is_atty:
+            return
+        self.finished = True
+        self.render_progress()
+        self.file.write(AFTER_BAR)
+        self.file.flush()
+>>>>>>> REPLACE
+
+This change ensures:
+1. The progress bar is marked as finished
+2. The final progress state is rendered
+3. The AFTER_BAR is still written to clear the line

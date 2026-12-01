@@ -1,0 +1,18 @@
+To address the issue of handling empty bytes in the `echo` function, we need to ensure that the function can handle `bytes` or `bytearray` objects without raising a `TypeError`. The problem arises when the `out` variable is `None`, and a newline is appended, resulting in `b"\n"`, which is not compatible with writing to a text stream.
+
+Here's the edit to fix the issue:
+
+```diff
+@@ -190,7 +190,8 @@ def echo(
+     if nl:
+         out = out or ""
+         if isinstance(out, str):
+-            out += "\n"
++            out = out + "\n"
+         else:
+-            out += b"\n"
++            if out is None:
++                out = b"\n"
+
+     if not out:
+         file.flush()

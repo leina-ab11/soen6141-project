@@ -1,0 +1,6 @@
+lang,repo,pr_number,model,technique,applied,compiled,passed,reason,calls,tokens_in,tokens_out,seconds,cost_usd,cached,n_blocks,match_mode,localized,format_strict
+python,pallets/click,3860,probe:deepseek/deepseek-chat,baseline,1,,0,target_tests_fail,1,2739,190,3.03,0.0,1,1,exact,1,1
+python,pallets/click,3821,probe:deepseek/deepseek-chat,baseline,1,,0,target_tests_fail,1,2014,408,5.31,0.0,1,1,exact,1,1
+python,pallets/click,3805,probe:deepseek/deepseek-chat,baseline,1,,0,target_tests_fail,1,589,224,3.44,0.0,1,1,exact,0,1
+python,pallets/click,3769,probe:deepseek/deepseek-chat,baseline,1,,0,target_tests_fail,1,1695,219,8.61,0.0,1,1,exact,1,1
+python,pallets/click,3728,probe:deepseek/deepseek-chat,baseline,1,,0,target_tests_fail,1,1673,162,3.42,0.0,1,1,exact,1,1

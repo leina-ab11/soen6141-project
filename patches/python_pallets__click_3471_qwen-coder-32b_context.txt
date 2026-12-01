@@ -1,0 +1,18 @@
+<<<<<<< SEARCH
+        str_choices = map(str, self.choices)
+
+        if self.case_sensitive:
+            matched = (c for c in str_choices if c.startswith(incomplete))
+        else:
+            incomplete = incomplete.lower()
+            matched = (c for c in str_choices if c.lower().startswith(incomplete))
+=======
+        normalized_mapping = self._normalized_mapping(ctx=None)
+        str_choices = map(str, normalized_mapping.values())
+
+        if self.case_sensitive:
+            matched = (c for c in str_choices if c.startswith(incomplete))
+        else:
+            incomplete = incomplete.lower()
+            matched = (c for c in str_choices if c.lower().startswith(incomplete))
+>>>>>>> REPLACE

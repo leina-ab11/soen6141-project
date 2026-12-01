@@ -1,0 +1,12 @@
+<<<<<<< SEARCH
+            except UsageError as e:
+                if hide_input:
+                    echo(_("Error: The value you entered was invalid."), err=err)
+                else:
+                    echo(_("Error: {e.message}").format(e=e), err=err)
+                continue
+=======
+            except UsageError as e:
+                echo(_("Error: {e.message}").format(e=e), err=err)
+                continue
+>>>>>>> REPLACE

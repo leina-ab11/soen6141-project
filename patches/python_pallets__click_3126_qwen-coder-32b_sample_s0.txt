@@ -1,0 +1,11 @@
+<<<<<<< SEARCH
+        if item.help:
+            return f"{item.type},{item.value}\t{item.help}"
+
+        return f"{item.type},{item.value}"
+=======
+        if item.help:
+            return f"{item.type},{item.value} {item.help}"
+
+        return f"{item.type},{item.value}"
+>>>>>>> REPLACE

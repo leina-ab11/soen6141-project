@@ -1,0 +1,153 @@
+<<<<<<< SEARCH
+    def format_completion(self, item: CompletionItem) -> str:
+        help_ = item.help or "_"
+        # The zsh completion script uses `_describe` on items with help
+        # texts (which splits the item help from the item value at the
+        # first unescaped colon) and `compadd` on items without help
+        # text (which uses the item value as-is and does not support
+        # colon escaping).  So escape colons in the item value if and
+        # only if the item help is not the sentinel "_" value, as used
+        # by the completion script.
+        #
+        # (The zsh completion script is potentially widely deployed, and
+        # thus harder to fix than this method.)
+        #
+        # See issue #1812 and issue #2703 for further context.
+        value = item.value.replace(":", r"\:") if help_ != "_" else item.value
+        return f"{item.type}\n{value}\n{help_}"
+=======
+    def format_completion(self, item: CompletionItem) -> str:
+        help_ = item.help or "_"
+        # The zsh completion script uses `_describe` on items with help
+        # texts (which splits the item help from the item value at the
+        # first unescaped colon) and `compadd` on items without help
+        # text (which uses the item value as-is and does not support
+        # colon escaping).  So escape colons in the item value if and
+        # only if the item help is not the sentinel "_" value, as used
+        # by the completion script.
+        #
+        # (The zsh completion script is potentially widely deployed, and
+        # thus harder to fix than this method.)
+        #
+        # See issue #1812 and issue #2703 for further context.
+        value = item.value.replace(":", r"\:").replace("\n", r"\n") if help_ != "_" else item.value.replace("\n", r"\n")
+        help_escaped = help_.replace("\n", r"\n")
+        return f"{item.type}\n{value}\n{help_escaped}"
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    def format_completion(self, item: CompletionItem) -> str:
+        """
+        .. versionchanged:: 8.4.0
+            Escape newlines in value and help to fix completion errors with
+            multi-line help strings.
+        """
+        # The fish completion script splits each response line on literal
+        # newlines, so any newline in the value or help would corrupt the
+        # frame. Replace them with the two-character escape "\n" so the text
+        # round-trips through fish without breaking the format. The "_"
+        # sentinel for missing help mirrors :class:`ZshComplete`.
+        help_ = item.help or "_"
+        value = item.value.replace("\n", r"\n")
+        help_escaped = help_.replace("\n", r"\n")
+        return f"{item.type}\n{value}\n{help_escaped}"
+>>>>>>> REPLACE is not needed as it already escapes newlines. 
+
+However, the error message suggests that the issue is not with the completion formatting, but rather with the command not being found. This could be due to the `COMP_WORDS` environment variable not being set correctly. 
+
+Let's look at the `get_completion_args` method in the `ShellComplete` class:
+
+<<<<<<< SEARCH
+    def get_completion_args(self) -> tuple[list[str], str]:
+        cwords = split_arg_string(os.environ["COMP_WORDS"])
+        cword = int(os.environ["COMP_CWORD"])
+        args = cwords[1:cword]
+
+        try:
+            incomplete = cwords[cword]
+        except IndexError:
+            incomplete = ""
+
+        return args, incomplete
+>>>>>>> REPLACE
+
+This method assumes that `COMP_WORDS` and `COMP_CWORD` are always set. However, if they are not set, this method will fail. 
+
+We should add some error checking to handle this case:
+
+<<<<<<< SEARCH
+    def get_completion_args(self) -> tuple[list[str], str]:
+        if "COMP_WORDS" not in os.environ or "COMP_CWORD" not in os.environ:
+            raise ValueError("COMP_WORDS and COMP_CWORD must be set")
+        cwords = split_arg_string(os.environ["COMP_WORDS"])
+        cword = int(os.environ["COMP_CWORD"])
+        args = cwords[1:cword]
+
+        try:
+            incomplete = cwords[cword]
+        except IndexError:
+            incomplete = ""
+
+        return args, incomplete
+>>>>>>> REPLACE
+
+This will raise a `ValueError` if `COMP_WORDS` or `COMP_CWORD` is not set, which will help diagnose the issue. 
+
+However, the actual fix will depend on how `COMP_WORDS` and `COMP_CWORD` are supposed to be set, which is not shown in the provided code. 
+
+Also, the error message suggests that the issue is with the `python` command not being found, which could be due to the `PATH` environment variable not being set correctly. 
+
+Let's look at the `FishComplete` class:
+
+<<<<<<< SEARCH
+    def get_completion_args(self) -> tuple[list[str], str]:
+        cwords = split_arg_string(os.environ["COMP_WORDS"])
+        incomplete = os.environ["COMP_CWORD"]
+        if incomplete:
+            incomplete = split_arg_string(incomplete)[0]
+        args = cwords[1:]
+
+        # Fish stores the partial word in both COMP_WORDS and
+        # COMP_CWORD, remove it from complete args.
+        if incomplete and args and args[-1] == incomplete:
+            args.pop()
+
+        return args, incomplete
+>>>>>>> REPLACE
+
+This method assumes that `COMP_CWORD` is always set. However, if it is not set, this method will fail. 
+
+We should add some error checking to handle this case:
+
+<<<<<<< SEARCH
+    def get_completion_args(self) -> tuple[list[str], str]:
+        if "COMP_WORDS" not in os.environ:
+            raise ValueError("COMP_WORDS must be set")
+        cwords = split_arg_string(os.environ["COMP_WORDS"])
+        if "COMP_CWORD" in os.environ:
+            incomplete = os.environ["COMP_CWORD"]
+            if incomplete:
+                incomplete = split_arg_string(incomplete)[0]
+        else:
+            incomplete = ""
+        args = cwords[1:]
+
+        # Fish stores the partial word in both COMP_WORDS and
+        # COMP_CWORD, remove it from complete args.
+        if incomplete and args and args[-1] == incomplete:
+            args.pop()
+
+        return args, incomplete
+>>>>>>> REPLACE
+
+This will raise a `ValueError` if `COMP_WORDS` is not set, and will handle the case where `COMP_CWORD` is not set. 
+
+However, the actual fix will depend on how `COMP_WORDS` and `COMP_CWORD` are supposed to be set, which is not shown in the provided code. 
+
+Also, the error message suggests that the issue is with the `python` command not being found, which could be due to the `PATH` environment variable not being set correctly. 
+
+We should check the `PATH` environment variable to make sure it includes the directory where the `python` command is located. 
+
+If the `python` command is located in a virtual environment, we should make sure that the virtual environment is activated before running the command. 
+
+If the issue is still not resolved, we may need to provide more information about the environment and the command being run.

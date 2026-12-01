@@ -1,0 +1,10 @@
+<<<<<<< SEARCH
+            if source_filename:
+                callable_name.stylize(f"link file://{source_filename}")
+=======
+            if source_filename:
+                # Use a safe way to handle unusual __qualname__
+                import urllib.parse
+                source_filename = urllib.parse.quote(source_filename)
+                callable_name.stylize(f"link file://{source_filename}")
+>>>>>>> REPLACE

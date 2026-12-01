@@ -1,0 +1,22 @@
+<<<<<<< SEARCH
+        if (
+            self.ctx is not None
+            and self.ctx.command.get_help_option(self.ctx) is not None
+        ):
+            hint = _("Try '{command} {option}' for help.").format(
+                command=self.ctx.command_path, option=self.ctx.help_option_names[0]
+            )
+            hint = f"{hint}\n"
+=======
+        if (
+            self.ctx is not None
+            and self.ctx.command.get_help_option(self.ctx) is not None
+        ):
+            # Use the first option that is not shadowed
+            help_options = [opt for opt in self.ctx.help_option_names if opt not in self.ctx.command.params]
+            if help_options:
+                hint = _("Try '{command} {option}' for help.").format(
+                    command=self.ctx.command_path, option=help_options[0]
+                )
+                hint = f"{hint}\n"
+>>>>>>> REPLACE

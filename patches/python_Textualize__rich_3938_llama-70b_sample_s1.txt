@@ -1,0 +1,32 @@
+<<<<<<< SEARCH
+            if style is None:
+                for renderable in renderables:
+                    extend(render(renderable, render_options))
+            else:
+                for renderable in renderables:
+                    extend(
+                        Segment.apply_style(
+                            render(renderable, render_options), self.get_style(style)
+                        )
+                    )
+>>>>>>> REPLACE
+=======
+
+            if style is None:
+                render_options_with_style = render_options
+            else:
+                render_options_with_style = render_options.update(
+                    style=self.get_style(style)
+                )
+            for renderable in renderables:
+                extend(render(renderable, render_options_with_style))
+
+            if soft_wrap:
+                self._buffer.extend(new_segments)
+            else:
+                buffer_extend = self._buffer.extend
+                for line in Segment.split_and_crop_lines(
+                    new_segments, self.width, pad=False
+                ):
+                    buffer_extend(line)
+>>>>>>> REPLACE

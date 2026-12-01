@@ -1,0 +1,10 @@
+<<<<<<< SEARCH
+        if source_filename:
+            callable_name.stylize(f"link file://{source_filename}")
+>>>>>>> REPLACE
+=======
+
+        # Do not try to link to a file if the object is a built-in or defined in a REPL
+        if source_filename and not source_filename.startswith('<'):
+            callable_name.stylize(f"link file://{source_filename}")
+>>>>>>> REPLACE

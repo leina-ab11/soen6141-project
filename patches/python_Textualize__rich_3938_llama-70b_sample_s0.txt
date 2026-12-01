@@ -1,0 +1,58 @@
+<<<<<<< SEARCH
+            if crop:
+                buffer_extend = self._buffer.extend
+                for line in Segment.split_and_crop_lines(
+                    new_segments, self.width, pad=False
+                ):
+                    buffer_extend(line)
+            else:
+                self._buffer.extend(new_segments)
+=======
+            if crop:
+                buffer_extend = self._buffer.extend
+                for line in Segment.split_and_crop_lines(
+                    new_segments, self.width, pad=False
+                ):
+                    buffer_extend(line)
+            elif soft_wrap:
+                self._buffer.extend(new_segments)
+            else:
+                self._buffer.extend(new_segments)
+>>>>>>> REPLACE
+
+
+<<<<<<< SEARCH
+            if soft_wrap:
+                if no_wrap is None:
+                    no_wrap = True
+                if overflow is None:
+                    overflow = "ignore"
+                crop = False
+>>>>>>> REPLACE
+>>>>>>> is not needed here because this block of code is correct and doesn't need modification 
+
+However another change is required for background styles with soft wrap
+
+<<<<<<< SEARCH
+            for renderable in renderables:
+                extend(
+                    Segment.apply_style(
+                        render(renderable, render_options), self.get_style(style)
+                    )
+                )
+>>>>>>> SEARCH
+=======
+
+            for renderable in renderables:
+                render_result = render(renderable, render_options)
+                if soft_wrap:
+                    render_result = list(render_result)
+                    for segment in render_result:
+                        if segment.style and segment.style.background:
+                            segment.style = Style.combine((segment.style, Style(dim=False)))
+                extend(
+                    Segment.apply_style(
+                        render_result, self.get_style(style)
+                    )
+                )
+>>>>>>> REPLACE

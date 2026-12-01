@@ -1,0 +1,11 @@
+<<<<<<< SEARCH
+            widths[index] = fixed_widths[index] + next(iter_flex_widths)
+=======
+            widths[index] = max(fixed_widths[index], next(iter_flex_widths))
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+            widths = ratio_distribute(_max_width - table_width, widths)
+=======
+            widths = ratio_distribute(_max_width - table_width, widths, widths)
+>>>>>>> REPLACE

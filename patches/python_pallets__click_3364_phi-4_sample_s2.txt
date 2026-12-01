@@ -1,0 +1,23 @@
+```diff
+<<<<<<< SEARCH
+    if value is None and not ctx._default_map_has(name):
+        value = self.default
+
+    if call and callable(value):
+        value = value()
+
+    return value
+=======
+    if value is None:
+        if name is not None and not ctx._default_map_has(name):
+            value = self.default
+
+        if value is None:
+            value = ctx.lookup_default(name, call=False)
+
+    if call and callable(value):
+        value = value()
+
+    return value
+>>>>>>> REPLACE
+```

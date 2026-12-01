@@ -1,0 +1,5 @@
+<<<<<<< SEARCH
+            self.fail(value, param, ctx)
+=======
+            self.fail(f"Invalid value for {self.name}: {value}", param, ctx)
+>>>>>>> REPLACE

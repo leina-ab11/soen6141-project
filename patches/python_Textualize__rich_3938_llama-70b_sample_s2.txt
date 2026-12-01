@@ -1,0 +1,29 @@
+<<<<<<< SEARCH
+            if style is None:
+                for renderable in renderables:
+                    extend(render(renderable, render_options))
+            else:
+                for renderable in renderables:
+                    extend(
+                        Segment.apply_style(
+                            render(renderable, render_options), self.get_style(style)
+                        )
+                    )
+>>>>>>> REPLACE
+=======
+
+            if style is None:
+                for renderable in renderables:
+                    extend(render(renderable, render_options))
+            else:
+                for renderable in renderables:
+                    styled_segments = Segment.apply_style(
+                        render(renderable, render_options), self.get_style(style)
+                    )
+                    # Remove background style from segments that contain a newline
+                    styled_segments = (
+                        Segment(text, style if not "\n" in text else style._replace(bg="default"), control)
+                        for text, style, control in styled_segments
+                    )
+                    extend(styled_segments)
+>>>>>>> REPLACE

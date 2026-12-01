@@ -1,0 +1,5 @@
+<<<<<<< SEARCH
+            echo(_("Error: The value you entered was invalid."), err=err)
+=======
+            echo(_("Error: {0}").format(e.message), err=err)
+>>>>>>> REPLACE

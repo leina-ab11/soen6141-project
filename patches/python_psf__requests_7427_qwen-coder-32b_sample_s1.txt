@@ -1,0 +1,15 @@
+<<<<<<< SEARCH
+if is_valid_cidr(proxy_ip):
+    if address_in_network(hostname, proxy_ip):
+        return True
+=======
+if is_valid_cidr(proxy_ip):
+    if address_in_network(ip_address(hostname), ip_network(proxy_ip)):
+        return True
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+elif hostname == proxy_ip:
+=======
+elif ip_address(hostname) == ip_address(proxy_ip):
+>>>>>>> REPLACE

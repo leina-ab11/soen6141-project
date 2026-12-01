@@ -1,0 +1,11 @@
+<<<<<<< SEARCH
+elif [[ "$type" == "dir" ]]; then
+    _path_files -/
+elif [[ "$type" == "file" ]]; then
+    _path_files -f
+=======
+elif [[ "$type" == "dir" ]]; then
+    _path_files -/
+elif [[ "$type" == "file" ]]; then
+    _path_files -g '*'
+>>>>>>> REPLACE

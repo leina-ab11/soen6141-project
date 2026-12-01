@@ -1,0 +1,13 @@
+To address the bug described, we need to modify the `shell_complete` method in the `Choice` class. The issue is that the `normalize_choice` method is being used, which normalizes the choices, potentially causing incorrect completions for enums. We should use the original choices for completion instead.
+
+Here's the edit block to fix the bug:
+
+```plaintext
+<<<<<<< SEARCH
+        matched = (c for c in str_choices if c.lower().startswith(incomplete))
+=======
+        matched = (c for c in str_choices if c.startswith(incomplete))
+>>>>>>> REPLACE
+```
+
+This change ensures that the completion logic uses the original case of the choices, avoiding the normalization that was causing the issue.

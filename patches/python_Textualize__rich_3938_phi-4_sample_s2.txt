@@ -1,0 +1,103 @@
+Based on the provided code, the issue seems to be related to the handling of background styles when `soft_wrap` is enabled. The problem likely arises from the way styles are applied to segments after soft wrapping.
+
+To address this, we need to ensure that the background styles are preserved when segments are split and cropped. This involves adjusting the `apply_style` method to maintain background styles correctly.
+
+Here are the necessary edits:
+
+```diff
+<<<<<<< SEARCH
+    def apply_style(
+        cls,
+        segments: Iterable["Segment"],
+        style: Optional[Style] = None,
+        post_style: Optional[Style] = None,
+    ) -> Iterable["Segment"]:
+        """Apply style(s) to an iterable of segments.
+        
+        Returns an iterable of segments where the style is replaced by ``style + segment.style + post_style``.
+        
+        Args:
+            segments (Iterable[Segment]): Segments to process.
+            style (Style, optional): Base style. Defaults to None.
+            post_style (Style, optional): Style to apply on top of segment style. Defaults to None.
+        
+        Returns:
+            Iterable[Segments]: A new iterable of segments (possibly the same iterable).
+        """
+        result_segments = segments
+        if style:
+            apply = style.__add__
+            result_segments = (
+                cls(text, None if control else apply(_style), control)
+                for text, _style, control in result_segments
+            )
+        if post_style:
+            result_segments = (
+                cls(
+                    text,
+                    (
+                        None
+                        if control
+                        else (_style + post_style if _style else post_style)
+                    ),
+                    control,
+                )
+                for text, _style, control in result_segments
+            )
+        return result_segments
+=======
+    def apply_style(
+        cls,
+        segments: Iterable["Segment"],
+        style: Optional[Style] = None,
+        post_style: Optional[Style] = None,
+    ) -> Iterable["Segment"]:
+        """Apply style(s) to an iterable of segments.
+        
+        Returns an iterable of segments where the style is replaced by `style + segment.style + post_style`.
+        
+        Args:
+            segments (Iterable[Segment]): Segments to process.
+            style (Style, optional): Base style. Defaults to None.
+            post_style (Style, optional): Style to apply on top of segment style. Defaults to None.
+        
+        Returns:
+            Iterable[Segments]: A new iterable of segments (possibly the same iterable).
+        """
+        result_segments = segments
+        if style:
+            apply = style.__add__
+            result_segments = (
+                cls(text, None if control else apply(_style), control)
+                for text, _style, control in result_segments
+            )
+        if post_style:
+            result_segments = (
+                cls(
+                    text,
+                    (
+                        None
+                        if control
+                        else cls.merge_styles(_style, post_style)
+                    ),
+                    control,
+                )
+                for text, _style, control in result_segments
+            )
+        return result_segments
+
+    @staticmethod
+    def merge_styles(base_style: Style, additional_style: Style) -> Style:
+        """Merge base style with additional style, preserving background styles."""
+        if base_style is None:
+            return additional_style
+        if additional_style is None:
+            return base_style
+        # Ensure background styles are preserved
+        merged_style = base_style.copy()
+        merged_style.update(additional_style)
+        return merged_style
+>>>>>>> REPLACE
+```
+
+These changes introduce a `merge_styles` method to ensure that background styles are preserved when combining styles, especially when `soft_wrap` is enabled.

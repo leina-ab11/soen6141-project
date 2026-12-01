@@ -1,0 +1,22 @@
+To address the issue where the `no_proxy` implementation is too greedy, we can refine the logic in the `should_bypass_proxies` function to ensure it accurately determines when to bypass proxies based on the `no_proxy` settings.
+
+```plaintext
+<<<<<<< SEARCH
+        for host in no_proxy_hosts:
+            if hostname.endswith(host) or host_with_port.endswith(host):
+                # The URL does match something in no_proxy, so we don't want
+                # to apply the proxies on this URL.
+                return True
+=======
+        for host in no_proxy_hosts:
+            if is_valid_cidr(host):
+                if address_in_network(hostname, host):
+                    return True
+            elif hostname.endswith(host) or host_with_port.endswith(host):
+                # The URL does match something in no_proxy, so we don't want
+                # to apply the proxies on this URL.
+                return True
+>>>>>>> REPLACE
+```
+
+This change ensures that the function first checks if the `host` is a valid CIDR range and matches the `hostname` within that range before checking for a direct hostname match. This approach addresses the issue of the `no_proxy` settings being too greedy by adding a more precise CIDR check.

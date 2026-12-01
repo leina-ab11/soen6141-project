@@ -1,0 +1,73 @@
+Since the provided output is not related to the code in `cells.py`, I'll assume that the issue is related to the handling of ZWJ (Zero-Width Joiner) characters and edge cases.
+
+After analyzing the code, I've found a potential issue with the handling of ZWJ characters in the `split_graphemes` function. Here's the edit block to fix the bug:
+
+<<<<<<<
+    if (character := text[index]) in SPECIAL:
+        if character == "\u200d":
+            # zero width joiner
+            index += 2
+            if spans:
+                start, _end, cell_length = spans[-1]
+                spans[-1] = (start, index, cell_length)
+        elif last_measured_character:
+            # variation selector 16
+            index += 1
+            if spans:
+                start, _end, cell_length = spans[-1]
+                if last_measured_character in cell_table.narrow_to_wide:
+                    last_measured_character = None
+                    cell_length += 1
+                    total_width += 1
+                spans[-1] = (start, index, cell_length)
+        continue
+=======
+    if (character := text[index]) in SPECIAL:
+        if character == "\u200d":
+            # zero width joiner
+            index += 1  # increment index by 1 instead of 2
+            if spans:
+                start, _end, cell_length = spans[-1]
+                spans[-1] = (start, index, cell_length)
+        elif last_measured_character:
+            # variation selector 16
+            index += 1
+            if spans:
+                start, _end, cell_length = spans[-1]
+                if last_measured_character in cell_table.narrow_to_wide:
+                    last_measured_character = None
+                    cell_length += 1
+                    total_width += 1
+                spans[-1] = (start, index, cell_length)
+        continue
+>>>>>>> REPLACE
+
+Additionally, I've found another potential issue with the handling of edge cases in the `_cell_len` function. Here's another edit block to fix the bug:
+
+<<<<<<<
+    if _is_single_cell_widths(text):
+        return len(text)
+
+    # "\u200d" is zero width joiner
+    # "\ufe0f" is variation selector 16
+    if "\u200d" not in text and "\ufe0f" not in text:
+        # Simplest case with no unicode stuff that changes the size
+        return sum(
+            get_character_cell_size(character, unicode_version) for character in text
+        )
+=======
+    if _is_single_cell_widths(text):
+        return len(text)
+
+    # "\u200d" is zero width joiner
+    # "\ufe0f" is variation selector 16
+    if "\u200d" not in text and "\ufe0f" not in text and not any(
+        get_character_cell_size(character, unicode_version) == 0 for character in text
+    ):
+        # Simplest case with no unicode stuff that changes the size
+        return sum(
+            get_character_cell_size(character, unicode_version) for character in text
+        )
+>>>>>>> REPLACE
+
+These edit blocks should fix the bug related to ZWJ characters and edge cases.

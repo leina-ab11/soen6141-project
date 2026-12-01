@@ -1,0 +1,7 @@
+```diff
+<<<<<<< SEARCH
+    return _ansi_re.sub("", value)
+=======
+    return _ansi_re.sub("", value).strip()
+>>>>>>> REPLACE
+```

@@ -1,0 +1,29 @@
+<<<<<<< SEARCH
+if character == "\u200d":
+    next(iter_characters)
+=======
+if character == "\u200d":
+    continue
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+if last_measured_character in cell_table.narrow_to_wide:
+    last_measured_character = None
+    cell_length +=1 total_width += 1
+=======
+if last_measured_character and last_measured_character in cell_table.narrow_to_wide:
+    last_measured_character = None
+    cell_length +=1 total_width += 1
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+if left_size == cell_position:
+    if offset >= len(spans):
+        return text,  split_index = spans[offset][0]
+    return text[:split_index], text[split_index:]
+=======
+if left_size == cell_position:
+    if offset >= len(spans):
+        return text,  split_index = spans[offset][0]
+    return text[:split_index], text[split_index:]
+>>>>>>> REPLACE

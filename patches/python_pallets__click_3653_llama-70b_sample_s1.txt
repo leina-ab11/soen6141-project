@@ -1,0 +1,32 @@
+<<<<<<< SEARCH
+    prompt = _build_prompt(
+        text, prompt_suffix, show_default, default, show_choices, type
+    )
+=======
+    prompt = strip_ansi(_build_prompt(
+        text, prompt_suffix, show_default, default, show_choices, type
+    ))
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    if confirmation_prompt:
+        if confirmation_prompt is True:
+            confirmation_prompt = _("Repeat for confirmation")
+
+        confirmation_prompt = _build_prompt(confirmation_prompt, prompt_suffix)
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    if confirmation_prompt:
+        if confirmation_prompt is True:
+            confirmation_prompt = _("Repeat for confirmation")
+
+        confirmation_prompt = _build_prompt(confirmation_prompt, prompt_suffix)
+>>>>>>> REPLACE
+=======    
+    if confirmation_prompt:
+        if confirmation_prompt is True:
+            confirmation_prompt = _("Repeat for confirmation")
+
+        confirmation_prompt = strip_ansi(_build_prompt(confirmation_prompt, prompt_suffix))
+>>>>>>> REPLACE

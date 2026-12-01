@@ -1,0 +1,23 @@
+To address the issue described in the bug report, which involves how `default_map` handles multi-value parameters between different versions of Click, we need to modify how values from `default_map` are processed. Specifically, it appears that a string value should be split when dealing with multi-value parameters. Below is the edit block that addresses this:
+
+```diff
+<<<<<<< SEARCH
+        if value is UNSET:
+            default_map_value = ctx.lookup_default(self.name)  # type: ignore[arg-type]
+            if default_map_value is not None or ctx._default_map_has(self.name):
+                value = default_map_value
+                source = ParameterSource.DEFAULT_MAP
+=======
+        if value is UNSET:
+            default_map_value = ctx.lookup_default(self.name)  # type: ignore[arg-type]
+            if default_map_value is not None or ctx._default_map_has(self.name):
+                if self.multiple:
+                    # Splitting string values for multi-value parameters
+                    value = default_map_value.split()
+                else:
+                    value = default_map_value
+                source = ParameterSource.DEFAULT_MAP
+>>>>>>> REPLACE
+```
+
+This change ensures that when `default_map` is used for parameters with `multiple=True`, the string value is split into a list of values, aligning with the expected behavior for multi-value parameters.

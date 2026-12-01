@@ -1,0 +1,13 @@
+To address the issue where custom error messages are not shown when `hide_input=True` for `@click.Option`, we need to ensure that the error message is handled correctly within the `prompt` function. The problem arises because the error message is not displayed when `hide_input` is set. We can fix this by ensuring the error message is printed even when input is hidden.
+
+Here's the edit block to fix the bug:
+
+```diff
+<<<<<<< SEARCH
+            echo(_("Error: {e.message}").format(e=e), err=err)
+=======
+            echo(_("Error: {message}").format(message=e.message), err=err)
+>>>>>>> REPLACE
+```
+
+This change ensures that the error message is correctly formatted and displayed, even when the input is hidden.

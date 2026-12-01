@@ -1,0 +1,24 @@
+To address the issue where multiline help strings are not handled correctly in fish shell completions, we need to adjust how the response is processed in the `_SOURCE_FISH` template. The current implementation does not properly handle multiline responses, as it iterates over each line without considering that a single completion item might span multiple lines.
+
+Here's the fix:
+
+```diff
+--- src/click/shell_completion.py
++++ src/click/shell_completion.py
+@@ -231,7 +231,7 @@
+     function %(complete_func)s;
+         set -l response (env %(complete_var)s=fish_complete COMP_WORDS=(commandline -cp) \
+-        COMP_CWORD=(commandline -t) %(prog_name)s);
++        COMP_CWORD=(commandline -t) %(prog_name)s | tr '\\n' '\\0');
+
+         for completion in $response;
+-            set -l metadata (string split "," $completion);
++            set -l metadata (string split "," --keep-empty (string collect -d '\\0' $completion));
+
+             if test $metadata[1] = "dir";
+                 __fish_complete_directories $metadata[2];
+```
+
+### Explanation:
+- **Line 231**: Modified the command substitution to pipe the response through `tr '\\n' '\\0'`, which replaces newlines with null characters. This allows the multiline response to be treated as a single line.
+- **Line 233**: Adjusted the `string split` command to use `--keep-empty` and `string collect -d '\\0'`, which ensures that the entire multiline entry is treated as a single string and split correctly into its components. This handles cases where a completion item might include additional information (like help text) that spans multiple lines.

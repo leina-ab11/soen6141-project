@@ -1,0 +1,14 @@
+<<<<<<< SEARCH
+    def __del__(self) -> None:
+        try:
+            self.detach()
+        except Exception:
+            pass
+=======
+    def __del__(self) -> None:
+        try:
+            if self._stream:
+                self.detach()
+        except Exception:
+            pass
+>>>>>>> REPLACE

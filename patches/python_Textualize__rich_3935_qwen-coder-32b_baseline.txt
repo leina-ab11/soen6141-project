@@ -1,0 +1,11 @@
+<<<<<<< SEARCH
+            widths[index] = fixed_widths[index] + next(iter_flex_widths)
+=======
+            widths[index] = fixed_widths[index] + next(iter_flex_widths) - get_padding_width(index)
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+            widths[index] = fixed_widths[index] + next(iter_flex_widths)
+=======
+            widths[index] = fixed_widths[index] + next(iter_flex_widths) - self._get_padding_width(index)
+>>>>>>> REPLACE

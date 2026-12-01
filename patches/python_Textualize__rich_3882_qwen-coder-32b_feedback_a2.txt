@@ -1,0 +1,5 @@
+<<<<<<< SEARCH
+        self.console.print(error)
+=======
+        self.console.print(Text.from_markup(str(error), style="prompt.invalid"))
+>>>>>>> REPLACE

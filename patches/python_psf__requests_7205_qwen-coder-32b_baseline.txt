@@ -1,0 +1,10 @@
+<<<<<<< SEARCH
+if _netrc:
+    # Return with login / password
+    login_i = 0 if _netrc[0] else 1   return (_netrc[login_i], _netrc[2])
+=======
+if _netrc:
+    # Return with login / password
+    login, account, password = _netrc
+    return (login or account, password)
+>>>>>>> REPLACE

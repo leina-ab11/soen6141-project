@@ -1,0 +1,29 @@
+```diff
+<<<<<<< SEARCH
+    response=$(env COMP_WORDS="${COMP_WORDS[*]}" COMP_CWORD=$COMP_CWORD \
+%(complete_var)s=bash_complete $1)
+=======
+    response=$(env COMP_WORDS="${COMP_WORDS[*]}" COMP_CWORD=$COMP_CWORD \
+%(complete_var)s=bash_complete $1 | awk '{sub(/\r$/, ""); print}')
+>>>>>>> REPLACE
+```
+
+```diff
+<<<<<<< SEARCH
+    response=("${(@f)$(env COMP_WORDS="${words[*]}" COMP_CWORD=$((CURRENT-1)) \
+%(complete_var)s=zsh_complete %(prog_name)s)}")
+=======
+    response=("${(@f)$(env COMP_WORDS="${words[*]}" COMP_CWORD=$((CURRENT-1)) \
+%(complete_var)s=zsh_complete %(prog_name)s | awk '{sub(/\r$/, ""); print}')}")
+>>>>>>> REPLACE
+```
+
+```diff
+<<<<<<< SEARCH
+    set -l response (env %(complete_var)s=fish_complete COMP_WORDS=(commandline -cp) \
+COMP_CWORD=(commandline -t) %(prog_name)s);
+=======
+    set -l response (env %(complete_var)s=fish_complete COMP_WORDS=(commandline -cp) \
+COMP_CWORD=(commandline -t) %(prog_name)s | awk '{sub(/\r$/, ""); print}');
+>>>>>>> REPLACE
+```

@@ -1,0 +1,78 @@
+<<<<<<< SEARCH
+def confirm(
+    text: str,
+    default: bool = False,
+    abort: bool = False,
+    prompt_suffix: str = "? ",
+    show_default: bool = True,
+    err: bool = False,
+) -> bool:
+>>>>>>> REPLACE
+<<<<<<< SEARCH
+def confirm(
+    text: str,
+    default: bool = False,
+    abort: bool = False,
+    prompt_suffix: str = "? ",
+    show_default: bool = True,
+    err: bool = False,
+) -> bool:
+    prompt = f"{text}{prompt_suffix}"
+    if show_default:
+        if default is True:
+            prompt = f"{prompt} ([y]/n) "
+        elif default is False:
+            prompt = f"{prompt} (y/[n]) "
+        else:
+            raise TypeError("confirm() default must be a boolean")
+    while True:
+        try:
+            response = _readline_prompt(visible_prompt_func, prompt, err)
+        except (KeyboardInterrupt, EOFError):
+            if abort:
+                raise Abort() from None
+            echo(None, err=err)
+            continue
+        response = response.strip().lower()
+        if response in ("y", "yes"):
+            return True
+        elif response in ("n", "no"):
+            return False
+        elif default is not None:
+            return default
+        echo(_("Invalid input. Please enter y/n."), err=err)
+>>>>>>> REPLACE
+<<<<<<< SEARCH
+def confirm(
+    text: str,
+    default: bool = False,
+    abort: bool = False,
+    prompt_suffix: str = "? ",
+    show_default: bool = True,
+    err: bool = False,
+) -> bool:
+    prompt = f"{text}{prompt_suffix}"
+    if show_default:
+        if default is True:
+            prompt = f"{prompt} ([y]/n) "
+        elif default is False:
+            prompt = f"{prompt} (y/[n]) "
+        else:
+            raise TypeError("confirm() default must be a boolean")
+    while True:
+        try:
+            response = strip_ansi(_readline_prompt(visible_prompt_func, prompt, err))
+        except (KeyboardInterrupt, EOFError):
+            if abort:
+                raise Abort() from None
+            echo(None, err=err)
+            continue
+        response = response.strip().lower()
+        if response in ("y", "yes"):
+            return True
+        elif response in ("n", "no"):
+            return False
+        elif default is not None:
+            return default
+        echo(_("Invalid input. Please enter y/n."), err=err)
+>>>>>>> REPLACE

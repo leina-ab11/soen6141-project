@@ -1,0 +1,38 @@
+```diff
+def get_help_record(self, ctx: Context) -> HelpRecord:
+    usage = self.make_usage(ctx)
+    if self.invoked_subcommand is None:
+        if self.invoke_without_command:
+            usage = "[OPTIONS] %s %s" % (usage, "<%s>" % self.subcommand_metavar)
+        else:
+            usage = "[OPTIONS] %s" % usage
+    return HelpRecord(self, usage, self.get_short_help_str(ctx))
+
+def make_usage(self, ctx: Context) -> str:
+    prog = ctx.find_root().info_name
+    name = self.info_name
+    subcommands = self.list_commands(ctx)
+    if not subcommands:
+        return "%s %s" % (prog, name)
+    subcommand = ""
+    if self.invoke_without_command:
+        subcommand = " (%s | %s)" % (self.subcommand_metavar, "<no %s>" % self.subcommand_metavar)
+    else:
+        subcommand = " %s" % self.subcommand_metavar
+    return "%s %s %s%s" % (prog, name, subcommand, list2cmdline(subcommands))
+```
+
+```diff
+def make_usage(self, ctx: Context) -> str:
+    prog = ctx.find_root().info_name
+    name = self.info_name
+    subcommands = self.list_commands(ctx)
+    if not subcommands:
+        return "%s %s" % (prog, name)
+    subcommand = ""
+    if self.invoke_without_command:
+        subcommand = " (%s | <no %s>)" % (self.subcommand_metavar, self.subcommand_metavar)
+    else:
+        subcommand = " %s" % self.subcommand_metavar
+    return "%s %s %s%s" % (prog, name, subcommand, list2cmdline(subcommands))
+```

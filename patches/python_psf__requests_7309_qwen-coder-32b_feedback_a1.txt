@@ -1,0 +1,5 @@
+<<<<<<< SEARCH
+            value = param[index_of_equals + 1 :].strip(items_to_strip)
+=======
+            value = param[index_of_equals + 1:].strip(items_to_strip).lstrip('"').rstrip('"')
+>>>>>>> REPLACE

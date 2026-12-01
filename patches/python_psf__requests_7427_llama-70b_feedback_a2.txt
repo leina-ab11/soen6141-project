@@ -1,0 +1,65 @@
+<<<<<<< SEARCH
+    if hostname is None:
+        # URLs don't always have hostnames, e.g. file:/// urls.
+        return True
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    if hostname is None:
+        # URLs don't always have hostnames, e.g. file:/// urls.
+        return False
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    if no_proxy:
+        # We need to check whether we match here. We need to see if we match
+        # the end of the hostname, both with and without the port.
+        no_proxy_hosts = (host for host in no_proxy.replace(" ", "").split(",") if host)
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    if no_proxy:
+        # We need to check whether we match here. We need to see if we match
+        # the end of the hostname, both with and without the port.
+        no_proxy_hosts = (host.strip('.') for host in no_proxy.replace(" ", "").split(",") if host)
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    if is_ipv4_address(hostname):
+        for proxy_ip in no_proxy_hosts:
+            if is_valid_cidr(proxy_ip):
+                if address_in_network(hostname, proxy_ip):
+                    return True
+            elif hostname == proxy_ip:
+                # If no_proxy ip was defined in plain IP notation instead of cidr notation &
+                # matches the IP of the index
+                return True
+    else:
+        host_with_port = hostname
+        if parsed.port:
+            host_with_port += f":{parsed.port}"
+
+        for host in no_proxy_hosts:
+            if hostname.endswith(host) or host_with_port.endswith(host):
+                # The URL does match something in no_proxy, so we don't want
+                # to apply the proxies on this URL.
+                return True
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    if is_ipv4_address(hostname):
+        for proxy_ip in no_proxy_hosts:
+            if is_valid_cidr(proxy_ip):
+                if address_in_network(hostname, proxy_ip):
+                    return True
+            elif hostname == proxy_ip:
+                # If no_proxy ip was defined in plain IP notation instead of cidr notation &
+                # matches the IP of the index
+                return True
+    else:
+        for host in no_proxy_hosts:
+            if hostname == host or (parsed.port and f"{hostname}:{parsed.port}" == host) or hostname.endswith(host):
+                # The URL does match something in no_proxy, so we don't want
+                # to apply the proxies on this URL.
+                return True
+>>>>>>> REPLACE

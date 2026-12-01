@@ -1,0 +1,24 @@
+```diff
+<<<<<<< SEARCH
+    @property
+    def rich_proxied_file(self) -> IO[str]:
+        """Get proxied file."""
+        return self.__file
+
+    def __getattr__(self, name: str) -> Any:
+        return getattr(self.__file, name)
+=======
+    @property
+    def rich_proxied_file(self) -> IO[str]:
+        """Get proxied file."""
+        return self.__file
+
+    def isatty(self) -> bool:
+        return self.__file.isatty()
+
+    def __getattr__(self, name: str) -> Any:
+        if name == "isatty":
+            return self.isatty
+        return getattr(self.__file, name)
+>>>>>>> REPLACE
+```

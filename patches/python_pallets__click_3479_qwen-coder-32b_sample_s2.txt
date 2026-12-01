@@ -1,0 +1,10 @@
+<<<<<<< SEARCH
+        null = open("/dev/null", "w")
+        try:
+            return subprocess.Popen(args, stderr=null).wait()
+        finally:
+            null.close()
+=======
+        with open("/dev/null", "w") as null:
+            return subprocess.Popen(args, stderr=null).wait()
+>>>>>>> REPLACE

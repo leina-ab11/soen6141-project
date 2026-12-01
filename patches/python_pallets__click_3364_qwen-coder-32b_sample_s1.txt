@@ -1,0 +1,13 @@
+<<<<<<< SEARCH
+            default_map_value = ctx.lookup_default(self.name)  # type: ignore[arg-type]
+            if default_map_value is not None or ctx._default_map_has(self.name):
+                value = default_map_value
+                source = ParameterSource.DEFAULT_MAP
+=======
+            default_map_value = ctx.lookup_default(self.name)  # type: ignore[arg-type]
+            if default_map_value is not None:
+                if isinstance(default_map_value, str) and self.multiple:
+                    default_map_value = default_map_value.split()
+                value = default_map_value
+                source = ParameterSource.DEFAULT_MAP
+>>>>>>> REPLACE

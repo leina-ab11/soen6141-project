@@ -1,0 +1,16 @@
+```diff
+=======
+from .console import Console
+
+console = Console(record=True)
+
+stdout_result = stdout.getvalue().decode("utf-8")
+newline_preserved_result = "\n".join(line.rstrip('\r') for line in stdout_result.splitlines())
+print(newline_preserved_result)
+
+for line in decoder.decode(newline_preserved_result):
+    console.print(line)
+
+console.save_html("stdout.html")
+>>>>>>> REPLACE
+```

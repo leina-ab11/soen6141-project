@@ -1,0 +1,86 @@
+```python
+<<<<<<<
+    def __init__(
+        self,
+        stream: t.BinaryIO,
+        encoding: str | None,
+        errors: str | None,
+        force_readable: bool = False,
+        force_writable: bool = False,
+        **extra: t.Any,
+    ) -> None:
+        self._stream = stream = t.cast(
+            t.BinaryIO, _FixupStream(stream, force_readable, force_writable)
+        )
+        super().__init__(stream, encoding, errors, **extra)
+=======
+    def __init__(
+        self,
+        stream: t.BinaryIO,
+        encoding: str | None,
+        errors: str | None,
+        force_readable: bool = False,
+        force_writable: bool = False,
+        **extra: t.Any,
+    ) -> None:
+        self._stream = stream = t.cast(
+            t.BinaryIO, _FixupStream(stream, force_readable, force_writable)
+        )
+        super().__init__(stream, encoding, errors, **extra)
+        self._ansi_re = re.compile(r"\033\[[;?0-9]*[a-zA-Z]")
+>>>>>>> REPLACE
+```
+
+```python
+<<<<<<<
+    def write(self, s: str) -> int:
+        return self._stream.write(s.encode(self.encoding, self.errors))
+=======
+    def write(self, s: str) -> int:
+        return self._stream.write(strip_ansi(s).encode(self.encoding, self.errors))
+>>>>>>> REPLACE
+```
+
+```python
+<<<<<<<
+    def _make_text_stream(
+        stream: t.BinaryIO,
+        encoding: str | None,
+        errors: str | None,
+        force_readable: bool = False,
+        force_writable: bool = False,
+    ) -> t.TextIO:
+        if encoding is None:
+            encoding = get_best_encoding(stream)
+        if errors is None:
+            errors = "replace"
+        return _NonClosingTextIOWrapper(
+            stream,
+            encoding,
+            errors,
+            line_buffering=True,
+            force_readable=force_readable,
+            force_writable=force_writable,
+        )
+=======
+    def _make_text_stream(
+        stream: t.BinaryIO,
+        encoding: str | None,
+        errors: str | None,
+        force_readable: bool = False,
+        force_writable: bool = False,
+    ) -> t.TextIO:
+        if encoding is None:
+            encoding = get_best_encoding(stream)
+        if errors is None:
+            errors = "replace"
+        return _NonClosingTextIOWrapper(
+            stream,
+            encoding,
+            errors,
+            line_buffering=True,
+            force_readable=force_readable,
+            force_writable=force_writable,
+        )
+>>>>>>> REPLACE
+```

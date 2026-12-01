@@ -1,0 +1,16 @@
+```python
+<<<<<<< SEARCH
+    pager_cmd_parts = shlex.split(os.environ.get("PAGER", ""))
+    if pager_cmd_parts:
+        if WIN:
+            return _tempfilepager(pager_cmd_parts, color)
+        return _pipepager(pager_cmd_parts, color)
+>>>>>>> REPLACE
+=======
+    pager_cmd_parts = shlex.split(os.environ.get("PAGER", ""), posix=not WIN)
+    if pager_cmd_parts:
+        if WIN:
+            return _tempfilepager(pager_cmd_parts, color)
+        return _pipepager(pager_cmd_parts, color)
+>>>>>>> REPLACE
+```

@@ -1,0 +1,17 @@
+To address the bug where Fish shell completion does not handle multi-line help strings correctly, we need to ensure that newlines in help text are properly escaped. This involves modifying the `format_completion` method in the `FishComplete` class to escape newlines in the help text.
+
+Here's the edit block to fix the issue:
+
+```diff
+--- src/click/shell_completion.py
++++ src/click/shell_completion.py
+@@ -346,7 +346,7 @@ class FishComplete(ShellComplete):
+     def format_completion(self, item: CompletionItem) -> str:
+         if item.help:
+-            return f"{item.type},{item.value}\t{item.help}"
++            return f"{item.type},{item.value}\t{item.help.replace('\n', '\\n')}"
+ 
+         return f"{item.type},{item.value}"
+```
+
+This change ensures that any newlines in the help text are replaced with the escaped sequence `\n`, which is necessary for the Fish shell to interpret the help text correctly.

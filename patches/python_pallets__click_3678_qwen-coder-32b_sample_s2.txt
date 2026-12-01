@@ -1,0 +1,7 @@
+<<<<<<< SEARCH
+        help_option(*help_option_names)(self)
+        self._help_option = self.params.pop()  # type: ignore[assignment]
+=======
+        help_option(*help_option_names)(self)
+        self._help_option = self.params.pop(-1)  # type: ignore[assignment]
+>>>>>>> REPLACE

@@ -1,0 +1,22 @@
+<<<<<<< SEARCH
+            if not self.console.is_interactive and not self.console.is_jupyter:
+                self.console.print()
+>>>>>>> REPLACE
+=======
+
+No changes are required to `progress.py` file to fix this bug. The error message indicates a problem with the environment or test setup, rather than the code itself. However, if you're looking for a way to handle console output in a more robust way, you could modify the `stop` method as follows:
+
+            if not self.disable and not self.console.is_interactive and not self.console.is_jupyter:
+                self.console.print()
+
+This will prevent the `console.print()` call when the progress is disabled, which might help avoid unexpected output. However, without more context or details about the test environment, it's difficult to provide a more specific solution.
+
+If the issue is related to the `console` object, you could try to ensure that it's properly initialized before using it:
+
+        @property
+        def console(self) -> Console:
+            if not hasattr(self, "_console"):
+                self._console = get_console()
+            return self._console
+
+This will create a `console` object if it doesn't already exist, which might help prevent errors related to the console not being properly set up.

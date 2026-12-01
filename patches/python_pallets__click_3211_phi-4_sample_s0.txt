@@ -1,0 +1,7 @@
+```diff
+<<<<<<< SEARCH
+            self.fail(value, param, ctx)
+=======
+            self.fail(ValueError(message), param, ctx)
+>>>>>>> REPLACE
+```

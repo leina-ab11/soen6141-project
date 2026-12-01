@@ -1,0 +1,9 @@
+<<<<<<< SEARCH
+        if not objects:
+            objects = (NewLine(),)
+>>>>>>> REPLACE
+=======
+
+        if not objects:
+            objects = ("",)
+>>>>>>> REPLACE

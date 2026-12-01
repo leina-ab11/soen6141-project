@@ -1,0 +1,142 @@
+<<<<<<< SEARCH
+    def handle_parse_result(
+        self, ctx: Context, opts: cabc.Mapping[str, t.Any], args: list[str]
+    ) -> tuple[t.Any, list[str]]:
+        existing_value = ctx.params.get(self.name, UNSET)
+        existing_source = ctx.get_parameter_source(self.name)
+        existing_default_explicit = ctx._param_default_explicit.get(self.name, False)
+>>>>>>> REPLACE
+=======
+
+    def handle_parse_result(
+        self, ctx: Context, opts: cabc.Mapping[str, t.Any], args: list[str]
+    ) -> tuple[t.Any, list[str]]:
+        existing_value = ctx.params.get(self.name, UNSET)
+        existing_source = ctx.get_parameter_source(self.name)
+        existing_default_explicit = ctx._param_default_explicit.get(self.name, False)
+        self._default_explicit = self.is_explicit_default()
+>>>>>>> REPLACE
+
+
+<<<<<<< SEARCH
+        value, source = self.consume_value(ctx, opts)
+>>>>>>> REPLACE
+=======
+
+        value, source = self.consume_value(ctx, opts)
+        if value is not UNSET:
+            self._default_explicit = self.is_explicit_default()
+>>>>>>> REPLACE
+
+
+<<<<<<< SEARCH
+        # Process the value through the parameter's type.
+        try:
+            value = self.process_value(ctx, value)
+        except Exception:
+            if not ctx.resilient_parsing:
+                raise
+            # In resilient parsing mode, we do not want to fail the command if the
+            # value is incompatible with the parameter type, so we reset the value
+            # to UNSET, which will be interpreted as a missing value.
+            value = UNSET
+>>>>>>> REPLACE
+=======
+
+        # Process the value through the parameter's type.
+        try:
+            value = self.process_value(ctx, value)
+            if value is not UNSET:
+                self._default_explicit = self.is_explicit_default()
+        except Exception:
+            if not ctx.resilient_parsing:
+                raise
+            # In resilient parsing mode, we do not want to fail the command if the
+            # value is incompatible with the parameter type, so we reset the value
+            # to UNSET, which will be interpreted as a missing value.
+            value = UNSET
+>>>>>>> REPLACE
+
+
+<<<<<<< SEARCH
+        # Arbitrate the slot when several parameters target the same variable
+        # name (feature-switch groups). See: https://github.com/pallets/click/issues/3403
+        slot_empty = existing_value is UNSET
+        more_explicit = existing_source is not None and source < existing_source
+        same_source = existing_source is not None and source == existing_source
+        auto_would_downgrade_explicit = (
+            same_source
+            and source == ParameterSource.DEFAULT
+            and existing_default_explicit
+            and not self._default_explicit
+        )
+        is_winner = (
+            slot_empty
+            or more_explicit
+            or (same_source and not auto_would_downgrade_explicit)
+        )
+>>>>>>> REPLACE
+=======
+
+        # Arbitrate the slot when several parameters target the same variable
+        # name (feature-switch groups). See: https://github.com/pallets/click/issues/3403
+        slot_empty = existing_value is UNSET
+        more_explicit = existing_source is not None and source < existing_source
+        same_source = existing_source is not None and source == existing_source
+        auto_would_downgrade_explicit = (
+            same_source
+            and source == ParameterSource.DEFAULT
+            and existing_default_explicit
+            and not self.is_explicit_default()
+        )
+        is_winner = (
+            slot_empty
+            or more_explicit
+            or (same_source and not auto_would_downgrade_explicit)
+        )
+>>>>>>> REPLACE
+
+
+<<<<<<< SEARCH
+        if is_winner:
+            ctx.set_parameter_source(self.name, source)
+            if self.expose_value:
+                ctx.params[self.name] = value
+                ctx._param_default_explicit[self.name] = self._default_explicit
+        elif existing_source is None:
+            # Nothing has claimed the slot yet. Record at least our source so downstream
+            # lookups don't return ``None``.
+            ctx.set_parameter_source(self.name, source)
+>>>>>>> REPLACE
+=======
+
+        if is_winner:
+            ctx.set_parameter_source(self.name, source)
+            if self.expose_value:
+                ctx.params[self.name] = value
+                ctx._param_default_explicit[self.name] = self.is_explicit_default()
+        elif existing_source is None:
+            # Nothing has claimed the slot yet. Record at least our source so downstream
+            # lookups don't return ``None``.
+            ctx.set_parameter_source(self.name, source)
+>>>>>>> REPLACE
+
+
+<<<<<<< SEARCH
+    def is_explicit_default(self) -> bool:
+        # ...
+        return False  # This method needs to be implemented
+>>>>>>> REPLACE
+=======
+
+    def is_explicit_default(self) -> bool:
+        """Determine if the default is explicit.
+
+        :return: Whether the default is explicit.
+        """
+        return (
+            self.default is not None
+            and self.default is not NO_DEFAULT
+            and not callable(self.default)
+        )
+>>>>>>> REPLACE

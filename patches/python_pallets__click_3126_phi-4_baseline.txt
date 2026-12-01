@@ -1,0 +1,35 @@
+To address the issue with multiline help strings in fish shell completion, we need to modify the `_SOURCE_FISH` template to handle multiline help strings correctly. The current implementation does not account for multiline help, which can lead to incorrect parsing and display of completion suggestions.
+
+Here's the edit block to fix the bug:
+
+```diff
+<<<<<<< SEARCH
+    if test $metadata[1] = "dir";
+        __fish_complete_directories $metadata[2];
+    else if test $metadata[1] = "file";
+        __fish_complete_path $metadata[2];
+    else if test $metadata[1] = "plain";
+        echo $metadata[2];
+    end;
+end;
+
+complete --no-files --command %(prog_name)s --arguments \
+"(%(complete_func)s)";
+=======
+    if test $metadata[1] = "dir";
+        __fish_complete_directories $metadata[2];
+    else if test $metadata[1] = "file";
+        __fish_complete_path $metadata[2];
+    else if test $metadata[1] = "plain";
+        echo $metadata[2] | tr '\n' ' '
+    end;
+end;
+
+complete --no-files --command %(prog_name)s --arguments \
+"(%(complete_func)s)";
+>>>>>>> REPLACE
+```
+
+### Explanation:
+- The change involves modifying the handling of the `"plain"` type in the fish completion script.
+- The `echo $metadata[2]` line is updated to `echo $metadata[2] | tr '\n' ' '`, which replaces newline characters with spaces. This ensures that multiline help strings are treated as a single line, preventing parsing issues.

@@ -1,0 +1,8 @@
+<<<<<<< SEARCH
+        if self.is_bool_flag:
+            if self.default is UNSET and not self.required:
+                self.default = False
+=======
+        if self.is_bool_flag and self.default is UNSET and not self.required and not self.prompt:
+            self.default = False
+>>>>>>> REPLACE

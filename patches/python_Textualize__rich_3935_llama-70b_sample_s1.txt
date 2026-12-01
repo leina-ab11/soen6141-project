@@ -1,0 +1,27 @@
+<<<<<<< SEARCH
+        widths = ratio_distribute(excess_width, [1] * len(widths), widths, widths)
+        table_width = sum(widths)
+>>>>>>> REPLACE
+=======
+
+        widths = [
+            max(1, width - (excess_width // len(widths))) 
+            for width in widths
+        ]
+        table_width = sum(widths)
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        pad_widths = ratio_distribute(_max_width - table_width, widths)
+        widths = [_width + pad for _width, pad in zip(widths, pad_widths)]
+>>>>>>> REPLACE
+=======
+
+        pad_widths = [
+            (_max_width - table_width) // len(widths) 
+            if i == len(widths) - 1 
+            else (_max_width - table_width) // len(widths) 
+            for i in range(len(widths))
+        ]
+        widths = [_width + pad for _width, pad in zip(widths, pad_widths)]
+>>>>>>> REPLACE

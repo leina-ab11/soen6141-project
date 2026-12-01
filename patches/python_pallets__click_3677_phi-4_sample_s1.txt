@@ -1,0 +1,41 @@
+```diff
+<<<<<<< SEARCH
+    def style(
+        text: t.Any,
+        fg: int | tuple[int, int, int] | str | None = None,
+        bg: int | tuple[int, int, int] | str | None = None,
+        bold: bool | None = None,
+        dim: bool | None = None,
+        underline: bool | None = None,
+        overline: bool | None = None,
+        italic: bool | None = None,
+        blink: bool | None = None,
+        reverse: bool | None = None,
+        strikethrough: bool | None = None,
+        reset: bool = True,
+    ) -> str:
+        if not isinstance(text, str):
+            text = str(text)
+=======
+    def style(
+        text: t.Any,
+        fg: int | tuple[int, int, int] | str | None = None,
+        bg: int | tuple[int, int, int] | str | None = None,
+        bold: bool | None = None,
+        dim: bool | None = None,
+        underline: bool | None = None,
+        overline: bool | None = None,
+        italic: bool | None = None,
+        blink: bool | None = None,
+        reverse: bool | None = None,
+        strikethrough: bool | None = None,
+        reset: bool = True,
+    ) -> str:
+        if isinstance(text, (bytes, bytearray)):
+            raise TypeError("Cannot style non-string types such as bytes.")
+        if not isinstance(text, str):
+            text = str(text)
+>>>>>>> REPLACE
+```
+
+This edit ensures that the function raises a `TypeError` when trying to style `bytes` or `bytearray`, preventing the incorrect handling that could lead to the command not found error.

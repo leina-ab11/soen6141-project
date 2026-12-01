@@ -1,0 +1,73 @@
+There are no obvious issues related to the bug description in the provided code. However, I can suggest a fix for the deprecated label formatting. 
+
+The bug description mentions fixing deprecated label formatting. The `_format_deprecated_label` function is not provided in the given code snippet. However, I can suggest an edit block for the `get_short_help_str` and `format_help_text` methods in the `Command` class to fix the deprecated label formatting.
+
+```python
+<<<<<<< SEARCH
+    def get_short_help_str(self, limit: int = 45) -> str:
+        if self.short_help:
+            text = inspect.cleandoc(self.short_help)
+        elif self.help:
+            text = make_default_short_help(self.help, limit)
+        else:
+            text = ""
+
+        if self.deprecated:
+            text = f"{_(text)} {_format_deprecated_label(self.deprecated)}"
+
+        return text.strip()
+=======
+    def get_short_help_str(self, limit: int = 45) -> str:
+        if self.short_help:
+            text = inspect.cleandoc(self.short_help)
+        elif self.help:
+            text = make_default_short_help(self.help, limit)
+        else:
+            text = ""
+
+        if self.deprecated:
+            if isinstance(self.deprecated, str):
+                text = f"{_(text)} (DEPRECATED: {self.deprecated})"
+            else:
+                text = f"{_(text)} (DEPRECATED)"
+
+        return text.strip()
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    def format_help_text(self, ctx: Context, formatter: HelpFormatter) -> None:
+        if self.help is not None:
+            # truncate the help text to the first form feed
+            text = inspect.cleandoc(self.help).partition("\f")[0]
+        else:
+            text = ""
+
+        if self.deprecated:
+            text = f"{_(text)} {_format_deprecated_label(self.deprecated)}"
+
+        if text:
+            formatter.write_paragraph()
+
+            with formatter.indentation():
+                formatter.write_text(text)
+=======
+    def format_help_text(self, ctx: Context, formatter: HelpFormatter) -> None:
+        if self.help is not None:
+            # truncate the help text to the first form feed
+            text = inspect.cleandoc(self.help).partition("\f")[0]
+        else:
+            text = ""
+
+        if self.deprecated:
+            if isinstance(self.deprecated, str):
+                text = f"{_(text)} (DEPRECATED: {self.deprecated})"
+            else:
+                text = f"{_(text)} (DEPRECATED)"
+
+        if text:
+            formatter.write_paragraph()
+
+            with formatter.indentation():
+                formatter.write_text(text)
+>>>>>>> REPLACE
+```

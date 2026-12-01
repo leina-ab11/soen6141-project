@@ -1,0 +1,7 @@
+<<<<<<< SEARCH
+    if codepoint > table[-1][1]:
+        return 0
+=======
+    if codepoint > table[-1][1]:
+        return 1
+>>>>>>> REPLACE

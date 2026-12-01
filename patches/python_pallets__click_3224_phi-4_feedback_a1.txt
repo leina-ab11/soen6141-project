@@ -1,0 +1,67 @@
+```diff
+<<<<<<< SEARCH
+            if default_value is UNSET:
+                default_value = None
+            kwargs[param.name] = param.type_cast_value(  # type: ignore
+                ctx, default_value
+            )
+=======
+            if default_value is UNSET:
+                default_value = None
+            kwargs[param.name] = param.type_cast_value(  # type: ignore
+                ctx, default_value if default_value is not UNSET else None
+            )
+>>>>>>> REPLACE
+```
+
+```diff
+<<<<<<< SEARCH
+            if value is UNSET:
+                envvar_value = self.value_from_envvar(ctx)
+                if envvar_value is not None:
+                    value = envvar_value
+                    source = ParameterSource.ENVIRONMENT
+            if value is UNSET:
+                default_map_value = ctx.lookup_default(self.name)  # type: ignore
+                if default_map_value is not UNSET:
+                    value = default_map_value
+                    source = ParameterSource.DEFAULT_MAP
+            if value is UNSET:
+                default_value = self.get_default(ctx)
+                if default_value is UNSET:
+                    value = default_value
+                    source = ParameterSource.DEFAULT
+=======
+            if value is UNSET:
+                envvar_value = self.value_from_envvar(ctx)
+                if envvar_value is not None:
+                    value = envvar_value
+                    source = ParameterSource.ENVIRONMENT
+            if value is UNSET:
+                default_map_value = ctx.lookup_default(self.name)  # type: ignore
+                if default_map_value is not UNSET:
+                    value = default_map_value
+                    source = ParameterSource.DEFAULT_MAP
+            if value is UNSET:
+                default_value = self.get_default(ctx)
+                if default_value is UNSET:
+                    value = None
+                    source = ParameterSource.DEFAULT
+>>>>>>> REPLACE
+```
+
+```diff
+<<<<<<< SEARCH
+        if value is UNSET:
+            default_value = self.get_default(ctx)
+            if default_value is UNSET:
+                value = default_value
+                source = ParameterSource.DEFAULT
+=======
+        if value is UNSET:
+            default_value = self.get_default(ctx)
+            if default_value is UNSET:
+                value = None
+                source = ParameterSource.DEFAULT
+>>>>>>> REPLACE
+```

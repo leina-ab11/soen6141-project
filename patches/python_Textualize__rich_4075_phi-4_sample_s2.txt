@@ -1,0 +1,10 @@
+```diff
+<<<<<<< SEARCH
+        result = input()
+=======
+        try:
+            result = stream.readline() if stream else input()
+        except Exception as e:
+            raise RuntimeError(f"Input error: {str(e)}")
+>>>>>>> REPLACE
+```

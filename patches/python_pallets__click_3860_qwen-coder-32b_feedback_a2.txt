@@ -1,0 +1,7 @@
+<<<<<<< SEARCH
+        if rv is not None and isinstance(param, Argument):
+                args.append(rv)
+=======
+        if rv is not None and isinstance(param, Argument):
+                args.extend([rv])
+>>>>>>> REPLACE

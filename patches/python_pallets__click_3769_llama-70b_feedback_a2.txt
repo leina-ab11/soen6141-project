@@ -1,0 +1,11 @@
+<<<<<<< SEARCH
+    def render_progress(self) -> None:
+        # ... (rest of the method remains the same)
+>>>>>>> REPLACE
+=======
+
+    def render_progress(self) -> None:
+        if self.show_pos and self.length is not None and self.pos == self.length:
+            self.pos = self.length
+        # ... (rest of the method remains the same)
+>>>>>>> REPLACE

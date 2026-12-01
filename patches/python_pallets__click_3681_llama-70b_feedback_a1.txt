@@ -1,0 +1,7 @@
+<<<<<<< SEARCH
+def strip_ansi(value: str) -> str:
+    return _ansi_re.sub("", value)
+=======
+def strip_ansi(value: str) -> str:
+    return re.sub(r'\x1B(?:[@-Z\\-_]|\[[0-?]*[ -/]*[@-~])', '', value)
+>>>>>>> REPLACE

@@ -1,0 +1,27 @@
+<<<<<<< SEARCH
+    prompt = _build_prompt(
+        text, prompt_suffix, show_default, default, show_choices, type
+    )
+=======
+    prompt = strip_ansi(_build_prompt(
+        text, prompt_suffix, show_default, default, show_choices, type
+    ))
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        confirmation_prompt = _build_prompt(confirmation_prompt, prompt_suffix)
+=======
+        confirmation_prompt = strip_ansi(_build_prompt(confirmation_prompt, prompt_suffix))
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        value = prompt_func(prompt)
+=======
+        value = strip_ansi(prompt_func(prompt))
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        value2 = prompt_func(confirmation_prompt)
+=======
+        value2 = strip_ansi(prompt_func(confirmation_prompt))
+>>>>>>> REPLACE

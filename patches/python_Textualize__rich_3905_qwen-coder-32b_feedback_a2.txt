@@ -1,0 +1,5 @@
+<<<<<<< SEARCH
+        self.get_time = get_time or self.console.get_time
+=======
+        self.get_time = get_time or self.live.get_time
+>>>>>>> REPLACE

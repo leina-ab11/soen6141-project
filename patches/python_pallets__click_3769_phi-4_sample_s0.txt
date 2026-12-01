@@ -1,0 +1,37 @@
+```diff
+<<<<<<< SEARCH
+            if length == -1:
+                length = None
+            if iterable is None:
+                if length is None:
+                    raise TypeError("iterable or length is required")
+                iterable = t.cast("cabc.Iterable[V]", range(length))
+            self.iter: cabc.Iterable[V] = iter(iterable)
+            self.length = length
+            self.pos: int = 0
+            self.avg: list[float] = []
+            self.last_eta: float
+            self.start: float
+            self.start = self.last_eta = time.time()
+            self.eta_known: bool = False
+            self.finished: bool = False
+=======
+            if length == -1:
+                length = None
+            if iterable is None:
+                if length is None:
+                    raise TypeError("iterable or length is required")
+                iterable = t.cast("cabc.Iterable[V]", range(length))
+            self.iter: cabc.Iterable[V] = iter(iterable)
+            self.length = length
+            self.pos: int = 0
+            self.avg: list[float] = []
+            self.last_eta: float
+            self.start: float
+            self.start = self.last_eta = time.time()
+            self.eta_known: bool = False
+            self.finished: bool = False
+            if self.show_pos and self.length is not None:
+                self._completed_intervals = 0
+>>>>>>> REPLACE
+```

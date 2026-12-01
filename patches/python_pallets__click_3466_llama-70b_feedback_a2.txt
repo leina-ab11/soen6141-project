@@ -1,0 +1,18 @@
+<<<<<<< SEARCH
+    echo(comp.source())
+    return 0
+
+    if instruction == "complete":
+        echo(comp.complete())
+        return 0
+>>>>>>> REPLACE
+=======
+
+    import sys
+    sys.stdout.write(comp.source())
+    return 0
+
+    if instruction == "complete":
+        sys.stdout.write(comp.complete())
+        return 0
+>>>>>>> REPLACE

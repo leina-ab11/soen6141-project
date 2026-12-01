@@ -1,0 +1,43 @@
+To address the bug described, we need to ensure that the `FishComplete` class correctly handles the formatting of completion items, especially when dealing with special characters like newlines and tabs in the help text. The issue seems to be related to how these characters are escaped in the `format_completion` method.
+
+Here's the edit block to fix the bug:
+
+```plaintext
+<<<<<<< SEARCH
+    def format_completion(self, item: CompletionItem) -> str:
+        """
+        .. versionchanged:: 8.4.0
+            Escape newlines in value and help to fix completion errors with
+            multi-line help strings.
+        """
+        # The fish completion script splits each response line on literal
+        # newlines, so any newline in the value or help would corrupt the
+        # frame. Replace them with the two-character escape "\n" so the text
+        # round-trips through fish without breaking the format. The "_"
+        # sentinel for missing help mirrors :class:`ZshComplete`.
+        help_ = item.help or "_"
+        value = item.value.replace("\n", r"\n")
+        help_escaped = help_.replace("\n", r"\n")
+        return f"{item.type}\n{value}\n{help_escaped}"
+=======
+    def format_completion(self, item: CompletionItem) -> str:
+        """
+        .. versionchanged:: 8.4.0
+            Escape newlines in value and help to fix completion errors with
+            multi-line help strings.
+        """
+        # The fish completion script splits each response line on literal
+        # newlines, so any newline in the value or help would corrupt the
+        # frame. Replace them with the two-character escape "\n" so the text
+        # round-trips through fish without breaking the format. The "_"
+        # sentinel for missing help mirrors :class:`ZshComplete`.
+        # Additionally, replace tabs with spaces to ensure each completion
+        # stays on one line for fish.
+        help_ = item.help or "_"
+        value = item.value.replace("\n", r"\n").replace("\t", " ")
+        help_escaped = help_.replace("\n", r"\n").replace("\t", " ")
+        return f"{item.type}\n{value}\n{help_escaped}"
+>>>>>>> REPLACE
+```
+
+This change ensures that tabs in the help text are replaced with spaces, preventing any issues with multi-line completions in the Fish shell.

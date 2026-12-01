@@ -1,0 +1,32 @@
+```python
+def _get_signature(self, name: str, obj: Any) -> Optional[Text]:
+    ...
+    qualname = getattr(obj, "__qualname__", name)
+    if qualname is None:
+        qualname = name
+    ...
+```
+
+This change ensures that if an object's `__qualname__` attribute is `None`, the function will default to using the provided `name` instead of attempting to use `None` as the `qualname`. This prevents potential errors when constructing the `qual_signature` `Text` object. 
+
+Additionally, you should also handle the case when `__qualname__` is an empty string:
+
+```python
+def _get_signature(self, name: str, obj: Any) -> Optional[Text]:
+    ...
+    qualname = getattr(obj, "__qualname__", name)
+    if qualname is None or qualname == "":
+        qualname = name
+    ...
+```
+
+However, a more robust solution would be to use the `inspect` module's `getqualname` function, which handles these edge cases for you:
+
+```python
+import inspect
+
+def _get_signature(self, name: str, obj: Any) -> Optional[Text]:
+    ...
+    qualname = inspect.getqualname(obj)
+    ...
+```

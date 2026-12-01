@@ -1,0 +1,10 @@
+```diff
+<<<<<<< SEARCH
+        if source_filename:
+            callable_name.stylize(f"link file://{source_filename}")
+=======
+        if source_filename:
+            source_filename = source_filename.replace("\\", "/")
+            callable_name.stylize(f"link file://{source_filename}")
+>>>>>>> REPLACE
+```

@@ -1,0 +1,21 @@
+<<<<<<< SEARCH
+        value = ctx.lookup_default(self.name, call=False)  # type: ignore
+
+        if value is UNSET:
+            value = self.default
+
+        if call and callable(value):
+            value = value()
+
+        return value
+=======
+        value = ctx.lookup_default(self.name, call=False)  # type: ignore
+
+        if value is UNSET:
+            value = None
+
+        if call and callable(value):
+            value = value()
+
+        return value
+>>>>>>> REPLACE

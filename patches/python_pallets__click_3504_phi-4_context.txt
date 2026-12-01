@@ -1,0 +1,42 @@
+To address the bug related to multiline help strings and broken fish completion, we need to ensure that the `format_completion` method in the `FishComplete` class properly handles multiline help strings. The current implementation replaces newlines in the value and help text with the escape sequence `\n`, but it seems there might be an issue with how these are processed or displayed.
+
+Here's the edit block to fix the issue:
+
+```plaintext
+<<<<<<< SEARCH
+    def format_completion(self, item: CompletionItem) -> str:
+        """
+        .. versionchanged:: 8.4.0
+            Escape newlines in value and help to fix completion errors with
+            multi-line help strings.
+        """
+        # The fish completion script splits each response line on literal
+        # newlines, so any newline in the value or help would corrupt the
+        # frame. Replace them with the two-character escape "\n" so the text
+        # round-trips through fish without breaking the format. The "_"
+        # sentinel for missing help mirrors :class:`ZshComplete`.
+        help_ = item.help or "_"
+        value = item.value.replace("\n", r"\n")
+        help_escaped = help_.replace("\n", r"\n")
+        return f"{item.type}\n{value}\n{help_escaped}"
+=======
+    def format_completion(self, item: CompletionItem) -> str:
+        """
+        .. versionchanged:: 8.4.0
+            Escape newlines in value and help to fix completion errors with
+            multi-line help strings.
+        """
+        # The fish completion script splits each response line on literal
+        # newlines, so any newline in the value or help would corrupt the
+        # frame. Replace them with the two-character escape "\\n" so the text
+        # round-trips through fish without breaking the format. The "_"
+        # sentinel for missing help mirrors :class:`ZshComplete`.
+        help_ = item.help or "_"
+        value = item.value.replace("\n", r"\\n")
+        help_escaped = help_.replace("\n", r"\\n")
+        return f"{item.type}\n{value}\n{help_escaped}"
+>>>>>>> REPLACE
+```
+
+### Explanation:
+- The key change is replacing `r"\n"` with `r"\\n"` in both `value` and `help_escaped`. This ensures that the escape sequence is correctly interpreted by the fish shell, which expects `\\n` to represent a newline character in the completion script. This should resolve issues with multiline help strings being improperly displayed.

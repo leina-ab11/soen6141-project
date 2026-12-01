@@ -1,0 +1,58 @@
+There are no edit blocks to provide as the error message does not indicate a problem with the code itself, but rather an issue with the environment or test setup. The error message suggests that the test is trying to run a command that does not exist, which is likely due to a misconfigured test environment or a missing dependency. 
+
+However, if we were to assume that the issue is related to the code, we would need more information about the test that is failing and the expected behavior. 
+
+That being said, here are a few potential issues that could be causing the problem:
+
+1. The `get_character_cell_size` function does not handle characters that are not in the Unicode table. This could potentially cause issues if the test is trying to test characters that are not in the table.
+
+2. The `split_graphemes` function does not handle characters that are not in the Unicode table. This could potentially cause issues if the test is trying to test characters that are not in the table.
+
+3. The `cell_len` function does not handle characters that are not in the Unicode table. This could potentially cause issues if the test is trying to test characters that are not in the table.
+
+To fix these issues, we would need to add error handling to the `get_character_cell_size`, `split_graphemes`, and `cell_len` functions to handle characters that are not in the Unicode table. 
+
+Here is an example of how we could add error handling to the `get_character_cell_size` function:
+```python
+def get_character_cell_size(character: str, unicode_version: str = "auto") -> int:
+    """Get the cell size of a character.
+
+    Args:
+        character (str): A single character.
+        unicode_version: Unicode version, `"auto"` to auto detect, `"latest"` for the latest unicode version.
+
+    Returns:
+        int: Number of cells (0, 1 or 2) occupied by that character.
+    """
+    try:
+        codepoint = ord(character)
+        table = load_cell_table(unicode_version).widths
+        if codepoint > table[-1][1]:
+            return 0
+        lower_bound = 0
+        upper_bound = len(table) - 1
+        index = (lower_bound + upper_bound) // 2
+        while True:
+            start, end, width = table[index]
+            if codepoint < start:
+                upper_bound = index - 1
+            elif codepoint > end:
+                lower_bound = index + 1
+            else:
+                return 0 if width == -1 else width
+            if upper_bound < lower_bound:
+                break
+            index = (lower_bound + upper_bound) // 2
+        return 1
+    except Exception as e:
+        # Handle the exception
+        print(f"An error occurred: {e}")
+        return 1  # or some other default value
+```
+However, without more information about the test that is failing and the expected behavior, it is difficult to provide a more specific solution. 
+
+Also, note that the error message you provided does not seem to be related to the code you provided. The error message suggests that the test is trying to run a command that does not exist, which is likely due to a misconfigured test environment or a missing dependency. 
+
+Therefore, I would recommend checking the test environment and dependencies to ensure that everything is set up correctly. 
+
+If you are still having issues, please provide more information about the test that is failing and the expected behavior, and I will do my best to help you troubleshoot the issue.

@@ -1,0 +1,18 @@
+<<<<<<< SEARCH
+    def get_help_record(self, ctx: Context) -> tuple[str, str] | None:
+        if self.hidden:
+            return None
+=======
+    def get_help_record(self, ctx: Context) -> tuple[str, str] | None:
+        return self.get_help_spec(ctx) if self.hidden else None
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    def get_help_spec(self, ctx: Context) -> str:
+        any_prefix_is_slash = False
+=======
+    def get_help_spec(self, ctx: Context) -> str:
+        if self.hidden:
+            return self.get_help_record(ctx)[0] if self.get_help_record(ctx) else ""
+        any_prefix_is_slash = False
+>>>>>>> REPLACE

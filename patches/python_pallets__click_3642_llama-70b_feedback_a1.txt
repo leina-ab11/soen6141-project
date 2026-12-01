@@ -1,0 +1,43 @@
+<<<<<<< SEARCH
+            if self.executable and not os.access(value, os.X_OK):
+                self.fail(
+                    _("{name} {filename!r} is not executable.").format(
+                        name=self.name.title(), filename=format_filename(value)
+                    ),
+                    param,
+                    ctx,
+                )
+>>>>>>> REPLACE
+=======
+            if self.executable and not os.access(rv, os.X_OK):
+                self.fail(
+                    _("{name} {filename!r} is not executable.").format(
+                        name=self.name.title(), filename=format_filename(rv)
+                    ),
+                    param,
+                    ctx,
+                )
+>>>>>>> REPLACE
+
+Additionally, we need to handle the case when the value is bytes:
+
+<<<<<<< SEARCH
+    def convert(
+        self,
+        value: str | os.PathLike[str],
+        param: Parameter | None,
+        ctx: Context | None,
+    ) -> str | bytes | os.PathLike[str]:
+        rv = value
+>>>>>>> REPLACE
+=======
+    def convert(
+        self,
+        value: str | bytes | os.PathLike[str],
+        param: Parameter | None,
+        ctx: Context | None,
+    ) -> str | bytes | os.PathLike[str]:
+        rv = value
+        if isinstance(value, bytes):
+            value = os.fsdecode(value)
+>>>>>>> REPLACE

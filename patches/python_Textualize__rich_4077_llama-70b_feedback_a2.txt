@@ -1,0 +1,15 @@
+<<<<<<< SEARCH
+    def __init__(self, console: "Console", file: IO[str]) -> None:
+        self.__console = console
+        self.__file = file
+        self.__buffer: List[str] = []
+        self.__ansi_decoder = AnsiDecoder()
+>>>>>>> REPLACE
+=======
+    def __init__(self, console: "Console", file: IO[str]) -> None:
+        self.__console = console
+        self.__file = file
+        self.__buffer: List[str] = []
+        self.__ansi_decoder = AnsiDecoder()
+        self.isatty = self.__file.isatty
+>>>>>>> REPLACE

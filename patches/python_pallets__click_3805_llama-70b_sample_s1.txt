@@ -1,0 +1,49 @@
+<<<<<<< SEARCH
+class Sentinel(enum.Enum):
+    """Enum used to define sentinel values.
+
+    .. seealso::
+
+        `PEP 661 - Sentinel Values <https://peps.python.org/pep-0661/>`_.
+    """
+
+    UNSET = object()
+    FLAG_NEEDS_VALUE = object()
+=======
+class Sentinel(enum.Enum):
+    """Enum used to define sentinel values.
+
+    .. seealso::
+
+        `PEP 661 - Sentinel Values <https://peps.python.org/pep-0661/>`_.
+    """
+
+    UNSET = object()
+    FLAG_NEEDS_VALUE = object()
+
+    def __copy__(self):
+        return self
+
+    def __deepcopy__(self, memo):
+        return self
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+def __repr__(self) -> str:
+    return f"{self.__class__.__name__}.{self.name}"
+>>>>>>> SEARCH
+=======
+
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+UNSET: t.Literal[Sentinel.UNSET] = Sentinel.UNSET
+>>>>>>> SEARCH
+=======
+
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    def __reduce__(self):
+        return self.__class__, (self.name,)
+>>>>>>> REPLACE

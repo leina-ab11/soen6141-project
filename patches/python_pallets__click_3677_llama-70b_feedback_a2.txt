@@ -1,0 +1,53 @@
+<<<<<<< SEARCH
+def _interpret_color(color: int | tuple[int, int, int] | str, offset: int = 0) -> str:
+    if isinstance(color, int):
+        return f"{38 + offset};5;{color:d}"
+
+    if isinstance(color, (tuple, list)):
+        r, g, b = color
+        return f"{38 + offset};2;{r:d};{g:d};{b:d}"
+
+    return str(_ansi_colors[color] + offset)
+>>>>>>> REPLACE
+
+is not the correct fix. Instead, we should validate the color arguments in the style function:
+
+<<<<<<< SEARCH
+def style(
+    text: t.Any,
+    fg: int | tuple[int, int, int] | str | None = None,
+    bg: int | tuple[int, int, int] | str | None = None,
+    bold: bool | None = None,
+    dim: bool | None = None,
+    underline: bool | None = None,
+    overline: bool | None = None,
+    italic: bool | None = None,
+    blink: bool | None = None,
+    reverse: bool | None = None,
+    strikethrough: bool | None = None,
+    reset: bool = True,
+) -> str:
+>>>>>>> REPLACE
+
+should be replaced with:
+
+<<<<<<< SEARCH
+def style(
+    text: t.Any,
+    fg: int | tuple[int, int, int] | str | None = None,
+    bg: int | tuple[int, int, int] | str | None = None,
+    bold: bool | None = None,
+    dim: bool | None = None,
+    underline: bool | None = None,
+    overline: bool | None = None,
+    italic: bool | None = None,
+    blink: bool | None = None,
+    reverse: bool | None = None,
+    strikethrough: bool | None = None,
+    reset: bool = True,
+) -> str:
+    if fg is not None and not (isinstance(fg, str) or isinstance(fg, int) or (isinstance(fg, tuple) and len(fg) == 3)):
+        raise TypeError(_("Invalid foreground color {colour!r}").format(colour=fg))
+    if bg is not None and not (isinstance(bg, str) or isinstance(bg, int) or (isinstance(bg, tuple) and len(bg) == 3)):
+        raise TypeError(_("Invalid background color {colour!r}").format(colour=bg))
+>>>>>>> REPLACE

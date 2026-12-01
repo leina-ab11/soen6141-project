@@ -1,0 +1,16 @@
+The bug is that positional arguments are only shown in help if they have a help string. We need to modify the `get_help_record` method in the `Argument` class to always return a help record, even when no help text is provided.
+
+Here's the fix:
+
+<<<<<<< SEARCH
+    def get_help_record(self, ctx: Context) -> tuple[str, str] | None:
+        if self.help is None:
+            return None
+
+        return self.make_metavar(ctx), self.help
+=======
+    def get_help_record(self, ctx: Context) -> tuple[str, str] | None:
+        return self.make_metavar(ctx), self.help or ""
+>>>>>>> REPLACE
+
+This change ensures that all positional arguments are always listed in the help output, even when they don't have a help description. The help text will be an empty string in such cases.

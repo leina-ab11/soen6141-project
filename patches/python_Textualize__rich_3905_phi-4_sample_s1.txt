@@ -1,0 +1,19 @@
+```plaintext
+<<<<<<< SEARCH
+        with self._lock:
+            total_bytes = self._tasks[task_id].total
+        if total_bytes is None:
+            raise ValueError(
+                f"unable to get the total number of bytes, please specify 'total'"
+            )
+=======
+        with self._lock:
+            task = self._tasks.get(task_id)
+            if task is not None:
+                total_bytes = task.total
+        if total_bytes is None:
+            raise ValueError(
+                f"unable to get the total number of bytes, please specify 'total'"
+            )
+>>>>>>> REPLACE
+```

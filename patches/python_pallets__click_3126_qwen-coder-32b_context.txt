@@ -1,0 +1,15 @@
+<<<<<<< SEARCH
+    def format_completion(self, item: CompletionItem) -> str:
+        if item.help:
+            return f"{item.type},{item.value}\t{item.help}"
+
+        return f"{item.type},{item.value}"
+=======
+    def format_completion(self, item: CompletionItem) -> str:
+        if item.help:
+            # Escape newlines in help text for fish completion
+            help_text = item.help.replace("\n", "\\n")
+            return f"{item.type},{item.value}\t{help_text}"
+
+        return f"{item.type},{item.value}"
+>>>>>>> REPLACE

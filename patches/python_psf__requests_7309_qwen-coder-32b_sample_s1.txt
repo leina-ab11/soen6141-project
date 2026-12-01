@@ -1,0 +1,9 @@
+<<<<<<< SEARCH
+if index_of_equals != -1:
+    key = param[:index_of_equals].strip(items_to_strip)
+    value = param[index_of_equals + 1 :].strip(items_to_strip)
+=======
+if index_of_equals != -1:
+    key = param[:index_of_equals].strip(items_to_strip)
+    value = param[index_of_equals + 1:].lstrip(items_to_strip).rstrip(items_to_strip)
+>>>>>>> REPLACE

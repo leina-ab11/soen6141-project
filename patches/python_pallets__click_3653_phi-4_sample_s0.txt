@@ -1,0 +1,59 @@
+```diff
+<<<<<<< SEARCH
+def prompt(
+    text: str,
+    default: t.Any | None = None,
+    hide_input: bool = False,
+    confirmation_prompt: bool | str = False,
+    type: ParamType[t.Any] | t.Any | None = None,
+    value_proc: t.Callable[[str], t.Any] | None = None,
+    prompt_suffix: str = ": ",
+    show_default: bool | str = True,
+    err: bool = False,
+    show_choices: bool = True,
+) -> t.Any:
+    """Prompts a user for input.  This is a convenience function that can
+    be used to prompt a user for input later.
+<<INCLUDE>>
+
+        return result
+    if not confirmation_prompt:
+        return result
+    while True:
+        value2 = prompt_func(confirmation_prompt)
+        is_empty = not value and not value2
+        if value2 or is_empty:
+            break
+    if value == value2:
+        return result
+    echo(_("Error: The two entered values do not match."), err=err)
+=======
+def prompt(
+    text: str,
+    default: t.Any | None = None,
+    hide_input: bool = False,
+    confirmation_prompt: bool | str = False,
+    type: ParamType[t.Any] | t.Any | None = None,
+    value_proc: t.Callable[[str], t.Any] | None = None,
+    prompt_suffix: str = ": ",
+    show_default: bool | str = True,
+    err: bool = False,
+    show_choices: bool = True,
+) -> t.Any:
+    """Prompts a user for input.  This is a convenience function that can
+    be used to prompt a user for input later.
+<<INCLUDE>>
+    
+        return result
+    if not confirmation_prompt:
+        return _strip_ansi(result)
+    while True:
+        value2 = prompt_func(confirmation_prompt)
+        is_empty = not value and not value2
+        if value2 or is_empty:
+            break
+    if value == value2:
+        return _strip_ansi(result)
+    echo(_("Error: The two entered values do not match."), err=err)
+>>>>>>> REPLACE
+```

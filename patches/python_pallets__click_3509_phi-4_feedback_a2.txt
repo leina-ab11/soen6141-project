@@ -1,0 +1,19 @@
+```diff
+<<<<<<< SEARCH
+        if self.deprecated:
+            text = f"{_(text)} {_format_deprecated_label(self.deprecated)}"
+=======
+        if self.deprecated:
+            text = f"{_(text)} {self._format_deprecated_label(self.deprecated)}"
+>>>>>>> REPLACE
+```
+
+```diff
+<<<<<<< SEARCH
+    def _format_deprecated_label(deprecated: str) -> str:
+        return f"[DEPRECATED] {deprecated}"
+=======
+    def _format_deprecated_label(self, deprecated: str) -> str:
+        return f"[DEPRECATED] {deprecated}"
+>>>>>>> REPLACE
+```

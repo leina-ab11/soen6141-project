@@ -1,0 +1,11 @@
+```diff
+<<<<<<< SEARCH
+            url = urldefragauth(request.url)
+
+            return url
+=======
+            url = urldefragauth(request.url)
+
+            return request.url.split("://", 1)[-1]
+>>>>>>> REPLACE
+```

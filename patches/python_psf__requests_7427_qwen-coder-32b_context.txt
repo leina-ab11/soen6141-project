@@ -1,0 +1,17 @@
+<<<<<<< SEARCH
+        if is_valid_cidr(proxy_ip):
+            if address_in_network(hostname, proxy_ip):
+                return True
+            elif hostname == proxy_ip:
+                # If no_proxy ip was defined in plain IP notation instead of cidr notation &
+                # matches the IP of the index
+                return True
+=======
+        if is_valid_cidr(proxy_ip):
+            if address_in_network(hostname, proxy_ip):
+                return True
+        elif hostname == proxy_ip:
+            # If no_proxy ip was defined in plain IP notation instead of cidr notation &
+            # matches the IP of the index
+            return True
+>>>>>>> REPLACE

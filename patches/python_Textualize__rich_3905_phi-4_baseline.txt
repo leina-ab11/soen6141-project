@@ -1,0 +1,19 @@
+```diff
+<<<<<<< SEARCH
+        if total is None:
+            total = float(length_hint(sequence)) or None
+
+        if task_id is None:
+            task_id = self.add_task(description, total=total, completed=completed)
+        else:
+            self.update(task_id, total=total, completed=completed)
+=======
+        if total is None:
+            total = float(length_hint(sequence)) or 0
+
+        if task_id is None:
+            task_id = self.add_task(description, total=total, completed=completed)
+        else:
+            self.update(task_id, total=total, completed=completed)
+>>>>>>> REPLACE
+```

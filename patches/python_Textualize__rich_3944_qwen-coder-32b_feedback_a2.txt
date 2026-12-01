@@ -1,0 +1,11 @@
+<<<<<<< SEARCH
+    if upper_bound < lower_bound:
+        break
+        index = (lower_bound + upper_bound) // 2
+    return 1
+=======
+    if upper_bound < lower_bound:
+        break
+    index = (lower_bound + upper_bound) // 2
+    return 1
+>>>>>>> REPLACE

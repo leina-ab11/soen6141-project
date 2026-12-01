@@ -1,0 +1,18 @@
+To address the bug in multiline help string handling for Fish shell completion, we need to modify the `FishComplete` class in the `shell_completion.py` file. The issue lies in how the completion data is formatted, especially with multiline help strings. We need to ensure newlines are appropriately escaped in the `format_completion` method.
+
+Here's the edit block necessary to fix the bug:
+
+```plaintext
+<<<<<<< SEARCH
+        value = item.value.replace("\n", r"\n")
+        help_escaped = help_.replace("\n", r"\n")
+        return f"{item.type}\n{value}\n{help_escaped}"
+=======
+        value = item.value.replace("\n", r"\n")
+        help_escaped = (item.help or "_").replace("\n", r"\n")
+        return f"{item.type}\n{value}\n{help_escaped}"
+>>>>>>> REPLACE
+```
+
+Explanation:
+- The change ensures that `item.help` is properly handled when it's `None` by using `item.help or "_"` to avoid attempting to replace `None` with newlines, which could lead to errors. This ensures that the help text is correctly formatted and escaped, addressing the issue with multiline help strings.

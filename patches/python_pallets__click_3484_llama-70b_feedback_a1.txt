@@ -1,0 +1,67 @@
+<<<<<<< SEARCH
+            # Process the value through the parameter's type.
+            try:
+                value = self.process_value(ctx, value)
+            except Exception:
+                if not ctx.resilient_parsing:
+                    raise
+                # In resilient parsing mode, we do not want to fail the command if the
+                # value is incompatible with the parameter type, so we reset the value
+                # to UNSET, which will be interpreted as a missing value.
+                value = UNSET
+>>>>>>> REPLACE
+
+should be updated to:
+
+<<<<<<< SEARCH
+            # Process the value through the parameter's type.
+            try:
+                value = self.type.convert(value, ctx, self)
+            except Exception:
+                if not ctx.resilient_parsing:
+                    raise
+                # In resilient parsing mode, we do not want to fail the command if the
+                # value is incompatible with the parameter type, so we reset the value
+                # to UNSET, which will be interpreted as a missing value.
+                value = UNSET
+>>>>>>> REPLACE
+
+Additionally, the `get_parameter_source` method should be updated to handle the case when the parameter is not found:
+
+<<<<<<< SEARCH
+        def get_parameter_source(self, name: str) -> ParameterSource:
+            """Get the source of a parameter.
+
+            :meta private:
+            """
+            return self._parameter_source.get(name, ParameterSource.DEFAULT)
+>>>>>>> REPLACE
+
+should be updated to:
+
+<<<<<<< SEARCH
+        def get_parameter_source(self, name: str) -> ParameterSource | None:
+            """Get the source of a parameter.
+
+            :meta private:
+            """
+            return self._parameter_source.get(name)
+>>>>>>> REPLACE
+
+And the `handle_parse_result` method should be updated to handle the case when the `get_parameter_source` method returns `None`:
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+            existing_default_explicit = ctx._param_default_explicit.get(self.name, False)
+>>>>>>> REPLACE
+
+should be updated to:
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+            if existing_source is None:
+                existing_source = ParameterSource.DEFAULT
+            existing_default_explicit = ctx._param_default_explicit.get(self.name, False)
+>>>>>>> REPLACE
+
+This should fix the bug.

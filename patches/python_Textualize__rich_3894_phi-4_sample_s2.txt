@@ -1,0 +1,13 @@
+To address the bug in the handling of unusual `__qualname__` in the `Inspect` class, we need to modify the `_get_signature` method. The issue seems to be related to how `qualname` is determined and used, particularly when `name` is `None`. The `getattr` call should default to `None` if `__qualname__` doesn't exist, rather than using `name`.
+
+Here is the edit block to fix the bug:
+
+```plaintext
+<<<<<<< SEARCH
+        qualname = name or getattr(obj, "__qualname__", name)
+=======
+        qualname = getattr(obj, "__qualname__", name)
+>>>>>>> REPLACE
+```
+
+This change ensures that if `name` is `None`, `qualname` will correctly fall back to `None` if `__qualname__` is not present, instead of incorrectly using `name` again.

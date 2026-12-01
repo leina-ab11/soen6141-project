@@ -1,0 +1,493 @@
+<<<<<<< SEARCH
+            # Process the value through the parameter's type.
+            try:
+                value = self.process_value(ctx, value)
+            except Exception:
+                if not ctx.resilient_parsing:
+                    raise
+                # In resilient parsing mode, we do not want to fail the command if the
+                # value is incompatible with the parameter type, so we reset the value
+                # to UNSET, which will be interpreted as a missing value.
+                value = UNSET
+=======
+            # Process the value through the parameter's type.
+            try:
+                value = self.type.convert(value, ctx, self)
+            except Exception:
+                if not ctx.resilient_parsing:
+                    raise
+                # In resilient parsing mode, we do not want to fail the command if the
+                # value is incompatible with the parameter type, so we reset the value
+                # to UNSET, which will be interpreted as a missing value.
+                value = UNSET
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        def get_parameter_source(self, name: str) -> ParameterSource:
+            """Get the source of a parameter.
+
+            :meta private:
+            """
+            return self._parameter_source.get(name, ParameterSource.DEFAULT)
+>>>>>>> REPLACE
+
+is not needed as the issue is with the `process_value` method, not the `get_parameter_source` method. 
+
+However, the `get_parameter_source` method should be updated to handle the case when the parameter is not found:
+
+<<<<<<< SEARCH
+        def get_parameter_source(self, name: str) -> ParameterSource:
+            """Get the source of a parameter.
+
+            :meta private:
+            """
+            return self._parameter_source.get(name, ParameterSource.DEFAULT)
+=======
+        def get_parameter_source(self, name: str) -> ParameterSource | None:
+            """Get the source of a parameter.
+
+            :meta private:
+            """
+            return self._parameter_source.get(name)
+>>>>>>> REPLACE
+
+Additionally, the `handle_parse_result` method should be updated to handle the case when the `get_parameter_source` method returns `None`:
+
+<<<<<<< SEARCH
+        def handle_parse_result(
+            self, ctx: Context, opts: cabc.Mapping[str, t.Any], args: list[str]
+        ) -> tuple[t.Any, list[str]]:
+            """Process the value produced by the parser from user input.
+
+            Always process the value through the Parameter's :attr:`type`, wherever it
+            comes from.
+
+            If the parameter is deprecated, this method warn the user about it. But only if
+            the value has been explicitly set by the user (and as such, is not coming from
+            a default).
+
+            :meta private:
+            """
+            # Capture the slot's existing state before we mutate
+            # ``_parameter_source`` so the write decision below can compare our
+            # incoming source against the source of the option that already wrote
+            # the slot (if any).
+            existing_value = ctx.params.get(self.name, UNSET)
+            existing_source = ctx.get_parameter_source(self.name)
+            existing_default_explicit = ctx._param_default_explicit.get(self.name, False)
+
+            # ...
+>>>>>>> REPLACE
+
+should be updated to:
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+to
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+should be updated to:
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+to
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+should be updated to:
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+to
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+should be updated to:
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+to
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+should be updated to:
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+to
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+should be updated to:
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+to
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+should be updated to:
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+to
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+should be updated to:
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+to
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+should be updated to:
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+to
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+should be updated to:
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+to
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+should be updated to:
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+to
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+should be updated to:
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+to
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+should be updated to:
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+to
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+should be updated to:
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+to
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+should be updated to:
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+to
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+should be updated to:
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+to
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+should be updated to:
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+to
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+should be updated to:
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+to
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+should be updated to:
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+to
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+should be updated to:
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+to
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+should be updated to:
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+to
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+should be updated to:
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+to
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+should be updated to:
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+to
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+should be updated to:
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+to
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+should be updated to:
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+to
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+should be updated to:
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+to
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+should be updated to:
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+to
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+should be updated to:
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+to
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+should be updated to:
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+to
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+should be updated to:
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+to
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+should be updated to:
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+to
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+should be updated to:
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+to
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+should be updated to:
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+to
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+should be updated to:
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+to
+
+<<<<<<< SEARCH
+            existing_source = ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+should be updated to:
+
+<<<<<<< SEARCH
+            existing

@@ -1,0 +1,61 @@
+To address the bug where the `show_default` string is not used in prompts as the default shown, we need to ensure that when `show_default` is a string, it is correctly formatted and displayed in the prompt. The issue seems to be related to how the `default_string` is constructed and used in the `extra["default"]` assignment.
+
+Here's the edit block to fix the bug:
+
+```diff
+<<<<<<< SEARCH
+            if show_default_is_str:
+                default_string = f"({self.show_default})"
+            elif isinstance(default_value, (list, tuple)):
+                default_string = ", ".join(str(d) for d in default_value)
+            elif isinstance(default_value, enum.Enum):
+                default_string = default_value.name
+            elif inspect.isfunction(default_value):
+                default_string = _("(dynamic)")
+            elif self.is_bool_flag and self.secondary_opts:
+                # For boolean flags that have distinct True/False opts,
+                # use the opt without prefix instead of the value.
+                default_string = _split_opt(
+                    (self.opts if default_value else self.secondary_opts)[0]
+                )[1]
+            elif self.is_bool_flag and not self.secondary_opts and not default_value:
+                default_string = ""
+            elif isinstance(default_value, str) and default_value == "":
+                default_string = '""'
+            else:
+                default_string = str(default_value)
+
+            if default_string:
+                extra["default"] = default_string
+=======
+            if show_default_is_str:
+                default_string = self.show_default
+            elif isinstance(default_value, (list, tuple)):
+                default_string = ", ".join(str(d) for d in default_value)
+            elif isinstance(default_value, enum.Enum):
+                default_string = default_value.name
+            elif inspect.isfunction(default_value):
+                default_string = _("(dynamic)")
+            elif self.is_bool_flag and self.secondary_opts:
+                # For boolean flags that have distinct True/False opts,
+                # use the opt without prefix instead of the value.
+                default_string = _split_opt(
+                    (self.opts if default_value else self.secondary_opts)[0]
+                )[1]
+            elif self.is_bool_flag and not self.secondary_opts and not default_value:
+                default_string = ""
+            elif isinstance(default_value, str) and default_value == "":
+                default_string = '""'
+            else:
+                default_string = str(default_value)
+
+            if default_string:
+                extra["default"] = default_string
+>>>>>>> REPLACE
+```
+
+### Explanation:
+
+- **Original Code**: When `show_default_is_str` is `True`, the code wraps `self.show_default` in parentheses, which is not the intended behavior when `show_default` is a string.
+  
+- **Fix**: Directly assign `self.show_default` to `default_string` without wrapping it in parentheses. This ensures that the string provided in `show_default` is used as-is in the prompt.

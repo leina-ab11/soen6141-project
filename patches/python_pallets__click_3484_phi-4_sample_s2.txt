@@ -1,0 +1,38 @@
+```diff
+<<<<<<< SEARCH
+    # Arbitrate the slot when several parameters target the same variable
+    # name (feature-switch groups). See: https://github.com/pallets/click/issues/3403
+    slot_empty = existing_value is UNSET
+    more_explicit = existing_source is not None and source < existing_source
+    same_source = existing_source is not None and source == existing_source
+    auto_would_downgrade_explicit = (
+        same_source
+        and source == ParameterSource.DEFAULT
+        and existing_default_explicit
+        and not self._default_explicit
+    )
+    is_winner = (
+        slot_empty
+        or more_explicit
+        or (same_source and not auto_would_downgrade_explicit)
+    )
+=======
+    # Arbitrate the slot when several parameters target the same variable
+    # name (feature-switch groups). See: https://github.com/pallets/click/issues/3403
+    slot_empty = existing_value is UNSET
+    more_explicit = existing_source is not None and source < existing_source
+    same_source = existing_source is not None and source == existing_source
+    auto_would_downgrade_explicit = (
+        same_source
+        and source == ParameterSource.DEFAULT
+        and existing_default_explicit
+        and not self._default_explicit
+    )
+    is_winner = (
+        slot_empty
+        or more_explicit
+        or (same_source and not auto_would_downgrade_explicit)
+        or (source == ParameterSource.TYPE and self._eager)
+    )
+>>>>>>> REPLACE
+```

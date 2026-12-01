@@ -1,0 +1,17 @@
+To address the bug related to handling edge cases involving zero-width joiners (ZWJ) and variation selectors, we need to ensure that these special cases are correctly processed when calculating cell lengths. The issue seems to arise from the handling of these characters in combination with double-width characters.
+
+Here's the edit block to fix the bug:
+
+```plaintext
+<<<<<<< SEARCH
+            if last_measured_character:
+                total_width += last_measured_character in cell_table.narrow_to_wide
+                last_measured_character = None
+=======
+            if last_measured_character and last_measured_character in cell_table.narrow_to_wide:
+                total_width += 1
+                last_measured_character = None
+>>>>>>> REPLACE
+```
+
+This change ensures that the width is only incremented when a narrow character is followed by a variation selector 16, indicating it should be considered wide. This should correctly handle the edge cases involving ZWJ and variation selectors.

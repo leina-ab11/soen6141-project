@@ -1,0 +1,22 @@
+```diff
+<<<<<<< SEARCH
+_SINGLE_CELLS = frozenset(
+    [
+        character
+        for _start, _end in _SINGLE_CELL_UNICODE_RANGES
+        for character in map(chr, range(_start, _end + 1))
+    ]
+)
+=======
+from rich.text import Text
+
+_SINGLE_CELLS = frozenset(
+    [
+        character
+        for _start, _end in _SINGLE_CELL_UNICODE_RANGES
+        for character in map(chr, range(_start, _end + 1))
+        if Text.assemble(character).width == 1
+    ]
+)
+>>>>>>> REPLACE
+```

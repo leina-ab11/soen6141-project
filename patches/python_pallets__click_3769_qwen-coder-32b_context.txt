@@ -1,0 +1,107 @@
+<<<<<<< SEARCH
+        if self.finished:
+            return1      return min(self.pos / (float(self.length or 1) or 1), 1.0)
+=======
+        if self.finished:
+            return1      return min(self.pos / (float(self.length or 1)), 1.0)
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        if self.length is not None and not self.finished:
+            return self.time_per_iteration * (self.length - self.pos)
+        return 0.0
+=======
+        if self.length is not None and not self.finished:
+            return self.time_per_iteration * max(0, self.length - self.pos)
+        return 0.0
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        if self.length is not None:
+            bar_length = int(self.pct * self.width)
+            bar = self.fill_char * bar_length
+            bar += self.empty_char * (self.width - bar_length)
+        elif self.finished:
+            bar = self.fill_char * self.width
+        else:
+            chars = list(self.empty_char * (self.width or 1))
+            if self.time_per_iteration != 0:
+                chars[
+                    int(
+                        (math.cos(self.pos * self.time_per_iteration) / 2.0 + 0.5)
+                        * self.width
+                    )
+                ] = self.fill_char
+            bar = "".join(chars)
+        return bar
+=======
+        if self.length is not None:
+            bar_length = int(self.pct * self.width)
+            bar = self.fill_char * bar_length
+            bar += self.empty_char * (self.width - bar_length)
+        elif self.finished:
+            bar = self.fill_char * self.width
+        else:
+            chars = list(self.empty_char * (self.width or 1))
+            if self.time_per_iteration != 0:
+                index = int((math.cos(self.pos * self.time_per_iteration) / 2.0 + 0.5) * self.width)
+                if 0 <= index < self.width:
+                    chars[index] = self.fill_char
+            bar = "".join(chars)
+        return bar
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    def __next__(self) -> V:
+        # Iteration is defined in terms of a generator function,
+        # returned by iter(self); use that to define next(). This works
+        # because `self.iter` is an iterable consumed by that generator,
+        # so it is re-entry safe. Calling `next(self.generator())`
+        # twice works and does "what you want".
+        return next(iter(self))
+=======
+    def __next__(self) -> V:
+        # Iteration is defined in terms of a generator function,
+        # returned by iter(self); use that to define next(). This works
+        # because `self.iter` is an iterable consumed by that generator,
+        # so it is re-entry safe. Calling `next(self.generator())`
+        # twice works and does "what you want".
+        return next(self.generator())
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    def render_finish(self) -> None:
+        if self.hidden or not self._is_atty:
+            return
+        self.file.write(AFTER_BAR)
+        self.file.flush()
+=======
+    def render_finish(self) -> None:
+        if self.hidden or not self._is_atty:
+            return
+        self.file.write(AFTER_BAR)
+        self.file.flush()
+        self.render_progress(final=True)
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    def render_progress(self) -> None:
+        if self.hidden or not self._is_atty:
+            return
+        line = self.format_progress_line()
+        if line == self._last_line:
+            return
+        self._last_line = line
+        self.file.write(line + "\r")
+        self.file.flush()
+=======
+    def render_progress(self, final=False) -> None:
+        if self.hidden or not self._is_atty:
+            return
+        line = self.format_progress_line()
+        if line == self._last_line and not final:
+            return
+        self._last_line = line
+        self.file.write(line + "\r")
+        self.file.flush()
+>>>>>>> REPLACE

@@ -1,0 +1,17 @@
+To fix the bug related to soft wrapping and background style in the `rich` library, we need to adjust how styles are applied when `soft_wrap` is enabled. The issue seems to be that styles, including background styles, are not being preserved correctly during the rendering process when soft wrapping is used.
+
+Here's the edit block to address this:
+
+```plaintext
+<<<<<<< SEARCH
+            if style is None:
+                for renderable in renderables:
+                    extend(render(renderable, render_options))
+=======
+            if style is None:
+                for renderable in renderables:
+                    extend(Segment.apply_style(render(renderable, render_options), self.get_style(style)))
+>>>>>>> REPLACE
+```
+
+This change ensures that styles, including background styles, are applied consistently to each segment, even when `soft_wrap` is enabled. By wrapping the rendered output with `Segment.apply_style`, we maintain the intended styling across all segments.

@@ -1,0 +1,7 @@
+<<<<<<< SEARCH
+                else:
+                    self.type = types.convert_type(None, flag_value)
+=======
+                else:
+                    self.type = types.convert_type(types.UNPROCESSED, flag_value)
+>>>>>>> REPLACE

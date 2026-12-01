@@ -1,0 +1,7 @@
+<<<<<<< SEARCH
+    def term_len(x: str) -> int:
+        return len(strip_ansi(x))
+=======
+    def term_len(x: str) -> int:
+        return len(x)
+>>>>>>> REPLACE

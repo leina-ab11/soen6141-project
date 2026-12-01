@@ -1,0 +1,31 @@
+<<<<<<< SEARCH
+if codepoint > table[-1][1]:
+    return 1
+=======
+if codepoint > table[-1][1]:
+    return 0
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+if character_width := get_character_cell_size(character, unicode_version):
+=======
+if (character_width := get_character_cell_size(character, unicode_version)) != -1:
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+if character_width := get_character_cell_size(character, unicode_version):
+=======
+if (character_width := get_character_cell_size(character, unicode_version)) != -1:
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+if character_width := get_character_cell_size(character, unicode_version):
+=======
+if (character_width := get_character_cell_size(character, unicode_version)) != -1:
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+if character_width := get_character_cell_size(character, unicode_version):
+=======
+if (character_width := get_character_cell_size(character, unicode_version)) != -1:
+>>>>>>> REPLACE

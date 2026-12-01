@@ -1,0 +1,12 @@
+<<<<<<< SEARCH
+            hint = _("Try '{command} {option}' for help.").format(
+                command=self.ctx.command_path, option=self.ctx.help_option_names[0]
+            )
+            hint = f"{hint}\n"
+=======
+            if self.ctx.help_option_names and '-h' not in self.ctx.protected_names:
+                hint = _("Try '{command} {option}' for help.").format(
+                    command=self.ctx.command_path, option=self.ctx.help_option_names[0]
+                )
+                hint = f"{hint}\n"
+>>>>>>> REPLACE

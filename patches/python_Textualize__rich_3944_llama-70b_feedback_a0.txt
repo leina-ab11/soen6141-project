@@ -1,0 +1,65 @@
+There are no edit blocks to provide as the error message does not relate to the code provided. The error message indicates that the Python executable is not found, which is an environment issue rather than a code issue. 
+
+However, if the issue is related to the `cell_len` function, here is a possible fix:
+
+<<<<<<<
+    def get_character_cell_size(character: str, unicode_version: str = "auto") -> int:
+        """Get the cell size of a character.
+
+        Args:
+            character (str): A single character.
+            unicode_version: Unicode version, `"auto"` to auto detect, `"latest"` for the latest unicode version.
+
+        Returns:
+            int: Number of cells (0, 1 or 2) occupied by that character.
+        """
+        codepoint = ord(character)
+        table = load_cell_table(unicode_version).widths
+        if codepoint > table[-1][1]:
+            return 0
+        lower_bound = 0
+        upper_bound = len(table) - 1
+        index = (lower_bound + upper_bound) // 2
+        while True:
+            start, end, width = table[index]
+            if codepoint < start:
+                upper_bound = index - 1
+            elif codepoint > end:
+                lower_bound = index + 1
+            else:
+                return 0 if width == -1 else width
+            if upper_bound < lower_bound:
+                break
+            index = (lower_bound + upper_bound) // 2
+        return 1
+=======
+    def get_character_cell_size(character: str, unicode_version: str = "auto") -> int:
+        """Get the cell size of a character.
+
+        Args:
+            character (str): A single character.
+            unicode_version: Unicode version, `"auto"` to auto detect, `"latest"` for the latest unicode version.
+
+        Returns:
+            int: Number of cells (0, 1 or 2) occupied by that character.
+        """
+        codepoint = ord(character)
+        table = load_cell_table(unicode_version).widths
+        if codepoint > table[-1][1]:
+            return 1  # default to 1 if not found
+        lower_bound = 0
+        upper_bound = len(table) - 1
+        index = (lower_bound + upper_bound) // 2
+        while True:
+            start, end, width = table[index]
+            if codepoint < start:
+                upper_bound = index - 1
+            elif codepoint > end:
+                lower_bound = index + 1
+            else:
+                return 0 if width == -1 else width
+            if upper_bound < lower_bound:
+                break
+            index = (lower_bound + upper_bound) // 2
+        return 1
+>>>>>>> REPLACE

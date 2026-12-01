@@ -1,0 +1,52 @@
+<<<<<<< SEARCH
+            return _readline_prompt(f, text, err)
+        except (KeyboardInterrupt, EOFError):
+            # getpass doesn't print a newline if the user aborts input with ^C.
+            # Allegedly this behavior is inherited from getpass(3).
+            # A doc bug has been filed at https://bugs.python.org/issue24711
+            if hide_input:
+                echo(None, err=err)
+            raise Abort() from None
+>>>>>>> REPLACE
+=======
+
+            ansi_stripped_text = strip_ansi(text)
+            return _readline_prompt(f, ansi_stripped_text, err)
+        except (KeyboardInterrupt, EOFError):
+            # getpass doesn't print a newline if the user aborts input with ^C.
+            # Allegedly this behavior is inherited from getpass(3).
+            # A doc bug has been filed at https://bugs.python.org/issue24711
+            if hide_input:
+                echo(None, err=err)
+            raise Abort() from None
+>>>>>>> REPLACE
+
+
+<<<<<<< SEARCH
+    prompt = _build_prompt(
+        text, prompt_suffix, show_default, default, show_choices, type
+    )
+>>>>>>> REPLACE
+=======
+
+    ansi_stripped_text = strip_ansi(text)
+    prompt = _build_prompt(
+        ansi_stripped_text, prompt_suffix, show_default, default, show_choices, type
+    )
+>>>>>>> REPLACE
+
+
+<<<<<<< SEARCH
+    if confirmation_prompt:
+        if confirmation_prompt is True:
+            confirmation_prompt = _("Repeat for confirmation")
+        confirmation_prompt = _build_prompt(confirmation_prompt, prompt_suffix)
+>>>>>>> REPLACE
+=======
+
+    if confirmation_prompt:
+        if confirmation_prompt is True:
+            confirmation_prompt = _("Repeat for confirmation")
+        confirmation_prompt = strip_ansi(confirmation_prompt)
+        confirmation_prompt = _build_prompt(confirmation_prompt, prompt_suffix)
+>>>>>>> REPLACE

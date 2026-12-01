@@ -1,0 +1,9 @@
+<<<<<<< SEARCH
+                # Otherwise, guess the type from the flag value.
+                else:
+                    self.type = types.convert_type(None, flag_value)
+=======
+                # Otherwise, guess the type from the flag value.
+                else:
+                    self.type = types.UNPROCESSED if isinstance(flag_value, (list, dict, tuple)) else types.convert_type(None, flag_value)
+>>>>>>> REPLACE

@@ -1,0 +1,15 @@
+To address the issue described in the bug report, it seems the problem lies in how the Unicode ranges are defined, particularly with regard to the syntax of the range tuples. The error is likely caused by the incorrect use of commas and parentheses, leading to a syntax error or misinterpretation of the ranges.
+
+Here's the fix:
+
+```plaintext
+<<<<<<< SEARCH
+    (0xAE, 0x002FF),
+    (0x00370, 0x00482),  # Greek / Cyrillic
+=======
+    (0xAE, 0x2FF),
+    (0x370, 0x482),  # Greek / Cyrillic
+>>>>>>> REPLACE
+```
+
+This change corrects the Unicode range definitions by removing extra zeros and ensuring the tuples are properly formatted.

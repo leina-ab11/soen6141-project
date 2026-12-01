@@ -1,0 +1,19 @@
+<<<<<<< SEARCH
+    if character == "\u200d":
+        next(iter_characters)
+=======
+    if character == "\u200d":
+        # Skip the next character as it is part of the ZWJ sequence
+        next(iter_characters, None)
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    if character == "\u200d":
+        # zero width joiner
+        index += 2
+=======
+    if character == "\u200d":
+        # zero width joiner, skip the next character
+        index += 2
+        next(iter_characters, None)
+>>>>>>> REPLACE

@@ -1,0 +1,27 @@
+<<<<<<< SEARCH
+        if default_map_value is not None or (
+            ctx.default_map is not None and self.name in ctx.default_map
+        ):
+            value = default_map_value
+            source = ParameterSource.DEFAULT_MAP
+=======
+        if default_map_value is not UNSET or (
+            ctx.default_map is not None and self.name in ctx.default_map
+        ):
+            value = default_map_value
+            source = ParameterSource.DEFAULT_MAP
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        if value is UNSET:
+            default_value = self.get_default(ctx)
+            if default_value is not UNSET:
+                value = default_value
+                source = ParameterSource.DEFAULT
+=======
+        if value is UNSET:
+            default_value = self.get_default(ctx)
+            if default_value is not None:
+                value = default_value
+                source = ParameterSource.DEFAULT
+>>>>>>> REPLACE

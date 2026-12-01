@@ -1,0 +1,41 @@
+<<<<<<< SEARCH
+    if fg:
+        try:
+            bits.append(f"\033[{_interpret_color(fg)}m")
+        except KeyError:
+            raise TypeError(_("Unknown color {colour!r}").format(colour=fg)) from None
+
+    if bg:
+        try:
+            bits.append(f"\033[{_interpret_color(bg, 10)}m")
+        except KeyError:
+            raise TypeError(_("Unknown color {colour!r}").format(colour=bg)) from None
+>>>>>>> REPLACE
+=======
+
+    if fg:
+        if isinstance(fg, (int, tuple, list, str)) and fg not in _ansi_colors:
+            try:
+                if isinstance(fg, int) and 0 <= fg <= 255:
+                    fg = _interpret_color(fg)
+                elif isinstance(fg, (tuple, list)) and len(fg) == 3 and all(0 <= val <= 255 for val in fg):
+                    fg = _interpret_color(fg)
+                else:
+                    raise KeyError
+            except Exception:
+                raise TypeError(_("Unknown color {colour!r}").format(colour=fg)) from None
+        bits.append(f"\033[{_interpret_color(fg)}m")
+
+    if bg:
+        if isinstance(bg, (int, tuple, list, str)) and bg not in _ansi_colors:
+            try:
+                if isinstance(bg, int) and 0 <= bg <= 255:
+                    bg = _interpret_color(bg)
+                elif isinstance(bg, (tuple, list)) and len(bg) == 3 and all(0 <= val <= 255 for val in bg):
+                    bg = _interpret_color(bg)
+                else:
+                    raise KeyError
+            except Exception:
+                raise TypeError(_("Unknown color {colour!r}").format(colour=bg)) from None
+        bits.append(f"\033[{_interpret_color(bg, 10)}m")
+>>>>>>> REPLACE

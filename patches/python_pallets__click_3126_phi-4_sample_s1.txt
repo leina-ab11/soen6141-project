@@ -1,0 +1,38 @@
+```diff
+<<<<<<< SEARCH
+    def format_completion(self, item: CompletionItem) -> str:
+        return f"{item.type},{item.value}"
+
+    class FishComplete(ShellComplete):
+        """Shell completion for Fish."""
+
+        name = "fish"
+        source_template = _SOURCE_FISH
+
+        def get_completion_args(self) -> tuple[list[str], str]:
+            cwords = split_arg_string(os.environ["COMP_WORDS"])
+            incomplete = os.environ["COMP_CWORD"]
+            if incomplete:
+                incomplete = split_arg_string(incomplete)[0]
+            args = cwords[1:]
+
+            # Fish stores the partial word in both COMP_WORDS and
+            # COMP_CWORD, remove it from complete args.
+            if incomplete and args and args[-1] == incomplete:
+                args.pop()
+
+            return args, incomplete
+
+        def format_completion(self, item: CompletionItem) -> str:
+            if item.help:
+                return f"{item.type},{item.value}\t{item.help}"
+=======
+    def format_completion(self, item: CompletionItem) -> str:
+        # Modify to handle multi-line help strings.
+        if item.help:
+            # Replace newlines in help text with a tab followed by the newline.
+            help_text = item.help.replace("\n", "\t\n")
+            return f"{item.type},{item.value}\t{help_text}"
+        return f"{item.type},{item.value}"
+>>>>>>> REPLACE
+```

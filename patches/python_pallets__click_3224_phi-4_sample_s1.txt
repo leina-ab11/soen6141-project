@@ -1,0 +1,18 @@
+```diff
+<<<<<<< SEARCH
+            if default_value is UNSET:
+                default_value = None
+=======
+            if default_value is UNSET:
+                default_value = None
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+            if default_value is UNSET:
+                return None
+=======
+            if default_value is UNSET:
+                return None
+>>>>>>> REPLACE
+
+```

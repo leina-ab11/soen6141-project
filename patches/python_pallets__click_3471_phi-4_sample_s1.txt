@@ -1,0 +1,32 @@
+To address the issue where choice autocomplete is incorrect for enums, we need to modify the `shell_complete` method to use `normalize_choice` when generating completions. Here's the edit block:
+
+```diff
+<<<<<<< SEARCH
+        from click.shell_completion import CompletionItem
+
+        str_choices = map(str, self.choices)
+
+        if self.case_sensitive:
+            matched = (c for c in str_choices if c.startswith(incomplete))
+        else:
+            incomplete = incomplete.lower()
+            matched = (c for c in str_choices if c.lower().startswith(incomplete))
+
+        return [CompletionItem(c) for c in matched]
+=======
+        from click.shell_completion import CompletionItem
+
+        str_choices = map(str, self.choices)
+        normalized_choices = {self.normalize_choice(choice, ctx): choice for choice in self.choices}
+
+        if self.case_sensitive:
+            matched = (c for norm_c, c in normalized_choices.items() if norm_c.startswith(incomplete))
+        else:
+            incomplete = incomplete.lower()
+            matched = (c for norm_c, c in normalized_choices.items() if norm_c.lower().startswith(incomplete))
+
+        return [CompletionItem(c) for c in matched]
+>>>>>>> REPLACE
+```
+
+This modification ensures that the `normalize_choice` method is used to generate completions, addressing the issue with enum choice autocompletion.

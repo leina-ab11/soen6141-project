@@ -1,0 +1,11 @@
+```diff
+<<<<<<< SEARCH
+        url = parsed.geturl()
+        conn = self.poolmanager.connection_from_url(url)
+=======
+        url = parsed.geturl()
+        if not url.startswith("/"):
+            url = "/" + url
+        conn = self.poolmanager.connection_from_url(url)
+>>>>>>> REPLACE
+```

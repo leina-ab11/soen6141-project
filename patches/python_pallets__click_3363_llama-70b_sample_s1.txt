@@ -1,0 +1,28 @@
+<<<<<<< SEARCH
+        # Auto-detect the type of the flag based on the flag_value.
+        if type is None:
+            # A flag without a flag_value is a boolean flag.
+            if flag_value is UNSET:
+                self.type: types.ParamType[t.Any] = types.BoolParamType()
+            # If the flag value is a boolean, use BoolParamType.
+            elif isinstance(flag_value, bool):
+                self.type = types.BoolParamType()
+            # Otherwise, guess the type from the flag value.
+            else:
+                self.type = types.convert_type(None, flag_value)
+=======
+        # Auto-detect the type of the flag based on the flag_value.
+        if type is None:
+            # A flag without a flag_value is a boolean flag.
+            if flag_value is UNSET:
+                self.type: types.ParamType[t.Any] = types.BoolParamType()
+            # If the flag value is a boolean, use BoolParamType.
+            elif isinstance(flag_value, bool):
+                self.type = types.BoolParamType()
+            # Otherwise, guess the type from the flag value.
+            else:
+                if isinstance(flag_value, (int, float, str, bool)):
+                    self.type = types.convert_type(None, flag_value)
+                else:
+                    self.type = types.UNPROCESSED
+>>>>>>> REPLACE

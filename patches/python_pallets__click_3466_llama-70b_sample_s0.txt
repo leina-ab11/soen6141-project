@@ -1,0 +1,23 @@
+<<<<<<< SEARCH
+    def source(self) -> str:
+        if self.shell == "bash":
+            return _SOURCE_BASH % self._get_source_kwargs()
+        elif self.shell == "zsh":
+            return _SOURCE_ZSH % self._get_source_kwargs()
+        elif self.shell == "fish":
+            return _SOURCE_FISH % self._get_source_kwargs()
+        else:
+            return ""
+>>>>>>> REPLACE
+=======
+
+    def source(self) -> str:
+        if self.shell == "bash":
+            return _SOURCE_BASH.replace('\n', '\r\n') % self._get_source_kwargs()
+        elif self.shell == "zsh":
+            return _SOURCE_ZSH.replace('\n', '\r\n') % self._get_source_kwargs()
+        elif self.shell == "fish":
+            return _SOURCE_FISH.replace('\n', '\r\n') % self._get_source_kwargs()
+        else:
+            return ""
+>>>>>>> REPLACE

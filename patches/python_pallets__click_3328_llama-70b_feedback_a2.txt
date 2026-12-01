@@ -1,0 +1,9 @@
+<<<<<<< SEARCH
+    if isinstance(self.show_default, bool):
+        prompt_kwargs["show_default"] = self.show_default
+>>>>>>> REPLACE
+=======
+
+    if self.show_default is not None:
+        prompt_kwargs["show_default"] = self.show_default
+>>>>>>> REPLACE

@@ -1,0 +1,39 @@
+```diff
+<<<<<<< SEARCH
+def handle_parse_result(
+    self, ctx: Context, opts: cabc.Mapping[str, t.Any], args: list[str]
+) -> tuple[t.Any, list[str]]:
+    """Process the value produced by the parser from user input.
+=======
+def handle_parse_result(
+    self, ctx: Context, opts: cabc.Mapping[str, t.Any], args: list[str]
+) -> tuple[t.Any, list[str]]:
+    """Process the value produced by the parser from user input.
+    
+    Updated logic to ensure that default parameter sources are handled correctly
+    and do not interfere with eager callbacks or type conversion issues.
+>>>>>>> REPLACE
+        Always process the value through the Parameter's :attr:`type`, wherever it
+        comes from.
+
+        If the parameter is deprecated, this method warn the user about it. But only if
+        the value has been explicitly set by the user (and as such, is not coming from
+        a default).
+
+        :meta private:
+        """
+        # Capture the slot's existing state before we mutate
+        # ``_parameter_source`` so the write decision below can compare our
+        # incoming source against the source of the option that already wrote
+        # the slot (if any).
+        existing_value = ctx.params.get(self.name, UNSET)
+        existing_source = ctx.get_parameter_source(self.name)
+        existing_default_explicit = ctx._param_default_explicit.get(self.name, False)
+
+        with augment_usage_errors(ctx, param=self):
+            value, source = self.consume_value(ctx, opts)
+
+            # Update to ensure default parameter sources do not interfere
+            if source == ParameterSource.DEFAULT and self._default_explicit:
+                source = ParameterSource.EXPLICIT
+```

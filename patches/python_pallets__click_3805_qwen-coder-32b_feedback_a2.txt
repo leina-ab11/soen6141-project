@@ -1,0 +1,16 @@
+<<<<<<< SEARCH
+class Sentinel(enum.Enum):
+    """Enum used to define sentinel values.
+=======
+class Sentinel(enum.Enum):
+    """Enum used to define sentinel values."""
+
+    def __copy__(self):
+        return self
+
+    def __deepcopy__(self, memo):
+        return self
+
+    def __reduce_ex__(self, protocol):
+        return self.__class__, (self.name,)
+>>>>>>> REPLACE

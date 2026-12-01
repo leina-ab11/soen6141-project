@@ -1,0 +1,11 @@
+<<<<<<< SEARCH
+    stdout = _default_text_stdout() or StringIO()
+=======
+    stdout = _default_text_stdout() or sys.stdout
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    stdout = _default_text_stdout() or StringIO()
+=======
+    stdout = _default_text_stdout() or sys.stdout
+>>>>>>> REPLACE

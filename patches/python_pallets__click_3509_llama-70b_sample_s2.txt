@@ -1,0 +1,20 @@
+```python
+<<<<<<< SEARCH
+        if self.deprecated:
+            text = f"{_(text)} {_format_deprecated_label(self.deprecated)}"
+=======
+        if self.deprecated:
+            text = f"{_(text)} (deprecated: {self.deprecated})" if isinstance(self.deprecated, str) else f"{_(text)} (deprecated)"
+>>>>>>> REPLACE
+```
+
+```python
+<<<<<<< SEARCH
+        if deprecated:
+            label = _format_deprecated_label(deprecated)
+            help = f"{help} {label}" if help is not None else label
+=======
+        if deprecated:
+            help = f"{help} (deprecated: {deprecated})" if isinstance(deprecated, str) else f"{help} (deprecated)" if help is not None else "(deprecated)"
+>>>>>>> REPLACE
+```

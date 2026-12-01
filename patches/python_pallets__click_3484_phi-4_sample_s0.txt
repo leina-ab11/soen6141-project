@@ -1,0 +1,86 @@
+To address the issue with `get_parameter_source()` during type conversion and eager callbacks, we need to adjust how the parameter source is set and compared. The bug description and linked issue suggest that the default behavior changes with the boolean flag pair in Click 8.3.x, affecting the parameter source arbitration.
+
+Here are the necessary changes:
+
+```diff
+<<<<<<< SEARCH
+            and source < existing_source
+        ):
+            message = _(
+                "DeprecationWarning: The {param_type} {name!r} is deprecated."
+                "{extra_message}"
+            ).format(
+                param_type=self.param_type_name,
+                name=self.human_readable_name,
+                extra_message=_format_deprecated_suffix(self.deprecated),
+            )
+            echo(style(message, fg="red"), err=True)
+
+        # Process the value through the parameter's type.
+        try:
+            value = self.process_value(ctx, value)
+        except Exception:
+            if not ctx.resilient_parsing:
+                raise
+            # In resilient parsing mode, we do not want to fail the command if the
+            # value is incompatible with the parameter type, so we reset the value
+            # to UNSET, which will be interpreted as a missing value.
+            value = UNSET
+
+    # Arbitrate the slot when several parameters target the same variable
+    # name (feature-switch groups). See: https://github.com/pallets/click/issues/3403
+    slot_empty = existing_value is UNSET
+    more_explicit = existing_source is not None and source < existing_source
+    same_source = existing_source is not None and source == existing_source
+    auto_would_downgrade_explicit = (
+        same_source
+        and source == ParameterSource.DEFAULT
+        and existing_default_explicit
+        and not self._default_explicit
+    )
+    is_winner = (
+        slot_empty
+=======
+            and source <= existing_source
+        ):
+            message = _(
+                "DeprecationWarning: The {param_type} {name!r} is deprecated."
+                "{extra_message}"
+            ).format(
+                param_type=self.param_type_name,
+                name=self.human_readable_name,
+                extra_message=_format_deprecated_suffix(self.deprecated),
+            )
+            echo(style(message, fg="red"), err=True)
+
+        # Process the value through the parameter's type.
+        try:
+            value = self.process_value(ctx, value)
+        except Exception:
+            if not ctx.resilient_parsing:
+                raise
+            # In resilient parsing mode, we do not want to fail the command if the
+            # value is incompatible with the parameter type, so we reset the value
+            # to UNSET, which will be interpreted as a missing value.
+            value = UNSET
+
+    # Arbitrate the slot when several parameters target the same variable
+    # name (feature-switch groups). See: https://github.com/pallets/click/issues/3403
+    slot_empty = existing_value is UNSET
+    more_explicit = existing_source is not None and source <= existing_source
+    same_source = existing_source is not None and source == existing_source
+    auto_would_downgrade_explicit = (
+        same_source
+        and source == ParameterSource.DEFAULT
+        and existing_default_explicit
+        and not self._default_explicit
+    )
+    is_winner = (
+        slot_empty
+>>>>>>> REPLACE
+        or more_explicit
+        or (same_source and not auto_would_downgrade_explicit)
+    )
+```
+
+These changes adjust the comparison logic to use `<=` instead of `<` when determining if a source is more explicit or the same, aligning with the intended behavior for handling default and environment variable sources.

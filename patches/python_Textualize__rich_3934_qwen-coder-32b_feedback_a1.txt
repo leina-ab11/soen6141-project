@@ -1,0 +1,5 @@
+<<<<<<< SEARCH
+        renderable = self.get_renderable() or ""
+=======
+        renderable = self.get_renderable() or Text(" ")
+>>>>>>> REPLACE

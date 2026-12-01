@@ -1,0 +1,17 @@
+<<<<<<< SEARCH
+    def _get_argv_encoding() -> str:
+        import locale
+
+        return locale.getpreferredencoding()
+=======
+    def _get_argv_encoding() -> str:
+        return sys.getdefaultencoding()
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    def _get_argv_encoding() -> str:
+        return getattr(sys.stdin, "encoding", None) or sys.getfilesystemencoding()
+=======
+    def _get_argv_encoding() -> str:
+        return getattr(sys.stdin, "encoding", None) or sys.getdefaultencoding()
+>>>>>>> REPLACE

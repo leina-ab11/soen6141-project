@@ -1,0 +1,77 @@
+<<<<<<< SEARCH
+    def get_text_stdin(encoding: str | None = None, errors: str | None = None) -> t.TextIO:
+        rv = _get_windows_console_stream(sys.stdin, encoding, errors)
+        if rv is not None:
+            return rv
+        return _force_correct_text_reader(sys.stdin, encoding, errors, force_readable=True)
+
+    def get_text_stdout(encoding: str | None = None, errors: str | None = None) -> t.TextIO:
+        rv = _get_windows_console_stream(sys.stdout, encoding, errors)
+        if rv is not None:
+            return rv
+        return _force_correct_text_writer(sys.stdout, encoding, errors, force_writable=True)
+
+    def get_text_stderr(encoding: str | None = None, errors: str | None = None) -> t.TextIO:
+        rv = _get_windows_console_stream(sys.stderr, encoding, errors)
+        if rv is not None:
+            return rv
+        return _force_correct_text_writer(sys.stderr, encoding, errors, force_writable=True)
+=======
+    def get_text_stdin(encoding: str | None = None, errors: str | None = None) -> t.TextIO:
+        rv = _get_windows_console_stream(sys.stdin, encoding, errors)
+        if rv is not None:
+            return rv
+        return _force_correct_text_reader(sys.stdin, encoding, errors, force_readable=True)
+
+    def get_text_stdout(encoding: str | None = None, errors: str | None = None) -> t.TextIO:
+        rv = _get_windows_console_stream(sys.stdout, encoding, errors)
+        if rv is not None:
+            return rv
+        return _force_correct_text_writer(sys.stdout, encoding, errors, force_writable=True)
+
+    def get_text_stderr(encoding: str | None = None, errors: str | None = None) -> t.TextIO:
+        rv = _get_windows_console_stream(sys.stderr, encoding, errors)
+        if rv is not None:
+            return rv
+        return _force_correct_text_writer(sys.stderr, encoding, errors, force_writable=True)
+>>>>>>> REPLACE
+
+Actually, the bug seems to be related to the way the `strip_ansi` function is used. The `strip_ansi` function is used to remove ANSI escape sequences from a string. However, the error message does not seem to be related to ANSI escape sequences.
+
+After further investigation, it seems that the issue is not with the `strip_ansi` function, but rather with the way the `get_text_stdin`, `get_text_stdout`, and `get_text_stderr` functions are used.
+
+The issue seems to be that the `get_text_stdin`, `get_text_stdout`, and `get_text_stderr` functions are not properly handling the case where the input or output stream is not a terminal.
+
+To fix this issue, we need to modify the `get_text_stdin`, `get_text_stdout`, and `get_text_stderr` functions to properly handle the case where the input or output stream is not a terminal.
+
+Here is the modified code:
+
+```python
+def get_text_stdin(encoding: str | None = None, errors: str | None = None) -> t.TextIO:
+    rv = _get_windows_console_stream(sys.stdin, encoding, errors)
+    if rv is not None:
+        return rv
+    if not isatty(sys.stdin):
+        return io.TextIOWrapper(sys.stdin.buffer, encoding=encoding, errors=errors)
+    return _force_correct_text_reader(sys.stdin, encoding, errors, force_readable=True)
+
+def get_text_stdout(encoding: str | None = None, errors: str | None = None) -> t.TextIO:
+    rv = _get_windows_console_stream(sys.stdout, encoding, errors)
+    if rv is not None:
+        return rv
+    if not isatty(sys.stdout):
+        return io.TextIOWrapper(sys.stdout.buffer, encoding=encoding, errors=errors)
+    return _force_correct_text_writer(sys.stdout, encoding, errors, force_writable=True)
+
+def get_text_stderr(encoding: str | None = None, errors: str | None = None) -> t.TextIO:
+    rv = _get_windows_console_stream(sys.stderr, encoding, errors)
+    if rv is not None:
+        return rv
+    if not isatty(sys.stderr):
+        return io.TextIOWrapper(sys.stderr.buffer, encoding=encoding, errors=errors)
+    return _force_correct_text_writer(sys.stderr, encoding, errors, force_writable=True)
+```
+
+This modified code checks if the input or output stream is a terminal using the `isatty` function. If it is not a terminal, it uses the `io.TextIOWrapper` class to create a text stream wrapper around the binary stream. If it is a terminal, it uses the `_force_correct_text_reader` or `_force_correct_text_writer` function to create a text stream.
+
+With this modified code, the `get_text_stdin`, `get_text_stdout`, and `get_text_stderr` functions should properly handle the case where the input or output stream is not a terminal.

@@ -1,0 +1,33 @@
+```diff
+<<<<<<< SEARCH
+    response=$(env COMP_WORDS="${COMP_WORDS[*]}" COMP_CWORD=$COMP_CWORD \
+%(complete_var)s=bash_complete $1)
+
+    for completion in $response; do
+        IFS=',' read type value <<< "$completion"
+=======
+    response=$(env COMP_WORDS="${COMP_WORDS[*]}" COMP_CWORD=$COMP_CWORD \
+%(complete_var)s=bash_complete $1) | tr '\r\n' '\n'
+
+    for completion in $response; do
+        IFS=',' read type value <<< "$completion"
+>>>>>>> REPLACE
+```
+
+```diff
+<<<<<<< SEARCH
+            COMPREPLY+=($value)
+=======
+            COMPREPLY+=($value | tr '\r' '\n')
+>>>>>>> REPLACE
+```
+
+```diff
+<<<<<<< SEARCH
+response=("${(@f)$(env COMP_WORDS="${words[*]}" COMP_CWORD=$((CURRENT-1)) \
+%(complete_var)s=zsh_complete %(prog_name)s)}")
+=======
+response=("${(@f)$(env COMP_WORDS="${words[*]}" COMP_CWORD=$((CURRENT-1)) \
+%(complete_var)s=zsh_complete %(prog_name)s)}" | tr '\r\n' '\n')
+>>>>>>> REPLACE
+```

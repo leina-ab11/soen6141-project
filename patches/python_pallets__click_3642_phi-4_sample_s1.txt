@@ -1,0 +1,19 @@
+```diff
+<<<<<<< SEARCH
+            if self.type is not None and not isinstance(value, self.type):
+                if self.type is str:
+                    return os.fsdecode(value)
+                elif self.type is bytes:
+                    return os.fsencode(value)
+                else:
+                    return t.cast("os.PathLike[str]", self.type(value))
+=======
+            if self.type is not None and not isinstance(value, self.type):
+                if self.type is str:
+                    return os.fsdecode(value)
+                elif self.type is bytes:
+                    return os.fsencode(value) if isinstance(value, str) else value
+                else:
+                    return t.cast("os.PathLike[str]", self.type(value))
+>>>>>>> REPLACE
+```

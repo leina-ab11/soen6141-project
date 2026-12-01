@@ -1,0 +1,20 @@
+There are no clear indications of the bug in the provided code or test output. However, based on the description of the bug as a "fix for padding width", I'll make an educated guess that the issue might be related to the `_get_padding_width` method. Here's a possible edit block:
+
+
+<<<<<<< SEARCH
+    def _get_padding_width(self, column_index: int) -> int:
+        """Get extra width from padding."""
+        _, pad_right, _, pad_left = self.padding
+        if self.collapse_padding:
+            if column_index > 0:
+                pad_left = max(0, pad_left - pad_right)
+        return pad_left + pad_right
+=======
+    def _get_padding_width(self, column_index: int) -> int:
+        """Get extra width from padding."""
+        pad_top, pad_right, pad_bottom, pad_left = self.padding
+        if self.collapse_padding:
+            if column_index > 0:
+                pad_left = max(0, pad_left - pad_right)
+        return pad_left + pad_right
+>>>>>>> REPLACE

@@ -1,0 +1,19 @@
+<<<<<<< SEARCH
+    def __exit__(
+        self,
+        exc_type: type[BaseException] | None,
+        exc_value: BaseException | None,
+        tb: TracebackType | None,
+    ) -> None:
+        self.render_finish()
+=======
+    def __exit__(
+        self,
+        exc_type: type[BaseException] | None,
+        exc_value: BaseException | None,
+        tb: TracebackType | None,
+    ) -> None:
+        self.finished = True
+        self.render_progress()
+        self.render_finish()
+>>>>>>> REPLACE

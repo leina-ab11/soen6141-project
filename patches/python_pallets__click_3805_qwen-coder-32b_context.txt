@@ -1,0 +1,17 @@
+<<<<<<< SEARCH
+    UNSET = object()
+    FLAG_NEEDS_VALUE = object()
+=======
+    UNSET = "UNSET"
+    FLAG_NEEDS_VALUE = "FLAG_NEEDS_VALUE"
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    def __repr__(self) -> str:
+        return f"{self.__class__.__name__}.{self.name}"
+=======
+    def __repr__(self) -> str:
+        if self.value in ("UNSET", "FLAG_NEEDS_VALUE"):
+            return f"{self.__class__.__name__}.{self.name}"
+        return super().__repr__()
+>>>>>>> REPLACE

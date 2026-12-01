@@ -1,0 +1,5 @@
+<<<<<<< SEARCH
+if text_width >= (term_len(usage_prefix) + 20):
+=======
+if text_width > (term_len(usage_prefix) + 20):
+>>>>>>> REPLACE

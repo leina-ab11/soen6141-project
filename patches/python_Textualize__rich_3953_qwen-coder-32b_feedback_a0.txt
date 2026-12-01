@@ -1,0 +1,25 @@
+<<<<<<< SEARCH
+if codepoint > table[-1][1]:
+    return 1
+=======
+if codepoint > table[-1][1]:
+    return 0
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+if character == "\u200d":
+    next(iter_characters)
+=======
+if character == "\u200d":
+    continue
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+if last_measured_character in cell_table.narrow_to_wide:
+    last_measured_character = None
+    cell_length +=1 total_width += 1
+=======
+if last_measured_character and last_measured_character in cell_table.narrow_to_wide:
+    last_measured_character = None
+    cell_length +=1 total_width += 1
+>>>>>>> REPLACE

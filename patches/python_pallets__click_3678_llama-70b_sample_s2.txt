@@ -1,0 +1,72 @@
+<<<<<<< SEARCH
+            if not help_option_names or not self.add_help_option:
+                return None
+=======
+            if not help_option_names or not self.add_help_option or any(name.lower() == 'help' for name in help_option_names):
+                return None
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        help_option_names = self.get_help_option_names(ctx)
+>>>>>>> REPLACE
+
+is not enough as it doesn't solve the problem, we need to handle the case when the parameter name is 'help'. 
+
+We can solve this by checking if a parameter named 'help' exists and handling it separately.
+
+Here is the updated code:
+
+<<<<<<< SEARCH
+    def get_help_option(self, ctx: Context) -> Option | None:
+        """Returns the help option object.
+
+        Skipped if :attr:`add_help_option` is ``False``.
+
+        .. versionchanged:: 8.1.8
+            The help option is now cached to avoid creating it multiple times.
+        """
+        help_option_names = self.get_help_option_names(ctx)
+
+        for param in self.params:
+            if param.name == 'help':
+                return None
+
+        if not help_option_names or not self.add_help_option:
+            return None
+>>>>>>> REPLACE
+
+This will check if a parameter named 'help' exists and return None if it does. 
+
+We should also update the `get_params` method to handle the case when a parameter named 'help' exists:
+
+<<<<<<< SEARCH
+    def get_params(self, ctx: Context) -> list[Parameter]:
+        params = self.params
+        help_option = self.get_help_option(ctx)
+
+        if help_option is not None:
+            params = [*params, help_option]
+
+        for param in params:
+            if param.name == 'help':
+                params.remove(param)
+                break
+
+        if __debug__:
+            import warnings
+
+            opts = [opt for param in params for opt in param.opts]
+            opts_counter = Counter(opts)
+            duplicate_opts = (opt for opt, count in opts_counter.items() if count > 1)
+
+            for duplicate_opt in duplicate_opts:
+                warnings.warn(
+                    (
+                        f"The parameter {duplicate_opt} is used more than once. "
+                        "Remove its duplicate as parameters should be unique."
+                    ),
+                    stacklevel=3,
+                )
+
+        return params
+>>>>>>> REPLACE

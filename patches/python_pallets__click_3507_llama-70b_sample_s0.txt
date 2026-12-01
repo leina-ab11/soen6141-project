@@ -1,0 +1,15 @@
+<<<<<<< SEARCH
+    def format_usage(self, ctx: Context, formatter: HelpFormatter) -> None:
+        pieces = self.collect_usage_pieces(ctx)
+        for piece in pieces:
+            formatter.write(piece)
+>>>>>>> REPLACE
+=======
+
+    def format_usage(self, ctx: Context, formatter: HelpFormatter) -> None:
+        pieces = self.collect_usage_pieces(ctx)
+        if self.invoke_without_command:
+            pieces = ['[' + piece + ']' if piece.startswith('COMMAND') else piece for piece in pieces]
+        for piece in pieces:
+            formatter.write(piece)
+>>>>>>> REPLACE

@@ -1,0 +1,25 @@
+```diff
+<<<<<<< SEARCH
+    def get_help_record(self, ctx: Context) -> t.Tuple[str, str, t.List[str], bool]:
+        """Get the help record for this command."""
+        if self.hidden:
+            return None
+        if self.invoked_subcommand is not None:
+            return self.invoked_subcommand.get_help_record(ctx)
+        prog = self.format_usage(ctx)
+        help_text = self.get_short_help_str(ctx)
+        return (prog, help_text, self.get_options(ctx), self.hidden)
+=======
+    def get_help_record(self, ctx: Context) -> t.Tuple[str, str, t.List[str], bool]:
+        """Get the help record for this command."""
+        if self.hidden:
+            return None
+        if self.invoked_subcommand is not None:
+            return self.invoked_subcommand.get_help_record(ctx)
+        prog = self.format_usage(ctx)
+        if self.invoke_without_command:
+            prog += ' [COMMAND]'
+        help_text = self.get_short_help_str(ctx)
+        return (prog, help_text, self.get_options(ctx), self.hidden)
+>>>>>>> REPLACE
+```

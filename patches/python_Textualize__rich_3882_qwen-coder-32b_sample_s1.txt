@@ -1,0 +1,5 @@
+<<<<<<< SEARCH
+        self.console.print(error)
+=======
+        self.console.print(error, markup=True)
+>>>>>>> REPLACE

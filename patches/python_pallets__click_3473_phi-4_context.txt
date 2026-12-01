@@ -1,0 +1,28 @@
+To address the bug described, we need to ensure that the help option is correctly added to the command's parameters. The issue seems to be related to the `get_help_option_names` method, which might not be correctly identifying the help option names. Let's modify the code to ensure that the help option is properly included.
+
+Here's the edit block to fix the bug:
+
+```diff
+<<<<<<< SEARCH
+    def get_help_option_names(self, ctx: Context) -> list[str]:
+        """Returns the names for the help option."""
+        all_names = set(ctx.help_option_names)
+        for param in self.params:
+            all_names.difference_update(param.opts)
+            all_names.difference_update(param.secondary_opts)
+        return list(all_names)
+=======
+    def get_help_option_names(self, ctx: Context) -> list[str]:
+        """Returns the names for the help option."""
+        all_names = set(ctx.help_option_names)
+        for param in self.params:
+            all_names.difference_update(param.opts)
+            all_names.difference_update(param.secondary_opts)
+        # Ensure help option names are included
+        if not all_names:
+            all_names.update(ctx.help_option_names)
+        return list(all_names)
+>>>>>>> REPLACE
+```
+
+This change ensures that if no help option names are found after filtering, the original help option names from the context are used, thus ensuring the help option is correctly identified and added.

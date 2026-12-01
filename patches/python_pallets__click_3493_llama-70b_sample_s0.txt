@@ -1,0 +1,21 @@
+<<<<<<< SEARCH
+    if not out:
+        file.flush()
+        return
+>>>>>>> REPLACE
+=======
+
+    if not out:
+        if isinstance(out, (bytes, bytearray)):
+            file.write(out)
+        file.flush()
+        return
+
+    # Check if message is empty bytes or bytearray and write to binary_file if it is
+    if isinstance(out, (bytes, bytearray)) and len(out) == 0:
+        binary_file = _find_binary_writer(file)
+        if binary_file is not None:
+            binary_file.write(out)
+            binary_file.flush()
+            return
+>>>>>>> REPLACE

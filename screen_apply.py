@@ -51,6 +51,44 @@ def write(path, rows):
         w.writerows(rows)
 
 
+
+def join_validated(rows):
+    """
+    Carry merge_commit, test_files and the rest across from the validation
+    output. screening.csv was written for human reading and drops them, but
+    the experiment runner cannot set up an instance without them.
+    """
+    import os
+    ref = {}
+    for f in ("validated.csv", "validated_csharp.csv"):
+        if not os.path.exists(f):
+            continue
+        with open(f, newline="", encoding="utf-8") as fh:
+            for r in csv.DictReader(fh):
+                ref[(r["repo"], str(r["pr_number"]).strip())] = r
+
+    wanted = ("merge_commit", "test_files", "source_files",
+              "source_lines_changed", "merged_at")
+    missing = []
+    for r in rows:
+        n = str(r.get("pr_number", "")).strip()
+        if re.fullmatch(r"\d+\.0+", n):
+            n = str(int(float(n)))
+        v = ref.get((r["repo"], n))
+        if not v:
+            missing.append(f"{r['repo']}#{n}")
+            continue
+        for k in wanted:
+            if k in v and not r.get(k):
+                r[k] = v[k]
+    if missing:
+        print(f"WARNING: {len(missing)} row(s) had no match in validated.csv:")
+        for m in missing[:8]:
+            print(f"  {m}")
+        print("  Those instances cannot be run. Check the repo and PR number.")
+    return rows
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cap", type=int, help="max instances per repository")
@@ -59,6 +97,7 @@ def main():
     args = ap.parse_args()
 
     rows = load()
+    rows = join_validated(rows)
 
     # Numbers exports integers as floats ("2638.0") and verdicts are
     # sometimes annotated ("drop (enhancement)"). Normalise both so a

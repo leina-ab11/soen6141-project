@@ -1,0 +1,15 @@
+```diff
+<<<<<<< SEARCH
+    response=$(env COMP_WORDS="${COMP_WORDS[*]}" COMP_CWORD=$COMP_CWORD \\
+%(complete_var)s=bash_complete $1)
+
+    for completion in $response; do
+        IFS=',' read type value <<< "$completion"
+=======
+    response=$(env COMP_WORDS="${COMP_WORDS[*]}" COMP_CWORD=$COMP_CWORD \\
+%(complete_var)s=bash_complete $1 | sed 's/\r$//')
+
+    for completion in $response; do
+        IFS=',' read type value <<< "$completion"
+>>>>>>> REPLACE
+```

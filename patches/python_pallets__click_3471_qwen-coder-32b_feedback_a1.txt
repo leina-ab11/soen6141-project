@@ -1,0 +1,5 @@
+<<<<<<< SEARCH
+        matched = (c for c in str_choices if c.startswith(incomplete))
+=======
+        matched = (c for c in str_choices if c.lower().startswith(incomplete.lower()))
+>>>>>>> REPLACE

@@ -1,0 +1,254 @@
+<<<<<<< SEARCH
+        if self.deprecated:
+            label = _format_deprecated_label(self.deprecated)
+            help = f"{help} {label}" if help is not None else label
+=======
+        if self.deprecated:
+            label = _format_deprecated_label(self.deprecated)
+            help = f"{help} {label}".strip() if help is not None else label
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        if self.deprecated:
+            label = _format_deprecated_label(self.deprecated)
+            help = f"{help} {label}" if help is not None else label
+=======
+        if self.deprecated:
+            label = _format_deprecated_label(self.deprecated)
+            help = f"{help} {label}".strip() if help is not None else label
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        if self.deprecated:
+            label = _format_deprecated_label(self.deprecated)
+            help = f"{help} {label}" if help is not None else label
+=======
+        if self.deprecated:
+            label = _format_deprecated_label(self.deprecated)
+            help = f"{help} {label}".strip() if help is not None else label
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        if self.deprecated:
+            label = _format_deprecated_label(self.deprecated)
+            help = f"{help} {label}" if help is not None else label
+=======
+        if self.deprecated:
+            label = _format_deprecated_label(self.deprecated)
+            help = f"{help} {label}".strip() if help is not None else label
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        if self.deprecated:
+            label = _format_deprecated_label(self.deprecated)
+            help = f"{help} {label}" if help is not None else label
+=======
+        if self.deprecated:
+            label = _format_deprecated_label(self.deprecated)
+            help = f"{help} {label}".strip() if help is not None else label
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        if self.deprecated:
+            label = _format_deprecated_label(self.deprecated)
+            help = f"{help} {label}" if help is not None else label
+=======
+        if self.deprecated:
+            label = _format_deprecated_label(self.deprecated)
+            help = f"{help} {label}".strip() if help is not None else label
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        if self.deprecated:
+            label = _format_deprecated_label(self.deprecated)
+            help = f"{help} {label}" if help is not None else label
+=======
+        if self.deprecated:
+            label = _format_deprecated_label(self.deprecated)
+            help = f"{help} {label}".strip() if help is not None else label
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        if self.deprecated:
+            label = _format_deprecated_label(self.deprecated)
+            help = f"{help} {label}" if help is not None else label
+=======
+        if self.deprecated:
+            label = _format_deprecated_label(self.deprecated)
+            help = f"{help} {label}".strip() if help is not None else label
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        if self.deprecated:
+            label = _format_deprecated_label(self.deprecated)
+            help = f"{help} {label}" if help is not None else label
+=======
+        if self.deprecated:
+            label = _format_deprecated_label(self.deprecated)
+            help = f"{help} {label}".strip() if help is not None else label
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        if self.deprecated:
+            label = _format_deprecated_label(self.deprecated)
+            help = f"{help} {label}" if help is not None else label
+=======
+        if self.deprecated:
+            label = _format_deprecated_label(self.deprecated)
+            help = f"{help} {label}".strip() if help is not None else label
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        if self.deprecated:
+            label = _format_deprecated_label(self.deprecated)
+            help = f"{help} {label}" if help is not None else label
+=======
+        if self.deprecated:
+            label = _format_deprecated_label(self.deprecated)
+            help = f"{help} {label}".strip() if help is not None else label
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        if self.deprecated:
+            label = _format_deprecated_label(self.deprecated)
+            help = f"{help} {label}" if help is not None else label
+=======
+        if self.deprecated:
+            label = _format_deprecated_label(self.deprecated)
+            help = f"{help} {label}".strip() if help is not None else label
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        if self.deprecated:
+            label = _format_deprecated_label(self.deprecated)
+            help = f"{help} {label}" if help is not None else label
+=======
+        if self.deprecated:
+            label = _format_deprecated_label(self.deprecated)
+            help = f"{help} {label}".strip() if help is not None else label
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        if self.deprecated:
+            label = _format_deprecated_label(self.deprecated)
+            help = f"{help} {label}" if help is not None else label
+=======
+        if self.deprecated:
+            label = _format_deprecated_label(self.deprecated)
+            help = f"{help} {label}".strip() if help is not None else label
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        if self.deprecated:
+            label = _format_deprecated_label(self.deprecated)
+            help = f"{help} {label}" if help is not None else label
+=======
+        if self.deprecated:
+            label = _format_deprecated_label(self.deprecated)
+            help = f"{help} {label}".strip() if help is not None else label
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        if self.deprecated:
+            label = _format_deprecated_label(self.deprecated)
+            help = f"{help} {label}" if help is not None else label
+=======
+        if self.deprecated:
+            label = _format_deprecated_label(self.deprecated)
+            help = f"{help} {label}".strip() if help is not None else label
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        if self.deprecated:
+            label = _format_deprecated_label(self.deprecated)
+            help = f"{help} {label}" if help is not None else label
+=======
+        if self.deprecated:
+            label = _format_deprecated_label(self.deprecated)
+            help = f"{help} {label}".strip() if help is not None else label
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        if self.deprecated:
+            label = _format_deprecated_label(self.deprecated)
+            help = f"{help} {label}" if help is not None else label
+=======
+        if self.deprecated:
+            label = _format_deprecated_label(self.deprecated)
+            help = f"{help} {label}".strip() if help is not None else label
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        if self.deprecated:
+            label = _format_deprecated_label(self.deprecated)
+            help = f"{help} {label}" if help is not None else label
+=======
+        if self.deprecated:
+            label = _format_deprecated_label(self.deprecated)
+            help = f"{help} {label}".strip() if help is not None else label
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        if self.deprecated:
+            label = _format_deprecated_label(self.deprecated)
+            help = f"{help} {label}" if help is not None else label
+=======
+        if self.deprecated:
+            label = _format_deprecated_label(self.deprecated)
+            help = f"{help} {label}".strip() if help is not None else label
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        if self.deprecated:
+            label = _format_deprecated_label(self.deprecated)
+            help = f"{help} {label}" if help is not None else label
+=======
+        if self.deprecated:
+            label = _format_deprecated_label(self.deprecated)
+            help = f"{help} {label}".strip() if help is not None else label
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        if self.deprecated:
+            label = _format_deprecated_label(self.deprecated)
+            help = f"{help} {label}" if help is not None else label
+=======
+        if self.deprecated:
+            label = _format_deprecated_label(self.deprecated)
+            help = f"{help} {label}".strip() if help is not None else label
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        if self.deprecated:
+            label = _format_deprecated_label(self.deprecated)
+            help = f"{help} {label}" if help is not None else label
+=======
+        if self.deprecated:
+            label = _format_deprecated_label(self.deprecated)
+            help = f"{help} {label}".strip() if help is not None else label
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        if self.deprecated:
+            label = _format_deprecated_label(self.deprecated)
+            help = f"{help} {label}" if help is not None else label
+=======
+        if self.deprecated:
+            label = _format_deprecated_label(self.deprecated)
+            help = f"{help} {label}".strip() if help is not None else label
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        if self.deprecated:
+            label = _format_deprecated_label(self.deprecated)
+            help = f"{help} {label}" if help is not None else label
+=======
+        if self.deprecated:
+            label = _format_deprecated_label(self.deprecated)
+            help = f"{help} {label}".strip() if help is not None else label
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        if self.deprecated:
+            label = _format_deprecated_label(self.deprecated)
+            help

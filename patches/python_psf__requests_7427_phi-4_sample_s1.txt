@@ -1,0 +1,32 @@
+```diff
+<<<<<<< SEARCH
+def is_valid_cidr(string_network: str) -> bool:
+    """
+    Very simple check of the cidr format in no_proxy variable.
+    ...
+        if hostname is None:
+            # URLs don't always have hostnames, e.g. file:/// urls.
+            return True
+    ...
+                elif hostname == proxy_ip:
+                    # If no_proxy ip was defined in plain IP notation instead of cidr notation &
+>>>>>>> REPLACE
+def is_valid_cidr(string_network: str) -> bool:
+    """
+    Very simple check of the cidr format in no_proxy variable.
+    ...
+        if hostname is None:
+            # URLs don't always have hostnames, e.g. file:/// urls.
+            return True
+    ...
+                elif (
+                    hostname.split(".")[0] == proxy_ip.split(".")[0]
+                    and all(
+                        (hn_part == "*" or hn_part == pn_part)
+                        for hn_part, pn_part in zip(
+                            hostname.split(".")[1:], proxy_ip.split(".")[1:],
+                        )
+                    )
+                ):
+                    return True
+```

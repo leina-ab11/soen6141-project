@@ -1,0 +1,13 @@
+<<<<<<< SEARCH
+            elif default_value == "":
+                default_string = '""'
+            else:
+                default_string = str(default_value)
+=======
+            elif default_value == "":
+                default_string = '""'
+            elif default_value is None:
+                default_string = ""
+            else:
+                default_string = str(default_value)
+>>>>>>> REPLACE

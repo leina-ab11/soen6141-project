@@ -1,0 +1,16 @@
+```diff
+<<<<<<< SEARCH
+        collapse_padding = self.collapse_padding
+        pad_edge = self.pad_edge
+        padding = self.padding
+        any_padding = any(padding)
+=======
+        collapse_padding = self.collapse_padding
+        pad_edge = self.pad_edge
+        padding = self.padding
+        any_padding = any(padding)
+        for padding_type in ('top', 'right', 'bottom', 'left'):
+            if isinstance(padding[padding_type], str):
+                padding[padding_type] = console.measure(str(padding[padding_type]), options).maximum
+>>>>>>> REPLACE
+```

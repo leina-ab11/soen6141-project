@@ -1,0 +1,18 @@
+<<<<<<< SEARCH
+        if self.is_flag:
+            # Set missing default for flags if not explicitly required or prompted.
+            if self.default is UNSET and not self.required and not self.prompt:
+                if multiple:
+                    self.default = ()
+>>>>>>> SEARCH
+======= 
+        if self.is_flag:
+            # Set missing default for flags if not explicitly required or prompted.
+            if self.default is UNSET and not self.required and not self.prompt:
+                if self.is_bool_flag and self.secondary_opts:
+                    self.default = None
+                elif multiple:
+                    self.default = ()
+                else:
+                    self.default = False
+>>>>>>> REPLACE

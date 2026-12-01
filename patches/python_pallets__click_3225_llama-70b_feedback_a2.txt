@@ -1,0 +1,27 @@
+<<<<<<< SEARCH
+        if flag_value is not UNSET:
+            is_flag = True
+>>>>>>> REPLACE
+=======
+
+        if flag_value is not UNSET and not (callable(flag_value) and not isinstance(flag_value, types.ParamType)):
+            is_flag = True
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        if self.flag_value is UNSET:
+            if self.is_flag:
+                self.flag_value = True
+            else:
+                self.flag_value = None
+>>>>>>> REPLACE
+=======
+
+        if self.flag_value is UNSET:
+            if self.is_flag:
+                self.flag_value = True
+            else:
+                self.flag_value = None
+        elif callable(self.flag_value) and not isinstance(self.flag_value, types.ParamType):
+            self.flag_value = self.flag_value()
+>>>>>>> REPLACE
