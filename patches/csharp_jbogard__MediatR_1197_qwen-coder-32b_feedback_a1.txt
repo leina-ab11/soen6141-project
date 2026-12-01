@@ -1,0 +1,5 @@
+<<<<<<< SEARCH
+using(var cts = new CancellationTokenSource(RegistrationTimeout))
+=======
+using(var cts = RegistrationTimeout > 0 ? new CancellationTokenSource(RegistrationTimeout) : CancellationToken.None)
+>>>>>>> REPLACE

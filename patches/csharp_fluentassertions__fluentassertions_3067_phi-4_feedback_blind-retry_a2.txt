@@ -1,0 +1,32 @@
+```diff
+<<<<<<< SEARCH
+    public Tracer Tracer => tracer ??= new Tracer(CurrentNode, TraceWriter);
+
+=======
+    private Tracer tracer;
+    public Tracer Tracer => tracer ??= new ThreadSafeTracer(CurrentNode, TraceWriter);
+
+    private class ThreadSafeTracer : Tracer
+    {
+        private readonly object lockObject = new object();
+
+        public ThreadSafeTracer(INode node, ITraceWriter traceWriter) : base(node, traceWriter) { }
+
+        public override void WriteLine(string message)
+        {
+            lock (lockObject)
+            {
+                base.WriteLine(message);
+            }
+        }
+
+        public override void WriteBlock(Action<ITraceWriter> action)
+        {
+            lock (lockObject)
+            {
+                base.WriteBlock(action);
+            }
+        }
+    }
+>>>>>>> REPLACE
+```

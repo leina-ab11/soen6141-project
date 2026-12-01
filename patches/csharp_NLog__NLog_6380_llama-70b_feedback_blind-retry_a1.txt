@@ -1,0 +1,12 @@
+<<<<<<< SEARCH
+            var i = int.Parse(numberString, CultureInfo.InvariantCulture);
+            return new ConditionLiteralExpression(negative ? -i : i);
+>>>>>>> REPLACE
+            if (long.TryParse(numberString, NumberStyles.None, CultureInfo.InvariantCulture, out long i))
+            {
+                return new ConditionLiteralExpression(negative ? -i : i);
+            }
+            else
+            {
+                throw new ConditionParseException($"Number is outside the range of long: {numberString}");
+            }

@@ -1,0 +1,13 @@
+<<<<<<< 
+    return args => new ValueTask<Exception?>(generatorDelegate(args.Context)!.Value.Exception);
+>>>>>>> 
+=======
+    return args => new ValueTask<Exception?>(generatorDelegate(args.Context)?.Value.Exception);
+>>>>>>> REPLACE
+
+<<<<<<< 
+    return args => new ValueTask<Exception?>(generatorDelegate(args.Context)!.Value.Exception);
+>>>>>>> 
+=======
+    return args => generatorDelegate(args.Context) is Outcome<VoidResult>.Exception ex ? new ValueTask<Exception?>(ex.Exception) : new ValueTask<Exception?>(null);
+>>>>>>> REPLACE

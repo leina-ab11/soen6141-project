@@ -1,0 +1,60 @@
+<<<<<<< SEARCH
+            try
+            {
+                await entry.TaskFactory().ConfigureAwait(false);
+                entry.TaskCompletion.TrySetResult(null!);
+            }
+            catch (OperationCanceledException)
+            {
+                entry.TaskCompletion.TrySetCanceled();
+            }
+            catch (Exception e)
+            {
+                entry.TaskCompletion.TrySetException(e);
+            }
+>>>>>>> REPLACE
+=======
+
+            try
+            {
+                await entry.TaskFactory().ConfigureAwait(false);
+            }
+            catch (OperationCanceledException)
+            {
+                entry.TaskCompletion.TrySetCanceled();
+            }
+            catch (Exception e)
+            {
+                entry.TaskCompletion.TrySetException(e);
+            }
+            finally
+            {
+                entry.TaskCompletion.TrySetResult(null!);
+            }
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    private async Task StartProcessingAsync()
+    {
+        while (!_disposed)
+        {
+            await _semaphore.WaitAsync().ConfigureAwait(false);
+            if (_disposed || !_tasks.TryDequeue(out var entry))
+            {
+                return;
+            }
+>>>>>>> REPLACE
+=======
+
+    private async Task StartProcessingAsync()
+    {
+        while (!_disposed)
+        {
+            await _semaphore.WaitAsync().ConfigureAwait(false);
+            if (_disposed || !_tasks.TryDequeue(out var entry))
+            {
+                return;
+            }
+
+            await Task.Yield(); // Allow other tasks to run
+>>>>>>> REPLACE

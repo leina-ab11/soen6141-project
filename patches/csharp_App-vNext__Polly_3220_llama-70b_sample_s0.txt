@@ -1,0 +1,12 @@
+<<<<<<< SEARCH
+        return args => new ValueTask<Exception?>(generatorDelegate(args.Context)!.Value.Exception);
+>>>>>>> REPLACE
+======= 
+        return args =>
+        {
+            var outcome = generatorDelegate(args.Context);
+            return outcome is null || !outcome.HasValue 
+                ? new ValueTask<Exception?>(null) 
+                : new ValueTask<Exception?>(outcome.Value.Exception);
+        };
+>>>>>>> REPLACE

@@ -1,0 +1,17 @@
+<<<<<<< SEARCH
+		                           || (string.IsNullOrEmpty(x.PropertyName) && string.IsNullOrEmpty(propertyName))
+		                           || propertyName == ValidationTestExtension.MatchAnyFailure);
+=======
+		                           || (x.PropertyName == null && propertyName == null)
+		                           || (string.IsNullOrEmpty(x.PropertyName) && string.IsNullOrEmpty(propertyName))
+		                           || propertyName == ValidationTestExtension.MatchAnyFailure);
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+		                                 || (string.IsNullOrEmpty(x.PropertyName) && string.IsNullOrEmpty(propertyName))
+		                                 || propertyName == ValidationTestExtension.MatchAnyFailure
+=======
+		                                 || (x.PropertyName == null && propertyName == null)
+		                                 || (string.IsNullOrEmpty(x.PropertyName) && string.IsNullOrEmpty(propertyName))
+		                                 || propertyName == ValidationTestExtension.MatchAnyFailure
+>>>>>>> REPLACE

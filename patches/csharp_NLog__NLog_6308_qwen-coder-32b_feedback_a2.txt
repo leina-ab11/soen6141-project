@@ -1,0 +1,23 @@
+<<<<<<< SEARCH
+                    QuoteValue(destination, propertyValue.Name);
+                    destination.Append(':');
+=======
+                    destination.Append('"');
+                    AppendStringEscape(destination, propertyValue.Name, options.EscapeUnicode, 0);
+                    destination.Append('"');
+                    destination.Append(':');
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        private static void QuoteValue(StringBuilder destination, string value)
+        {
+            destination.Append('"');
+            AppendStringEscape(destination, value, false, 0);
+            destination.Append('"');
+        }
+=======
+        private static void QuoteValue(StringBuilder destination, string value)
+        {
+            AppendStringEscape(destination, value, false, 0);
+        }
+>>>>>>> REPLACE

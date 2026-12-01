@@ -1,0 +1,17 @@
+<<<<<<< SEARCH
+            .ForCondition(Subject?[code] != null)
+            .FailWith("Expected {context:JSON node} to have property {0}{reason}.", code);
+=======
+            .ForCondition(Subject?.TryGetPropertyValue(code, out JsonNode? value) ?? false)
+            .FailWith("Expected {context:JSON node} to have property {0}{reason}.", code);
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+            .ForCondition(Subject?[code] is null)
+            .BecauseOf(because, becauseArgs)
+            .FailWith("Did not expect {context:JSON node} to have property {0}{reason}.", code);
+=======
+            .ForCondition(!(Subject?.TryGetPropertyValue(code, out JsonNode? value) ?? false))
+            .BecauseOf(because, becauseArgs)
+            .FailWith("Did not expect {context:JSON node} to have property {0}{reason}.", code);
+>>>>>>> REPLACE

@@ -1,0 +1,16 @@
+<<<<<<< SEARCH
+        try:
+            stdin.close()
+        # Close implies flush, so it might throw a BrokenPipeError if the pager
+        # process exited already.
+        except BrokenPipeError:
+            pass
+=======
+        try:
+            if stdin is not None:
+                stdin.close()
+        # Close implies flush, so it might throw a BrokenPipeError if the pager
+        # process exited already.
+        except BrokenPipeError:
+            pass
+>>>>>>> REPLACE

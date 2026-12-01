@@ -1,0 +1,42 @@
+```diff
+<<<<<<< SEARCH
+                SystemClock.CancelTokenAfter(timeoutCancellationTokenSource, timeout);
+                return await action(context, combinedToken).ConfigureAwait(continueOnCapturedContext);
+=======
+                SystemClock.CancelTokenAfter(timeoutCancellationTokenSource, timeout);
+                return await action(context, combinedToken).ConfigureAwait(continueOnCapturedContext);
+            }
+            catch (TimeoutRejectedException ex) when (timeout < TimeSpan.Zero)
+            {
+                throw new TimeoutRejectedException($"The delegate executed asynchronously through TimeoutPolicy did not complete within the timeout of {timeout.TotalMilliseconds} milliseconds.", ex);
+>>>>>>> REPLACE
+```
+
+```diff
+<<<<<<< SEARCH
+            SystemClock.CancelTokenAfter(timeoutCancellationTokenSource, timeout);
+
+            actionTask = Task.Run(() =>
+                action(context, combinedToken),       // cancellation token here allows the user delegate to react to cancellation: possibly clear up; then throw an OperationCanceledException.
+                combinedToken);           // cancellation token here only allows Task.Run() to not begin the passed delegate at all, if cancellation occurs prior to invoking the delegate.
+            try
+=======
+            SystemClock.CancelTokenAfter(timeoutCancellationTokenSource, timeout);
+
+            actionTask = Task.Run(() =>
+                action(context, combinedToken),       // cancellation token here allows the user delegate to react to cancellation: possibly clear up; then throw an OperationCanceledException.
+                combinedToken);           // cancellation token here only allows Task.Run() to not begin the passed delegate at all, if cancellation occurs prior to invoking the delegate.
+            try
+            {
+                if (timeout < TimeSpan.Zero)
+                {
+                    throw new TimeoutRejectedException($"The delegate executed through TimeoutPolicy did not complete within the timeout of {timeout.TotalMilliseconds} milliseconds.");
+>>>>>>> REPLACE
+                actionTask.Wait(timeoutCancellationTokenSource.Token);
+            }
+            catch (AggregateException ex) when (ex.InnerExceptions.Count == 1)
+            {
+                // Issue #270. Unwrap extra AggregateException caused by the way pessimistic timeout policy for synchronous executions is necessarily constructed.
+                ExceptionDispatchInfo.Capture(ex.InnerException).Throw();
+            }
+```

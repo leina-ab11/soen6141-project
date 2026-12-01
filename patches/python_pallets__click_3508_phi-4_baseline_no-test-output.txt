@@ -1,0 +1,25 @@
+To backport the changes from `main` to the `stable` branch, we need to identify the changes made in the `main` branch related to the bug description and apply them to the `stable` branch. Based on the provided code and the context of the bug, it seems the issue is related to handling multi-line help strings in the `FishComplete` class.
+
+Here's the edit block that addresses the bug:
+
+```diff
+<<<<<<< SEARCH
+    def format_completion(self, item: CompletionItem) -> str:
+        help_ = item.help or "_"
+        value = item.value.replace(":", r"\:")
+        return f"{item.type}\n{value}\n{help_}"
+=======
+    def format_completion(self, item: CompletionItem) -> str:
+        """
+        .. versionchanged:: 8.4.0
+            Escape newlines in value and help to fix completion errors with
+            multi-line help strings.
+        """
+        help_ = item.help or "_"
+        value = item.value.replace("\n", r"\n")
+        help_escaped = help_.replace("\n", r"\n")
+        return f"{item.type}\n{value}\n{help_escaped}"
+>>>>>>> REPLACE
+```
+
+This change ensures that newlines in both the value and help fields are properly escaped, preventing issues with multi-line help strings in the Fish shell completion script.

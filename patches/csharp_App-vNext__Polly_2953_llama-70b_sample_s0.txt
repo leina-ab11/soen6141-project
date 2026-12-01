@@ -1,0 +1,33 @@
+<<<<<<<
+            try
+            {
+                await entry.TaskFactory().ConfigureAwait(false);
+                entry.TaskCompletion.TrySetResult(null!);
+            }
+            catch (OperationCanceledException)
+            {
+                entry.TaskCompletion.TrySetCanceled();
+            }
+            catch (Exception e)
+            {
+                entry.TaskCompletion.TrySetException(e);
+            }
+>>>>>>> 
+=======
+            try
+            {
+                await entry.TaskFactory().ConfigureAwait(false);
+            }
+            catch (OperationCanceledException)
+            {
+                entry.TaskCompletion.TrySetCanceled();
+            }
+            catch (Exception e)
+            {
+                entry.TaskCompletion.TrySetException(e);
+            }
+            finally
+            {
+                entry.TaskCompletion.TrySetResult(null!);
+            }
+>>>>>>> REPLACE

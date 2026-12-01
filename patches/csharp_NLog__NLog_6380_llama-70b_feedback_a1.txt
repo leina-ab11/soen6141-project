@@ -1,0 +1,16 @@
+```csharp
+<<<<<<< 
+            var i = int.Parse(numberString, CultureInfo.InvariantCulture);
+            return new ConditionLiteralExpression(negative ? -i : i);
+>>>>>>> 
+=======
+            if (long.TryParse(numberString, out long i))
+            {
+                return new ConditionLiteralExpression(negative ? -i : i);
+            }
+            else
+            {
+                throw new ConditionParseException($"Number is outside the range of Int64: {numberString}");
+            }
+>>>>>>> REPLACE
+```

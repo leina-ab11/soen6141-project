@@ -1,0 +1,5 @@
+<<<<<<< SEARCH
+        var maxQueuingCompounded = Math.Min(maxQueueingActions + maxParallelization, int.MaxValue);
+=======
+        var maxQueuingCompounded = maxQueueingActions == int.MaxValue ? int.MaxValue : Math.Min(maxQueueingActions + maxParallelization, int.MaxValue);
+>>>>>>> REPLACE

@@ -1,0 +1,29 @@
+<<<<<<< SEARCH
+            var lastMember = lastMemberAccess.Member;
+            if (lastMember is PropertyInfo property)
+            {
+                var set = property.GetSetMethod(true);
+                il.Emit(OpCodes.Callvirt, set!); // SET
+            }
+            else
+            {
+                il.Emit(OpCodes.Stfld, (FieldInfo)lastMember); // SET
+            }
+>>>>>>> REPLACE
+=======
+
+            var lastMember = lastMemberAccess.Member;
+            if (lastMember is PropertyInfo property)
+            {
+                if (property.GetSetMethod(true) == null)
+                {
+                    throw new InvalidOperationException($"Expression '{expression}' references a getter-only property '{property.Name}'. Output parameters must reference a property or field with a setter.");
+                }
+                var set = property.GetSetMethod(true);
+                il.Emit(OpCodes.Callvirt, set); // SET
+            }
+            else
+            {
+                il.Emit(OpCodes.Stfld, (FieldInfo)lastMember); // SET
+            }
+>>>>>>> REPLACE

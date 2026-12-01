@@ -1,0 +1,35 @@
+To fix the issue where a `null` is not returned when no fault is generated, we need to ensure that the `Outcome.FromException<VoidResult>(generator())` or `generator(context)` returns a result that leads to a null exception if no outcomes are registered. The problem seems to be in how outcomes are handled when none are registered. Here is the edit block to address the issue:
+
+```diff
+<<<<<<< SEARCH
+    /// <summary>
+    /// Provides an implicit conversion from <see cref="FaultGenerator"/> to a delegate compatible with <see cref="ChaosFaultStrategyOptions.FaultGenerator"/>.
+    /// </summary>
+    /// <param name="generator">The instance of <see cref="FaultGenerator"/>.</param>
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    public static implicit operator Func<FaultGeneratorArguments, ValueTask<Exception?>>(FaultGenerator generator)
+    {
+        Guard.NotNull(generator);
+
+        var generatorDelegate = generator._helper.CreateGenerator();
+
+        return args => new ValueTask<Exception?>(generatorDelegate(args.Context)!.Value.Exception);
+    }
+=======
+    /// <summary>
+    /// Provides an implicit conversion from <see cref="FaultGenerator"/> to a delegate compatible with <see cref="ChaosFaultStrategyOptions.FaultGenerator"/>.
+    /// </summary>
+    /// <param name="generator">The instance of <see cref="FaultGenerator"/>.</param>
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    public static implicit operator Func<FaultGeneratorArguments, ValueTask<Exception?>>(FaultGenerator generator)
+    {
+        Guard.NotNull(generator);
+
+        var generatorDelegate = generator._helper.CreateGenerator();
+
+        return args => new ValueTask<Exception?>(generatorDelegate(args.Context)?.Value.Exception);
+    }
+>>>>>>> REPLACE
+```
+
+This change ensures that if `generatorDelegate(args.Context)` is `null`, it will result in `null` being returned as the `Exception`, which matches the expected behavior when no faults have been registered.

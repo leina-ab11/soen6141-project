@@ -1,0 +1,23 @@
+```diff
+<<<<<<< SEARCH
+        assertionChain
+            .BecauseOf(because, becauseArgs)
+            .WithExpectation("Expected {context:collection} to be empty{reason}, ", chain => chain
+                .Given(() => singleItemArray)
+                .ForCondition(subject => subject is not null)
+                .FailWith("but found <null>.")
+                .Then
+                .ForCondition(subject => subject.Length == 0)
+                .FailWith("but found at least one item {0}.", singleItemArray));
+=======
+        assertionChain
+            .BecauseOf(because, becauseArgs)
+            .WithExpectation("Expected {context:collection} to be empty{reason}, ", chain => chain
+                .Given(() => Subject)
+                .ForCondition(subject => subject is not null)
+                .FailWith("but found {context:collection} is <null>.")
+                .Then
+                .ForCondition(subject => subject.Count() == 0)
+                .FailWith("but found {0} items.", subject => subject.Count()));
+>>>>>>> REPLACE
+```

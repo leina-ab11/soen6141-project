@@ -1,0 +1,17 @@
+```diff
+<<<<<<< SEARCH
+public bool IsChildChainOf(PropertyChain parentChain) {
+    return ToString().StartsWith(parentChain.ToString());
+}
+=======
+public bool IsChildChainOf(PropertyChain parentChain) {
+    if (_memberNames.Count > parentChain._memberNames.Count) {
+        var parentChainString = parentChain.ToString();
+        var thisChainString = ToString();
+        return thisChainString.StartsWith(parentChainString) &&
+               thisChainString[parentChainString.Length] == ValidatorOptions.Global.PropertyChainSeparator;
+    }
+    return false;
+}
+>>>>>>> REPLACE
+```

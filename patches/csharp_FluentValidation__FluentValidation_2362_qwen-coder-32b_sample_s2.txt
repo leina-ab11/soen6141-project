@@ -1,0 +1,26 @@
+<<<<<<< SEARCH
+if (!Errors.Any())
+	throw new ValidationTestException($"Expected at least one validation error, but none were found.");
+=======
+if (!Errors.Any())
+	throw new ValidationTestException($"Expected at least one validation error, but none were found.");
+foreach (var error in Errors)
+{
+	if (error.PropertyName == null)
+	{
+		continue;
+	}
+}
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+errorMessageDetails += $"[{i}]: {Errors[i].PropertyName}\n";
+=======
+errorMessageDetails += $"[{i}]: {(Errors[i].PropertyName ?? "null")}\n";
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+errorMessageDetails += $"[{i}]: {failures[i].ErrorMessage}\n";
+=======
+errorMessageDetails += $"[{i}]: {(failures[i].PropertyName ?? "null")} - {failures[i].ErrorMessage}\n";
+>>>>>>> REPLACE

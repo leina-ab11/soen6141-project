@@ -1,0 +1,5 @@
+<<<<<<< SEARCH
+        renderable = renderable or ""
+=======
+        renderable = renderable or Text("")
+>>>>>>> REPLACE

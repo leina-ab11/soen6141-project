@@ -1,0 +1,19 @@
+<<<<<<< SEARCH
+errorMessageDetails += $"[{i}]: {Errors[i].PropertyName}\n";
+=======
+if (Errors[i].PropertyName != null) {
+    errorMessageDetails += $"[{i}]: {Errors[i].PropertyName}\n";
+} else {
+    errorMessageDetails += $"[{i}]: null\n";
+}
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+errorMessageDetails += $"[{i}]: {failures[i].ErrorMessage}\n";
+=======
+if (failures[i].PropertyName != null) {
+    errorMessageDetails += $"[{i}]: {failures[i].PropertyName} - {failures[i].ErrorMessage}\n";
+} else {
+    errorMessageDetails += $"[{i}]:  - {failures[i].ErrorMessage}\n";
+}
+>>>>>>> REPLACE

@@ -1,0 +1,23 @@
+<<<<<<< SEARCH
+if (MaxGenericTypeParameters > 0 && lists.Count > MaxGenericTypeParameters)
+=======
+if (MaxGenericTypeParameters > 0 && lists.Count > MaxGenericTypeParameters && MaxGenericTypeParameters != 0)
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+if (MaxTypesClosing > 0 && list.Count > MaxTypesClosing)
+=======
+if (MaxTypesClosing > 0 && list.Count > MaxTypesClosing && MaxTypesClosing != 0)
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+if (MaxGenericTypeParameters > 0 && totalCombinations > MaxGenericTypeRegistrations)
+=======
+if (MaxGenericTypeParameters > 0 && totalCombinations > MaxGenericTypeRegistrations && MaxGenericTypeRegistrations != 0)
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+using(var cts = new CancellationTokenSource(RegistrationTimeout))
+=======
+using(var cts = RegistrationTimeout > 0 ? new CancellationTokenSource(RegistrationTimeout) : CancellationTokenSource.None)
+>>>>>>> REPLACE

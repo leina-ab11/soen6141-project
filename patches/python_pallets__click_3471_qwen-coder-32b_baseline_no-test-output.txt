@@ -1,0 +1,11 @@
+<<<<<<< SEARCH
+        str_choices = map(str, self.choices)
+=======
+        str_choices = map(self.normalize_choice, self.choices)
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+            matched = (c for c in str_choices if c.startswith(incomplete))
+=======
+            matched = (c for c in str_choices if c.startswith(self.normalize_choice(incomplete, ctx)))
+>>>>>>> REPLACE

@@ -1,0 +1,98 @@
+```diff
+<<<<<<< SEARCH
+            if (lastMemberAccess is null
+                || (!(lastMemberAccess.Member is PropertyInfo)
+                    && !(lastMemberAccess.Member is FieldInfo)))
+            {
+                if (expression.Body.NodeType == ExpressionType.Convert
+                    && expression.Body.Type == typeof(object)
+                    && ((UnaryExpression)expression.Body).Operand is MemberExpression member)
+                {
+                    // It's got to be unboxed
+                    lastMemberAccess = member;
+                }
+                else
+                {
+                    ThrowInvalidChain();
+                }
+            }
+            // Does the chain consist of MemberExpressions leading to a ParameterExpression of type T?
+            MemberExpression? diving = lastMemberAccess;
+            // Retain a list of member names and the member expressions so we can rebuild the chain.
+            List<string?> names = new List<string?>();
+            List<MemberExpression?> chain = new List<MemberExpression?>();
+            do
+            {
+                // Insert the names in the right order so expression
+                // "Post.Author.Name" becomes parameter "PostAuthorName"
+                names.Insert(0, diving?.Member.Name);
+                chain.Insert(0, diving);
+#pragma warning disable IDE0019 // use pattern matching; this is fine!
+                var constant = diving?.Expression as ParameterExpression;
+                diving = diving?.Expression as MemberExpression;
+#pragma warning restore IDE0019 // use pattern matching
+                if (constant is not null && constant.Type == typeof(T))
+                {
+                    break;
+                }
+                else if (diving is null
+                    || (!(diving.Member is PropertyInfo)
+                        && !(diving.Member is FieldInfo)))
+                {
+                    ThrowInvalidChain();
+                }
+            }
+            while (diving is not null);
+=======
+            if (lastMemberAccess is null
+                || (!(lastMemberAccess.Member is PropertyInfo)
+                    && !(lastMemberAccess.Member is FieldInfo)
+                    && !(lastMemberAccess.Member is MethodInfo && ((MethodInfo)lastMemberAccess.Member).IsSpecialName && ((MethodInfo)lastMemberAccess.Member).Name.StartsWith("get_"))))
+            {
+                if (expression.Body.NodeType == ExpressionType.Convert
+                    && expression.Body.Type == typeof(object)
+                    && ((UnaryExpression)expression.Body).Operand is MemberExpression member)
+                {
+                    // It's got to be unboxed
+                    lastMemberAccess = member;
+                }
+                else
+                {
+                    ThrowInvalidChain();
+                }
+            }
+            // Does the chain consist of MemberExpressions leading to a ParameterExpression of type T?
+            MemberExpression? diving = lastMemberAccess;
+            // Retain a list of member names and the member expressions so we can rebuild the chain.
+            List<string?> names = new List<string?>();
+            List<MemberExpression?> chain = new List<MemberExpression?>();
+            do
+            {
+                // Insert the names in the right order so expression
+                // "Post.Author.Name" becomes parameter "PostAuthorName"
+                names.Insert(0, diving?.Member.Name);
+                chain.Insert(0, diving);
+#pragma warning disable IDE0019 // use pattern matching; this is fine!
+                var constant = diving?.Expression as ParameterExpression;
+                diving = diving?.Expression as MemberExpression;
+#pragma warning restore IDE0019 // use pattern matching
+                if (constant is not null && constant.Type == typeof(T))
+                {
+                    break;
+                }
+                else if (diving is null
+                    || (!(diving.Member is PropertyInfo)
+                        && !(diving.Member is FieldInfo)
+                        && !(diving.Member is MethodInfo && ((MethodInfo)diving.Member).IsSpecialName && ((MethodInfo)diving.Member).Name.StartsWith("get_"))))
+                {
+                    ThrowInvalidChain();
+                }
+            }
+            while (diving is not null);
+
+            if (chain.Any(member => member?.Member is PropertyInfo property && property.GetSetMethod() is null))
+            {
+                ThrowInvalidChain();
+            }
+>>>>>>> REPLACE
+```

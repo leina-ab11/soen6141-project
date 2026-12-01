@@ -1,0 +1,45 @@
+To address the bug described, we need to ensure that the `TimeoutRejectedException` includes the actual timeout value that was passed. The issue arises because the exception message is hardcoded and does not reflect the actual timeout value. We will modify the exception message to include the timeout value.
+
+Here are the necessary changes:
+
+```diff
+<<<<<<< SEARCH
+                throw new TimeoutRejectedException("The delegate executed through TimeoutPolicy did not complete within the timeout.", ex);
+            }
+
+            throw;
+        }
+    }
+}
+=======
+                throw new TimeoutRejectedException($"The delegate executed through TimeoutPolicy did not complete within the timeout of {timeout}.", ex);
+            }
+
+            throw;
+        }
+    }
+}
+>>>>>>> REPLACE
+```
+
+```diff
+<<<<<<< SEARCH
+                throw new TimeoutRejectedException("The delegate executed asynchronously through TimeoutPolicy did not complete within the timeout.", ex);
+            }
+
+            throw;
+        }
+    }
+}
+=======
+                throw new TimeoutRejectedException($"The delegate executed asynchronously through TimeoutPolicy did not complete within the timeout of {timeout}.", ex);
+            }
+
+            throw;
+        }
+    }
+}
+>>>>>>> REPLACE
+```
+
+These changes ensure that the `TimeoutRejectedException` message includes the actual timeout value, which should resolve the issue described in the bug report.

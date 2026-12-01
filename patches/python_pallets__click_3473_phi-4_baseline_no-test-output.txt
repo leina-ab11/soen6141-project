@@ -1,0 +1,27 @@
+To address the bug where the help parameter is not being added to arguments, we need to ensure that the help option is correctly integrated into the command's parameters. The issue seems to be related to how the help option is being cached and applied. Here's the edit block to fix this:
+
+```diff
+<<<<<<< SEARCH
+        if self._help_option is None:
+            # Avoid circular import.
+            from .decorators import help_option
+
+            # Apply help_option decorator and pop resulting option
+            help_option(*help_option_names)(self)
+            self._help_option = self.params.pop()  # type: ignore[assignment]
+
+        return self._help_option
+=======
+        if self._help_option is None:
+            # Avoid circular import.
+            from .decorators import help_option
+
+            # Apply help_option decorator and add resulting option
+            self._help_option = help_option(*help_option_names)(self)
+            self.params.append(self._help_option)
+
+        return self._help_option
+>>>>>>> REPLACE
+```
+
+This change ensures that the help option is added to the parameters list instead of being popped, which aligns with the intended behavior of including the help parameter in the command's arguments.

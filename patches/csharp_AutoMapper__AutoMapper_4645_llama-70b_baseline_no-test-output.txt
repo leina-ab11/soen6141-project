@@ -1,0 +1,15 @@
+<<<<<<< SEARCH
+            var validateResult = Task.Run(() => handler.ValidateTokenAsync(licenseKey, parms)).GetAwaiter().GetResult();
+            if (!validateResult.IsValid)
+            {
+                _logger.LogCritical(validateResult.Exception, "Error validating the Lucky Penny software license key");
+            }
+>>>>>>> REPLACE
+=======
+
+            var validateResult = handler.ValidateToken(licenseKey, parms);
+            if (!validateResult.IsValid)
+            {
+                _logger.LogCritical(validateResult.Exception, "Error validating the Lucky Penny software license key");
+            }
+>>>>>>> REPLACE

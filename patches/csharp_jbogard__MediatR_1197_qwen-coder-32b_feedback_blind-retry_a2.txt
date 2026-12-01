@@ -1,0 +1,23 @@
+<<<<<<< SEARCH
+using(var cts = new CancellationTokenSource(RegistrationTimeout))
+=======
+using(var cts = RegistrationTimeout > 0 ? new CancellationTokenSource(RegistrationTimeout) : CancellationToken.None)
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+if (MaxGenericTypeParameters > 0 && lists.Count > MaxGenericTypeParameters)
+=======
+if (MaxGenericTypeParameters != 0 && MaxGenericTypeParameters > lists.Count)
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+if (MaxTypesClosing > 0 && list.Count > MaxTypesClosing)
+=======
+if (MaxTypesClosing != 0 && MaxTypesClosing > list.Count)
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+if (MaxGenericTypeParameters > 0 && totalCombinations > MaxGenericTypeRegistrations)
+=======
+if (MaxGenericTypeParameters != 0 && MaxGenericTypeRegistrations > totalCombinations)
+>>>>>>> REPLACE

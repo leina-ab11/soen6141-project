@@ -1,0 +1,93 @@
+<<<<<<< SEARCH
+    public ITraceWriter TraceWriter { get; set; }
+=======
+    public ITraceWriter TraceWriter { get; private set; }
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        public IEquivalencyValidationContext AsNestedMember(IMember expectationMember)
+        {
+            return new EquivalencyValidationContext(expectationMember, Options)
+            {
+                Reason = Reason,
+                TraceWriter = TraceWriter,
+                CyclicReferenceDetector = CyclicReferenceDetector
+            };
+        }
+=======
+        public IEquivalencyValidationContext AsNestedMember(IMember expectationMember)
+        {
+            return new EquivalencyValidationContext(expectationMember, Options)
+            {
+                Reason = Reason,
+                TraceWriter = TraceWriter is null ? null : new StringBuilderTraceWriter(TraceWriter.ToString()),
+                CyclicReferenceDetector = CyclicReferenceDetector
+            };
+        }
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        public IEquivalencyValidationContext AsCollectionItem<TItem>(string index)
+        {
+            return new EquivalencyValidationContext(Node.FromCollectionItem<TItem>(index, CurrentNode), Options)
+            {
+                Reason = Reason,
+                TraceWriter = TraceWriter,
+                CyclicReferenceDetector = CyclicReferenceDetector
+            };
+        }
+=======
+        public IEquivalencyValidationContext AsCollectionItem<TItem>(string index)
+        {
+            return new EquivalencyValidationContext(Node.FromCollectionItem<TItem>(index, CurrentNode), Options)
+            {
+                Reason = Reason,
+                TraceWriter = TraceWriter is null ? null : new StringBuilderTraceWriter(TraceWriter.ToString()),
+                CyclicReferenceDetector = CyclicReferenceDetector
+            };
+        }
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        public IEquivalencyValidationContext AsDictionaryItem<TKey, TExpectation>(TKey key)
+        {
+            return new EquivalencyValidationContext(Node.FromDictionaryItem<TExpectation>(key, CurrentNode), Options)
+            {
+                Reason = Reason,
+                TraceWriter = TraceWriter,
+                CyclicReferenceDetector = CyclicReferenceDetector
+            };
+        }
+=======
+        public IEquivalencyValidationContext AsDictionaryItem<TKey, TExpectation>(TKey key)
+        {
+            return new EquivalencyValidationContext(Node.FromDictionaryItem<TExpectation>(key, CurrentNode), Options)
+            {
+                Reason = Reason,
+                TraceWriter = TraceWriter is null ? null : new StringBuilderTraceWriter(TraceWriter.ToString()),
+                CyclicReferenceDetector = CyclicReferenceDetector
+            };
+        }
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        public IEquivalencyValidationContext Clone()
+        {
+            return new EquivalencyValidationContext(CurrentNode, Options)
+            {
+                Reason = Reason,
+                TraceWriter = TraceWriter,
+                CyclicReferenceDetector = CyclicReferenceDetector
+            };
+        }
+=======
+        public IEquivalencyValidationContext Clone()
+        {
+            return new EquivalencyValidationContext(CurrentNode, Options)
+            {
+                Reason = Reason,
+                TraceWriter = TraceWriter is null ? null : new StringBuilderTraceWriter(TraceWriter.ToString()),
+                CyclicReferenceDetector = CyclicReferenceDetector
+            };
+        }
+>>>>>>> REPLACE

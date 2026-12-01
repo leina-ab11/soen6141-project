@@ -1,0 +1,5 @@
+<<<<<<< SEARCH
+return args => new ValueTask<Exception?>(generatorDelegate(args.Context)!.Value.Exception);
+=======
+return args => new ValueTask<Exception?>(generatorDelegate(args.Context)?.Value?.Exception);
+>>>>>>> REPLACE

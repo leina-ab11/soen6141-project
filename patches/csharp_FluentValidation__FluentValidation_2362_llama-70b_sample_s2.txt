@@ -1,0 +1,28 @@
+<<<<<<< SEARCH
+private ITestValidationWith ShouldHaveValidationError(string propertyName, bool shouldNormalizePropertyName) {
+    var result = new TestValidationContinuation(Errors);
+    result.ApplyPredicate(x => (shouldNormalizePropertyName ?  NormalizePropertyName(x.PropertyName) == propertyName : x.PropertyName == propertyName)
+                           || (string.IsNullOrEmpty(x.PropertyName) && string.IsNullOrEmpty(propertyName))
+                           || propertyName == ValidationTestExtension.MatchAnyFailure);
+>>>>>>> REPLACE
+======= 
+private ITestValidationWith ShouldHaveValidationError(string propertyName, bool shouldNormalizePropertyName) {
+    var result = new TestValidationContinuation(Errors);
+    result.ApplyPredicate(x => (x.PropertyName != null && ((shouldNormalizePropertyName ?  NormalizePropertyName(x.PropertyName) == propertyName : x.PropertyName == propertyName)
+                           || propertyName == ValidationTestExtension.MatchAnyFailure)) 
+                           || (x.PropertyName == null && (string.IsNullOrEmpty(propertyName) || propertyName == ValidationTestExtension.MatchAnyFailure)));
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+private void ShouldNotHaveValidationError(string propertyName, bool shouldNormalizePropertyName) {
+    var failures = Errors.Where(x => (shouldNormalizePropertyName ? NormalizePropertyName(x.PropertyName) == propertyName : x.PropertyName == propertyName)
+            || (string.IsNullOrEmpty(x.PropertyName) && string.IsNullOrEmpty(propertyName))
+            || propertyName == ValidationTestExtension.MatchAnyFailure
+    ).ToList();
+>>>>>>> REPLACE
+======= 
+private void ShouldNotHaveValidationError(string propertyName, bool shouldNormalizePropertyName) {
+    var failures = Errors.Where(x => x.PropertyName != null && ((shouldNormalizePropertyName ? NormalizePropertyName(x.PropertyName) == propertyName : x.PropertyName == propertyName)
+            || propertyName == ValidationTestExtension.MatchAnyFailure) 
+            || (x.PropertyName == null && (string.IsNullOrEmpty(propertyName) || propertyName == ValidationTestExtension.MatchAnyFailure))).ToList();
+>>>>>>> REPLACE

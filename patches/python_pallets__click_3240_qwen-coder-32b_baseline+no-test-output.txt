@@ -1,0 +1,34 @@
+<<<<<<< SEARCH
+                    if default_value is UNSET:
+                        default_value = None
+                    kwargs[param.name] = param.type_cast_value(  # type: ignore
+                        ctx, default_value
+                    )
+=======
+                    if default_value is not UNSET:
+                        kwargs[param.name] = param.type_cast_value(  # type: ignore
+                            ctx, default_value
+                        )
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+            if default_map_value is not None or (
+                ctx.default_map is not None and self.name in ctx.default_map
+            ):
+                value = default_map_value
+                source = ParameterSource.DEFAULT_MAP
+=======
+            if default_map_value is not UNSET:
+                value = default_map_value
+                source = ParameterSource.DEFAULT_MAP
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+            if default_value is not UNSET:
+                value = default_value
+                source = ParameterSource.DEFAULT
+=======
+            if default_value is not None:
+                value = default_value
+                source = ParameterSource.DEFAULT
+>>>>>>> REPLACE

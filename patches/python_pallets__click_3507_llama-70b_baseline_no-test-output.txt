@@ -1,0 +1,51 @@
+<<<<<<< SEARCH
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+        super().__init__(name, **kwargs)
+=======
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+        super().__init__(name, **kwargs)
+>>>>>>> REPLACE
+
+No changes are needed in the provided code snippet to mark commands as optional in the synopsis. The issue seems to be related to the documentation or the command line interface, which is not shown in the provided code. 
+
+However, if we are talking about the command line interface, we can modify the `subcommand_metavar` to indicate that the command is optional. 
+
+<<<<<<< SEARCH
+        if subcommand_metavar is None:
+            if chain:
+                subcommand_metavar = "COMMAND1 [ARGS]... [COMMAND2 [ARGS]...]..."
+            else:
+                subcommand_metavar = "COMMAND [ARGS]..."
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        if subcommand_metavar is None:
+            if chain:
+                subcommand_metavar = "[COMMAND1 [ARGS]...]... [COMMAND2 [ARGS]...]..."
+            else:
+                subcommand_metavar = "[COMMAND [ARGS]...]"
+>>>>>>> REPLACE

@@ -1,0 +1,209 @@
+Let's try a different approach. Instead of running the license validation in the constructor, we can create a separate method that runs the license validation and call it after the `MapperConfiguration` object has been created. Here's the updated code:
+
+<<<<<<< SEARCH
+    public MapperConfiguration(MapperConfigurationExpression configurationExpression, ILoggerFactory loggerFactory)
+    {
+        _configurationExpression = configurationExpression;
+        _loggerFactory = loggerFactory;
+        var configuration = (IGlobalConfigurationExpression)configurationExpression;
+        if (configuration.MethodMappingEnabled != false)
+        {
+            configuration.IncludeSourceExtensionMethods(typeof(Enumerable));
+        }
+        _mappers = [.. configuration.Mappers];
+        _executionPlans = new(CompileExecutionPlan);
+        _projectionBuilder = new(CreateProjectionBuilder);
+        Configuration = new((IProfileConfiguration)configuration);
+        int typeMapsCount = Configuration.TypeMapsCount;
+        int openTypeMapsCount = Configuration.OpenTypeMapsCount;
+        Profiles = new ProfileMap[configuration.Profiles.Count + 1];
+        Profiles[0] = Configuration;
+        int index = 1;
+        foreach (var profile in configuration.Profiles)
+        {
+            ProfileMap profileMap = new(profile, configuration);
+            Profiles[index++] = profileMap;
+            typeMapsCount += profileMap.TypeMapsCount;
+            openTypeMapsCount += profileMap.OpenTypeMapsCount;
+        }
+        _defaults = new(3 * typeMapsCount);
+        _configuredMaps = new(typeMapsCount);
+        _hasOpenMaps = openTypeMapsCount > 0;
+        _resolvedMaps = new(2 * typeMapsCount);
+        configuration.Features.Configure(this);
+        _licenseAccessor = new LicenseAccessor(this, _loggerFactory);
+
+        Seal();
+
+        foreach (var profile in Profiles)
+        {
+            profile.Clear();
+        }
+        _configuredMaps.TrimExcess();
+        _resolvedMaps.TrimExcess();
+        _typeMapsPath = null;
+        _sourceMembers = null;
+        _expressions = null;
+        _variables = null;
+        _parameters = null;
+        _catches = null;
+        _defaults = null;
+        _convertParameterReplaceVisitor = null;
+        _parameterReplaceVisitor = null;
+        _typesInheritance = null;
+        _runtimeMaps = new(GetTypeMap, openTypeMapsCount);
+
+        var validator = new LicenseValidator(loggerFactory);
+        validator.Validate(_licenseAccessor.Current);
+
+        return;
+        void Seal()
+        {
+            foreach (var profile in Profiles)
+            {
+                profile.Register(this);
+            }
+            foreach (var profile in Profiles)
+            {
+                profile.Configure(this);
+            }
+            IGlobalConfiguration globalConfiguration = this;
+            List<TypeMap> derivedMaps = [];
+            foreach (var typeMap in _configuredMaps.Values)
+            {
+                _resolvedMaps[typeMap.Types] = typeMap;
+                derivedMaps.Clear();
+                GetDerivedTypeMaps(typeMap, derivedMaps);
+                foreach (var derivedMap in derivedMaps)
+                {
+                    _resolvedMaps.TryAdd(new(derivedMap.SourceType, typeMap.DestinationType), derivedMap);
+                }
+            }
+            foreach (var typeMap in _configuredMaps.Values)
+            {
+                typeMap.Seal(this);
+            }
+            _features.Seal(this);
+        }
+        void GetDerivedTypeMaps(TypeMap typeMap, List<TypeMap> typeMaps)
+        {
+            foreach (var derivedMap in this.Internal().GetIncludedTypeMaps(typeMap))
+            {
+                typeMaps.Add(derivedMap);
+                GetDerivedTypeMaps(derivedMap, typeMaps);
+            }
+        }
+        Delegate CompileExecutionPlan(MapRequest mapRequest)
+        {
+            var executionPlan = ((IGlobalConfiguration)this).BuildExecutionPlan(mapRequest);
+            return executionPlan.Compile(); // breakpoint here to inspect all execution plans
+        }
+    }
+>>>>>>> SEARCH
+=======
+
+```csharp
+    public MapperConfiguration(MapperConfigurationExpression configurationExpression, ILoggerFactory loggerFactory)
+    {
+        _configurationExpression = configurationExpression;
+        _loggerFactory = loggerFactory;
+        var configuration = (IGlobalConfigurationExpression)configurationExpression;
+        if (configuration.MethodMappingEnabled != false)
+        {
+            configuration.IncludeSourceExtensionMethods(typeof(Enumerable));
+        }
+        _mappers = [.. configuration.Mappers];
+        _executionPlans = new(CompileExecutionPlan);
+        _projectionBuilder = new(CreateProjectionBuilder);
+        Configuration = new((IProfileConfiguration)configuration);
+        int typeMapsCount = Configuration.TypeMapsCount;
+        int openTypeMapsCount = Configuration.OpenTypeMapsCount;
+        Profiles = new ProfileMap[configuration.Profiles.Count + 1];
+        Profiles[0] = Configuration;
+        int index = 1;
+        foreach (var profile in configuration.Profiles)
+        {
+            ProfileMap profileMap = new(profile, configuration);
+            Profiles[index++] = profileMap;
+            typeMapsCount += profileMap.TypeMapsCount;
+            openTypeMapsCount += profileMap.OpenTypeMapsCount;
+        }
+        _defaults = new(3 * typeMapsCount);
+        _configuredMaps = new(typeMapsCount);
+        _hasOpenMaps = openTypeMapsCount > 0;
+        _resolvedMaps = new(2 * typeMapsCount);
+        configuration.Features.Configure(this);
+        _licenseAccessor = new LicenseAccessor(this, _loggerFactory);
+
+        Seal();
+
+        foreach (var profile in Profiles)
+        {
+            profile.Clear();
+        }
+        _configuredMaps.TrimExcess();
+        _resolvedMaps.TrimExcess();
+        _typeMapsPath = null;
+        _sourceMembers = null;
+        _expressions = null;
+        _variables = null;
+        _parameters = null;
+        _catches = null;
+        _defaults = null;
+        _convertParameterReplaceVisitor = null;
+        _parameterReplaceVisitor = null;
+        _typesInheritance = null;
+        _runtimeMaps = new(GetTypeMap, openTypeMapsCount);
+
+        ValidateLicense();
+
+        return;
+        void Seal()
+        {
+            foreach (var profile in Profiles)
+            {
+                profile.Register(this);
+            }
+            foreach (var profile in Profiles)
+            {
+                profile.Configure(this);
+            }
+            IGlobalConfiguration globalConfiguration = this;
+            List<TypeMap> derivedMaps = [];
+            foreach (var typeMap in _configuredMaps.Values)
+            {
+                _resolvedMaps[typeMap.Types] = typeMap;
+                derivedMaps.Clear();
+                GetDerivedTypeMaps(typeMap, derivedMaps);
+                foreach (var derivedMap in derivedMaps)
+                {
+                    _resolvedMaps.TryAdd(new(derivedMap.SourceType, typeMap.DestinationType), derivedMap);
+                }
+            }
+            foreach (var typeMap in _configuredMaps.Values)
+            {
+                typeMap.Seal(this);
+            }
+            _features.Seal(this);
+        }
+        void GetDerivedTypeMaps(TypeMap typeMap, List<TypeMap> typeMaps)
+        {
+            foreach (var derivedMap in this.Internal().GetIncludedTypeMaps(typeMap))
+            {
+                typeMaps.Add(derivedMap);
+                GetDerivedTypeMaps(derivedMap, typeMaps);
+            }
+        }
+        Delegate CompileExecutionPlan(MapRequest mapRequest)
+        {
+            var executionPlan = ((IGlobalConfiguration)this).BuildExecutionPlan(mapRequest);
+            return executionPlan.Compile(); // breakpoint here to inspect all execution plans
+        }
+    }
+
+    private void ValidateLicense()
+    {
+        var validator = new LicenseValidator(_loggerFactory);
+        validator.Validate(_licenseAccessor.Current);
+    }
+>>>>>>> REPLACE

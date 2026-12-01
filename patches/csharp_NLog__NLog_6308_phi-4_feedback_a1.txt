@@ -1,0 +1,94 @@
+```diff
+<<<<<<< SEARCH
+                if (NameComparer.Equals(propInfo.Name, name))
+                {
+                    propertyValue = new PropertyValue(_object, propInfo);
+                    return true;
+                }
+            }
+            propertyValue = default(PropertyValue);
+            return false;
+        }
+
+        /// <summary>
+        /// Scans properties for name
+        /// </summary>
+        private bool TryListLookupPropertyValue(string name, out PropertyValue propertyValue)
+        {
+            foreach (var item in this)
+            {
+                if (NameComparer.Equals(item.Name, name))
+                {
+                    propertyValue = item;
+                    return true;
+                }
+            }
+            propertyValue = default(PropertyValue);
+            return false;
+        }
+=======
+                if (NameComparer.Equals(propInfo.Name, name))
+                {
+                    propertyValue = new PropertyValue(_object, propInfo);
+                    return true;
+                }
+            }
+            propertyValue = default(PropertyValue);
+            return false;
+        }
+
+        /// <summary>
+        /// Scans properties for name
+        /// </summary>
+        private bool TryListLookupPropertyValue(string name, out PropertyValue propertyValue)
+        {
+            foreach (var item in this)
+            {
+                if (NameComparer.Equals(item.Name, name))
+                {
+                    propertyValue = new PropertyValue(item.Name, item.Value, item.TypeCode);
+                    return true;
+                }
+            }
+            propertyValue = default(PropertyValue);
+            return false;
+        }
+
+        public bool TryGetPropertyValue(string name, out PropertyValue propertyValue)
+        {
+            if (_properties.Length == 0)
+            {
+                if (_object is IDictionary<string, object> expandoObject)
+                {
+                    if (expandoObject.TryGetValue(name, out var objectValue))
+                    {
+                        propertyValue = new PropertyValue(name, objectValue, TypeCode.Object);
+                        return true;
+                    }
+                    propertyValue = default(PropertyValue);
+                    return false;
+                }
+
+                return TryListLookupPropertyValue(name, out propertyValue);
+            }
+
+            if (_fastLookup != null)
+            {
+                // Scans properties for name (Skips string-compare and value-lookup until finding match)
+                int nameHashCode = NameComparer.GetHashCode(name);
+                foreach (var fastProperty in _fastLookup)
+                {
+                    if (fastProperty.NameHashCode == nameHashCode && NameComparer.Equals(fastProperty.Name, name))
+                    {
+                        propertyValue = new PropertyValue(_object, fastProperty);
+                        return true;
+                    }
+                }
+                propertyValue = default(PropertyValue);
+                return false;
+            }
+
+            return TrySlowLookupPropertyValue(name, out propertyValue);
+        }
+>>>>>>> REPLACE
+```

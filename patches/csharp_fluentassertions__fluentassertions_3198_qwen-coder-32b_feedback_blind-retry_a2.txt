@@ -1,0 +1,11 @@
+<<<<<<< SEARCH
+var singleItemArray = Subject?.Take(1).ToArray();
+=======
+var firstTenItemsArray = Subject?.Take(10).ToArray();
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+.FailWith("but found at least one item {0}.", singleItemArray));
+=======
+.FailWith("but found {0} items: {1}.", firstTenItemsArray?.Length ?? 0, string.Join(", ", firstTenItemsArray?.Select(x => Formatter.ToString(x)) ?? Array.Empty<string>()));
+>>>>>>> REPLACE

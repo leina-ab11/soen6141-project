@@ -1,0 +1,39 @@
+```diff
+<<<<<<< SEARCH
+    def format_usage(self, ctx: Context) -> str:
+        """Format the usage string for this command."""
+        prog = ctx.find_root().info_name
+        args = [prog] + self.collect_usage_pieces(ctx)
+        return " ".join(args)
+=======
+    def format_usage(self, ctx: Context) -> str:
+        """Format the usage string for this command."""
+        prog = ctx.find_root().info_name
+        args = [prog] + self.collect_usage_pieces(ctx)
+        if self.commands:
+            args.append("[OPTIONS] [COMMAND] [ARGS]...")
+        return " ".join(args)
+>>>>>>> REPLACE
+```
+
+```diff
+<<<<<<< SEARCH
+    def collect_usage_pieces(self, ctx: Context) -> list[str]:
+        """Collect the pieces of the usage string for this command."""
+        pieces = [self.get_usage(ctx)]
+        for param in self.params:
+            if param.show_in_usage():
+                pieces.append(param.get_usage(ctx))
+        return pieces
+=======
+    def collect_usage_pieces(self, ctx: Context) -> list[str]:
+        """Collect the pieces of the usage string for this command."""
+        pieces = [self.get_usage(ctx)]
+        for param in self.params:
+            if param.show_in_usage():
+                pieces.append(param.get_usage(ctx))
+        if self.commands:
+            pieces.append(self.subcommand_metavar)
+        return pieces
+>>>>>>> REPLACE
+```

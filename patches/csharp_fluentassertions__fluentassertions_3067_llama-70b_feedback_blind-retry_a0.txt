@@ -1,0 +1,25 @@
+<<<<<<< SEARCH
+    public TSelf WithTracing(ITraceWriter writer = null)
+    {
+        TraceWriter = writer ?? new StringBuilderTraceWriter();
+        return (TSelf)this;
+    }
+=======
+    public TSelf WithTracing(ITraceWriter writer = null)
+    {
+        TraceWriter = writer ?? new ThreadSafeStringBuilderTraceWriter();
+        return (TSelf)this;
+    }
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    private Tracer tracer;
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    public Tracer Tracer => tracer ??= new Tracer(CurrentNode, TraceWriter);
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    public Tracer Tracer => tracer ??= new ThreadSafeTracer(CurrentNode, TraceWriter);
+>>>>>>> REPLACE

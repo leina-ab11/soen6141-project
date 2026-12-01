@@ -1,0 +1,112 @@
+<<<<<<< SEARCH
+        private static void SetQueryCache(Identity identity, CacheInfo info)
+        {
+            lock (CacheLock)
+            {
+                if (TryGetQueryCache(identity, out CacheInfo? existing))
+                {
+                    if (existing != info)
+                    {
+                        CollectCacheGarbage();
+                    }
+                }
+                _queryCache[identity] = info;
+            }
+        }
+=======
+        private static void SetQueryCache(Identity identity, CacheInfo info)
+        {
+            lock (CacheLock)
+            {
+                if (TryGetQueryCache(identity, out CacheInfo? existing))
+                {
+                    if (existing != info)
+                    {
+                        // Do not collect cache garbage here to prevent cache corruption
+                    }
+                }
+                _queryCache[identity] = info;
+            }
+        }
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        public static GridReader QueryMultiple(this IDbConnection cnn, string sql, object param = null, IDbTransaction transaction = null, int? commandTimeout = null, CommandType? commandType = null)
+        {
+            var identity = new Identity(sql, param?.GetType(), transaction?.Connection, transaction, commandTimeout, commandType);
+            var info = GetCacheInfo(identity, param, true);
+            var cmd = new CommandDefinition(sql, param, transaction, commandTimeout, commandType, info.ParamReader);
+            return new GridReader(cnn, cmd, info);
+        }
+=======
+        public static GridReader QueryMultiple(this IDbConnection cnn, string sql, object param = null, IDbTransaction transaction = null, int? commandTimeout = null, CommandType? commandType = null)
+        {
+            var identity = new Identity(sql, param?.GetType(), transaction?.Connection, transaction, commandTimeout, commandType);
+            var info = GetCacheInfo(identity, param, false);
+            var cmd = new CommandDefinition(sql, param, transaction, commandTimeout, commandType, info.ParamReader);
+            lock (CacheLock)
+            {
+                SetQueryCache(identity, info);
+            }
+            return new GridReader(cnn, cmd, info);
+        }
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        public static async Task<GridReader> QueryMultipleAsync(this IDbConnection cnn, string sql, object param = null, IDbTransaction transaction = null, int? commandTimeout = null, CommandType? commandType = null, CancellationToken cancellationToken = default)
+        {
+            var identity = new Identity(sql, param?.GetType(), transaction?.Connection, transaction, commandTimeout, commandType);
+            var info = GetCacheInfo(identity, param, true);
+            var cmd = new CommandDefinition(sql, param, transaction, commandTimeout, commandType, info.ParamReader, cancellationToken);
+            return await new GridReader(cnn, cmd, info).GetAsyncEnumerator().MoveNextAsync();
+        }
+=======
+        public static async Task<GridReader> QueryMultipleAsync(this IDbConnection cnn, string sql, object param = null, IDbTransaction transaction = null, int? commandTimeout = null, CommandType? commandType = null, CancellationToken cancellationToken = default)
+        {
+            var identity = new Identity(sql, param?.GetType(), transaction?.Connection, transaction, commandTimeout, commandType);
+            var info = GetCacheInfo(identity, param, false);
+            var cmd = new CommandDefinition(sql, param, transaction, commandTimeout, commandType, info.ParamReader, cancellationToken);
+            lock (CacheLock)
+            {
+                SetQueryCache(identity, info);
+            }
+            return await new GridReader(cnn, cmd, info).GetAsyncEnumerator().MoveNextAsync();
+        }
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        private static void CollectCacheGarbage()
+        {
+            lock (CacheLock)
+            {
+                var now = DateTime.UtcNow;
+                foreach (var pair in _queryCache.ToList())
+                {
+                    if (pair.Value.LastSeen < now - CacheCleanInterval)
+                    {
+                        _queryCache.Remove(pair.Key);
+                    }
+                }
+            }
+        }
+=======
+        private static void CollectCacheGarbage()
+        {
+            lock (CacheLock)
+            {
+                var now = DateTime.UtcNow;
+                var toRemove = new List<Identity>();
+                foreach (var pair in _queryCache)
+                {
+                    if (pair.Value.LastSeen < now - CacheCleanInterval)
+                    {
+                        toRemove.Add(pair.Key);
+                    }
+                }
+                foreach (var identity in toRemove)
+                {
+                    _queryCache.Remove(identity);
+                }
+            }
+        }
+>>>>>>> REPLACE

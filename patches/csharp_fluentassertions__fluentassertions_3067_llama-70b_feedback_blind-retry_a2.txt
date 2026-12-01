@@ -1,0 +1,46 @@
+To ensure that `WithTracing` is safe when used with `BeEquivalentTo` globally, we need to make sure that the `TraceWriter` is thread-safe. 
+
+One way to achieve this is by using a `lock` statement to synchronize access to the `TraceWriter`. 
+
+Here's an example of how you can modify the `WithTracing` method to make it thread-safe:
+
+<<<<<<< SEARCH
+    public TSelf WithTracing(ITraceWriter writer = null)
+    {
+        TraceWriter = writer ?? new StringBuilderTraceWriter();
+        return (TSelf)this;
+    }
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    private readonly object _lock = new object();
+
+    public TSelf WithTracing(ITraceWriter writer = null)
+    {
+        lock (_lock)
+        {
+            TraceWriter = writer ?? new StringBuilderTraceWriter();
+        }
+        return (TSelf)this;
+    }
+>>>>>>> REPLACE
+
+Additionally, you can also modify the `TraceWriter` property to use a thread-safe implementation, such as a `ConcurrentQueue` or a `ThreadSafeStringBuilderTraceWriter`:
+
+<<<<<<< SEARCH
+    public ITraceWriter TraceWriter { get; set; }
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    private readonly ConcurrentQueue<string> _traceQueue = new ConcurrentQueue<string>();
+
+    public ITraceWriter TraceWriter 
+    { 
+        get => new ThreadSafeTraceWriter(_traceQueue); 
+        set => _traceWriter = value; 
+    }
+
+    private ITraceWriter _traceWriter;
+>>>>>>> REPLACE
+
+By making these changes, you can ensure that the `WithTracing` method is safe to use with `BeEquivalentTo` globally, even in a multi-threaded environment.

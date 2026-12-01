@@ -1,0 +1,18 @@
+<<<<<<< SEARCH
+                    while (index == ResultIndex && await reader!.ReadAsync(cancel).ConfigureAwait(false))
+                    {
+                        yield return ConvertTo<T>(deserializer(reader));
+                    }
+=======
+                    try
+                    {
+                        while (index == ResultIndex && await reader!.ReadAsync(cancel).ConfigureAwait(false))
+                        {
+                            yield return ConvertTo<T>(deserializer(reader));
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        throw new DataException("Error reading unbuffered grid", ex);
+                    }
+>>>>>>> REPLACE

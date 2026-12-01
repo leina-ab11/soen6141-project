@@ -1,0 +1,19 @@
+```diff
+<<<<<<< SEARCH
+            int splitPoint = GetNextSplit(currentPos, currentSplit, reader);
+            if (isMultiSplit && splitIdx > 0)
+            {
+                currentSplit = splits[--splitIdx];
+            }
+=======
+            int splitPoint = GetNextSplitDynamic(currentPos, currentSplit, reader);
+            if (splitPoint == reader.FieldCount)
+            {
+                throw MultiMapException(reader, currentSplit);
+            }
+            if (isMultiSplit && splitIdx > 0)
+            {
+                currentSplit = splits[--splitIdx];
+            }
+>>>>>>> REPLACE
+```

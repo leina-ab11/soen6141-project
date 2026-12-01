@@ -1,0 +1,25 @@
+```diff
+<<<<<<< SEARCH
+        var continuationTask = firstTask.ContinueWith(
+            _ =>
+            {
+                var secondTask = scheduler.ScheduleTask(() => Task.CompletedTask);
+                secondTask.Wait(timeout);
+            },
+            CancellationToken,
+            TaskContinuationOptions.ExecuteSynchronously,
+            TaskScheduler.Default);
+=======
+        var continuationTask = firstTask.ContinueWith(
+            _ =>
+            {
+                var secondTask = scheduler.ScheduleTask(() => Task.CompletedTask);
+                return secondTask;
+            },
+            CancellationToken,
+            TaskContinuationOptions.ExecuteSynchronously,
+            TaskScheduler.Default)
+            .Unwrap()
+            .ContinueWith(t => t.Result, CancellationToken, TaskContinuationOptions.ExecuteSynchronously, TaskScheduler.Default);
+>>>>>>> REPLACE
+```

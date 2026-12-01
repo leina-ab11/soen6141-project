@@ -1,0 +1,7 @@
+<<<<<<< SEARCH
+            if (!int.TryParse(alignment, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var width))
+                return new TextToken(rawText);
+=======
+            if (!int.TryParse(alignment, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var width) || width == int.MinValue)
+                return new TextToken(rawText);
+>>>>>>> REPLACE

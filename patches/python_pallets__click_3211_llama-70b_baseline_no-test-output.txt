@@ -1,0 +1,27 @@
+<<<<<<< SEARCH
+    def convert(
+        self, value: t.Any, param: Parameter | None, ctx: Context | None
+    ) -> ParamTypeValue:
+        try:
+            return self.func(value)
+        except ValueError as e:
+            try:
+                value = str(value)
+            except UnicodeError:
+                value = value.decode("utf-8", "replace")
+
+            self.fail(str(e), param, ctx)
+=======
+    def convert(
+        self, value: t.Any, param: Parameter | None, ctx: Context | None
+    ) -> ParamTypeValue:
+        try:
+            return self.func(value)
+        except ValueError as e:
+            try:
+                value = str(value)
+            except UnicodeError:
+                value = value.decode("utf-8", "replace")
+
+            self.fail(f"Invalid value: {value}. {str(e)}", param, ctx)
+>>>>>>> REPLACE

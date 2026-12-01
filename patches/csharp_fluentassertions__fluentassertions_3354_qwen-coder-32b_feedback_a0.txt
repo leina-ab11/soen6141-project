@@ -1,0 +1,5 @@
+<<<<<<< SEARCH
+        return value.GetValue<JsonElement>().ValueKind == JsonValueKind.Number;
+=======
+        return value.ValueKind == JsonValueKind.Number;
+>>>>>>> REPLACE

@@ -1,0 +1,5 @@
+<<<<<<< SEARCH
+                var stringComparer = IgnoreCase ? StringComparison.CurrentCultureIgnoreCase : StringComparison.CurrentCulture;
+=======
+                var stringComparer = IgnoreCase ? StringComparison.Ordinal : StringComparison.Ordinal;
+>>>>>>> REPLACE

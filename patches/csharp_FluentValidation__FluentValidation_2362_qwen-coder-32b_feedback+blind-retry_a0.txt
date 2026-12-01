@@ -1,0 +1,11 @@
+<<<<<<< SEARCH
+errorMessageDetails += $"[{i}]: {Errors[i].PropertyName}\n";
+=======
+errorMessageDetails += $"[{i}]: {(Errors[i].PropertyName ?? "null")}\n";
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+errorMessageDetails += $"[{i}]: {failures[i].ErrorMessage}\n";
+=======
+errorMessageDetails += $"[{i}]: {(failures[i].PropertyName ?? "null")} - {failures[i].ErrorMessage}\n";
+>>>>>>> REPLACE

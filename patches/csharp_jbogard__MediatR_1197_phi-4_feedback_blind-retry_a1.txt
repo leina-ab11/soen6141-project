@@ -1,0 +1,51 @@
+```diff
+<<<<<<< SEARCH
+        if (MaxGenericTypeParameters > 0 && lists.Count > MaxGenericTypeParameters)
+            throw new ArgumentException($"Error registering the generic type: {requestType.FullName}. The number of generic type parameters exceeds the maximum allowed ({MaxGenericTypeParameters}).");
+        foreach (var list in lists)
+        {
+            if (MaxTypesClosing > 0 && list.Count > MaxTypesClosing)
+                throw new ArgumentException($"Error registering the generic type: {requestType.FullName}. One of the generic type parameter's count of types that can close exceeds the maximum length allowed ({MaxTypesClosing}).");
+        }
+        // Calculate the total number of combinations
+        long totalCombinations = 1;
+        foreach (var list in lists)
+        {
+            totalCombinations *= list.Count;
+            if (MaxGenericTypeParameters > 0 && totalCombinations > MaxGenericTypeRegistrations)
+                throw new ArgumentException($"Error registering the generic type: {requestType.FullName}. The total number of generic type registrations exceeds the maximum allowed ({MaxGenericTypeRegistrations}).");
+        }
+=======
+        if (MaxGenericTypeParameters == 0 || lists.Count <= MaxGenericTypeParameters)
+        {
+            foreach (var list in lists)
+            {
+                if (MaxTypesClosing == 0 || list.Count <= MaxTypesClosing)
+                {
+                    // Calculate the total number of combinations
+                    long totalCombinations = 1;
+                    foreach (var list in lists)
+                    {
+                        totalCombinations *= list.Count;
+                        if (MaxGenericTypeRegistrations == 0 || totalCombinations <= MaxGenericTypeRegistrations)
+                        {
+                            break;
+                        }
+                        else
+                        {
+                            throw new ArgumentException($"Error registering the generic type: {requestType.FullName}. The total number of generic type registrations exceeds the maximum allowed ({MaxGenericTypeRegistrations}).");
+                        }
+                    }
+                }
+                else
+                {
+                    throw new ArgumentException($"Error registering the generic type: {requestType.FullName}. One of the generic type parameter's count of types that can close exceeds the maximum length allowed ({MaxTypesClosing}).");
+                }
+            }
+        }
+        else
+        {
+            throw new ArgumentException($"Error registering the generic type: {requestType.FullName}. The number of generic type parameters exceeds the maximum allowed ({MaxGenericTypeParameters}).");
+        }
+>>>>>>> REPLACE
+```

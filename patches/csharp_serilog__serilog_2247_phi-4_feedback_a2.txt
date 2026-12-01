@@ -1,0 +1,32 @@
+```diff
+<<<<<<< SEARCH
+        if (!int.TryParse(alignment, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var width))
+            return new TextToken(rawText);
+
+        var hasDash = alignment[0] == '-';
+        var direction = hasDash ? AlignmentDirection.Left : AlignmentDirection.Right;
+
+        alignmentValue = new(direction, Math.Abs(width));
+=======
+        if (!int.TryParse(alignment, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var width))
+        {
+            if (alignment == "-2147483648") // Check for int.MinValue
+            {
+                width = int.MaxValue; // Use int.MaxValue to avoid overflow
+            }
+            else if (width == int.MinValue)
+            {
+                width = int.MaxValue; // Adjust for overflow
+            }
+            else
+            {
+                return new TextToken(rawText);
+            }
+        }
+
+        var hasDash = alignment[0] == '-';
+        var direction = hasDash ? AlignmentDirection.Left : AlignmentDirection.Right;
+
+        alignmentValue = new(direction, Math.Abs(width));
+>>>>>>> REPLACE
+```

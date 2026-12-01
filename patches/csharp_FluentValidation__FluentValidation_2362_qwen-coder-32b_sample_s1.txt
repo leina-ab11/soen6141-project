@@ -1,0 +1,23 @@
+<<<<<<< SEARCH
+var errorMessageDetails = ;
+for (int i = 0; i < Errors.Count; i++) {
+	errorMessageDetails += $"[{i}]: {Errors[i].PropertyName}\n";
+}
+=======
+var errorMessageDetails = ;
+for (int i = 0; i < Errors.Count; i++) {
+	var propertyName = Errors[i].PropertyName ?? "<null>";
+	errorMessageDetails += $"[{i}]: {propertyName}\n";
+}
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+for (int i = 0; i < failures.Count; i++) {
+	errorMessageDetails += $"[{i}]: {failures[i].ErrorMessage}\n";
+}
+=======
+for (int i = 0; i < failures.Count; i++) {
+	var propertyName = failures[i].PropertyName ?? "<null>";
+	errorMessageDetails += $"[{i}]: {propertyName} - {failures[i].ErrorMessage}\n";
+}
+>>>>>>> REPLACE

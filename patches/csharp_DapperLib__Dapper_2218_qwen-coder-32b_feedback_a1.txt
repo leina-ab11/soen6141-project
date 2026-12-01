@@ -1,0 +1,71 @@
+<<<<<<< SEARCH
+                if (addToCache) SetQueryCache(identity, info);
+=======
+                if (addToCache && !IsGridReaderOrAsyncQuery(identity)) SetQueryCache(identity, info);
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        private static CacheInfo GetCacheInfo(Identity identity, object? exampleParameters, bool addToCache)
+=======
+        private static CacheInfo GetCacheInfo(Identity identity, object? exampleParameters, bool addToCache)
+        {
+            if (IsGridReaderOrAsyncQuery(identity))
+            {
+                addToCache = false;
+            }
+            if (!TryGetQueryCache(identity, out CacheInfo? info))
+            {
+                if (GetMultiExec(exampleParameters) is not null)
+                {
+                    throw new InvalidOperationException("An enumerable sequence of parameters (arrays, lists, etc) is not allowed in this context");
+                }
+                info = new CacheInfo();
+                if (identity.ParametersType is not null)
+                {
+                    Action<IDbCommand, object?> reader;
+                    if (exampleParameters is IDynamicParameters)
+                    {
+                        reader = (cmd, obj) => ((IDynamicParameters)obj!).AddParameters(cmd, identity);
+                    }
+                    else if (exampleParameters is IEnumerable<KeyValuePair<string, object>>)
+                    {
+                        reader = (cmd, obj) =>
+                        {
+                            IDynamicParameters mapped = new DynamicParameters(obj!);
+                            mapped.AddParameters(cmd, identity);
+                        };
+                    }
+                    else
+                    {
+                        var literals = GetLiteralTokens(identity.Sql);
+                        reader = CreateParamInfoGenerator(identity, false, true, literals);
+                    }
+                    if ((identity.CommandType is null || identity.CommandType == CommandType.Text) && ShouldPassByPosition(identity.Sql))
+                    {
+                        var tail = reader;
+                        reader = (cmd, obj) =>
+                        {
+                            tail(cmd, obj);
+                            PassByPosition(cmd);
+                        };
+                    }
+                    info.ParamReader = reader;
+                }
+                if (addToCache) SetQueryCache(identity, info);
+            }
+            return info;
+        }
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        private static int GetNextSplit(int startIdx, string splitOn, DbDataReader reader)
+=======
+        private static bool IsGridReaderOrAsyncQuery(Identity identity)
+        {
+            // Placeholder logic to detect if the query is part of a GridReader or Async query
+            // This should be replaced with actual detection logic based on the identity properties
+            return identity.MethodName.Contains("GridReader") || identity.MethodName.Contains("Async");
+        }
+
+        private static int GetNextSplit(int startIdx, string splitOn, DbDataReader reader)
+>>>>>>> REPLACE

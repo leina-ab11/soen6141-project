@@ -1,0 +1,24 @@
+```diff
+<<<<<<< SEARCH
+public bool IsChildChainOf(PropertyChain parentChain) {
+    return ToString().StartsWith(parentChain.ToString());
+}
+=======
+public bool IsChildChainOf(PropertyChain parentChain) {
+    var ownChain = _memberNames.Count;
+    var parentChainLength = parentChain._memberNames.Count;
+
+    if (ownChain <= parentChainLength) {
+        return false;
+    }
+
+    for (int i = 0; i < parentChainLength; i++) {
+        if (!string.Equals(_memberNames[i], parentChain._memberNames[i], StringComparison.Ordinal)) {
+            return false;
+        }
+    }
+
+    return true;
+}
+>>>>>>> REPLACE
+```

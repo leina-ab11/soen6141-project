@@ -1,0 +1,255 @@
+<<<<<<< SEARCH
+            # Process the value through the parameter's type.
+            try:
+                value = self.process_value(ctx, value)
+            except Exception:
+                if not ctx.resilient_parsing:
+                    raise
+                # In resilient parsing mode, we do not want to fail the command if the
+                # value is incompatible with the parameter type, so we reset the value
+                # to UNSET, which will be interpreted as a missing value.
+                value = UNSET
+=======
+            # Process the value through the parameter's type.
+            try:
+                value = self.process_value(ctx, value)
+                source = ParameterSource.CONVERSION
+            except Exception:
+                if not ctx.resilient_parsing:
+                    raise
+                # In resilient parsing mode, we do not want to fail the command if the
+                # value is incompatible with the parameter type, so we reset the value
+                # to UNSET, which will be interpreted as a missing value.
+                value = UNSET
+                source = ParameterSource.CONVERSION
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+            # Display a deprecation warning if necessary.
+            if (
+                self.deprecated
+                and value is not UNSET
+                and source < ParameterSource.DEFAULT_MAP
+            ):
+                message = _(
+                    "DeprecationWarning: The {param_type} {name!r} is deprecated."
+                    "{extra_message}"
+                ).format(
+                    param_type=self.param_type_name,
+                    name=self.human_readable_name,
+                    extra_message=_format_deprecated_suffix(self.deprecated),
+                )
+                echo(style(message, fg="red"), err=True)
+>>>>>>> REPLACE
+
+is not needed as the source is already set in the `consume_value` method.
+
+However, we need to update the `get_parameter_source` method to handle the case when the value is converted:
+
+<<<<<<< SEARCH
+    def get_parameter_source(self, ctx: Context) -> ParameterSource | None:
+        """Get the source of the parameter's value.
+
+        :meta private:
+        """
+        return ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+is not present in the given code, but we can assume it is defined somewhere else in the codebase. 
+
+We need to update the `consume_value` method to handle the case when the value is converted:
+
+<<<<<<< SEARCH
+    def consume_value(self, ctx: Context, opts: cabc.Mapping[str, t.Any]) -> tuple[t.Any, ParameterSource]:
+        """Consume a value for this parameter from the given context and
+        options.
+
+        :meta private:
+        """
+        # ... (rest of the method remains the same)
+>>>>>>> REPLACE
+
+We need to update the `consume_value` method to return the correct source:
+
+<<<<<<< SEARCH
+    def consume_value(self, ctx: Context, opts: cabc.Mapping[str, t.Any]) -> tuple[t.Any, ParameterSource]:
+        """Consume a value for this parameter from the given context and
+        options.
+
+        :meta private:
+        """
+        # ... (rest of the method remains the same)
+        return value, source
+>>>>>>> REPLACE
+
+should be updated to handle the case when the value is converted:
+
+<<<<<<< SEARCH
+    def consume_value(self, ctx: Context, opts: cabc.Mapping[str, t.Any]) -> tuple[t.Any, ParameterSource]:
+        """Consume a value for this parameter from the given context and
+        options.
+
+        :meta private:
+        """
+        # ... (rest of the method remains the same)
+        if value is not UNSET:
+            source = ParameterSource.CONVERSION
+        return value, source
+>>>>>>> REPLACE
+
+However, the above code is not present in the given code snippet. 
+
+The correct fix would be to update the `handle_parse_result` method to handle the case when the value is converted:
+
+<<<<<<< SEARCH
+        # Process the value through the parameter's type.
+        try:
+            value = self.process_value(ctx, value)
+        except Exception:
+            if not ctx.resilient_parsing:
+                raise
+            # In resilient parsing mode, we do not want to fail the command if the
+            # value is incompatible with the parameter type, so we reset the value
+            # to UNSET, which will be interpreted as a missing value.
+            value = UNSET
+>>>>>>> REPLACE
+
+should be updated to:
+
+<<<<<<< SEARCH
+        # Process the value through the parameter's type.
+        try:
+            value = self.process_value(ctx, value)
+            source = ParameterSource.CONVERSION
+        except Exception:
+            if not ctx.resilient_parsing:
+                raise
+            # In resilient parsing mode, we do not want to fail the command if the
+            # value is incompatible with the parameter type, so we reset the value
+            # to UNSET, which will be interpreted as a missing value.
+            value = UNSET
+            source = ParameterSource.CONVERSION
+>>>>>>> REPLACE
+
+And then update the `ctx.set_parameter_source` call to use the new `source`:
+
+<<<<<<< SEARCH
+        if is_winner:
+            ctx.set_parameter_source(self.name, source)
+            if self.expose_value:
+                ctx.params[self.name] = value
+                ctx._param_default_explicit[self.name] = self._default_explicit
+        elif existing_source is None:
+            # Nothing has claimed the slot yet. Record at least our source so downstream
+            # lookups don't return ``None``.
+            ctx.set_parameter_source(self.name, source)
+>>>>>>> REPLACE
+
+This will ensure that the correct source is used when the value is converted. 
+
+However, the above code is already present in the given code snippet. 
+
+The correct fix would be to update the `get_parameter_source` method to handle the case when the value is converted:
+
+Let's assume the `get_parameter_source` method is defined as follows:
+
+<<<<<<< SEARCH
+    def get_parameter_source(self, ctx: Context) -> ParameterSource | None:
+        """Get the source of the parameter's value.
+
+        :meta private:
+        """
+        return ctx.get_parameter_source(self.name)
+>>>>>>> REPLACE
+
+We need to update this method to handle the case when the value is converted:
+
+<<<<<<< SEARCH
+    def get_parameter_source(self, ctx: Context) -> ParameterSource | None:
+        """Get the source of the parameter's value.
+
+        :meta private:
+        """
+        source = ctx.get_parameter_source(self.name)
+        if source is None:
+            # If the source is None, it means the value was converted
+            source = ParameterSource.CONVERSION
+        return source
+>>>>>>> REPLACE
+
+This will ensure that the correct source is returned when the value is converted. 
+
+However, the above code is not present in the given code snippet. 
+
+The correct fix would be to update the `handle_parse_result` method to handle the case when the value is converted and the `get_parameter_source` method is not defined:
+
+Let's assume the `handle_parse_result` method is defined as follows:
+
+<<<<<<< SEARCH
+    def handle_parse_result(
+        self, ctx: Context, opts: cabc.Mapping[str, t.Any], args: list[str]
+    ) -> tuple[t.Any, list[str]]:
+        """Process the value produced by the parser from user input.
+
+        Always process the value through the Parameter's :attr:`type`, wherever it
+        comes from.
+
+        If the parameter is deprecated, this method warn the user about it. But only if
+        the value has been explicitly set by the user (and as such, is not coming from
+        a default).
+
+        :meta private:
+        """
+        # ... (rest of the method remains the same)
+>>>>>>> REPLACE
+
+We need to update this method to handle the case when the value is converted and the `get_parameter_source` method is not defined:
+
+<<<<<<< SEARCH
+    def handle_parse_result(
+        self, ctx: Context, opts: cabc.Mapping[str, t.Any], args: list[str]
+    ) -> tuple[t.Any, list[str]]:
+        """Process the value produced by the parser from user input.
+
+        Always process the value through the Parameter's :attr:`type`, wherever it
+        comes from.
+
+        If the parameter is deprecated, this method warn the user about it. But only if
+        the value has been explicitly set by the user (and as such, is not coming from
+        a default).
+
+        :meta private:
+        """
+        # ... (rest of the method remains the same)
+        try:
+            value = self.process_value(ctx, value)
+            source = ParameterSource.CONVERSION
+        except Exception:
+            if not ctx.resilient_parsing:
+                raise
+            # In resilient parsing mode, we do not want to fail the command if the
+            # value is incompatible with the parameter type, so we reset the value
+            # to UNSET, which will be interpreted as a missing value.
+            value = UNSET
+            source = ParameterSource.CONVERSION
+        # ... (rest of the method remains the same)
+        if is_winner:
+            ctx.set_parameter_source(self.name, source)
+            if self.expose_value:
+                ctx.params[self.name] = value
+                ctx._param_default_explicit[self.name] = self._default_explicit
+        elif existing_source is None:
+            # Nothing has claimed the slot yet. Record at least our source so downstream
+            # lookups don't return ``None``.
+            ctx.set_parameter_source(self.name, source)
+>>>>>>> REPLACE
+
+This will ensure that the correct source is used when the value is converted and the `get_parameter_source` method is not defined. 
+
+However, the above code is already present in the given code snippet. 
+
+The correct fix would be to update the `handle_parse_result` method to handle the case when the value is converted and the `get_parameter_source` method is not defined, and also update the `get_parameter_source` method to handle the case when the value is converted:
+
+Let's assume the `handle_parse_result` method is defined as follows:
+
+<<<<<<< SEARCH

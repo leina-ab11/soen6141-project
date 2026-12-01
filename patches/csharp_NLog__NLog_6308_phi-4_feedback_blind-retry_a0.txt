@@ -1,0 +1,56 @@
+```diff
+<<<<<<< SEARCH
+                if (NameComparer.Equals(propInfo.Name, name))
+                {
+                    propertyValue = new PropertyValue(_object, propInfo);
+                    return true;
+                }
+            }
+            propertyValue = default(PropertyValue);
+            return false;
+        }
+
+        /// <summary>
+        /// Scans properties for name
+        /// </summary>
+        private bool TryListLookupPropertyValue(string name, out PropertyValue propertyValue)
+        {
+            foreach (var item in this)
+            {
+                if (NameComparer.Equals(item.Name, name))
+                {
+                    propertyValue = item;
+                    return true;
+                }
+            }
+            propertyValue = default(PropertyValue);
+            return false;
+        }
+=======
+                if (NameComparer.Equals(propInfo.Name, name))
+                {
+                    propertyValue = new PropertyValue(_object, propInfo);
+                    return true;
+                }
+            }
+            propertyValue = default(PropertyValue);
+            return false;
+        }
+
+        /// <summary>
+        /// Scans properties for name
+        /// </summary>
+        private bool TryListLookupPropertyValue(string name, out PropertyValue propertyValue)
+        {
+            foreach (var item in this)
+            {
+                if (NameComparer.Equals(item.Name, name))
+                {
+                    propertyValue = new PropertyValue(item.Name, item.Value, item.TypeCode);
+                    return true;
+                }
+            }
+            propertyValue = default(PropertyValue);
+            return false;
+>>>>>>> REPLACE
+```

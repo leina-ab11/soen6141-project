@@ -1,0 +1,9 @@
+<<<<<<< SEARCH
+    if not out:
+        file.flush()
+        return
+=======
+    if out is None:
+        file.flush()
+        return
+>>>>>>> REPLACE

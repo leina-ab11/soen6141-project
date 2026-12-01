@@ -1,0 +1,11 @@
+<<<<<<< SEARCH
+    @pytest.mark.skipif(
+        sys.platform == "darwin" and sys.version_info >= (3, 14),
+        reason="Flaky on macOS with free-threaded Python 3.14",
+    )
+=======
+    @pytest.mark.skipif(
+        sys.platform == "darwin" and sys.version_info >= (3, 14) and sys.flags._free_threaded,
+        reason="Flaky on macOS with free-threaded Python 3.14",
+    )
+>>>>>>> REPLACE

@@ -1,0 +1,15 @@
+<<<<<<< SEARCH
+    def test_get_pager_file(self):
+        pass
+=======
+    def test_get_pager_file(self):
+        with get_pager_file() as pager:
+            pager.write("Hello, world!")
+            pager.flush()
+        with get_pager_file(color=True) as pager:
+            pager.write("\033[31mHello, world!\033[0m")
+            pager.flush()
+        with get_pager_file(color=False) as pager:
+            pager.write("\033[31mHello, world!\033[0m")
+            pager.flush()
+>>>>>>> REPLACE

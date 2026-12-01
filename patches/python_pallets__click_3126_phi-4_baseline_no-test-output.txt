@@ -1,0 +1,18 @@
+To address the bug where fish completion does not handle multiline help strings correctly, we need to modify the `format_completion` method in the `FishComplete` class. The current implementation does not account for multiline help strings, which can lead to incorrect formatting.
+
+Here's the edit block to fix the issue:
+
+```plaintext
+<<<<<<< SEARCH
+    def format_completion(self, item: CompletionItem) -> str:
+        if item.help:
+            return f"{item.type},{item.value}\t{item.help}"
+        return f"{item.type},{item.value}"
+=======
+    def format_completion(self, item: CompletionItem) -> str:
+        help_ = item.help.replace("\n", "\\n") if item.help else ""
+        return f"{item.type},{item.value}\t{help_}"
+>>>>>>> REPLACE
+```
+
+This change ensures that multiline help strings are properly escaped and formatted for fish shell completion.

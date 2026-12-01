@@ -1,0 +1,59 @@
+```diff
+<<<<<<< SEARCH
+                if (NameComparer.Equals(fastProperty.Name, name))
+                {
+                    propertyValue = new PropertyValue(_object, fastProperty);
+                    return true;
+                }
+            }
+            propertyValue = default(PropertyValue);
+            return false;
+        }
+
+        /// <summary>
+        /// Scans properties for name
+        /// </summary>
+        private bool TryListLookupPropertyValue(string name, out PropertyValue propertyValue)
+        {
+            foreach (var item in this)
+            {
+                if (NameComparer.Equals(item.Name, name))
+                {
+                    propertyValue = item;
+                    return true;
+                }
+            }
+            propertyValue = default(PropertyValue);
+            return false;
+        }
+=======
+                if (NameComparer.Equals(fastProperty.Name, name))
+                {
+                    propertyValue = new PropertyValue(_object, fastProperty);
+                    return true;
+                }
+            }
+            propertyValue = default(PropertyValue);
+            return false;
+        }
+
+        /// <summary>
+        /// Scans properties for name
+        /// </summary>
+        private bool TryListLookupPropertyValue(string name, out PropertyValue propertyValue)
+        {
+            foreach (var item in this)
+            {
+                if (NameComparer.Equals(item.Name, name))
+                {
+                    propertyValue = new PropertyValue(item.Name, EscapeJsonKey(item.Name), item.Value, item.TypeCode);
+                    return true;
+                }
+            }
+            propertyValue = default(PropertyValue);
+            return false;
+        }
+>>>>>>> REPLACE
+```
+
+This fix introduces a call to `EscapeJsonKey` when creating a `PropertyValue` for `ExpandoObject` keys, ensuring that keys are properly escaped in JSON. You would need to implement the `EscapeJsonKey` method to handle the escaping logic.

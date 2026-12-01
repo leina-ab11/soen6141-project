@@ -1,0 +1,16 @@
+```diff
+<<<<<<< SEARCH
+    public TSelf WithTracing(ITraceWriter writer = null)
+    {
+        TraceWriter = writer ?? new StringBuilderTraceWriter();
+        return (TSelf)this;
+    }
+=======
+    public TSelf WithTracing(ITraceWriter writer = null)
+    {
+        TraceWriter = writer ?? new ConcurrentTraceWriter();
+        return (TSelf)this;
+>>>>>>> REPLACE
+```
+
+This change assumes that `ConcurrentTraceWriter` is a class that implements `ITraceWriter` and is designed to handle concurrent access safely. If such a class does not exist, you would need to implement it to ensure thread safety, possibly using synchronization mechanisms like locks or concurrent collections.

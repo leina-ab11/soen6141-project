@@ -1,0 +1,57 @@
+<<<<<<< 
+    private async Task StartProcessingAsync()
+    {
+        while (!_disposed)
+        {
+            await _semaphore.WaitAsync().ConfigureAwait(false);
+            if (_disposed || !_tasks.TryDequeue(out var entry))
+            {
+                return;
+            }
+
+            try
+            {
+                await entry.TaskFactory().ConfigureAwait(false);
+                entry.TaskCompletion.TrySetResult(null!);
+            }
+            catch (OperationCanceledException)
+            {
+                entry.TaskCompletion.TrySetCanceled();
+            }
+            catch (Exception e)
+            {
+                entry.TaskCompletion.TrySetException(e);
+            }
+        }
+    }
+>>>>>>> 
+=======
+    private async Task StartProcessingAsync()
+    {
+        while (!_disposed)
+        {
+            await _semaphore.WaitAsync().ConfigureAwait(false);
+            if (_disposed || !_tasks.TryDequeue(out var entry))
+            {
+                return;
+            }
+
+            try
+            {
+                await entry.TaskFactory().ConfigureAwait(false);
+            }
+            catch (OperationCanceledException)
+            {
+                entry.TaskCompletion.TrySetCanceled();
+            }
+            catch (Exception e)
+            {
+                entry.TaskCompletion.TrySetException(e);
+            }
+            finally
+            {
+                entry.TaskCompletion.TrySetResult(null!);
+            }
+        }
+    }
+>>>>>>>

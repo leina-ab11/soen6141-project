@@ -1,0 +1,67 @@
+```diff
+<<<<<<< SEARCH
+		ShouldNotHaveValidationError(propertyName, false);
+	}
+
+	private ITestValidationWith ShouldHaveValidationError(string propertyName, bool shouldNormalizePropertyName) {
+		var result = new TestValidationContinuation(Errors);
+		result.ApplyPredicate(x => (shouldNormalizePropertyName ?  NormalizePropertyName(x.PropertyName) == propertyName : x.PropertyName == propertyName)
+		                           || (string.IsNullOrEmpty(x.PropertyName) && string.IsNullOrEmpty(propertyName))
+		                           || propertyName == ValidationTestExtension.MatchAnyFailure);
+
+		if (result.Any()) {
+			return result;
+		}
+
+		// We expected an error but failed to match it.
+		var errorMessageBanner = $"Expected a validation error for property {propertyName}";
+
+		string errorMessage = "";
+
+		if (Errors?.Any() == true) {
+			string errorMessageDetails = "";
+			for (int i = 0; i < Errors.Count; i++) {
+				errorMessageDetails += $"[{i}]: {Errors[i].PropertyName}\n";
+			}
+			errorMessage = $"{errorMessageBanner}\n----\nProperties with Validation Errors:\n{errorMessageDetails}";
+		}
+		else {
+			errorMessage = $"{errorMessageBanner}";
+		}
+
+		throw new ValidationTestException(errorMessage);
+	}
+=======
+		ShouldNotHaveValidationError(propertyName, false);
+	}
+
+	private ITestValidationWith ShouldHaveValidationError(string propertyName, bool shouldNormalizePropertyName) {
+		var result = new TestValidationContinuation(Errors);
+		result.ApplyPredicate(x => (shouldNormalizePropertyName ? NormalizePropertyName(x.PropertyName) == propertyName : x.PropertyName == propertyName)
+		                           || (string.IsNullOrEmpty(x.PropertyName) && string.IsNullOrEmpty(propertyName))
+		                           || propertyName == ValidationTestExtension.MatchAnyFailure);
+
+		if (result.Any()) {
+			return result;
+		}
+
+		// We expected an error but failed to match it.
+		var errorMessageBanner = $"Expected a validation error for property {propertyName}";
+
+		string errorMessage = "";
+
+		if (Errors?.Any() == true) {
+			string errorMessageDetails = "";
+			for (int i = 0; i < Errors.Count; i++) {
+				errorMessageDetails += $"[{i}]: {(Errors[i].PropertyName ?? "<null>")}\n";
+			}
+			errorMessage = $"{errorMessageBanner}\n----\nProperties with Validation Errors:\n{errorMessageDetails}";
+		}
+		else {
+			errorMessage = $"{errorMessageBanner}";
+		}
+
+		throw new ValidationTestException(errorMessage);
+	}
+>>>>>>> REPLACE
+```

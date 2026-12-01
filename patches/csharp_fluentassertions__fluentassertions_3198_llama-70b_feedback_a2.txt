@@ -1,0 +1,37 @@
+```csharp
+<<<<<<< SEARCH
+public AndConstraint<TAssertions> BeEmpty([StringSyntax("CompositeFormat")] string because = "", params object[] becauseArgs)
+{
+    var singleItemArray = Subject?.Take(1).ToArray();
+
+    assertionChain
+        .BecauseOf(because, becauseArgs)
+        .WithExpectation("Expected {context:collection} to be empty{reason}, ", chain => chain
+            .Given(() => singleItemArray)
+            .ForCondition(subject => subject is not null)
+            .FailWith("but found <null>.")
+            .Then
+            .ForCondition(subject => subject.Length == 0)
+            .FailWith("but found at least one item {0}.", singleItemArray));
+
+    return new AndConstraint<TAssertions>((TAssertions)this);
+}
+=======
+public AndConstraint<TAssertions> BeEmpty([StringSyntax("CompositeFormat")] string because = "", params object[] becauseArgs)
+{
+    var firstTenItems = Subject?.Take(10).ToArray();
+
+    assertionChain
+        .BecauseOf(because, becauseArgs)
+        .WithExpectation("Expected {context:collection} to be empty{reason}, ", chain => chain
+            .Given(() => Subject)
+            .ForCondition(subject => subject is not null)
+            .FailWith("but found <null>.")
+            .Then
+            .ForCondition(subject => !subject.Any())
+            .FailWith("but found {0}.", () => string.Join(", ", firstTenItems.Select(x => x?.ToString() ?? "null"))));
+
+    return new AndConstraint<TAssertions>((TAssertions)this);
+}
+>>>>>>> REPLACE
+```

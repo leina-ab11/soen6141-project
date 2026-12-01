@@ -1,0 +1,5 @@
+<<<<<<< SEARCH
+            self.fail(value, param, ctx)
+=======
+            self.fail(str(e), param, ctx)
+>>>>>>> REPLACE

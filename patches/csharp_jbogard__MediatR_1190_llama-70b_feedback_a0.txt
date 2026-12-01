@@ -1,0 +1,13 @@
+<<<<<<< SEARCH
+            using (var rsa = RSA.Create())
+            {
+                rsa.ImportParameters(LicenseKeyParameters);
+            }
+>>>>>>> REPLACE
+=======
+
+            using (var rsa = RSA.Create("System.Security.Cryptography.RSA, System.Security.Cryptography.Algorithms"))
+            {
+                rsa.ImportParameters(LicenseKeyParameters);
+            }
+>>>>>>> REPLACE

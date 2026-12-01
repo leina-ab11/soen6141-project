@@ -1,0 +1,25 @@
+```diff
+<<<<<<< SEARCH
+    def get_input(
+        cls,
+        console: Console,
+        prompt: TextType,
+        password: bool,
+        stream: Optional[TextIO] = None,
+    ) -> str:
+        """Get input from user.
+=======
+    def get_input(
+        cls,
+        console: Console,
+        prompt: TextType,
+        password: bool,
+        stream: Optional[TextIO] = None,
+    ) -> str:
+        """Get input from user.
+        """
+        if stream:
+            return stream.readline().strip()
+>>>>>>> REPLACE
+        return console.input(prompt, password=password, stream=stream)
+```

@@ -1,0 +1,12 @@
+```csharp
+<<<<<<< 
+public TestValidationResult(ValidationResult validationResult) : base(validationResult.Errors){
+    RuleSetsExecuted = validationResult.RuleSetsExecuted;
+}
+>>>>>>> 
+======= 
+public TestValidationResult(ValidationResult validationResult) : base(validationResult.Errors.Where(e => e != null)){
+    RuleSetsExecuted = validationResult.RuleSetsExecuted;
+}
+>>>>>>> 
+```

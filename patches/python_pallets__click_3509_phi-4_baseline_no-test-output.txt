@@ -1,0 +1,19 @@
+```diff
+<<<<<<< SEARCH
+        if self.deprecated:
+            text = f"{_(text)} {_format_deprecated_label(self.deprecated)}"
+=======
+        if self.deprecated:
+            text = f"{_(text)} {click._format_deprecated_label(self.deprecated)}"
+>>>>>>> REPLACE
+```
+
+```diff
+<<<<<<< SEARCH
+        if self.deprecated:
+            text = f"{_(text)} {_format_deprecated_label(self.deprecated)}"
+=======
+        if self.deprecated:
+            text = f"{_(text)} {click._format_deprecated_label(self.deprecated)}"
+>>>>>>> REPLACE
+```

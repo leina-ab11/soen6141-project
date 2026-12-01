@@ -1,0 +1,12 @@
+```plaintext
+<<<<<<< SEARCH
+            await entry.TaskFactory().ConfigureAwait(false);
+            entry.TaskCompletion.TrySetResult(null!);
+=======
+            var task = entry.TaskFactory();
+
+            // Run the task and ensure continuations are not inline
+            await task.ConfigureAwait(false);
+            entry.TaskCompletion.TrySetResult(null!);
+>>>>>>> REPLACE
+```

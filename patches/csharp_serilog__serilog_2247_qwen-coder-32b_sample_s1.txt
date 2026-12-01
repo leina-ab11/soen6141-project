@@ -1,0 +1,12 @@
+<<<<<<< SEARCH
+            var direction = hasDash ? AlignmentDirection.Left : AlignmentDirection.Right;
+
+            alignmentValue = new(direction, Math.Abs(width));
+=======
+            var direction = hasDash ? AlignmentDirection.Left : AlignmentDirection.Right;
+
+            if (width == int.MinValue)
+                alignmentValue = new(direction, width);
+            else
+                alignmentValue = new(direction, Math.Abs(width));
+>>>>>>> REPLACE

@@ -1,0 +1,24 @@
+<<<<<<< SEARCH
+        if self.default_map is not None:
+            value = self.default_map.get(name, UNSET)
+
+            if call and callable(value):
+                return value()
+
+            return value
+
+        return UNSET
+=======
+        if self.default_map is not None:
+            value = self.default_map.get(name, UNSET)
+
+            if call and callable(value):
+                return value()
+
+            if value is UNSET:
+                return None
+
+            return value
+
+        return None
+>>>>>>> REPLACE

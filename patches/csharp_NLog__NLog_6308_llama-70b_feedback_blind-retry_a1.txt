@@ -1,0 +1,17 @@
+<<<<<<< SEARCH
+        private void QuoteValue(StringBuilder destination, string value)
+        {
+            destination.Append('"');
+            destination.Append(value);
+            destination.Append('"');
+        }
+>>>>>>> REPLACE
+=======
+
+        private void QuoteValue(StringBuilder destination, string value)
+        {
+            destination.Append('"');
+            AppendStringEscape(destination, value, true, 0);
+            destination.Append('"');
+        }
+>>>>>>> REPLACE

@@ -1,0 +1,9 @@
+<<<<<<< SEARCH
+                login_i = 0 if _netrc[0] else 1
+                return (_netrc[login_i], _netrc[2])
+=======
+                if _netrc[0]:
+                    return (_netrc[0], _netrc[2])
+                elif _netrc[1]:
+                    return (_netrc[1], _netrc[2])
+>>>>>>> REPLACE

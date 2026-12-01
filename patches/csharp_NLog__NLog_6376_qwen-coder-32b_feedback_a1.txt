@@ -1,0 +1,8 @@
+<<<<<<< SEARCH
+            flushTimeoutHandler.Invoke(null);
+=======
+            if (!flushCompleted.Task.IsCompletedSuccessfully)
+            {
+                flushTimeoutHandler.Invoke(null);
+            }
+>>>>>>> REPLACE

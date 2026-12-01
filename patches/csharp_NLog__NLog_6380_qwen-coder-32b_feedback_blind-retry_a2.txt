@@ -1,0 +1,17 @@
+<<<<<<< SEARCH
+            var i = int.Parse(numberString, CultureInfo.InvariantCulture);
+            return new ConditionLiteralExpression(negative ? -i : i);
+=======
+            if (int.TryParse(numberString, NumberStyles.Integer, CultureInfo.InvariantCulture, out int i))
+            {
+                return new ConditionLiteralExpression(negative ? -i : i);
+            }
+            else if (long.TryParse(numberString, NumberStyles.Integer, CultureInfo.InvariantCulture, out long l))
+            {
+                return new ConditionLiteralExpression(negative ? -l : l);
+            }
+            else
+            {
+                throw new ConditionParseException($"Number is too large to parse: {numberString}");
+            }
+>>>>>>> REPLACE

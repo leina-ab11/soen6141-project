@@ -1,0 +1,56 @@
+```csharp
+<<<<<<< SEARCH
+public TSelf WithTracing(ITraceWriter writer = null)
+{
+    TraceWriter = writer ?? new StringBuilderTraceWriter();
+    return (TSelf)this;
+}
+=======
+public TSelf WithTracing(ITraceWriter writer = null)
+{
+    if (writer == null)
+    {
+        writer = new ThreadSafeStringBuilderTraceWriter();
+    }
+    TraceWriter = writer;
+    return (TSelf)this;
+}
+>>>>>>> REPLACE
+```
+
+```csharp
+<<<<<<< SEARCH
+public class StringBuilderTraceWriter : ITraceWriter
+{
+    private readonly StringBuilder builder = new StringBuilder();
+    public void Write(string message)
+    {
+        builder.AppendLine(message);
+    }
+    public override string ToString()
+    {
+        return builder.ToString();
+    }
+}
+=======
+public class ThreadSafeStringBuilderTraceWriter : ITraceWriter
+{
+    private readonly StringBuilder builder = new StringBuilder();
+    private readonly object lockObject = new object();
+    public void Write(string message)
+    {
+        lock (lockObject)
+        {
+            builder.AppendLine(message);
+        }
+    }
+    public override string ToString()
+    {
+        lock (lockObject)
+        {
+            return builder.ToString();
+        }
+    }
+}
+>>>>>>> REPLACE
+```

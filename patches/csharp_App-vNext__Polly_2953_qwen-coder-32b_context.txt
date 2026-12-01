@@ -1,0 +1,5 @@
+<<<<<<< SEARCH
+                entry.TaskCompletion.TrySetResult(null!);
+=======
+                entry.TaskCompletion.TrySetResult(null);
+>>>>>>> REPLACE

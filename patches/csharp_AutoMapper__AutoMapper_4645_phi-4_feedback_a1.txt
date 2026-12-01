@@ -1,0 +1,10 @@
+```diff
+<<<<<<< SEARCH
+        var validator = new LicenseValidator(loggerFactory);
+        validator.Validate(_licenseAccessor.Current);
+        return;
+=======
+        var validator = new LicenseValidator(loggerFactory);
+        Task.Run(() => validator.Validate(_licenseAccessor.Current)).GetAwaiter().GetResult();
+>>>>>>> REPLACE
+```

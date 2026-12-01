@@ -1,0 +1,7 @@
+<<<<<<< SEARCH
+        if self.finished:
+            bar = self.fill_char * self.width
+=======
+        if self.finished and self.length is not None:
+            bar = self.fill_char * self.width
+>>>>>>> REPLACE

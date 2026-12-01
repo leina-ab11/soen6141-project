@@ -1,0 +1,23 @@
+```diff
+<<<<<<< SEARCH
+        if (!int.TryParse(alignment, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var width))
+            return new TextToken(rawText);
+
+        var hasDash = alignment[0] == '-';
+        var direction = hasDash ? AlignmentDirection.Left : AlignmentDirection.Right;
+
+        alignmentValue = new(direction, Math.Abs(width));
+=======
+        if (!int.TryParse(alignment, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var width))
+            width = 0;  // Avoid OverflowException by defaulting to 0
+
+        var hasDash = alignment[0] == '-';
+        var direction = hasDash ? AlignmentDirection.Left : AlignmentDirection.Right;
+
+        // Handle int.MinValue specifically
+        if (width == int.MinValue) 
+            width = 0;
+        
+        alignmentValue = new(direction, Math.Abs(width));
+>>>>>>> REPLACE
+```

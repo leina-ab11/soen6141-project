@@ -1,0 +1,11 @@
+```diff
+<<<<<<< SEARCH
+        if total is None:
+            total = float(length_hint(sequence)) or None
+=======
+        if total is None:
+            total = float(length_hint(sequence, default=0)) or None
+>>>>>>> REPLACE
+```
+
+This change ensures that `length_hint` uses a default value of `0` if the sequence does not have a length hint, preventing `None` from being converted to `0.0` and potentially causing issues with progress tracking.

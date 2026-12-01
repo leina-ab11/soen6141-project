@@ -1,0 +1,11 @@
+<<<<<<< SEARCH
+			|| (string.IsNullOrEmpty(x.PropertyName) && string.IsNullOrEmpty(propertyName))
+=======
+			|| (x.PropertyName == null && propertyName == null)
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+			|| (string.IsNullOrEmpty(x.PropertyName) && string.IsNullOrEmpty(propertyName))
+=======
+			|| (x.PropertyName == null && propertyName == null)
+>>>>>>> REPLACE

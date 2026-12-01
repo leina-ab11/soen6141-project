@@ -1,0 +1,9 @@
+<<<<<<< SEARCH
+            throw new TimeoutRejectedException("The delegate executed asynchronously through TimeoutPolicy did not complete within the timeout.", ex);
+>>>>>>> REPLACE
+            throw new TimeoutRejectedException($"The delegate executed asynchronously through TimeoutPolicy did not complete within the timeout of {timeout}.", ex);
+
+<<<<<<< SEARCH
+            throw new TimeoutRejectedException("The delegate executed through TimeoutPolicy did not complete within the timeout.", ex);
+>>>>>>> REPLACE
+            throw new TimeoutRejectedException($"The delegate executed through TimeoutPolicy did not complete within the timeout of {timeout}.", ex);

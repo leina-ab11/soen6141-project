@@ -1,0 +1,32 @@
+```diff
+<<<<<<< SEARCH
+/// <summary>
+/// Checks if the current chain is the child of another chain.
+/// For example, if chain1 were for "Parent.Child" and chain2 were for "Parent.Child.GrandChild" then
+/// chain2.IsChildChainOf(chain1) would be true.
+/// </summary>
+/// <param name="parentChain">The parent chain to compare</param>
+/// <returns>True if the current chain is the child of the other chain, otherwise false</returns>
+public bool IsChildChainOf(PropertyChain parentChain) {
+    return ToString().StartsWith(parentChain.ToString());
+}
+=======
+/// <summary>
+/// Checks if the current chain is the child of another chain.
+/// For example, if chain1 were for "Parent.Child" and chain2 were for "Parent.Child.GrandChild" then
+/// chain2.IsChildChainOf(chain1) would be true.
+/// </summary>
+/// <param name="parentChain">The parent chain to compare</param>
+/// <returns>True if the current chain is the child of the other chain, otherwise false</returns>
+public bool IsChildChainOf(PropertyChain parentChain) {
+    if (parentChain == null || parentChain.Count == 0) return false;
+    var currentChain = _memberNames.ToArray();
+    var parentChainArray = parentChain._memberNames.ToArray();
+    if (currentChain.Length <= parentChainArray.Length) return false;
+    for (int i = 0; i < parentChainArray.Length; i++) {
+        if (!currentChain[i].Equals(parentChainArray[i])) return false;
+    }
+    return true;
+}
+>>>>>>> REPLACE
+```

@@ -1,0 +1,7 @@
+```diff
+<<<<<<< SEARCH
+            if not self._started and not self.transient
+=======
+            if not self._started and not self.transient and not self._nested
+>>>>>>> REPLACE
+```

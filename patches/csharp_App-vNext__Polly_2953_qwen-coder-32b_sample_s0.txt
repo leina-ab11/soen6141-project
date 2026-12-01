@@ -1,0 +1,7 @@
+<<<<<<< SEARCH
+                await entry.TaskFactory().ConfigureAwait(false);
+                entry.TaskCompletion.TrySetResult(null!);
+=======
+                await entry.TaskFactory().ConfigureAwait(false);
+                entry.TaskCompletion.TrySetResult(null!, TaskScheduler.Default);
+>>>>>>> REPLACE

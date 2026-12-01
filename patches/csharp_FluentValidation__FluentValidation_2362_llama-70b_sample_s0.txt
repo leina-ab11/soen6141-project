@@ -1,0 +1,31 @@
+```csharp
+<<<<<<< 
+private ITestValidationWith ShouldHaveValidationError(string propertyName, bool shouldNormalizePropertyName) {
+    var result = new TestValidationContinuation(Errors);
+    result.ApplyPredicate(x => (shouldNormalizePropertyName ?  NormalizePropertyName(x.PropertyName) == propertyName : x.PropertyName == propertyName)
+                           || (string.IsNullOrEmpty(x.PropertyName) && string.IsNullOrEmpty(propertyName))
+                           || propertyName == ValidationTestExtension.MatchAnyFailure);
+>>>>>>> 
+=======
+private ITestValidationWith ShouldHaveValidationError(string propertyName, bool shouldNormalizePropertyName) {
+    var result = new TestValidationContinuation(Errors);
+    result.ApplyPredicate(x => (x.PropertyName == null ? string.IsNullOrEmpty(propertyName) : 
+        (shouldNormalizePropertyName ?  NormalizePropertyName(x.PropertyName) == propertyName : x.PropertyName == propertyName))
+                           || propertyName == ValidationTestExtension.MatchAnyFailure);
+>>>>>>> 
+
+<<<<<<< 
+private void ShouldNotHaveValidationError(string propertyName, bool shouldNormalizePropertyName) {
+    var failures = Errors.Where(x => (shouldNormalizePropertyName ? NormalizePropertyName(x.PropertyName) == propertyName : x.PropertyName == propertyName)
+                                    || (string.IsNullOrEmpty(x.PropertyName) && string.IsNullOrEmpty(propertyName))
+                                    || propertyName == ValidationTestExtension.MatchAnyFailure
+    ).ToList();
+>>>>>>> 
+=======
+private void ShouldNotHaveValidationError(string propertyName, bool shouldNormalizePropertyName) {
+    var failures = Errors.Where(x => (x.PropertyName == null ? string.IsNullOrEmpty(propertyName) : 
+        (shouldNormalizePropertyName ? NormalizePropertyName(x.PropertyName) == propertyName : x.PropertyName == propertyName))
+                                    || propertyName == ValidationTestExtension.MatchAnyFailure
+    ).ToList();
+>>>>>>> 
+```

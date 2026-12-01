@@ -1,0 +1,11 @@
+<<<<<<< SEARCH
+            var i = int.Parse(numberString, CultureInfo.InvariantCulture);
+            return new ConditionLiteralExpression(negative ? -i : i);
+>>>>>>> REPLACE
+=======
+
+            long i = long.Parse(numberString, CultureInfo.InvariantCulture);
+            return new ConditionLiteralExpression(negative ? -i : i);
+>>>>>>> REPLACE
+
+This change will allow the parser to handle integer literals outside the Int32 range by using a long instead of an int.

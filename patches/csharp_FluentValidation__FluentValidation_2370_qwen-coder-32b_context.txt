@@ -1,0 +1,5 @@
+<<<<<<< SEARCH
+if (comparer.Compare(to, from) == -1) {
+=======
+if (comparer.Compare(to, from) < 0) {
+>>>>>>> REPLACE

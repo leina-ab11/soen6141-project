@@ -1,0 +1,27 @@
+```diff
+<<<<<<< SEARCH
+public static bool IsNumeric(this JsonValue value)
+{
+    return value.GetValue<JsonElement>().ValueKind == JsonValueKind.Number;
+}
+=======
+public static bool IsNumeric(this JsonValue value)
+{
+    if (value.ValueKind == JsonValueKind.Object)
+    {
+        return false;
+    }
+
+    if (value.ValueKind == JsonValueKind.String)
+    {
+        if (double.TryParse(value.GetString(), out _))
+        {
+            return true;
+        }
+        return false;
+    }
+
+    return value.GetValue<JsonElement>().ValueKind == JsonValueKind.Number;
+}
+>>>>>>> REPLACE
+```
