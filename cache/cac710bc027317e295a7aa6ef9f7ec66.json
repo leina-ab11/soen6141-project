@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<<\n            try\n            {\n                await entry.TaskFactory().ConfigureAwait(false);\n                entry.TaskCompletion.TrySetResult(null!);\n            }\n            catch (OperationCanceledException)\n            {\n                entry.TaskCompletion.TrySetCanceled();\n            }\n            catch (Exception e)\n            {\n                entry.TaskCompletion.TrySetException(e);\n            }\n>>>>>>> \n=======\n            try\n            {\n                await entry.TaskFactory().ConfigureAwait(false);\n            }\n            catch (OperationCanceledException)\n            {\n                entry.TaskCompletion.TrySetCanceled();\n            }\n            catch (Exception e)\n            {\n                entry.TaskCompletion.TrySetException(e);\n            }\n            finally\n            {\n                entry.TaskCompletion.TrySetResult(null!);\n            }\n>>>>>>> REPLACE",
+  "tokens_in": 858,
+  "tokens_out": 143,
+  "seconds": 2.5,
+  "cost_usd": 0.000132,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n            if style is None:\n                for renderable in renderables:\n                    extend(render(renderable, render_options))\n            else:\n                for renderable in renderables:\n                    extend(\n                        Segment.apply_style(\n                            render(renderable, render_options), self.get_style(style)\n                        )\n                    )\n=======\n            if style is None:\n                for renderable in renderables:\n                    extend(render(renderable, render_options))\n            else:\n                for renderable in renderables:\n                    extend(\n                        Segment.apply_style(\n                            render(renderable, render_options), \n                            self.get_style(style), \n                            self.get_style(\"on \" + style) if style else None\n                        )\n                    )\n>>>>>>> REPLACE",
+  "tokens_in": 2910,
+  "tokens_out": 143,
+  "seconds": 4.77,
+  "cost_usd": 0.000337,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

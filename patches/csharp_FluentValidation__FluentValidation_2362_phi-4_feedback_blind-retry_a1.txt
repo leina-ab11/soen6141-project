@@ -1,0 +1,23 @@
+```diff
+<<<<<<< SEARCH
+public ITestValidationWith ShouldHaveValidationErrorFor<TProperty>(Expression<Func<T, TProperty>> memberAccessor) {
+	string propertyName = ValidatorOptions.Global.PropertyNameResolver(typeof(T), memberAccessor.GetMember(), memberAccessor);
+	return ShouldHaveValidationError(propertyName, true);
+}
+
+public void ShouldNotHaveValidationErrorFor<TProperty>(Expression<Func<T, TProperty>> memberAccessor) {
+	string propertyName = ValidatorOptions.Global.PropertyNameResolver(typeof(T), memberAccessor.GetMember(), memberAccessor);
+	ShouldNotHaveValidationError(propertyName, true);
+}
+=======
+public ITestValidationWith ShouldHaveValidationErrorFor<TProperty>(Expression<Func<T, TProperty>> memberAccessor) {
+	string propertyName = ValidatorOptions.Global.PropertyNameResolver(typeof(T), memberAccessor.GetMember(), memberAccessor);
+	return ShouldHaveValidationError(propertyName ?? string.Empty, true);
+}
+
+public void ShouldNotHaveValidationErrorFor<TProperty>(Expression<Func<T, TProperty>> memberAccessor) {
+	string propertyName = ValidatorOptions.Global.PropertyNameResolver(typeof(T), memberAccessor.GetMember(), memberAccessor);
+	ShouldNotHaveValidationError(propertyName ?? string.Empty, true);
+}
+>>>>>>> REPLACE
+```

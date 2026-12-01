@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n        var validator = new LicenseValidator(loggerFactory);\n        validator.Validate(_licenseAccessor.Current);\n>>>>>>> REPLACE\n        Task.Run(() => \n        {\n            var validator = new LicenseValidator(loggerFactory);\n            validator.Validate(_licenseAccessor.Current);\n        });\n>>>>>>> REPLACE",
+  "tokens_in": 3149,
+  "tokens_out": 55,
+  "seconds": 2.99,
+  "cost_usd": 0.002133,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

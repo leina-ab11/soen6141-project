@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n                    if default_value is UNSET:\n                        default_value = None\n                    kwargs[param.name] = param.type_cast_value(  # type: ignore\n                        ctx, default_value\n                    )\n=======\n                    if default_value is not UNSET:\n                        kwargs[param.name] = param.type_cast_value(  # type: ignore\n                            ctx, default_value\n                        )\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\n            if default_map_value is not None or (\n                ctx.default_map is not None and self.name in ctx.default_map\n            ):\n                value = default_map_value\n                source = ParameterSource.DEFAULT_MAP\n=======\n            if default_map_value is not UNSET:\n                value = default_map_value\n                source = ParameterSource.DEFAULT_MAP\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\n            if default_value is not UNSET:\n                value = default_value\n                source = ParameterSource.DEFAULT\n=======\n            if default_value is not None:\n                value = default_value\n                source = ParameterSource.DEFAULT\n>>>>>>> REPLACE",
+  "tokens_in": 3643,
+  "tokens_out": 204,
+  "seconds": 9.38,
+  "cost_usd": 0.002608,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

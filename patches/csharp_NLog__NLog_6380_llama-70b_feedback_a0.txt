@@ -1,0 +1,10 @@
+```csharp
+<<<<<<< 
+            var i = int.Parse(numberString, CultureInfo.InvariantCulture);
+            return new ConditionLiteralExpression(negative ? -i : i);
+>>>>>>> 
+=======
+            long i = long.Parse(numberString, CultureInfo.InvariantCulture);
+            return new ConditionLiteralExpression(negative ? -i : i);
+>>>>>>> REPLACE
+```

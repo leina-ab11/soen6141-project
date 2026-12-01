@@ -1,0 +1,38 @@
+```diff
+<<<<<<< SEARCH
+private int FindNextWordForHighlighting(string needle, string haystack, int? prevIndex)
+{
+    int index = prevIndex.HasValue ? prevIndex.Value + needle.Length : 0;
+    while (index >= 0)
+    {
+        index = IgnoreCase ? haystack.IndexOf(needle, index, System.StringComparison.CurrentCultureIgnoreCase) : haystack.IndexOf(needle, index, StringComparison.Ordinal);
+        if (index < 0 || !WholeWords)
+            return index;
+
+        if (StringHelpers.IsWholeWord(haystack, needle, index) || ((index == 0 || !char.IsLetterOrDigit(needle[0])) && !char.IsLetterOrDigit(needle[needle.Length - 1])))
+            return index;
+
+        index += needle.Length;
+    }
+    return index;
+}
+=======
+private int FindNextWordForHighlighting(string needle, string haystack, int? prevIndex)
+{
+    int index = prevIndex.HasValue ? prevIndex.Value + needle.Length : 0;
+    StringComparison comparisonType = IgnoreCase ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+    while (index >= 0)
+    {
+        index = haystack.IndexOf(needle, index, comparisonType);
+        if (index < 0 || !WholeWords)
+            return index;
+
+        if (StringHelpers.IsWholeWord(haystack, needle, index) || ((index == 0 || !char.IsLetterOrDigit(needle[0])) && !char.IsLetterOrDigit(needle[needle.Length - 1])))
+            return index;
+
+        index += needle.Length;
+    }
+    return index;
+}
+>>>>>>> REPLACE
+```

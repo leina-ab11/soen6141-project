@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n            var i = int.Parse(numberString, CultureInfo.InvariantCulture);\n            return new ConditionLiteralExpression(negative ? -i : i);\n>>>>>>> REPLACE\n=======\n\n            long i = long.Parse(numberString, CultureInfo.InvariantCulture);\n            return new ConditionLiteralExpression(negative ? -i : i);\n>>>>>>> REPLACE\n\nThis change will allow the parser to handle integer literals outside the Int32 range by using a long instead of an int.",
+  "tokens_in": 3771,
+  "tokens_out": 88,
+  "seconds": 1.77,
+  "cost_usd": 0.000405,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

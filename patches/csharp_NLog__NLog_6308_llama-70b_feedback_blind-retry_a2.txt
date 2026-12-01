@@ -1,0 +1,26 @@
+<<<<<<< SEARCH
+        private void QuoteValue(StringBuilder destination, string value)
+        {
+            destination.Append('"');
+            destination.Append(value);
+            destination.Append('"');
+        }
+>>>>>>> REPLACE
+=======
+
+        private void QuoteValue(StringBuilder destination, string value)
+        {
+            destination.Append('"');
+            PerformJsonEscapeWhenNeeded(new StringBuilder(value), 0, true);
+            destination.Append('"');
+            destination.Append(destination.ToString().Substring(1));
+        }
+        // However, a more efficient solution would be to directly call AppendStringEscape
+        // Here is the efficient solution:
+        private void QuoteValue(StringBuilder destination, string value)
+        {
+            destination.Append('"');
+            AppendStringEscape(destination, value, true, 0);
+            destination.Append('"');
+        }
+>>>>>>> REPLACE

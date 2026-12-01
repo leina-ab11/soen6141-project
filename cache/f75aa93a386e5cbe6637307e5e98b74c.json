@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\nif (comparer.Compare(to, from) == -1) {\n=======\nif (comparer.Compare(to, from) < 0) {\n>>>>>>> REPLACE",
+  "tokens_in": 5056,
+  "tokens_out": 35,
+  "seconds": 3.11,
+  "cost_usd": 0.003372,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

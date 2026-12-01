@@ -1,0 +1,11 @@
+<<<<<<< SEARCH
+            flushTimeout.ContinueWith(prevTask => flushTimeoutHandler.Invoke(null), CancellationToken.None, TaskContinuationOptions.ExecuteSynchronously, TaskScheduler.Default);
+=======
+            flushTimeout.ContinueWith(prevTask => 
+            {
+                if (!prevTask.IsCanceled)
+                {
+                    flushTimeoutHandler.Invoke(null);
+                }
+            }, CancellationToken.None, TaskContinuationOptions.ExecuteSynchronously, TaskScheduler.Default);
+>>>>>>> REPLACE

@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n            try\n            {\n                await entry.TaskFactory().ConfigureAwait(false);\n                entry.TaskCompletion.TrySetResult(null!);\n            }\n            catch (OperationCanceledException)\n            {\n                entry.TaskCompletion.TrySetCanceled();\n            }\n            catch (Exception e)\n            {\n                entry.TaskCompletion.TrySetException(e);\n            }\n>>>>>>> REPLACE\n=======\n\n            try\n            {\n                await entry.TaskFactory().ConfigureAwait(false);\n            }\n            catch (OperationCanceledException)\n            {\n                entry.TaskCompletion.TrySetCanceled();\n            }\n            catch (Exception e)\n            {\n                entry.TaskCompletion.TrySetException(e);\n            }\n            finally\n            {\n                entry.TaskCompletion.TrySetResult(null!);\n            }\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\n    public Task ScheduleTask(Func<Task> taskFactory)\n    {\n#if NET8_0_OR_GREATER\n        ObjectDisposedException.ThrowIf(_disposed, this);\n#else\n        if (_disposed)\n        {\n            throw new ObjectDisposedException(nameof(ScheduledTaskExecutor));\n        }\n#endif\n\n        var source = new TaskCompletionSource<object>();\n\n        _tasks.Enqueue(new Entry(taskFactory, source));\n        _semaphore.Release();\n        return source.Task;\n    }\n>>>>>>> REPLACE\n=======\n\n    public Task ScheduleTask(Func<Task> taskFactory)\n    {\n#if NET8_0_OR_GREATER\n        ObjectDisposedException.ThrowIf(_disposed, this);\n#else\n        if (_disposed)\n        {\n            throw new ObjectDisposedException(nameof(ScheduledTaskExecutor));\n        }\n#endif\n\n        var source = new TaskCompletionSource<object>(TaskCreationOptions.RunContinuationsAsynchronously);\n\n        _tasks.Enqueue(new Entry(taskFactory, source));\n        _semaphore.Release();\n        return source.Task;\n    }\n>>>>>>> REPLACE",
+  "tokens_in": 1801,
+  "tokens_out": 350,
+  "seconds": 5.48,
+  "cost_usd": 0.000292,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n    def __init__(\n        self,\n        param_decls: cabc.Sequence[str],\n        required: bool | None = None,\n        **attrs: t.Any,\n    ) -> None:\n=======\n    def __init__(\n        self,\n        param_decls: cabc.Sequence[str],\n        required: bool | None = None,\n        help: str | None = None,\n        **attrs: t.Any,\n    ) -> None:\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\n        super().__init__(param_decls, required=required, **attrs)\n=======\n        super().__init__(param_decls, required=required, help=help, **attrs)\n>>>>>>> REPLACE",
+  "tokens_in": 3285,
+  "tokens_out": 137,
+  "seconds": 7.76,
+  "cost_usd": 0.002305,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

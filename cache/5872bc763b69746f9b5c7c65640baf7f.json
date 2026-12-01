@@ -1,0 +1,11 @@
+{
+  "text": "The issue appears to be that `maxQueuingCompounded` can exceed `int.MaxValue` when `maxQueueingActions` is `int.MaxValue`. The expression `maxQueueingActions + maxParallelization` should account for this to prevent an overflow.\n\nHere's the fix:\n\n```diff\n<<<<<<< SEARCH\n        var maxQueuingCompounded = Math.Min(maxQueueingActions + maxParallelization, int.MaxValue);\n=======\n        var maxQueuingCompounded = Math.Min(maxQueueingActions + maxParallelization, int.MaxValue);\n        if (maxQueueingActions == int.MaxValue)\n        {\n            maxQueuingCompounded = int.MaxValue;\n        }\n>>>>>>> REPLACE\n```",
+  "tokens_in": 632,
+  "tokens_out": 138,
+  "seconds": 2.25,
+  "cost_usd": 6.4e-05,
+  "price_in": 0.07,
+  "price_out": 0.14,
+  "model": "microsoft/phi-4",
+  "cached": false
+}

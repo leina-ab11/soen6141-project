@@ -1,0 +1,11 @@
+{
+  "text": "```diff\n<<<<<<< SEARCH\nprivate static readonly RSAParameters LicenseKeyParameters = new()\n{\n    Exponent = Convert.FromBase64String(\"AQAB\"),\n    Modulus = Convert.FromBase64String(\n        \"2LTtdJV2b0mYoRqChRCfcqnbpKvsiCcDYwJ+qPtvQXWXozOhGo02/V0SWMFBdbZHUzpEytIiEcojo7Vbq5mQmt4lg92auyPKsWq6qSmCVZCUuL/kpYqLCit4yUC0YqZfw4H9zLf1yAIOgyXQf1x6g+kscDo1pWAniSl9a9l/LXRVEnGz+OfeUrN/5gzpracGUY6phx6T09UCRuzi4YqqO4VJzL877W0jCW2Q7jMzHxOK04VSjNc22CADuCd34mrFs23R0vVm1DVLYtPGD76/rGOcxO6vmRc7ydBAvt1IoUsrY0vQ2rahp51YPxqqhKPd8nNOomHWblCCA7YUeV3C1Q==\")\n};\n=======\nprivate static RSAParameters LicenseKeyParameters => new()\n{\n    Exponent = Convert.FromBase64String(\"AQAB\"),\n    Modulus = Convert.FromBase64String(\n        \"2LTtdJV2b0mYoRqChRCfcqnbpKvsiCcDYwJ+qPtvQXWXozOhGo02/V0SWMFBdbZHUzpEytIiEcojo7Vbq5mQmt4lg92auyPKsWq6qSmCVZCUuL/kpYqLCit4yUC0YqZfw4H9zLf1yAIOgyXQf1x6g+kscDo1pWAniSl9a9l/LXRVEnGz+OfeUrN/5gzpracGUY6phx6T09UCRuzi4YqqO4VJzL877W0jCW2Q7jMzHxOK04VSjNc22CADuCd34mrFs23R0vVm1DVLYtPGD76/rGOcxO6vmRc7ydBAvt1IoUsrY0vQ2rahp51YPxqqhKPd8nNOomHWblCCA7YUeV3C1Q==\")\n};\n>>>>>>> REPLACE\n```\n\n```diff\n<<<<<<< SEARCH\n            using (var rsa = RSA.Create())\n            {\n                rsa.ImportParameters(LicenseKeyParameters);\n            }\n=======\n            using (var rsa = RSA.Create())\n            {\n                rsa.ImportParameters(LicenseKeyParameters);\n            }\n\n            var cryptoProviderFactory = new Func<RSA>(() => RSA.Create());\n>>>>>>> REPLACE\n```\n\n```diff\n<<<<<<< SEARCH\n            var handler = new JsonWebTokenHandler();\n=======\n            var handler = new JsonWebTokenHandler(cryptoProviderFactory);\n>>>>>>> REPLACE\n```\n\n```diff\n<<<<<<< SEARCH\n            var key = new RsaSecurityKey(LicenseKeyParameters)\n            {\n                KeyId = \"LuckyPennySoftwareLicenseKey/bbb13acb59904d89b4cb1c85f088ccf9\"\n            };\n=======\n            var key = new RsaSecurityKey(cryptoProviderFactory, LicenseKeyParameters)\n            {\n                KeyId = \"LuckyPennySoftwareLicenseKey/bbb13acb59904d89b4cb1c85f088ccf9\"\n            };\n>>>>>>> REPLACE\n```",
+  "tokens_in": 4186,
+  "tokens_out": 794,
+  "seconds": 8.35,
+  "cost_usd": 0.000404,
+  "price_in": 0.07,
+  "price_out": 0.14,
+  "model": "microsoft/phi-4",
+  "cached": false
+}

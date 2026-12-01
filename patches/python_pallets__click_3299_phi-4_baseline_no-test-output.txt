@@ -1,0 +1,9 @@
+```diff
+<<<<<<< SEARCH
+            if default_value == "":
+                default_string = '""'
+=======
+            if default_value == "" and not self.show_default_is_str:
+                default_string = '""'
+>>>>>>> REPLACE
+```

@@ -1,0 +1,11 @@
+{
+  "text": "```diff\n<<<<<<< SEARCH\n    key, value = param, True\n    index_of_equals = param.find(\"=\")\n    if index_of_equals != -1:\n        key = param[:index_of_equals].strip(items_to_strip)\n        value = param[index_of_equals + 1 :].strip(items_to_strip)\n    params_dict[key.lower()] = value\n=======\n    key, value = param, True\n    index_of_equals = param.find(\"=\")\n    if index_of_equals != -1:\n        key = param[:index_of_equals].strip(items_to_strip)\n        value = param[index_of_equals + 1 :].strip(items_to_strip)\n        if value.startswith((\"'\", '\"')) and value.endswith((\"'\", '\"')):\n            value = value[1:-1]\n    params_dict[key.lower()] = value\n>>>>>>> REPLACE\n```",
+  "tokens_in": 1582,
+  "tokens_out": 170,
+  "seconds": 3.2,
+  "cost_usd": 0.000135,
+  "price_in": 0.07,
+  "price_out": 0.14,
+  "model": "microsoft/phi-4",
+  "cached": false
+}

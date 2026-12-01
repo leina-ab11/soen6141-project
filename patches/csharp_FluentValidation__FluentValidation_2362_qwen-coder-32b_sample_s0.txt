@@ -1,0 +1,23 @@
+<<<<<<< SEARCH
+(result.ApplyPredicate(x => (shouldNormalizePropertyName ?  NormalizePropertyName(x.PropertyName) == propertyName : x.PropertyName == propertyName)
+||||||| ORIGINAL
+		                           || (string.IsNullOrEmpty(x.PropertyName) && string.IsNullOrEmpty(propertyName))
+		                           || propertyName == ValidationTestExtension.MatchAnyFailure);
+=======
+(result.ApplyPredicate(x => (shouldNormalizePropertyName ? NormalizePropertyName(x.PropertyName ?? "") == propertyName : (x.PropertyName ?? "") == propertyName)
+		                           || (string.IsNullOrEmpty(x.PropertyName) && string.IsNullOrEmpty(propertyName))
+		                           || propertyName == ValidationTestExtension.MatchAnyFailure);
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+(failures = Errors.Where(x => (shouldNormalizePropertyName ? NormalizePropertyName(x.PropertyName) == propertyName : x.PropertyName == propertyName)
+||||||| ORIGINAL
+		                                 || (string.IsNullOrEmpty(x.PropertyName) && string.IsNullOrEmpty(propertyName))
+		                                 || propertyName == ValidationTestExtension.MatchAnyFailure
+		).ToList();
+=======
+(failures = Errors.Where(x => (shouldNormalizePropertyName ? NormalizePropertyName(x.PropertyName ?? "") == propertyName : (x.PropertyName ?? "") == propertyName)
+		                                 || (string.IsNullOrEmpty(x.PropertyName) && string.IsNullOrEmpty(propertyName))
+		                                 || propertyName == ValidationTestExtension.MatchAnyFailure
+		).ToList();
+>>>>>>> REPLACE

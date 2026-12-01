@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n            using (var rsa = RSA.Create())\n            {\n                rsa.ImportParameters(LicenseKeyParameters);\n            }\n=======\n            using (var rsa = CryptoProviderFactory.Default.CreateFromName(\"RSACryptoServiceProvider\")?.CreateRsa() ?? RSA.Create())\n            {\n                rsa.ImportParameters(LicenseKeyParameters);\n            }\n>>>>>>> REPLACE",
+  "tokens_in": 2950,
+  "tokens_out": 70,
+  "seconds": 3.61,
+  "cost_usd": 0.002017,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

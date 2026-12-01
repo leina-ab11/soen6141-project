@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\nif (!int.TryParse(alignment, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var width))\n    return new TextToken(rawText);\n=======\nif (!int.TryParse(alignment, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var width) || width == int.MinValue)\n    return new TextToken(rawText);\n>>>>>>> REPLACE",
+  "tokens_in": 6510,
+  "tokens_out": 69,
+  "seconds": 3.83,
+  "cost_usd": 0.004366,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

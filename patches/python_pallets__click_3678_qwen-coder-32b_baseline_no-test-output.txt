@@ -1,0 +1,7 @@
+<<<<<<< SEARCH
+        if help_option is not None:
+            params = [*params, help_option]
+=======
+        if help_option is not None and not any(p.name == 'help' for p in params):
+            params = [*params, help_option]
+>>>>>>> REPLACE

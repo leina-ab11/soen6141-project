@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n        renderable = renderable or \"\"\n=======\n        renderable = renderable or Text(\"\")\n>>>>>>> REPLACE",
+  "tokens_in": 4036,
+  "tokens_out": 24,
+  "seconds": 2.92,
+  "cost_usd": 0.002688,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

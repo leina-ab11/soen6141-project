@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n            var stringComparer = IgnoreCase ? StringComparison.CurrentCultureIgnoreCase : StringComparison.CurrentCulture;\n>>>>>>> SEARCH\n======= \n            var stringComparer = IgnoreCase ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;\n            if (WholeWords)\n            {\n                var regex = new System.Text.RegularExpressions.Regex(System.Text.RegularExpressions.Regex.Escape(_searchFor), \n                    IgnoreCase ? System.Text.RegularExpressions.RegexOptions.IgnoreCase : System.Text.RegularExpressions.RegexOptions.None);\n                return regex.Replace(text, _replaceWith);\n            }\n            else\n            {\n                return StringHelpers.Replace(text, _searchFor, _replaceWith, stringComparer, WholeWords);\n            }\n>>>>>>> REPLACE",
+  "tokens_in": 1774,
+  "tokens_out": 130,
+  "seconds": 1.42,
+  "cost_usd": 0.000219,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

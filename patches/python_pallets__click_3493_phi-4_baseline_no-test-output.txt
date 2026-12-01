@@ -1,0 +1,28 @@
+To handle empty bytes in the `echo` function, we need to ensure that when `out` is an empty bytes object, it doesn't attempt to write a newline or flush unnecessarily. Here's the fix:
+
+```diff
+<<<<<<< SEARCH
+    if nl:
+        out = out or ""
+        if isinstance(out, str):
+            out += "\n"
+        else:
+            out += b"\n"
+
+    if not out:
+        file.flush()
+        return
+=======
+    if nl and out is not None:
+        if isinstance(out, str):
+            out += "\n"
+        else:
+            out += b"\n"
+
+    if not out:
+        file.flush()
+        return
+>>>>>>> REPLACE
+```
+
+This change ensures that the newline is only appended if `out` is not `None`, preventing unnecessary operations on empty bytes.

@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n    def write(self, string: str) -> None:\n        self._stream.write(string)\n=======\n    def write(self, string: str) -> None:\n        self._stream.write(strip_ansi(string))\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\n    def writelines(self, lines: collections.abc.Iterable[str]) -> None:\n        self._stream.writelines(lines)\n=======\n    def writelines(self, lines: collections.abc.Iterable[str]) -> None:\n        self._stream.writelines(map(strip_ansi, lines))\n>>>>>>> REPLACE",
+  "tokens_in": 4450,
+  "tokens_out": 112,
+  "seconds": 2.21,
+  "cost_usd": 0.000481,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n    private async Task StartProcessingAsync()\n    {\n        while (!_disposed)\n        {\n            await _semaphore.WaitAsync().ConfigureAwait(false);\n            if (_disposed || !_tasks.TryDequeue(out var entry))\n            {\n                return;\n            }\n\n            try\n            {\n                await entry.TaskFactory().ConfigureAwait(false);\n                entry.TaskCompletion.TrySetResult(null!);\n            }\n            catch (OperationCanceledException)\n            {\n                entry.TaskCompletion.TrySetCanceled();\n            }\n            catch (Exception e)\n            {\n                entry.TaskCompletion.TrySetException(e);\n            }\n        }\n    }\n>>>>>>> REPLACE\n    private async Task StartProcessingAsync()\n    {\n        while (!_disposed)\n        {\n            await _semaphore.WaitAsync().ConfigureAwait(false);\n            if (_disposed || !_tasks.TryDequeue(out var entry))\n            {\n                return;\n            }\n\n            try\n            {\n                await entry.TaskFactory().ConfigureAwait(false);\n            }\n            catch (OperationCanceledException)\n            {\n            }\n            catch (Exception e)\n            {\n            }\n            finally\n            {\n                if (_disposed)\n                {\n                    entry.TaskCompletion.TrySetCanceled();\n                }\n                else\n                {\n                    try\n                    {\n                        entry.TaskCompletion.TrySetResult(null!);\n                    }\n                    catch (OperationCanceledException)\n                    {\n                        entry.TaskCompletion.TrySetCanceled();\n                    }\n                    catch (Exception e)\n                    {\n                        entry.TaskCompletion.TrySetException(e);\n                    }\n                }\n            }\n        }\n    }",
+  "tokens_in": 1212,
+  "tokens_out": 300,
+  "seconds": 1.62,
+  "cost_usd": 0.000217,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

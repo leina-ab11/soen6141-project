@@ -1,0 +1,36 @@
+<<<<<<< SEARCH
+if (messageTemplateParameters.Length ==0)
+{
+    if (messageTemplate.NamedProperties != null || messageTemplate.PositionalProperties != null)
+        SelfLog.WriteLine("Required properties not provided for: {0}", messageTemplate);
+
+    return NoProperties;
+}
+=======
+if (messageTemplateParameters.Length ==0)
+{
+    if (messageTemplate.NamedProperties != null || messageTemplate.PositionalProperties != null)
+        SelfLog.WriteLine("Required properties not provided for: {0}", messageTemplate);
+    else if (messageTemplateParameters.Length > 0)
+        SelfLog.WriteLine("Parameters provided for message template with no properties: {0}", messageTemplate);
+
+    return NoProperties;
+}
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+if (namedProperties.Length != messageTemplateParameters.Length)
+{
+    matchedRun = Math.Min(namedProperties.Length, messageTemplateParameters.Length);
+    SelfLog.WriteLine("Named property count does not match parameter count: {0}", template);
+}
+=======
+if (namedProperties.Length != messageTemplateParameters.Length)
+{
+    matchedRun = Math.Min(namedProperties.Length, messageTemplateParameters.Length);
+    if (namedProperties.Length > messageTemplateParameters.Length)
+        SelfLog.WriteLine("Named property count does not match parameter count: {0}", template);
+    else if (namedProperties.Length < messageTemplateParameters.Length)
+        SelfLog.WriteLine("Extra parameters provided for message template: {0}", template);
+}
+>>>>>>> REPLACE

@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n            elif default_value == \"\":\n                default_string = '\"\"'\n            else:\n                default_string = str(default_value)\n=======\n            elif default_value == \"\":\n                default_string = '\"\"'\n            elif default_value is None:\n                default_string = \"None\"\n            else:\n                default_string = str(default_value)\n>>>>>>> REPLACE",
+  "tokens_in": 1665,
+  "tokens_out": 69,
+  "seconds": 3.2,
+  "cost_usd": 0.001168,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

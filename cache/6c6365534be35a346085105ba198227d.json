@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\nerrorMessageDetails += $\"[{i}]: {Errors[i].PropertyName}\\n\";\n=======\nerrorMessageDetails += $\"[{i}]: {(Errors[i].PropertyName ?? \"null\")}\\n\";\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\nerrorMessageDetails += $\"[{i}]: {failures[i].ErrorMessage}\\n\";\n=======\nerrorMessageDetails += $\"[{i}]: {(failures[i].PropertyName ?? \"null\")} - {failures[i].ErrorMessage}\\n\";\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\nreturn new TestValidationContinuation(Errors);\n=======\nreturn new TestValidationContinuation(Errors.Where(e => e.PropertyName != null));\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\nvar failures = Errors.Where(x => (shouldNormalizePropertyName ? NormalizePropertyName(x.PropertyName) == propertyName : x.PropertyName == propertyName)\n=======\nvar failures = Errors.Where(x => x.PropertyName != null && ((shouldNormalizePropertyName ? NormalizePropertyName(x.PropertyName) == propertyName : x.PropertyName == propertyName)\n>>>>>>> REPLACE",
+  "tokens_in": 1656,
+  "tokens_out": 195,
+  "seconds": 7.0,
+  "cost_usd": 0.001288,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

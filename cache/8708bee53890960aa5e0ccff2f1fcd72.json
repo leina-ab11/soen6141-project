@@ -1,0 +1,11 @@
+{
+  "text": "```diff\n<<<<<<< SEARCH\n            int splitPoint = GetNextSplit(currentPos, currentSplit, reader);\n            if (isMultiSplit && splitIdx > 0)\n            {\n                currentSplit = splits[--splitIdx];\n            }\n=======\n            int splitPoint = GetNextSplitDynamic(currentPos, currentSplit, reader);\n            if (isMultiSplit && splitIdx > 0)\n            {\n                currentSplit = splits[--splitIdx];\n            }\n            if (splitPoint == reader.FieldCount)\n            {\n                throw MultiMapException(reader, currentSplit);\n            }\n>>>>>>> REPLACE\n```",
+  "tokens_in": 2082,
+  "tokens_out": 121,
+  "seconds": 2.1,
+  "cost_usd": 0.000163,
+  "price_in": 0.07,
+  "price_out": 0.14,
+  "model": "microsoft/phi-4",
+  "cached": false
+}

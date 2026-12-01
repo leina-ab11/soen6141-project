@@ -1,0 +1,11 @@
+{
+  "text": "To address the issue described in the bug report, we need to ensure that the `TimeoutRejectedException` includes the timeout value that was actually passed, instead of a potential miscalculation that might result in a negative value due to floating-point precision errors.\n\nHere are the necessary edit blocks to fix the problem in both the synchronous and asynchronous implementations:\n\n### Edit Block for `AsyncTimeoutEngine.cs`\n\n```plaintext\n<<<<<<< SEARCH\nthrow new TimeoutRejectedException(\"The delegate executed asynchronously through TimeoutPolicy did not complete within the timeout.\", ex);\n=======\nthrow new TimeoutRejectedException($\"The delegate executed asynchronously through TimeoutPolicy did not complete within the timeout of {timeout}.\", ex);\n>>>>>>> REPLACE\n```\n\n### Edit Block for `TimeoutEngine.cs`\n\n```plaintext\n<<<<<<< SEARCH\nthrow new TimeoutRejectedException(\"The delegate executed through TimeoutPolicy did not complete within the timeout.\", ex);\n=======\nthrow new TimeoutRejectedException($\"The delegate executed through TimeoutPolicy did not complete within the timeout of {timeout}.\", ex);\n>>>>>>> REPLACE\n```\n\nThese changes ensure that the exception message accurately reflects the intended timeout value, avoiding any misleading information that could arise from internal calculations.",
+  "tokens_in": 1806,
+  "tokens_out": 233,
+  "seconds": 3.62,
+  "cost_usd": 0.000159,
+  "price_in": 0.07,
+  "price_out": 0.14,
+  "model": "microsoft/phi-4",
+  "cached": false
+}

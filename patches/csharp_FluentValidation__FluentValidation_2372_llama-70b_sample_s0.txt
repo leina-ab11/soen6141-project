@@ -1,0 +1,18 @@
+```csharp
+<<<<<<< 
+public bool IsChildChainOf(PropertyChain parentChain) {
+    return ToString().StartsWith(parentChain.ToString());
+}
+=======
+public bool IsChildChainOf(PropertyChain parentChain) {
+    var parentNames = parentChain._memberNames;
+    if (parentNames.Count > _memberNames.Count) return false;
+
+    for (int i = 0; i < parentNames.Count; i++) {
+        if (_memberNames[i] != parentNames[i]) return false;
+    }
+
+    return true;
+}
+>>>>>>> 
+```

@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\nerrorMessageDetails += $\"[{i}]: {Errors[i].PropertyName}\\n\";\n=======\nerrorMessageDetails += $\"[{i}]: {(Errors[i].PropertyName ?? \"null\")}\\n\";\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\nerrorMessageDetails += $\"[{i}]: {failures[i].ErrorMessage}\\n\";\n=======\nerrorMessageDetails += $\"[{i}]: {(failures[i].ErrorMessage ?? \"null\")}\\n\";\n>>>>>>> REPLACE",
+  "tokens_in": 6065,
+  "tokens_out": 88,
+  "seconds": 5.35,
+  "cost_usd": 0.004091,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

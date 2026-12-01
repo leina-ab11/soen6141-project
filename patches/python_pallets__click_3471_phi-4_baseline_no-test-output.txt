@@ -1,0 +1,15 @@
+```diff
+<<<<<<< SEARCH
+        if self.case_sensitive:
+            matched = (c for c in str_choices if c.startswith(incomplete))
+        else:
+            incomplete = incomplete.lower()
+            matched = (c for c in str_choices if c.lower().startswith(incomplete))
+=======
+        if self.case_sensitive:
+            matched = (c for c in str_choices if c.startswith(incomplete))
+        else:
+            incomplete = incomplete.lower()
+            matched = (c for c in str_choices if self.normalize_choice(c, ctx).lower().startswith(incomplete))
+>>>>>>> REPLACE
+```

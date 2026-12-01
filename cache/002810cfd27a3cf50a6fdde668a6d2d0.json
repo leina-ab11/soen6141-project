@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n            if (!int.TryParse(alignment, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var width))\n                return new TextToken(rawText);\n\n            var hasDash = alignment[0] == '-';\n            var direction = hasDash ? AlignmentDirection.Left : AlignmentDirection.Right;\n\n            alignmentValue = new(direction, Math.Abs(width));\n>>>>>>> REPLACE\n            if (!int.TryParse(alignment, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var width))\n                return new TextToken(rawText);\n\n            if (width == int.MinValue)\n                return new TextToken(rawText);\n\n            var hasDash = alignment[0] == '-';\n            var direction = hasDash ? AlignmentDirection.Left : AlignmentDirection.Right;\n\n            alignmentValue = new(direction, Math.Abs(width));",
+  "tokens_in": 2725,
+  "tokens_out": 155,
+  "seconds": 1.46,
+  "cost_usd": 0.000322,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

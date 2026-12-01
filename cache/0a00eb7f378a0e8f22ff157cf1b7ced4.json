@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n        # Auto-detect the type of the flag based on the flag_value.\n        if type is None:\n            # A flag without a flag_value is a boolean flag.\n            if flag_value is UNSET:\n                self.type: types.ParamType[t.Any] = types.BoolParamType()\n            # If the flag value is a boolean, use BoolParamType.\n            elif isinstance(flag_value, bool):\n                self.type = types.BoolParamType()\n            # Otherwise, guess the type from the flag value.\n            else:\n                self.type = types.convert_type(None, flag_value)\n=======\n        # Auto-detect the type of the flag based on the flag_value.\n        if type is None:\n            # A flag without a flag_value is a boolean flag.\n            if flag_value is UNSET:\n                self.type: types.ParamType[t.Any] = types.UNPROCESSED\n            # If the flag value is a boolean, use BoolParamType.\n            elif isinstance(flag_value, bool):\n                self.type = types.BoolParamType()\n            # Otherwise, guess the type from the flag value.\n            elif not isinstance(flag_value, (str, int, float, bool)):\n                self.type = types.UNPROCESSED\n            else:\n                self.type = types.convert_type(None, flag_value)\n>>>>>>> REPLACE",
+  "tokens_in": 2783,
+  "tokens_out": 270,
+  "seconds": 1.68,
+  "cost_usd": 0.000365,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

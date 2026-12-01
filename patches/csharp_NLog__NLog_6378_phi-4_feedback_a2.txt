@@ -1,0 +1,23 @@
+```diff
+<<<<<<< SEARCH
+            if (IgnoreCase || WholeWords)
+            {
+                var stringComparer = IgnoreCase ? StringComparison.CurrentCultureIgnoreCase : StringComparison.CurrentCulture;
+                return StringHelpers.Replace(text, _searchFor, _replaceWith, stringComparer, WholeWords);
+            }
+            else
+            {
+                return text.Replace(_searchFor, _replaceWith);
+            }
+=======
+            if (IgnoreCase || WholeWords)
+            {
+                var stringComparer = IgnoreCase ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+                return StringHelpers.Replace(text, _searchFor, _replaceWith, stringComparer, WholeWords);
+            }
+            else
+            {
+                return StringHelpers.Replace(text, _searchFor, _replaceWith, StringComparison.Ordinal, WholeWords);
+            }
+>>>>>>> REPLACE
+```

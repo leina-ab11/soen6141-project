@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n    if is_ipv4_address(hostname):\n        for proxy_ip in no_proxy_hosts:\n            if is_valid_cidr(proxy_ip):\n                if address_in_network(hostname, proxy_ip):\n                    return True\n            elif hostname == proxy_ip:\n                # If no_proxy ip was defined in plain IP notation instead of cidr notation &\n                # matches the IP of the index\n                return True\n    else:\n        host_with_port = hostname\n        if parsed.port:\n            host_with_port += f\":{parsed.port}\"\n\n        for host in no_proxy_hosts:\n            if hostname.endswith(host) or host_with_port.endswith(host):\n                # The URL does match something in no_proxy, so we don't want\n                # to apply the proxies on this URL.\n                return True\n>>>>>>> REPLACE\n=======\n\n    if is_ipv4_address(hostname):\n        for proxy_ip in no_proxy_hosts:\n            if is_valid_cidr(proxy_ip):\n                if address_in_network(hostname, proxy_ip):\n                    return True\n            elif hostname == proxy_ip:\n                # If no_proxy ip was defined in plain IP notation instead of cidr notation &\n                # matches the IP of the index\n                return True\n    else:\n        host_with_port = hostname\n        if parsed.port:\n            host_with_port += f\":{parsed.port}\"\n\n        for host in no_proxy_hosts:\n            if hostname.casefold().endswith(host.casefold()) or host_with_port.casefold().endswith(host.casefold()):\n                # The URL does match something in no_proxy, so we don't want\n                # to apply the proxies on this URL.\n                return True\n>>>>>>> REPLACE",
+  "tokens_in": 1505,
+  "tokens_out": 335,
+  "seconds": 2.98,
+  "cost_usd": 0.000258,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

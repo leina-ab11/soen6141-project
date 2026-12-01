@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n        str_choices = map(str, self.choices)\n=======\n        str_choices = map(self.normalize_choice, self.choices)\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\n            matched = (c for c in str_choices if c.startswith(incomplete))\n=======\n            matched = (c for c in str_choices if c.startswith(self.normalize_choice(incomplete, ctx)))\n>>>>>>> REPLACE",
+  "tokens_in": 1553,
+  "tokens_out": 73,
+  "seconds": 3.93,
+  "cost_usd": 0.001098,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

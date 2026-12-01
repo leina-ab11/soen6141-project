@@ -1,0 +1,11 @@
+{
+  "text": "```diff\n<<<<<<< SEARCH\n    def format_message(self) -> str:\n        if self.param_hint is not None:\n            param_hint = self.param_hint\n        elif self.param is not None:\n            param_hint = self.param.get_error_hint(self.ctx)  # type: ignore\n        else:\n            return _(\"Invalid value: {message}\").format(message=self.message)\n\n        return _(\"Invalid value for {param_hint}: {message}\").format(\n            param_hint=_join_param_hints(param_hint), message=self.message\n        )\n=======\n    def format_message(self) -> str:\n        if self.param_hint is not None:\n            param_hint = self.param_hint\n        elif self.param is not None:\n            param_hint = self.param.get_error_hint(self.ctx)  # type: ignore\n        else:\n            return _(\"Invalid value: {message}\").format(message=self.message)\n\n        # Check for shadowed option names and adjust the hint accordingly\n        if self.ctx and self.param and self.param.name in self.ctx.protected_args:\n            param_hint = f\"{self.param.name} (shadowed)\"\n\n        return _(\"Invalid value for {param_hint}: {message}\").format(\n            param_hint=_join_param_hints(param_hint), message=self.message\n        )\n>>>>>>> REPLACE\n```",
+  "tokens_in": 2463,
+  "tokens_out": 264,
+  "seconds": 4.05,
+  "cost_usd": 0.000209,
+  "price_in": 0.07,
+  "price_out": 0.14,
+  "model": "microsoft/phi-4",
+  "cached": false
+}

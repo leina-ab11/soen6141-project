@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n    def collect_usage_pieces(self, ctx: Context) -> list[str]:\n        \"\"\"Returns all the pieces that go into the usage line and returns\n        it as a list of strings.\n        \"\"\"\n        rv = [self.options_metavar] if self.options_metavar else []\n\n        for param in self.get_params(ctx):\n            rv.extend(param.get_usage_pieces(ctx))\n\n        return rv\n=======\n    def collect_usage_pieces(self, ctx: Context) -> list[str]:\n        \"\"\"Returns all the pieces that go into the usage line and returns\n        it as a list of strings.\n        \"\"\"\n        rv = [self.options_metavar] if self.options_metavar else []\n\n        for param in sorted(self.get_params(ctx), key=lambda x: x.get_usage_pieces(ctx)):\n            rv.extend(param.get_usage_pieces(ctx))\n\n        return rv\n>>>>>>> REPLACE",
+  "tokens_in": 1534,
+  "tokens_out": 174,
+  "seconds": 2.67,
+  "cost_usd": 0.000209,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

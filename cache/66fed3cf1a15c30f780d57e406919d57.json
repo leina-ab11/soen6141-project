@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n            if (!int.TryParse(alignment, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var width))\n                return new TextToken(rawText);\n\n            var hasDash = alignment[0] == '-';\n            var direction = hasDash ? AlignmentDirection.Left : AlignmentDirection.Right;\n\n            alignmentValue = new(direction, Math.Abs(width));\n=======\n            if (!int.TryParse(alignment, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var width) || width == int.MinValue)\n                return new TextToken(rawText);\n\n            var hasDash = alignment[0] == '-';\n            var direction = hasDash ? AlignmentDirection.Left : AlignmentDirection.Right;\n\n            alignmentValue = new(direction, width);\n>>>>>>> REPLACE",
+  "tokens_in": 2720,
+  "tokens_out": 143,
+  "seconds": 5.62,
+  "cost_usd": 0.001938,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

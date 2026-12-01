@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\nerrorMessageDetails += $\"[{i}]: {Errors[i].PropertyName}\\n\";\n=======\nerrorMessageDetails += $\"[{i}]: {(Errors[i].PropertyName ?? \"null\")}\\n\";\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\nerrorMessageDetails += $\"[{i}]: {failures[i].ErrorMessage}\\n\";\n=======\nerrorMessageDetails += $\"[{i}]: {(failures[i].PropertyName ?? \"null\")} - {failures[i].ErrorMessage}\\n\";\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\nresult.ApplyPredicate(x => (shouldNormalizePropertyName ?  NormalizePropertyName(x.PropertyName) == propertyName : x.PropertyName == propertyName)\n=======\nresult.ApplyPredicate(x => (shouldNormalizePropertyName ? NormalizePropertyName(x.PropertyName ?? \"\") == propertyName : (x.PropertyName ?? \"\") == propertyName)\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\n|| (string.IsNullOrEmpty(x.PropertyName) && string.IsNullOrEmpty(propertyName))\n=======\n|| (string.IsNullOrEmpty(x.PropertyName ?? \"\") && string.IsNullOrEmpty(propertyName))\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\nvar failures = Errors.Where(x => (shouldNormalizePropertyName ? NormalizePropertyName(x.PropertyName) == propertyName : x.PropertyName == propertyName)\n=======\nvar failures = Errors.Where(x => (shouldNormalizePropertyName ? NormalizePropertyName(x.PropertyName ?? \"\") == propertyName : (x.PropertyName ?? \"\") == propertyName)\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\n|| (string.IsNullOrEmpty(x.PropertyName) && string.IsNullOrEmpty(propertyName))\n=======\n|| (string.IsNullOrEmpty(x.PropertyName ?? \"\") && string.IsNullOrEmpty(propertyName))\n>>>>>>> REPLACE",
+  "tokens_in": 1648,
+  "tokens_out": 290,
+  "seconds": 10.76,
+  "cost_usd": 0.001378,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

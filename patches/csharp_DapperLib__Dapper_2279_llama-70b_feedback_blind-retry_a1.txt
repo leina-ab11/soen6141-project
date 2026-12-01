@@ -1,0 +1,56 @@
+<<<<<<< SEARCH
+            // Is it even a MemberExpression?
+#pragma warning disable IDE0019 // Use pattern matching - already complex enough
+            var lastMemberAccess = expression.Body as MemberExpression;
+#pragma warning restore IDE0019 // Use pattern matching
+
+            if (lastMemberAccess is null
+                || (!(lastMemberAccess.Member is PropertyInfo)
+                    && !(lastMemberAccess.Member is FieldInfo)))
+            {
+                if (expression.Body.NodeType == ExpressionType.Convert
+                    && expression.Body.Type == typeof(object)
+                    && ((UnaryExpression)expression.Body).Operand is MemberExpression member)
+                {
+                    // It's got to be unboxed
+                    lastMemberAccess = member;
+                }
+                else
+                {
+                    ThrowInvalidChain();
+                }
+            }
+>>>>>>> REPLACE
+=======
+
+            // Is it even a MemberExpression?
+#pragma warning disable IDE0019 // Use pattern matching - already complex enough
+            var lastMemberAccess = expression.Body as MemberExpression;
+#pragma warning restore IDE0019 // Use pattern matching
+
+            if (lastMemberAccess is null
+                || (!(lastMemberAccess.Member is PropertyInfo)
+                    && !(lastMemberAccess.Member is FieldInfo)))
+            {
+                if (expression.Body.NodeType == ExpressionType.Convert
+                    && expression.Body.Type == typeof(object)
+                    && ((UnaryExpression)expression.Body).Operand is MemberExpression member)
+                {
+                    // It's got to be unboxed
+                    lastMemberAccess = member;
+                }
+                else
+                {
+                    ThrowInvalidChain();
+                }
+            }
+
+            if (lastMemberAccess.Member is PropertyInfo property && property.GetSetMethod(true) is null)
+            {
+                throw new InvalidOperationException($"Expression '{expression}' references a getter-only property '{property.Name}' which cannot be used as an output parameter.");
+            }
+            else if (lastMemberAccess.Member is FieldInfo field && !field.IsPublic || !field.CanWrite)
+            {
+                throw new InvalidOperationException($"Expression '{expression}' references a field '{field.Name}' which is not public or not writable and cannot be used as an output parameter.");
+            }
+>>>>>>> REPLACE

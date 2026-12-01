@@ -1,0 +1,11 @@
+{
+  "text": "```diff\n<<<<<<< SEARCH\n                if (NameComparer.Equals(fastProperty.Name, name))\n                {\n                    propertyValue = new PropertyValue(_object, fastProperty);\n                    return true;\n                }\n            }\n            propertyValue = default(PropertyValue);\n            return false;\n        }\n\n        /// <summary>\n        /// Scans properties for name\n        /// </summary>\n        private bool TryListLookupPropertyValue(string name, out PropertyValue propertyValue)\n        {\n            foreach (var item in this)\n            {\n                if (NameComparer.Equals(item.Name, name))\n                {\n                    propertyValue = item;\n                    return true;\n                }\n            }\n            propertyValue = default(PropertyValue);\n            return false;\n        }\n=======\n                if (NameComparer.Equals(fastProperty.Name, name))\n                {\n                    propertyValue = new PropertyValue(_object, fastProperty);\n                    return true;\n                }\n            }\n            propertyValue = default(PropertyValue);\n            return false;\n        }\n\n        /// <summary>\n        /// Scans properties for name\n        /// </summary>\n        private bool TryListLookupPropertyValue(string name, out PropertyValue propertyValue)\n        {\n            foreach (var item in this)\n            {\n                if (NameComparer.Equals(item.Name, name))\n                {\n                    propertyValue = new PropertyValue(item.Name, item.Value, item.TypeCode);\n                    return true;\n                }\n            }\n            propertyValue = default(PropertyValue);\n            return false;\n        }\n>>>>>>> REPLACE\n```\n\nThis fix ensures that when accessing properties of an `ExpandoObject`, the keys are properly escaped by creating a new `PropertyValue` with the correct name, value, and type code.",
+  "tokens_in": 3570,
+  "tokens_out": 330,
+  "seconds": 3.58,
+  "cost_usd": 0.000296,
+  "price_in": 0.07,
+  "price_out": 0.14,
+  "model": "microsoft/phi-4",
+  "cached": false
+}

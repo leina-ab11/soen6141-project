@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n        existing_source = ctx.get_parameter_source(self.name)\n=======\n        existing_source = ctx.get_parameter_source(self.name) or ParameterSource.NONE\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\n        if is_winner:\n            ctx.set_parameter_source(self.name, source)\n=======\n        if is_winner or existing_source is ParameterSource.NONE:\n            ctx.set_parameter_source(self.name, source)\n>>>>>>> REPLACE",
+  "tokens_in": 2546,
+  "tokens_out": 78,
+  "seconds": 3.89,
+  "cost_usd": 0.001758,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

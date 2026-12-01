@@ -1,0 +1,14 @@
+<<<<<<< SEARCH
+            var i = int.Parse(numberString, CultureInfo.InvariantCulture);
+            return new ConditionLiteralExpression(negative ? -i : i);
+=======
+            if (int.TryParse(numberString, NumberStyles.Integer, CultureInfo.InvariantCulture, out int i))
+            {
+                return new ConditionLiteralExpression(negative ? -i : i);
+            }
+            else
+            {
+                var l = long.Parse(numberString, CultureInfo.InvariantCulture);
+                return new ConditionLiteralExpression(negative ? -l : l);
+            }
+>>>>>>> REPLACE

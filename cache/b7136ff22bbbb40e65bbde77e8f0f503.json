@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n            self.fail(value, param, ctx)\n=======\n            self.fail(str(e), param, ctx)\n>>>>>>> REPLACE",
+  "tokens_in": 1571,
+  "tokens_out": 26,
+  "seconds": 2.04,
+  "cost_usd": 0.001063,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n            if (lastMember is PropertyInfo property)\n            {\n                var set = property.GetSetMethod(true);\n                il.Emit(OpCodes.Callvirt, set!); // SET\n            }\n            else\n            {\n                il.Emit(OpCodes.Stfld, (FieldInfo)lastMember); // SET\n            }\n>>>>>>> REPLACE\n=======\n\n            if (lastMember is PropertyInfo property)\n            {\n                var set = property.GetSetMethod(true);\n                if (set == null)\n                {\n                    throw new InvalidOperationException($\"Expression '{expression}' references a getter-only property '{property.Name}'. Output parameters must reference a property or field with a setter.\");\n                }\n                il.Emit(OpCodes.Callvirt, set); // SET\n            }\n            else\n            {\n                il.Emit(OpCodes.Stfld, (FieldInfo)lastMember); // SET\n            }\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\n            var lastMember = lastMemberAccess.Member;\n            if (lastMember is PropertyInfo property)\n            {\n                var set = property.GetSetMethod(true);\n                il.Emit(OpCodes.Callvirt, set!); // SET\n            }\n            else\n            {\n                il.Emit(OpCodes.Stfld, (FieldInfo)lastMember); // SET\n            }\n>>>>>>> REPLACE\n=======\n\n            var lastMember = lastMemberAccess.Member;\n            if (lastMember is PropertyInfo property)\n            {\n                var set = property.GetSetMethod(true);\n                if (set == null)\n                {\n                    throw new InvalidOperationException($\"Expression '{expression}' references a getter-only property '{property.Name}'. Output parameters must reference a property or field with a setter.\");\n                }\n                il.Emit(OpCodes.Callvirt, set); // SET\n            }\n            else\n            {\n                il.Emit(OpCodes.Stfld, (FieldInfo)lastMember); // SET\n            }\n>>>>>>> REPLACE",
+  "tokens_in": 2203,
+  "tokens_out": 362,
+  "seconds": 6.48,
+  "cost_usd": 0.000336,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

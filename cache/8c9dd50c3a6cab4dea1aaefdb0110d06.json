@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n    def __getattr__(self, name: str) -> Any:\n        return getattr(self.__file, name)\n=======\n    def __getattr__(self, name: str) -> Any:\n        if name == 'isatty':\n            return self.__file.isatty\n        return getattr(self.__file, name)\n>>>>>>> REPLACE",
+  "tokens_in": 611,
+  "tokens_out": 69,
+  "seconds": 3.19,
+  "cost_usd": 0.000472,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

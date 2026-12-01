@@ -1,0 +1,11 @@
+{
+  "text": "```diff\n<<<<<<< SEARCH\n        if self.deprecated:\n            text = f\"{_(text)} {_format_deprecated_label(self.deprecated)}\"\n=======\n        if self.deprecated:\n            text = f\"{_(text)} {click._format_deprecated_label(self.deprecated)}\"\n>>>>>>> REPLACE\n```\n\n```diff\n<<<<<<< SEARCH\n        if self.deprecated:\n            text = f\"{_(text)} {_format_deprecated_label(self.deprecated)}\"\n=======\n        if self.deprecated:\n            text = f\"{_(text)} {click._format_deprecated_label(self.deprecated)}\"\n>>>>>>> REPLACE\n```",
+  "tokens_in": 3534,
+  "tokens_out": 120,
+  "seconds": 2.26,
+  "cost_usd": 0.000264,
+  "price_in": 0.07,
+  "price_out": 0.14,
+  "model": "microsoft/phi-4",
+  "cached": false
+}

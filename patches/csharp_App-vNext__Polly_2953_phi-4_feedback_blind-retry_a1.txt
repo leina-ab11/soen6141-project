@@ -1,0 +1,17 @@
+```diff
+<<<<<<< SEARCH
+            await entry.TaskFactory().ConfigureAwait(false);
+            entry.TaskCompletion.TrySetResult(null!);
+=======
+            var task = entry.TaskFactory();
+            try
+            {
+                await task.ConfigureAwait(false);
+                entry.TaskCompletion.TrySetResult(null!);
+            }
+            catch
+            {
+                entry.TaskCompletion.TrySetException(new AggregateException(task.Exception ?? new Exception()));
+            }
+>>>>>>> REPLACE
+```

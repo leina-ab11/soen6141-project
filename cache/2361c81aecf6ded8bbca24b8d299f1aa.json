@@ -1,0 +1,11 @@
+{
+  "text": "```diff\n<<<<<<< SEARCH\n    def format_arguments(self, ctx: Context, formatter: HelpFormatter) -> None:\n        \"\"\"Writes the arguments that have a help record into the formatter.\"\"\"\n        args = []\n        for param in self.get_params(ctx):\n            rv = param.get_help_record(ctx)\n            if rv is not None and isinstance(param, Argument):\n                args.append(rv)\n\n        if args:\n            with formatter.section(_(\"Positional arguments\")):\n                formatter.write_dl(args)\n=======\n    def format_arguments(self, ctx: Context, formatter: HelpFormatter) -> None:\n        \"\"\"Writes the arguments that have a help record into the formatter.\"\"\"\n        args = []\n        for param in self.get_params(ctx):\n            rv = param.get_help_record(ctx)\n            if rv is not None and isinstance(param, Argument):\n                args.append(rv)\n\n        if args:\n            with formatter.section(_(\"Positional arguments\")):\n                formatter.write_dl(args)\n        else:\n            # Ensure that all arguments are listed even if undocumented\n            for param in self.get_params(ctx):\n                if isinstance(param, Argument):\n                    metavar = param.make_metavar(ctx)\n                    help_text = param.help or \"\"\n                    args.append((metavar, help_text))\n            if args:\n                with formatter.section(_(\"Positional arguments\")):\n                    formatter.write_dl(args)\n>>>>>>> REPLACE\n```",
+  "tokens_in": 2869,
+  "tokens_out": 272,
+  "seconds": 4.67,
+  "cost_usd": 0.000239,
+  "price_in": 0.07,
+  "price_out": 0.14,
+  "model": "microsoft/phi-4",
+  "cached": false
+}

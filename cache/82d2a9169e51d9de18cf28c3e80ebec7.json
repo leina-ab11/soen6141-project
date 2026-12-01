@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n            return TaskExtensions.Unwrap(Task.WhenAny(flushCompleted.Task, flushTimeout));\n=======\n            var resultTask = Task.WhenAny(flushCompleted.Task, flushTimeout);\n            resultTask.ContinueWith(t => \n            {\n                if (t.Result != flushCompleted.Task)\n                {\n                    flushTimeoutHandler.Invoke(null);\n                }\n            }, TaskContinuationOptions.ExecuteSynchronously);\n            return TaskExtensions.Unwrap(resultTask);\n>>>>>>> REPLACE",
+  "tokens_in": 1989,
+  "tokens_out": 91,
+  "seconds": 3.89,
+  "cost_usd": 0.001404,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

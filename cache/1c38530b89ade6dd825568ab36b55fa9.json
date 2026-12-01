@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n        if self.deprecated:\n            text = f\"{_(text)} {_format_deprecated_label(self.deprecated)}\"\n=======\n        if self.deprecated:\n            text = f\"{_(text)} {_(self.deprecated)}\"\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\n        if deprecated:\n            label = _format_deprecated_label(deprecated)\n            help = f\"{help} {label}\" if help is not None else label\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\n            help = f\"{help} {label}\" if help is not None else label\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\n            help = f\"{help} {_(label)}\" if help is not None else _(label)\n>>>>>>> REPLACE",
+  "tokens_in": 3539,
+  "tokens_out": 140,
+  "seconds": 5.05,
+  "cost_usd": 0.000399,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n            try\n            {\n                await entry.TaskFactory().ConfigureAwait(false);\n                entry.TaskCompletion.TrySetResult(null!);\n            }\n            catch (OperationCanceledException)\n            {\n                entry.TaskCompletion.TrySetCanceled();\n            }\n            catch (Exception e)\n            {\n                entry.TaskCompletion.TrySetException(e);\n            }\n=======\n            try\n            {\n                await entry.TaskFactory().ConfigureAwait(false);\n                await Task.Yield(); // Yield to avoid running continuations inline\n                entry.TaskCompletion.TrySetResult(null!);\n            }\n            catch (OperationCanceledException)\n            {\n                await Task.Yield(); // Yield to avoid running continuations inline\n                entry.TaskCompletion.TrySetCanceled();\n            }\n            catch (Exception e)\n            {\n                await Task.Yield(); // Yield to avoid running continuations inline\n                entry.TaskCompletion.TrySetException(e);\n            }\n>>>>>>> REPLACE",
+  "tokens_in": 877,
+  "tokens_out": 180,
+  "seconds": 1.19,
+  "cost_usd": 0.000145,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

@@ -1,0 +1,11 @@
+{
+  "text": "```diff\n<<<<<<< SEARCH\n\tprivate void ShouldNotHaveValidationError(string propertyName, bool shouldNormalizePropertyName) {\n\t\tvar failures = Errors.Where(x => (shouldNormalizePropertyName ? NormalizePropertyName(x.PropertyName) == propertyName : x.PropertyName == propertyName)\n\t\t                                 || (string.IsNullOrEmpty(x.PropertyName) && string.IsNullOrEmpty(propertyName))\n\t\t                                 || propertyName == ValidationTestExtension.MatchAnyFailure\n\t\t).ToList();\n=======\n\tprivate void ShouldNotHaveValidationError(string propertyName, bool shouldNormalizePropertyName) {\n\t\tvar failures = Errors.Where(x => (shouldNormalizePropertyName ? NormalizePropertyName(x.PropertyName) ?? string.Empty : x.PropertyName) == propertyName\n\t\t                                 || (x.PropertyName == null && string.IsNullOrEmpty(propertyName))\n\t\t                                 || propertyName == ValidationTestExtension.MatchAnyFailure\n\t\t).ToList();\n>>>>>>> REPLACE\n```",
+  "tokens_in": 1726,
+  "tokens_out": 163,
+  "seconds": 2.67,
+  "cost_usd": 0.000144,
+  "price_in": 0.07,
+  "price_out": 0.14,
+  "model": "microsoft/phi-4",
+  "cached": false
+}

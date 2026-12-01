@@ -1,0 +1,11 @@
+{
+  "text": "```diff\n<<<<<<< SEARCH\n        var validator = new LicenseValidator(loggerFactory);\n        validator.Validate(_licenseAccessor.Current);\n\n        return;\n=======\n        var validator = new LicenseValidator(loggerFactory);\n        validator.Validate(_licenseAccessor.Current);\n\n        return;\n>>>>>>> REPLACE\n```\n\n```diff\n<<<<<<< SEARCH\n        var validator = new LicenseValidator(loggerFactory);\n        validator.Validate(_licenseAccessor.Current);\n\n        return;\n=======\n        var validator = new LicenseValidator(loggerFactory);\n        validator.Validate(_licenseAccessor.Current);\n\n        return;\n>>>>>>> REPLACE\n```\n\n```diff\n<<<<<<< SEARCH\n        var validator = new LicenseValidator(loggerFactory);\n        validator.Validate(_licenseAccessor.Current);\n\n        return;\n=======\n        var validator = new LicenseValidator(loggerFactory);\n        validator.Validate(_licenseAccessor.Current);\n\n        return;\n>>>>>>> REPLACE\n```",
+  "tokens_in": 2946,
+  "tokens_out": 162,
+  "seconds": 3.18,
+  "cost_usd": 0.000229,
+  "price_in": 0.07,
+  "price_out": 0.14,
+  "model": "microsoft/phi-4",
+  "cached": false
+}

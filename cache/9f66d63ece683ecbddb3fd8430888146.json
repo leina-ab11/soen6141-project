@@ -1,0 +1,11 @@
+{
+  "text": "```diff\n<<<<<<< SEARCH\n    public TSelf WithTracing(ITraceWriter writer = null)\n    {\n        TraceWriter = writer ?? new StringBuilderTraceWriter();\n        return (TSelf)this;\n    }\n=======\n    public TSelf WithTracing(ITraceWriter writer = null)\n    {\n        TraceWriter = writer ?? new ThreadSafeStringBuilderTraceWriter();\n        return (TSelf)this;\n>>>>>>> REPLACE\n```",
+  "tokens_in": 3222,
+  "tokens_out": 84,
+  "seconds": 1.59,
+  "cost_usd": 0.000237,
+  "price_in": 0.07,
+  "price_out": 0.14,
+  "model": "microsoft/phi-4",
+  "cached": false
+}

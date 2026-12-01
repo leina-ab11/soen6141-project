@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n        if not isinstance(stream, MaybeStripAnsi):\n            if hasattr(stream, \"buffer\"):\n                # Real TextIO with buffer - unwrap and wrap in MaybeStripAnsi\n                stream = MaybeStripAnsi(stream.buffer, color=color, encoding=encoding)\n            elif not getattr(stream, \"encoding\", None):\n                # BinaryIO - wrap directly in MaybeStripAnsi\n                stream = MaybeStripAnsi(stream, color=color, encoding=encoding)\n            else:\n                # StringIO - add .color attribute only, no ANSI stripping\n                stream.color = color  # type: ignore[attr-defined]\n=======\n        if not isinstance(stream, MaybeStripAnsi):\n            if hasattr(stream, \"buffer\"):\n                # Real TextIO with buffer - unwrap and wrap in MaybeStripAnsi\n                stream = MaybeStripAnsi(stream.buffer, color=color, encoding=encoding)\n            elif not getattr(stream, \"encoding\", None):\n                # BinaryIO - wrap directly in MaybeStripAnsi\n                stream = MaybeStripAnsi(stream, color=color, encoding=encoding)\n            else:\n                # StringIO - add .color attribute only, no ANSI stripping\n                stream = MaybeStripAnsi(stream, color=color, encoding=encoding)\n>>>>>>> REPLACE",
+  "tokens_in": 2710,
+  "tokens_out": 256,
+  "seconds": 9.39,
+  "cost_usd": 0.002045,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

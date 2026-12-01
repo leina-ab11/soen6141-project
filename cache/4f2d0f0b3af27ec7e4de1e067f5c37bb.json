@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n        default_map_value = ctx.lookup_default(self.name)  # type: ignore[arg-type]\n        if default_map_value is not None or ctx._default_map_has(self.name):\n            value = default_map_value\n            source = ParameterSource.DEFAULT_MAP\n>>>>>>> REPLACE\n=======\n\n        default_map_value = ctx.lookup_default(self.name)  # type: ignore[arg-type]\n        if default_map_value is not None:\n            if isinstance(default_map_value, str) and self.multiple:\n                value = tuple(default_map_value.split(','))\n            else:\n                value = default_map_value\n            source = ParameterSource.DEFAULT_MAP\n        elif ctx._default_map_has(self.name):\n            value = ()\n            source = ParameterSource.DEFAULT_MAP\n>>>>>>> REPLACE",
+  "tokens_in": 1917,
+  "tokens_out": 154,
+  "seconds": 3.26,
+  "cost_usd": 0.000241,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

@@ -1,0 +1,11 @@
+{
+  "text": "```diff\n<<<<<<< SEARCH\ndef _get_windows_console_stream(\n    f: t.TextIO, encoding: str | None, errors: str | None\n) -> t.TextIO | None:\n    return None\n=======\ndef _get_windows_console_stream(\n    f: t.TextIO, encoding: str | None, errors: str | None\n) -> t.TextIO | None:\n    if sys.platform == \"darwin\" and \"free-threaded\" in sys.version:\n        return None\n    return None\n>>>>>>> REPLACE\n```",
+  "tokens_in": 4725,
+  "tokens_out": 110,
+  "seconds": 2.83,
+  "cost_usd": 0.000346,
+  "price_in": 0.07,
+  "price_out": 0.14,
+  "model": "microsoft/phi-4",
+  "cached": false
+}

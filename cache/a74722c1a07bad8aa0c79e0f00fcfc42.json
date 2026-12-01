@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n                return text.Replace(_searchFor, _replaceWith);\n=======\n                return text.Replace(_searchFor, _replaceWith, StringComparison.Ordinal);\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\n                return StringHelpers.Replace(text, _searchFor, _replaceWith, stringComparer, WholeWords);\n=======\n                return StringHelpers.Replace(text, _searchFor, _replaceWith, IgnoreCase ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal, WholeWords);\n>>>>>>> REPLACE",
+  "tokens_in": 1844,
+  "tokens_out": 89,
+  "seconds": 4.13,
+  "cost_usd": 0.001306,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

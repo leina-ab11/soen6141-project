@@ -1,0 +1,11 @@
+{
+  "text": "```csharp\n<<<<<<< \npublic TestValidationResult(ValidationResult validationResult) : base(validationResult.Errors){\n    RuleSetsExecuted = validationResult.RuleSetsExecuted;\n}\n>>>>>>> \n======= \npublic TestValidationResult(ValidationResult validationResult) : base(validationResult.Errors.Where(e => e != null)){\n    RuleSetsExecuted = validationResult.RuleSetsExecuted;\n}\n>>>>>>> \n```",
+  "tokens_in": 2646,
+  "tokens_out": 76,
+  "seconds": 3.57,
+  "cost_usd": 0.000289,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

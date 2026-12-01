@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n    def __init__(\n        self,\n        param_decls: cabc.Sequence[str],\n        required: bool | None = None,\n        **attrs: t.Any,\n    ) -> None:\n        # Auto-detect the requirement status of the argument if not explicitly set.\n        if required is None:\n            # The argument gets automatically required if it has no explicit default\n            # value set and is setup to match at least one value.\n            if attrs.get(\"default\", UNSET) is UNSET:\n                required = attrs.get(\"nargs\", 1) > 0\n            # If the argument has a default value, it is not required.\n            else:\n                required = False\n\n        if \"multiple\" in attrs:\n            raise TypeError(\"__init__() got an unexpected keyword argument 'multiple'.\")\n\n        super().__init__(param_decls, required=required, **attrs)\n=======\n    def __init__(\n        self,\n        param_decls: cabc.Sequence[str],\n        required: bool | None = None,\n        help: str | None = None,\n        **attrs: t.Any,\n    ) -> None:\n        # Auto-detect the requirement status of the argument if not explicitly set.\n        if required is None:\n            # The argument gets automatically required if it has no explicit default\n            # value set and is setup to match at least one value.\n            if attrs.get(\"default\", UNSET) is UNSET:\n                required = attrs.get(\"nargs\", 1) > 0\n            # If the argument has a default value, it is not required.\n            else:\n                required = False\n\n        if \"multiple\" in attrs:\n            raise TypeError(\"__init__() got an unexpected keyword argument 'multiple'.\")\n\n        super().__init__(param_decls, required=required, help=help, **attrs)\n>>>>>>> REPLACE",
+  "tokens_in": 3275,
+  "tokens_out": 382,
+  "seconds": 6.04,
+  "cost_usd": 0.00045,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

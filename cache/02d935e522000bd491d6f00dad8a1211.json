@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n            .ForCondition(Subject?[code] != null)\n            .FailWith(\"Expected {context:JSON node} to have property {0}{reason}.\", code);\n=======\n            .ForCondition(Subject?.AsObject()?.TryGetValue(code, out _) == true)\n            .FailWith(\"Expected {context:JSON node} to have property {0}{reason}.\", code);\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\n            .ForCondition(Subject?[code] is null)\n            .BecauseOf(because, becauseArgs)\n            .FailWith(\"Did not expect {context:JSON node} to have property {0}{reason}.\", code);\n=======\n            .ForCondition(Subject?.AsObject()?.TryGetValue(code, out _) != true)\n            .FailWith(\"Did not expect {context:JSON node} to have property {0}{reason}.\", code);\n>>>>>>> REPLACE",
+  "tokens_in": 2417,
+  "tokens_out": 182,
+  "seconds": 6.73,
+  "cost_usd": 0.001777,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

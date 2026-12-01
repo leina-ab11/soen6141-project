@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n            using (var rsa = RSA.Create())\n            {\n                rsa.ImportParameters(LicenseKeyParameters);\n            }\n>>>>>>> REPLACE\n=======\n\n            using (var rsa = RSA.Create(\"System.Security.Cryptography.RSA, System.Security.Cryptography.Algorithms\"))\n            {\n                rsa.ImportParameters(LicenseKeyParameters);\n            }\n>>>>>>> REPLACE",
+  "tokens_in": 2721,
+  "tokens_out": 67,
+  "seconds": 3.83,
+  "cost_usd": 0.000294,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

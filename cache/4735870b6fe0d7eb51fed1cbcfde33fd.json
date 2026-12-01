@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n        if self.type is not None and not isinstance(value, self.type):\n            if self.type is str:\n                return os.fsdecode(value)\n            elif self.type is bytes:\n                return os.fsencode(value)\n            else:\n                return t.cast(\"os.PathLike[str]\", self.type(value))\n=======\n        if self.type is not None and not isinstance(value, self.type):\n            if self.type is str:\n                return os.fsdecode(value) if isinstance(value, bytes) else value\n            elif self.type is bytes:\n                return os.fsencode(value) if isinstance(value, str) else value\n            else:\n                return t.cast(\"os.PathLike[str]\", self.type(value))\n>>>>>>> REPLACE",
+  "tokens_in": 1691,
+  "tokens_out": 145,
+  "seconds": 5.21,
+  "cost_usd": 0.001261,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

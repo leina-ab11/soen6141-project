@@ -1,0 +1,11 @@
+{
+  "text": "```diff\n<<<<<<< SEARCH\n            throw new TimeoutRejectedException(\"The delegate executed through TimeoutPolicy did not complete within the timeout.\", ex);\n=======\n            throw new TimeoutRejectedException($\"The delegate executed through TimeoutPolicy did not complete within the timeout of {timeout.TotalMilliseconds} ms.\", ex);\n>>>>>>> REPLACE\n```\n\n```diff\n<<<<<<< SEARCH\n            throw new TimeoutRejectedException(\"The delegate executed asynchronously through TimeoutPolicy did not complete within the timeout.\", ex);\n=======\n            throw new TimeoutRejectedException($\"The delegate executed asynchronously through TimeoutPolicy did not complete within the timeout of {timeout.TotalMilliseconds} ms.\", ex);\n>>>>>>> REPLACE\n```\n\nIf the issue persists, ensure that the `TimeoutRejectedException` class has a constructor that accepts a `string` and an `Exception`. If not, you may need to modify the `TimeoutRejectedException` class to include such a constructor. Here's how you can modify the class:\n\n```csharp\npublic class TimeoutRejectedException : Exception\n{\n    public TimeoutRejectedException(string message, Exception innerException)\n        : base(message, innerException)\n    {\n    }\n}\n```\n\nThis ensures that the exception can be constructed with a custom message and an inner exception.",
+  "tokens_in": 2241,
+  "tokens_out": 244,
+  "seconds": 3.69,
+  "cost_usd": 0.000191,
+  "price_in": 0.07,
+  "price_out": 0.14,
+  "model": "microsoft/phi-4",
+  "cached": false
+}

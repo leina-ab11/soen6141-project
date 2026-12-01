@@ -1,0 +1,11 @@
+{
+  "text": "```diff\n<<<<<<< SEARCH\n        if (!int.TryParse(alignment, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var width))\n            return new TextToken(rawText);\n\n        var hasDash = alignment[0] == '-';\n        var direction = hasDash ? AlignmentDirection.Left : AlignmentDirection.Right;\n\n        alignmentValue = new(direction, Math.Abs(width));\n=======\n        if (!int.TryParse(alignment, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var width))\n            width = 0;  // Avoid OverflowException by defaulting to 0\n\n        var hasDash = alignment[0] == '-';\n        var direction = hasDash ? AlignmentDirection.Left : AlignmentDirection.Right;\n\n        // Handle int.MinValue specifically\n        if (width == int.MinValue) \n            width = 0;\n        \n        alignmentValue = new(direction, Math.Abs(width));\n>>>>>>> REPLACE\n```",
+  "tokens_in": 2701,
+  "tokens_out": 177,
+  "seconds": 2.6,
+  "cost_usd": 0.000214,
+  "price_in": 0.07,
+  "price_out": 0.14,
+  "model": "microsoft/phi-4",
+  "cached": false
+}

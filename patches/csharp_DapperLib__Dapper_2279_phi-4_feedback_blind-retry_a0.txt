@@ -1,0 +1,38 @@
+```diff
+<<<<<<< SEARCH
+            if (lastMemberAccess is null
+                || (!(lastMemberAccess.Member is PropertyInfo)
+                    && !(lastMemberAccess.Member is FieldInfo)))
+            {
+                if (expression.Body.NodeType == ExpressionType.Convert
+                    && expression.Body.Type == typeof(object)
+                    && ((UnaryExpression)expression.Body).Operand is MemberExpression member)
+                {
+                    // It's got to be unboxed
+                    lastMemberAccess = member;
+                }
+                else
+                {
+                    ThrowInvalidChain();
+                }
+            }
+=======
+            if (lastMemberAccess is null
+                || (!(lastMemberAccess.Member is PropertyInfo)
+                    && !(lastMemberAccess.Member is FieldInfo)
+                    && !(lastMemberAccess.Member is PropertyInfo prop && prop.GetMethod.IsVirtual && prop.GetMethod.IsPublic && prop.GetMethod.GetParameters().Length == 0)))
+            {
+                if (expression.Body.NodeType == ExpressionType.Convert
+                    && expression.Body.Type == typeof(object)
+                    && ((UnaryExpression)expression.Body).Operand is MemberExpression member)
+                {
+                    // It's got to be unboxed
+                    lastMemberAccess = member;
+                }
+                else
+                {
+                    ThrowInvalidChain();
+                }
+            }
+>>>>>>> REPLACE
+```

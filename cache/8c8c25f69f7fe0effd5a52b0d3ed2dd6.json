@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n    UNSET = object()\n    FLAG_NEEDS_VALUE = object()\n=======\n    UNSET = \"UNSET\"\n    FLAG_NEEDS_VALUE = \"FLAG_NEEDS_VALUE\"\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\n    def __repr__(self) -> str:\n        return f\"{self.__class__.__name__}.{self.name}\"\n=======\n    def __reduce_ex__(self, protocol: int):\n        return self.__class__, (self.name,)\n\n    def __repr__(self) -> str:\n        return f\"{self.__class__.__name__}.{self.name}\"\n>>>>>>> REPLACE",
+  "tokens_in": 516,
+  "tokens_out": 119,
+  "seconds": 4.35,
+  "cost_usd": 0.00046,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

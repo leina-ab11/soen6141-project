@@ -1,0 +1,11 @@
+{
+  "text": "```diff\n<<<<<<< SEARCH\n        var singleItemArray = Subject?.Take(1).ToArray();\n\n        assertionChain\n            .BecauseOf(because, becauseArgs)\n            .WithExpectation(\"Expected {context:collection} to be empty{reason}, \", chain => chain\n                .Given(() => singleItemArray)\n                .ForCondition(subject => subject is not null)\n                .FailWith(\"but found <null>.\")\n                .Then\n                .ForCondition(subject => subject.Length == 0)\n                .FailWith(\"but found at least one item {0}.\", singleItemArray));\n=======\n        var firstTenItems = Subject?.Take(10).ToArray();\n\n        assertionChain\n            .BecauseOf(because, becauseArgs)\n            .WithExpectation(\"Expected {context:collection} to be empty{reason}, \", chain => chain\n                .Given(() => firstTenItems)\n                .ForCondition(subject => subject is not null)\n                .FailWith(\"but found <null>.\")\n                .Then\n                .ForCondition(subject => subject.Length == 0)\n                .FailWith(\"but found at least one item {0}.\", subject => $\"[{string.Join(\", \", subject)}]\"));\n>>>>>>> REPLACE\n```",
+  "tokens_in": 3751,
+  "tokens_out": 254,
+  "seconds": 3.28,
+  "cost_usd": 0.000298,
+  "price_in": 0.07,
+  "price_out": 0.14,
+  "model": "microsoft/phi-4",
+  "cached": false
+}

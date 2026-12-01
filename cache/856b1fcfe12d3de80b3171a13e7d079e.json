@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n    def lookup_default(self, name: str, call: bool = True) -> t.Any | None:\n        \"\"\"Get the default for a parameter from :attr:`default_map`.\n\n        :param name: Name of the parameter.\n        :param call: If the default is a callable, call it. Disable to\n            return the callable instead.\n\n        .. versionchanged:: 8.0\n            Added the ``call`` parameter.\n        \"\"\"\n        if self.default_map is not None:\n            value = self.default_map.get(name)\n\n            if call and callable(value):\n                return value()\n\n            return value\n\n        return None\n=======\n    def lookup_default(self, name: str, call: bool = True) -> t.Any | None:\n        \"\"\"Get the default for a parameter from :attr:`default_map`.\n\n        :param name: Name of the parameter.\n        :param call: If the default is a callable, call it. Disable to\n            return the callable instead.\n\n        .. versionchanged:: 8.0\n            Added the ``call`` parameter.\n        \"\"\"\n        if self.default_map is not None:\n            value = self.default_map.get(name)\n\n            if value is UNSET:\n                return None\n\n            if call and callable(value):\n                return value()\n\n            return value\n\n        return None\n>>>>>>> REPLACE",
+  "tokens_in": 3649,
+  "tokens_out": 274,
+  "seconds": 2.54,
+  "cost_usd": 0.000453,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

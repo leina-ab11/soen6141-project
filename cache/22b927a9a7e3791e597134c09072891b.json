@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n            var stringComparer = IgnoreCase ? StringComparison.CurrentCultureIgnoreCase : StringComparison.CurrentCulture;\n=======\n            var stringComparer = IgnoreCase ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;\n>>>>>>> REPLACE",
+  "tokens_in": 1699,
+  "tokens_out": 36,
+  "seconds": 1.06,
+  "cost_usd": 0.000181,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

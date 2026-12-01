@@ -1,0 +1,11 @@
+{
+  "text": "```diff\n<<<<<<< SEARCH\n    def format_arguments(self, ctx: Context, formatter: HelpFormatter) -> None:\n        \"\"\"Writes the arguments that have a help record into the formatter.\"\"\"\n        args = []\n        for param in self.get_params(ctx):\n            rv = param.get_help_record(ctx)\n            if rv is not None and isinstance(param, Argument):\n                args.append(rv)\n\n        if args:\n            with formatter.section(_(\"Positional arguments\")):\n                formatter.write_dl(args)\n=======\n    def format_arguments(self, ctx: Context, formatter: HelpFormatter) -> None:\n        \"\"\"Writes the arguments that have a help record into the formatter.\"\"\"\n        args = []\n        for param in self.get_params(ctx):\n            rv = param.get_help_record(ctx)\n            if rv is not None and isinstance(param, Argument) and not param.is_hidden:\n                args.append(rv)\n\n        if args:\n            with formatter.section(_(\"Positional arguments\")):\n                formatter.write_dl(args)\n>>>>>>> REPLACE\n```",
+  "tokens_in": 2537,
+  "tokens_out": 200,
+  "seconds": 3.29,
+  "cost_usd": 0.000206,
+  "price_in": 0.07,
+  "price_out": 0.14,
+  "model": "microsoft/phi-4",
+  "cached": false
+}

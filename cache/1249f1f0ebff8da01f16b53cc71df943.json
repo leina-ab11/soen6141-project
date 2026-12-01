@@ -1,0 +1,11 @@
+{
+  "text": "```diff\n<<<<<<< SEARCH\n        assertionChain\n            .BecauseOf(because, becauseArgs)\n            .WithExpectation(\"Expected {context:collection} to be empty{reason}, \", chain => chain\n                .Given(() => singleItemArray)\n                .ForCondition(subject => subject is not null)\n                .FailWith(\"but found <null>.\")\n                .Then\n                .ForCondition(subject => subject.Length == 0)\n                .FailWith(\"but found at least one item {0}.\", singleItemArray));\n=======\n        assertionChain\n            .BecauseOf(because, becauseArgs)\n            .WithExpectation(\"Expected {context:collection} to be empty{reason}, \", chain => chain\n                .Given(() => Subject)\n                .ForCondition(subject => subject is not null)\n                .FailWith(\"but found {context:collection} is <null>.\")\n                .Then\n                .ForCondition(subject => subject.Count() == 0)\n                .FailWith(\"but found {0} items.\", subject => subject.Count()));\n>>>>>>> REPLACE\n```",
+  "tokens_in": 3751,
+  "tokens_out": 221,
+  "seconds": 2.83,
+  "cost_usd": 0.000294,
+  "price_in": 0.07,
+  "price_out": 0.14,
+  "model": "microsoft/phi-4",
+  "cached": false
+}

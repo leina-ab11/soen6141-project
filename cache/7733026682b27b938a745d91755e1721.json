@@ -1,0 +1,11 @@
+{
+  "text": "```csharp\n<<<<<<< \n            var i = int.Parse(numberString, CultureInfo.InvariantCulture);\n            return new ConditionLiteralExpression(negative ? -i : i);\n>>>>>>> \n=======\n            if (long.TryParse(numberString, out long i))\n            {\n                return new ConditionLiteralExpression(negative ? -i : i);\n            }\n            else\n            {\n                throw new ConditionParseException($\"Number is outside the range of Int64: {numberString}\");\n            }\n>>>>>>> REPLACE\n```",
+  "tokens_in": 3861,
+  "tokens_out": 96,
+  "seconds": 2.28,
+  "cost_usd": 0.000417,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

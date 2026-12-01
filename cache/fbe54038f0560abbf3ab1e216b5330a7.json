@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n        padding_width = self._get_padding_width(column._index)\n=======\n        padding_width = self._get_padding_width(column._index) if column._index != 0 else 0\n>>>>>>> REPLACE",
+  "tokens_in": 5011,
+  "tokens_out": 44,
+  "seconds": 2.88,
+  "cost_usd": 0.003351,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

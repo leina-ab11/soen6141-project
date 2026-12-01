@@ -1,0 +1,11 @@
+{
+  "text": "```diff\n<<<<<<< SEARCH\n\tprivate void ShouldNotHaveValidationError(string propertyName, bool shouldNormalizePropertyName) {\n\t\tvar failures = Errors.Where(x => (shouldNormalizePropertyName ? NormalizePropertyName(x.PropertyName) == propertyName : x.PropertyName == propertyName)\n\t\t                                 || (string.IsNullOrEmpty(x.PropertyName) && string.IsNullOrEmpty(propertyName))\n\t\t                                 || propertyName == ValidationTestExtension.MatchAnyFailure\n\t\t).ToList();\n=======\n\tprivate void ShouldNotHaveValidationError(string propertyName, bool shouldNormalizePropertyName) {\n\t\tvar failures = Errors.Where(x => (!string.IsNullOrEmpty(x.PropertyName) && ((shouldNormalizePropertyName ? NormalizePropertyName(x.PropertyName) == propertyName : x.PropertyName == propertyName)\n\t\t                                 || propertyName == ValidationTestExtension.MatchAnyFailure)))\n\t\t                     .ToList();\n>>>>>>> REPLACE\n\t\tif (failures.Any()) {\n\t\t\tvar errorMessageBanner = $\"Expected no validation errors for property {propertyName}\";\n\t\t\tif (propertyName == ValidationTestExtension.MatchAnyFailure) {\n\t\t\t\terrorMessageBanner = \"Expected no validation errors\";\n\t\t\t}\n\t\t\tstring errorMessageDetails = \"\";\n\t\t\tfor (int i = 0; i < failures.Count; i++) {\n\t\t\t\terrorMessageDetails += $\"[{i}]: {failures[i].ErrorMessage}\\n\";\n\t\t\t}\n\t\t\tvar errorMessage = $\"{errorMessageBanner}\\n----\\nValidation Errors:\\n{errorMessageDetails}\";\n\t\t\tthrow new ValidationTestException(errorMessage, failures);\n\t\t}\n\t}\n```",
+  "tokens_in": 1346,
+  "tokens_out": 285,
+  "seconds": 4.66,
+  "cost_usd": 0.000134,
+  "price_in": 0.07,
+  "price_out": 0.14,
+  "model": "microsoft/phi-4",
+  "cached": false
+}

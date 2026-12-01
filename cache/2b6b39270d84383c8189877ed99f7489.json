@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n    if fg:\n        try:\n            bits.append(f\"\\033[{_interpret_color(fg)}m\")\n        except KeyError:\n            raise TypeError(_(\"Unknown color {colour!r}\").format(colour=fg)) from None\n\n    if bg:\n        try:\n            bits.append(f\"\\033[{_interpret_color(bg, 10)}m\")\n        except KeyError:\n            raise TypeError(_(\"Unknown color {colour!r}\").format(colour=bg)) from None\n=======\n    if fg:\n        if not isinstance(fg, (int, tuple, str)):\n            raise TypeError(_(\"Invalid color type {colour!r}\").format(colour=fg))\n        try:\n            bits.append(f\"\\033[{_interpret_color(fg)}m\")\n        except KeyError:\n            raise TypeError(_(\"Unknown color {colour!r}\").format(colour=fg)) from None\n\n    if bg:\n        if not isinstance(bg, (int, tuple, str)):\n            raise TypeError(_(\"Invalid color type {colour!r}\").format(colour=bg))\n        try:\n            bits.append(f\"\\033[{_interpret_color(bg, 10)}m\")\n        except KeyError:\n            raise TypeError(_(\"Unknown color {colour!r}\").format(colour=bg)) from None\n>>>>>>> REPLACE",
+  "tokens_in": 3547,
+  "tokens_out": 264,
+  "seconds": 5.01,
+  "cost_usd": 0.000439,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

@@ -1,0 +1,21 @@
+```diff
+<<<<<<< SEARCH
+            await entry.TaskFactory().ConfigureAwait(false);
+            entry.TaskCompletion.TrySetResult(null!);
+=======
+            var task = entry.TaskFactory();
+            await task.ConfigureAwait(false);
+            if (task.IsCompletedSuccessfully)
+            {
+                entry.TaskCompletion.TrySetResult(null!);
+            }
+            else if (task.IsFaulted)
+            {
+                entry.TaskCompletion.TrySetException(task.Exception!);
+            }
+            else if (task.IsCanceled)
+            {
+                entry.TaskCompletion.TrySetCanceled();
+            }
+>>>>>>> REPLACE
+```

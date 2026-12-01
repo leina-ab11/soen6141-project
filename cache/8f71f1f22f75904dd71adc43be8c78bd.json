@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n    public ITestValidationWith ShouldHaveValidationErrorFor(string propertyName) {\n        return ShouldHaveValidationError(propertyName, false);\n    }\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\n    public ITestValidationWith ShouldHaveValidationErrorFor(string propertyName) {\n        if (string.IsNullOrEmpty(propertyName))\n            return ShouldHaveValidationError(ValidationTestExtension.MatchAnyFailure, false);\n        return ShouldHaveValidationError(propertyName, false);\n    }\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\n    public void ShouldNotHaveValidationErrorFor(string propertyName) {\n        ShouldNotHaveValidationError(propertyName, false);\n    }\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\n    public void ShouldNotHaveValidationErrorFor(string propertyName) {\n        if (string.IsNullOrEmpty(propertyName))\n            ShouldNotHaveValidationError(ValidationTestExtension.MatchAnyFailure, false);\n        else\n            ShouldNotHaveValidationError(propertyName, false);\n    }\n>>>>>>> REPLACE",
+  "tokens_in": 1687,
+  "tokens_out": 167,
+  "seconds": 1.26,
+  "cost_usd": 0.000222,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

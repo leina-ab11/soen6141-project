@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n            if (!int.TryParse(alignment, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var width))\n                return new TextToken(rawText);\n=======\n            if (!int.TryParse(alignment, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var width) || width == int.MinValue)\n                return new TextToken(rawText);\n>>>>>>> REPLACE",
+  "tokens_in": 2705,
+  "tokens_out": 71,
+  "seconds": 1.56,
+  "cost_usd": 0.000293,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

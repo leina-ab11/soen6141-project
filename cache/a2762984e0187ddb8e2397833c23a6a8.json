@@ -1,0 +1,11 @@
+{
+  "text": "```csharp\n<<<<<<< SEARCH\npublic AndConstraint<TAssertions> BeEmpty([StringSyntax(\"CompositeFormat\")] string because = \"\", params object[] becauseArgs)\n{\n    var singleItemArray = Subject?.Take(1).ToArray();\n\n    assertionChain\n        .BecauseOf(because, becauseArgs)\n        .WithExpectation(\"Expected {context:collection} to be empty{reason}, \", chain => chain\n            .Given(() => singleItemArray)\n            .ForCondition(subject => subject is not null)\n            .FailWith(\"but found <null>.\")\n            .Then\n            .ForCondition(subject => subject.Length == 0)\n            .FailWith(\"but found at least one item {0}.\", singleItemArray));\n\n    return new AndConstraint<TAssertions>((TAssertions)this);\n}\n=======\npublic AndConstraint<TAssertions> BeEmpty([StringSyntax(\"CompositeFormat\")] string because = \"\", params object[] becauseArgs)\n{\n    var firstTenItems = Subject?.Take(10).ToArray();\n\n    assertionChain\n        .BecauseOf(because, becauseArgs)\n        .WithExpectation(\"Expected {context:collection} to be empty{reason}, \", chain => chain\n            .Given(() => Subject)\n            .ForCondition(subject => subject is not null)\n            .FailWith(\"but found <null>.\")\n            .Then\n            .ForCondition(subject => !subject.Any())\n            .FailWith(\"but found {0}.\", firstTenItems));\n\n    return new AndConstraint<TAssertions>((TAssertions)this);\n}\n>>>>>>> REPLACE\n```",
+  "tokens_in": 3756,
+  "tokens_out": 317,
+  "seconds": 4.69,
+  "cost_usd": 0.000477,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

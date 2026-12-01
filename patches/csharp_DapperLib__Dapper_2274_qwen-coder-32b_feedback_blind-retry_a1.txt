@@ -1,0 +1,20 @@
+<<<<<<< SEARCH
+                    while (index == ResultIndex && await reader!.ReadAsync(cancel).ConfigureAwait(false))
+                    {
+                        yield return ConvertTo<T>(deserializer(reader));
+                    }
+=======
+                    try
+                    {
+                        while (index == ResultIndex && await reader!.ReadAsync(cancel).ConfigureAwait(false))
+                        {
+                            yield return ConvertTo<T>(deserializer(reader));
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        // Ensure the reader is advanced to the next result or closed properly
+                        await OnAfterGridAsync(index).ConfigureAwait(false);
+                        throw;
+                    }
+>>>>>>> REPLACE

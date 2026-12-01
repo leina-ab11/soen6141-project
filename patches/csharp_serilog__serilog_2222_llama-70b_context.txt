@@ -1,0 +1,28 @@
+<<<<<<< SEARCH
+    public EventProperty[] ConstructProperties(MessageTemplate messageTemplate, object?[] messageTemplateParameters)
+    {
+        if (messageTemplateParameters.Length == 0)
+        {
+            if (messageTemplate.NamedProperties != null || messageTemplate.PositionalProperties != null)
+                SelfLog.WriteLine("Required properties not provided for: {0}", messageTemplate);
+
+            return NoProperties;
+        }
+>>>>>>> REPLACE
+=======
+
+    public EventProperty[] ConstructProperties(MessageTemplate messageTemplate, object?[] messageTemplateParameters)
+    {
+        if (messageTemplateParameters.Length == 0)
+        {
+            if (messageTemplate.NamedProperties != null || messageTemplate.PositionalProperties != null)
+                SelfLog.WriteLine("Required properties not provided for: {0}", messageTemplate);
+
+            return NoProperties;
+        }
+        else if (messageTemplate.NamedProperties == null && messageTemplate.PositionalProperties == null)
+        {
+            SelfLog.WriteLine("Parameters provided for message template with no properties: {0}", messageTemplate);
+            return NoProperties;
+        }
+>>>>>>> REPLACE

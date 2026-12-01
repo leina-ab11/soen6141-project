@@ -1,0 +1,11 @@
+{
+  "text": "```diff\n<<<<<<< SEARCH\n        if (messageTemplateParameters.Length == 0)\n        {\n            if (messageTemplate.NamedProperties != null || messageTemplate.PositionalProperties != null)\n                SelfLog.WriteLine(\"Required properties not provided for: {0}\", messageTemplate);\n\n            return NoProperties;\n        }\n=======\n        if (messageTemplateParameters.Length == 0)\n        {\n            if (messageTemplate.NamedProperties != null || messageTemplate.PositionalProperties != null)\n                SelfLog.WriteLine(\"Required properties not provided for: {0}\", messageTemplate);\n        }\n        else if (messageTemplate.NamedProperties == null && messageTemplate.PositionalProperties == null)\n        {\n            SelfLog.WriteLine(\"Parameters provided for message template with no properties: {0}\", messageTemplate);\n>>>>>>> REPLACE\n        else\n        {\n            if (messageTemplate.PositionalProperties != null)\n                return ConstructPositionalProperties(messageTemplate, messageTemplateParameters, messageTemplate.PositionalProperties);\n\n            return ConstructNamedProperties(messageTemplate, messageTemplateParameters);\n        }\n```",
+  "tokens_in": 3059,
+  "tokens_out": 207,
+  "seconds": 3.08,
+  "cost_usd": 0.000243,
+  "price_in": 0.07,
+  "price_out": 0.14,
+  "model": "microsoft/phi-4",
+  "cached": false
+}

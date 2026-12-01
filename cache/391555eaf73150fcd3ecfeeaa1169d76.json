@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n    prompt = _build_prompt(\n        text, prompt_suffix, show_default, default, show_choices, type\n    )\n=======\n    prompt = strip_ansi(_build_prompt(\n        text, prompt_suffix, show_default, default, show_choices, type\n    ))\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\n        confirmation_prompt = _build_prompt(confirmation_prompt, prompt_suffix)\n=======\n        confirmation_prompt = strip_ansi(_build_prompt(confirmation_prompt, prompt_suffix))\n>>>>>>> REPLACE",
+  "tokens_in": 2067,
+  "tokens_out": 98,
+  "seconds": 4.5,
+  "cost_usd": 0.001462,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n        if url.startswith(\"//\"):  # Don't confuse urllib3\n            url = f\"/{url.lstrip('/')}\"\n=======\n        if url.startswith(\"//\"):  # Don't confuse urllib3\n            url = f\"{url.lstrip('/')}\"\n>>>>>>> REPLACE",
+  "tokens_in": 1604,
+  "tokens_out": 56,
+  "seconds": 2.67,
+  "cost_usd": 0.001115,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

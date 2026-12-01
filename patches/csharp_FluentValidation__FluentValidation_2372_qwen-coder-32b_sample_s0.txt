@@ -1,0 +1,14 @@
+<<<<<<< SEARCH
+		return ToString().StartsWith(parentChain.ToString());
+=======
+		var thisChain = _memberNames;
+		var parentChainNames = parentChain._memberNames;
+
+		if (parentChainNames.Count > thisChain.Count) return false;
+
+		for (int i = 0; i < parentChainNames.Count; i++) {
+			if (!thisChain[i].Equals(parentChainNames[i])) return false;
+		}
+
+		return true;
+>>>>>>> REPLACE

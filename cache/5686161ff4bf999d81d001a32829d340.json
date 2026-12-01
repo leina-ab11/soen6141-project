@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n        if rv is not None and isinstance(param, Argument):\n                args.append(rv)\n=======\n        if rv is not None:\n                args.append(rv)\n>>>>>>> REPLACE",
+  "tokens_in": 2550,
+  "tokens_out": 36,
+  "seconds": 2.48,
+  "cost_usd": 0.001719,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n    public static bool IsNumeric(this JsonValue value)\n    {\n        return value.GetValue<JsonElement>().ValueKind == JsonValueKind.Number;\n    }\n=======\n    public static bool IsNumeric(this JsonValue value)\n    {\n        return value.GetNumberValue(out _);\n    }\n>>>>>>> REPLACE",
+  "tokens_in": 772,
+  "tokens_out": 62,
+  "seconds": 3.09,
+  "cost_usd": 0.000572,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

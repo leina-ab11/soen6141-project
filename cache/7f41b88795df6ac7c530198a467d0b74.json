@@ -1,0 +1,11 @@
+{
+  "text": "```diff\n<<<<<<< SEARCH\ndef _mask_hidden_input(message: str, value: str) -> str:\n    \"\"\"Replace occurrences of ``value`` in ``message`` with a fixed mask.\n\n    Both ``repr(value)`` (the form built-in :class:`ParamType` errors use\n    via ``{value!r}``) and the raw value are masked. The raw-value pass\n    uses word-boundary lookarounds so a substring like ``\"1\"`` does not\n    match inside ``\"10\"``, and ``\"ent\"`` does not match inside\n    ``\"Authentication\"``. The empty string is skipped to avoid matching\n    at every boundary.\n    \"\"\"\n    message = message.replace(repr(value), _HIDDEN_INPUT_MASK)\n    if value:\n        message = re.sub(\n            rf\"(?<!\\w){re.escape(value)}(?!\\w)\", _HIDDEN_INPUT_MASK, message\n        )\n    return message\n=======\ndef _mask_hidden_input(message: str, value: str) -> str:\n    \"\"\"Replace occurrences of ``value`` in ``message`` with a fixed mask.\n\n    Both ``repr(value)`` (the form built-in :class:`ParamType` errors use\n    via ``{value!r}``) and the raw value are masked. The raw-value pass\n    uses word-boundary lookarounds so a substring like ``\"1\"`` does not\n    match inside ``\"10\"``, and ``\"ent\"`` does not match inside\n    ``\"Authentication\"``. The empty string is skipped to avoid matching\n    at every boundary.\n    \"\"\"\n    message = strip_ansi(message).replace(repr(value), _HIDDEN_INPUT_MASK)\n    if value:\n        message = re.sub(\n            rf\"(?<!\\w){re.escape(value)}(?!\\w)\", _HIDDEN_INPUT_MASK, message\n        )\n    return message\n>>>>>>> REPLACE\n```",
+  "tokens_in": 2038,
+  "tokens_out": 400,
+  "seconds": 5.8,
+  "cost_usd": 0.000199,
+  "price_in": 0.07,
+  "price_out": 0.14,
+  "model": "microsoft/phi-4",
+  "cached": false
+}

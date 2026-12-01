@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n            qualname = name or getattr(obj, \"__qualname__\", name)\n=======\n            qualname = name or getattr(obj, \"__qualname__\", \"\")\n>>>>>>> REPLACE",
+  "tokens_in": 2355,
+  "tokens_out": 38,
+  "seconds": 2.18,
+  "cost_usd": 0.000248,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

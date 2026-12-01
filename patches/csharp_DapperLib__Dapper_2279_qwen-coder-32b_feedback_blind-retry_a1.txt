@@ -1,0 +1,25 @@
+<<<<<<< SEARCH
+            if (lastMember is PropertyInfo property)
+            {
+                var set = property.GetSetMethod(true);
+                il.Emit(OpCodes.Callvirt, set!); // SET
+            }
+            else
+            {
+                il.Emit(OpCodes.Stfld, (FieldInfo)lastMember); // SET
+            }
+>>>>>>> REPLACE
+            if (lastMember is PropertyInfo property)
+            {
+                var set = property.GetSetMethod(true);
+                if (set is null)
+                {
+                    throw new InvalidOperationException($"Property '{property.Name}' is getter-only and cannot be used as an output parameter.");
+                }
+                il.Emit(OpCodes.Callvirt, set); // SET
+            }
+            else
+            {
+                il.Emit(OpCodes.Stfld, (FieldInfo)lastMember); // SET
+            }
+>>>>>>> REPLACE

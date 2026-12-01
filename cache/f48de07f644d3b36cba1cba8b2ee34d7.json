@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n                await entry.TaskFactory().ConfigureAwait(false);\n                entry.TaskCompletion.TrySetResult(null!);\n=======\n                await entry.TaskFactory().ConfigureAwait(false);\n                entry.TaskCompletion.TrySetResult(null!, TaskScheduler.Default);\n>>>>>>> REPLACE",
+  "tokens_in": 691,
+  "tokens_out": 48,
+  "seconds": 2.71,
+  "cost_usd": 0.000504,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

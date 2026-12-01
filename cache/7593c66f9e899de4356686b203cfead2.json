@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n    public static bool IsNumeric(this JsonValue value)\n    {\n        return value.GetValue<JsonElement>().ValueKind == JsonValueKind.Number;\n    }\n>>>>>>> REPLACE\n=======\n\n    public static bool IsNumeric(this JsonValue value)\n    {\n        if (value is JsonNode node && node is not JsonElement)\n        {\n            throw new ArgumentException(\"JsonValue is not a direct JsonElement\", nameof(value));\n        }\n        return value.GetValue<JsonElement>().ValueKind == JsonValueKind.Number;\n    }\n>>>>>>> REPLACE",
+  "tokens_in": 750,
+  "tokens_out": 108,
+  "seconds": 2.22,
+  "cost_usd": 0.00011,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

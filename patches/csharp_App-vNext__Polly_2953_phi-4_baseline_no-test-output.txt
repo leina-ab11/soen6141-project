@@ -1,0 +1,23 @@
+```diff
+<<<<<<< SEARCH
+        await entry.TaskFactory().ConfigureAwait(false);
+        entry.TaskCompletion.TrySetResult(null!);
+=======
+        var task = entry.TaskFactory();
+        await task.ConfigureAwait(false);
+        entry.TaskCompletion.TrySetResult(null!);
+>>>>>>> REPLACE
+```
+
+```diff
+<<<<<<< SEARCH
+        await entry.TaskFactory().ConfigureAwait(false);
+        entry.TaskCompletion.TrySetResult(null!);
+=======
+        var task = entry.TaskFactory();
+        await task.ConfigureAwait(false);
+        entry.TaskCompletion.TrySetResult(null!);
+>>>>>>> REPLACE
+```
+
+These changes ensure that the task factory is invoked outside of the `await` expression, preventing the deadlock by allowing continuations to run asynchronously.

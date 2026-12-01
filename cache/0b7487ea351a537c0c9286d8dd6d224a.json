@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n        try:\n            stdin.close()\n        # Close implies flush, so it might throw a BrokenPipeError if the pager\n        # process exited already.\n        except BrokenPipeError:\n            pass\n=======\n        try:\n            if stdin is not None:\n                stdin.close()\n        # Close implies flush, so it might throw a BrokenPipeError if the pager\n        # process exited already.\n        except BrokenPipeError:\n            pass\n>>>>>>> REPLACE",
+  "tokens_in": 2431,
+  "tokens_out": 94,
+  "seconds": 4.3,
+  "cost_usd": 0.001698,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

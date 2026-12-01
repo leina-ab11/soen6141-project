@@ -1,0 +1,11 @@
+{
+  "text": "To fix the issue where a `null` is not returned when no fault is generated, we need to ensure that the `Outcome.FromException<VoidResult>(generator())` or `generator(context)` returns a result that leads to a null exception if no outcomes are registered. The problem seems to be in how outcomes are handled when none are registered. Here is the edit block to address the issue:\n\n```diff\n<<<<<<< SEARCH\n    /// <summary>\n    /// Provides an implicit conversion from <see cref=\"FaultGenerator\"/> to a delegate compatible with <see cref=\"ChaosFaultStrategyOptions.FaultGenerator\"/>.\n    /// </summary>\n    /// <param name=\"generator\">The instance of <see cref=\"FaultGenerator\"/>.</param>\n    [EditorBrowsable(EditorBrowsableState.Never)]\n    public static implicit operator Func<FaultGeneratorArguments, ValueTask<Exception?>>(FaultGenerator generator)\n    {\n        Guard.NotNull(generator);\n\n        var generatorDelegate = generator._helper.CreateGenerator();\n\n        return args => new ValueTask<Exception?>(generatorDelegate(args.Context)!.Value.Exception);\n    }\n=======\n    /// <summary>\n    /// Provides an implicit conversion from <see cref=\"FaultGenerator\"/> to a delegate compatible with <see cref=\"ChaosFaultStrategyOptions.FaultGenerator\"/>.\n    /// </summary>\n    /// <param name=\"generator\">The instance of <see cref=\"FaultGenerator\"/>.</param>\n    [EditorBrowsable(EditorBrowsableState.Never)]\n    public static implicit operator Func<FaultGeneratorArguments, ValueTask<Exception?>>(FaultGenerator generator)\n    {\n        Guard.NotNull(generator);\n\n        var generatorDelegate = generator._helper.CreateGenerator();\n\n        return args => new ValueTask<Exception?>(generatorDelegate(args.Context)?.Value.Exception);\n    }\n>>>>>>> REPLACE\n```\n\nThis change ensures that if `generatorDelegate(args.Context)` is `null`, it will result in `null` being returned as the `Exception`, which matches the expected behavior when no faults have been registered.",
+  "tokens_in": 1178,
+  "tokens_out": 396,
+  "seconds": 4.24,
+  "cost_usd": 0.000138,
+  "price_in": 0.07,
+  "price_out": 0.14,
+  "model": "microsoft/phi-4",
+  "cached": false
+}

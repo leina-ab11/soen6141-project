@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n            try\n            {\n                await entry.TaskFactory().ConfigureAwait(false);\n                entry.TaskCompletion.TrySetResult(null!);\n            }\n            catch (OperationCanceledException)\n            {\n                entry.TaskCompletion.TrySetCanceled();\n            }\n            catch (Exception e)\n            {\n                entry.TaskCompletion.TrySetException(e);\n            }\n>>>>>>> REPLACE\n<<<<<<< SEARCH\n            try\n            {\n                await entry.TaskFactory().ConfigureAwait(false);\n                entry.TaskCompletion.TrySetResult(null!);\n            }\n            catch (OperationCanceledException)\n            {\n                entry.TaskCompletion.TrySetCanceled();\n            }\n            catch (Exception e)\n            {\n                entry.TaskCompletion.TrySetException(e);\n            }\n=======\n            try\n            {\n                await entry.TaskFactory().ConfigureAwait(false);\n            }\n            catch (OperationCanceledException)\n            {\n                entry.TaskCompletion.TrySetCanceled();\n            }\n            catch (Exception e)\n            {\n                entry.TaskCompletion.TrySetException(e);\n            }\n            finally\n            {\n                if (entry.TaskCompletion.TrySetResult(null!) == false)\n                {\n                    // If TrySetResult returned false, it means the continuation was already scheduled to run.\n                    // We don't need to do anything here.\n                }\n            }\n>>>>>>> REPLACE",
+  "tokens_in": 836,
+  "tokens_out": 250,
+  "seconds": 7.19,
+  "cost_usd": 0.000164,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

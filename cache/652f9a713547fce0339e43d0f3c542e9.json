@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n    def get_help_record(self, ctx: Context) -> tuple[str, str] | None:\n        if self.hidden:\n            return None\n=======\n    def get_help_record(self, ctx: Context) -> tuple[str, str] | None:\n        if self.hidden:\n            return self.get_help_spec(ctx)\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\n        return (\"; \" if any_prefix_is_slash else \" / \").join(rv), help\n=======\n        return (\"; \" if any_prefix_is_slash else \" / \").join(rv), help\n\n    def get_help_spec(self, ctx: Context) -> tuple[str, str]:\n        any_prefix_is_slash = False\n\n        def _write_opts(opts: cabc.Sequence[str]) -> str:\n            nonlocal any_prefix_is_slash\n\n            rv, any_slashes = join_options(opts)\n\n            if any_slashes:\n                any_prefix_is_slash = True\n\n            if not self.is_flag and not self.count:\n                rv += f\" {self.make_metavar(ctx=ctx)}\"\n\n            return rv\n\n        rv = [_write_opts(self.opts)]\n\n        if self.secondary_opts:\n            rv.append(_write_opts(self.secondary_opts))\n\n        return (\"; \" if any_prefix_is_slash else \" / \").join(rv), \"\"\n>>>>>>> REPLACE",
+  "tokens_in": 1873,
+  "tokens_out": 266,
+  "seconds": 12.61,
+  "cost_usd": 0.001502,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

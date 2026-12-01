@@ -1,0 +1,11 @@
+{
+  "text": "```diff\n<<<<<<< SEARCH\n    public Tracer Tracer => tracer ??= new Tracer(CurrentNode, TraceWriter);\n\n=======\n    private readonly object tracerLock = new object();\n    public Tracer Tracer => tracer ??= GetTracer();\n\n    private Tracer GetTracer()\n    {\n        lock (tracerLock)\n        {\n            return tracer ??= new Tracer(CurrentNode, TraceWriter);\n        }\n    }\n>>>>>>> REPLACE\n```",
+  "tokens_in": 3323,
+  "tokens_out": 91,
+  "seconds": 1.46,
+  "cost_usd": 0.000245,
+  "price_in": 0.07,
+  "price_out": 0.14,
+  "model": "microsoft/phi-4",
+  "cached": false
+}

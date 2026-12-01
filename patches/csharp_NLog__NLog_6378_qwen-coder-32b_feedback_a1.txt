@@ -1,0 +1,5 @@
+<<<<<<< SEARCH
+                return text.Replace(_searchFor, _replaceWith);
+=======
+                return text.Replace(_searchFor, _replaceWith, StringComparison.Ordinal);
+>>>>>>> REPLACE

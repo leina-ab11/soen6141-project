@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n        return (\n            TextColumn(\"[progress.description]{task.description}\"),\n            BarColumn(),\n            TaskProgressColumn(),\n            TimeRemainingColumn(),\n        )\n=======\n        return (\n            TextColumn(\"[progress.description]{task.description}\"),\n            BarColumn(),\n            TaskProgressColumn(),\n            TimeElapsedColumn(),\n        )\n>>>>>>> REPLACE",
+  "tokens_in": 1754,
+  "tokens_out": 67,
+  "seconds": 4.04,
+  "cost_usd": 0.000197,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

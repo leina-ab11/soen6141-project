@@ -1,0 +1,8 @@
+<<<<<<< SEARCH
+        return value.GetValue<JsonElement>().ValueKind == JsonValueKind.Number;
+=======
+        var jsonElement = value.GetValue<JsonElement>();
+        return jsonElement.ValueKind == JsonValueKind.Number ||
+               jsonElement.ValueKind == JsonValueKind.Integer ||
+               jsonElement.ValueKind == JsonValueKind.Float;
+>>>>>>> REPLACE

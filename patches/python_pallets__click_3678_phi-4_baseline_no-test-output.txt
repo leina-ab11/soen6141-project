@@ -1,0 +1,24 @@
+To address the bug where a parameter named `help` causes parsing issues, we need to modify the `get_help_option_names` method to ensure it doesn't conflict with existing parameter options. Here's the edit block to fix the issue:
+
+```diff
+<<<<<<< SEARCH
+    def get_help_option_names(self, ctx: Context) -> list[str]:
+        """Returns the names for the help option."""
+        all_names = set(ctx.help_option_names)
+        for param in self.params:
+            all_names.difference_update(param.opts)
+            all_names.difference_update(param.secondary_opts)
+        return list(all_names)
+=======
+    def get_help_option_names(self, ctx: Context) -> list[str]:
+        """Returns the names for the help option."""
+        all_names = set(ctx.help_option_names)
+        for param in self.params:
+            if param.name != 'help':  # Ensure 'help' parameter is not removed
+                all_names.difference_update(param.opts)
+                all_names.difference_update(param.secondary_opts)
+        return list(all_names)
+>>>>>>> REPLACE
+```
+
+This change ensures that if a parameter is named `help`, its options are not removed from the set of available help option names, preventing parsing conflicts.

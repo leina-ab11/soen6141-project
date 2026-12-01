@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n                    while (index == ResultIndex && await reader!.ReadAsync(cancel).ConfigureAwait(false))\n                    {\n                        yield return ConvertTo<T>(deserializer(reader));\n                    }\n=======\n                    try\n                    {\n                        while (index == ResultIndex && await reader!.ReadAsync(cancel).ConfigureAwait(false))\n                        {\n                            yield return ConvertTo<T>(deserializer(reader));\n                        }\n                    }\n                    catch (Exception ex)\n                    {\n                        await OnAfterGridAsync(index).ConfigureAwait(false);\n                        throw ex;\n                    }\n>>>>>>> REPLACE",
+  "tokens_in": 3101,
+  "tokens_out": 105,
+  "seconds": 7.83,
+  "cost_usd": 0.002152,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

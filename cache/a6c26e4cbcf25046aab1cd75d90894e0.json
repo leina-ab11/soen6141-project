@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\nvar maxQueuingCompounded = Math.Min(maxQueueingActions + maxParallelization, int.MaxValue);\n>>>>>>> REPLACE\n======= \nvar maxQueuingCompounded = Math.Min(maxQueueingActions, int.MaxValue);\n>>>>>>> REPLACE",
+  "tokens_in": 637,
+  "tokens_out": 49,
+  "seconds": 1.9,
+  "cost_usd": 7.9e-05,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

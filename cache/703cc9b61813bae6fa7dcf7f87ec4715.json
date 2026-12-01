@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n        if value is UNSET:\n            default_map_value = ctx.lookup_default(self.name)  # type: ignore[arg-type]\n            if default_map_value is not None or ctx._default_map_has(self.name):\n                value = default_map_value\n                source = ParameterSource.DEFAULT_MAP\n=======\n        if value is UNSET:\n            default_map_value = ctx.lookup_default(self.name)  # type: ignore[arg-type]\n            if default_map_value is not None:\n                if isinstance(default_map_value, str) and (self.multiple or self.nargs != 1):\n                    default_map_value = default_map_value.split()\n                value = default_map_value\n                source = ParameterSource.DEFAULT_MAP\n>>>>>>> REPLACE",
+  "tokens_in": 1922,
+  "tokens_out": 147,
+  "seconds": 5.96,
+  "cost_usd": 0.001416,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

@@ -1,0 +1,21 @@
+<<<<<<< SEARCH
+        if self.deprecated:
+            text = f"{_(text)} {_format_deprecated_label(self.deprecated)}"
+=======
+        if self.deprecated:
+            text = f"{_(text)} {_(self.deprecated)}"
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        if deprecated:
+            label = _format_deprecated_label(deprecated)
+            help = f"{help} {label}" if help is not None else label
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+            help = f"{help} {label}" if help is not None else label
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+            help = f"{help} {_(label)}" if help is not None else _(label)
+>>>>>>> REPLACE

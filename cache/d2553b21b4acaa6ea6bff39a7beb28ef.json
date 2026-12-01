@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n    def get_metavar(self, param: Parameter, ctx: Context) -> str | None:\n        if param.param_type_name == \"option\" and not param.show_choices:  # type: ignore\n            choice_metavars = [\n                convert_type(type(choice)).name.upper() for choice in self.choices\n            ]\n            choices_str =|.join([*dict.fromkeys(choice_metavars)])\n        else:\n            choices_str = \"|\".join(\n                [str(i) for i in self._normalized_mapping(ctx=ctx).values()]\n            )\n\n        # Use curly braces to indicate a required argument.\n        if param.required and param.param_type_name == \"argument\":\n            return f\"{{{choices_str}}}\"\n\n        # Use square braces to indicate an option or optional argument.\n        return f\"[{choices_str}]\"\n=======\n    def get_metavar(self, param: Parameter, ctx: Context) -> str | None:\n        if param.param_type_name == \"option\" and not param.show_choices:  # type: ignore\n            choice_metavars = [\n                convert_type(choice).name.upper() for choice in self.choices\n            ]\n            choices_str =|.join([*dict.fromkeys(choice_metavars)])\n        else:\n            choices_str = \"|\".join(\n                [str(i) for i in self._normalized_mapping(ctx=ctx).values()]\n            )\n\n        # Use curly braces to indicate a required argument.\n        if param.required and param.param_type_name == \"argument\":\n            return f\"{{{choices_str}}}\"\n\n        # Use square braces to indicate an option or optional argument.\n        return f\"[{choices_str}]\"\n>>>>>>> REPLACE",
+  "tokens_in": 9009,
+  "tokens_out": 344,
+  "seconds": 13.87,
+  "cost_usd": 0.00629,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

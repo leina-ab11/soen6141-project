@@ -1,0 +1,11 @@
+{
+  "text": "```diff\n<<<<<<< SEARCH\nprivate ConditionExpression ParseNumber(bool negative)\n{\n    string numberString = _tokenizer.TokenValue;\n    _tokenizer.GetNextToken();\n    if (numberString.IndexOf('.') >= 0)\n    {\n        var d = double.Parse(numberString, CultureInfo.InvariantCulture);\n        return new ConditionLiteralExpression(negative ? -d : d);\n    }\n\n    var i = int.Parse(numberString, CultureInfo.InvariantCulture);\n    return new ConditionLiteralExpression(negative ? -i : i);\n}\n=======\nprivate ConditionExpression ParseNumber(bool negative)\n{\n    string numberString = _tokenizer.TokenValue;\n    _tokenizer.GetNextToken();\n    if (numberString.IndexOf('.') >= 0)\n    {\n        var d = double.Parse(numberString, CultureInfo.InvariantCulture);\n        return new ConditionLiteralExpression(negative ? -d : d);\n    }\n\n    if (long.TryParse(numberString, NumberStyles.Integer, CultureInfo.InvariantCulture, out long l))\n    {\n        return new ConditionLiteralExpression(negative ? -l : l);\n    }\n\n    if (int.TryParse(numberString, NumberStyles.Integer, CultureInfo.InvariantCulture, out int i))\n    {\n        return new ConditionLiteralExpression(negative ? -i : i);\n    }\n\n    throw new ConditionParseException($\"Invalid number format: {numberString}\");\n}\n>>>>>>> REPLACE\n```",
+  "tokens_in": 3767,
+  "tokens_out": 262,
+  "seconds": 3.43,
+  "cost_usd": 0.0003,
+  "price_in": 0.07,
+  "price_out": 0.14,
+  "model": "microsoft/phi-4",
+  "cached": false
+}

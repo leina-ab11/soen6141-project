@@ -1,0 +1,8 @@
+```diff
+<<<<<<< SEARCH
+        var validator = new LicenseValidator(loggerFactory);
+        validator.Validate(_licenseAccessor.Current);
+=======
+        _licenseAccessor.InitiateLicenseValidation();
+>>>>>>> REPLACE
+```

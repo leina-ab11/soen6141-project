@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\nvar errorMessageDetails = ;\nfor (int i = 0; i < Errors.Count; i++) {\n\terrorMessageDetails += $\"[{i}]: {Errors[i].PropertyName}\\n\";\n}\n=======\nvar errorMessageDetails = ;\nfor (int i = 0; i < Errors.Count; i++) {\n\tvar propertyName = Errors[i].PropertyName ?? \"<null>\";\n\terrorMessageDetails += $\"[{i}]: {propertyName}\\n\";\n}\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\nfor (int i = 0; i < failures.Count; i++) {\n\terrorMessageDetails += $\"[{i}]: {failures[i].ErrorMessage}\\n\";\n}\n=======\nfor (int i = 0; i < failures.Count; i++) {\n\tvar propertyName = failures[i].PropertyName ?? \"<null>\";\n\terrorMessageDetails += $\"[{i}]: {propertyName} - {failures[i].ErrorMessage}\\n\";\n}\n>>>>>>> REPLACE",
+  "tokens_in": 1387,
+  "tokens_out": 185,
+  "seconds": 6.32,
+  "cost_usd": 0.0011,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

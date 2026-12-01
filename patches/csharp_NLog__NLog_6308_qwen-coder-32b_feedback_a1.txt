@@ -1,0 +1,9 @@
+<<<<<<< SEARCH
+                    QuoteValue(destination, propertyValue.Name);
+                    destination.Append(':');
+=======
+                    destination.Append('"');
+                    AppendStringEscape(destination, propertyValue.Name, options.EscapeUnicode, 0);
+                    destination.Append('"');
+                    destination.Append(':');
+>>>>>>> REPLACE

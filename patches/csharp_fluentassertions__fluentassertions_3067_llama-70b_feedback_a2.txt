@@ -1,0 +1,56 @@
+```csharp
+<<<<<<< SEARCH
+public TSelf WithTracing(ITraceWriter writer = null)
+{
+    TraceWriter = writer ?? new StringBuilderTraceWriter();
+    return (TSelf)this;
+}
+=======
+public TSelf WithTracing(ITraceWriter writer = null)
+{
+    if (writer == null)
+    {
+        writer = new SynchronizedTraceWriter(new StringBuilderTraceWriter());
+    }
+    else
+    {
+        writer = new SynchronizedTraceWriter(writer);
+    }
+    TraceWriter = writer;
+    return (TSelf)this;
+}
+>>>>>>> REPLACE
+```
+
+```csharp
+<<<<<<< SEARCH
+// No SynchronizedTraceWriter class
+=======
+public class SynchronizedTraceWriter : ITraceWriter
+{
+    private readonly ITraceWriter innerWriter;
+    private readonly object lockObject = new object();
+
+    public SynchronizedTraceWriter(ITraceWriter innerWriter)
+    {
+        this.innerWriter = innerWriter;
+    }
+
+    public void Write(string message)
+    {
+        lock (lockObject)
+        {
+            innerWriter.Write(message);
+        }
+    }
+
+    public override string ToString()
+    {
+        lock (lockObject)
+        {
+            return innerWriter.ToString();
+        }
+    }
+}
+>>>>>>> REPLACE
+```

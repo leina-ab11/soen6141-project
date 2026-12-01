@@ -1,0 +1,62 @@
+```diff
+<<<<<<< SEARCH
+        if (messageTemplate.PositionalProperties != null)
+            return ConstructPositionalProperties(messageTemplate, messageTemplateParameters, messageTemplate.PositionalProperties);
+
+        return ConstructNamedProperties(messageTemplate, messageTemplateParameters);
+=======
+        if (messageTemplate.PositionalProperties != null)
+        {
+            var properties = ConstructPositionalProperties(messageTemplate, messageTemplateParameters, messageTemplate.PositionalProperties);
+            if (properties.Length < messageTemplateParameters.Length)
+                SelfLog.WriteLine("Extra arguments provided for positional properties in: {0}", messageTemplate);
+            return properties;
+        }
+
+        return ConstructNamedProperties(messageTemplate, messageTemplateParameters);
+>>>>>>> REPLACE
+```
+
+```diff
+<<<<<<< SEARCH
+        if (result.Length != messageTemplateParameters.Length)
+            SelfLog.WriteLine("Positional property count does not match parameter count: {0}", template);
+
+        if (next != result.Length)
+            Array.Resize(ref result, next);
+
+        return result;
+=======
+        if (result.Length != messageTemplateParameters.Length)
+        {
+            if (result.Length < messageTemplateParameters.Length)
+                SelfLog.WriteLine("Extra arguments provided for positional properties in: {0}", template);
+            else
+                SelfLog.WriteLine("Positional property count does not match parameter count: {0}", template);
+        }
+
+        if (next != result.Length)
+            Array.Resize(ref result, next);
+
+        return result;
+>>>>>>> REPLACE
+```
+
+```diff
+<<<<<<< SEARCH
+        if (namedProperties.Length != messageTemplateParameters.Length)
+        {
+            matchedRun = Math.Min(namedProperties.Length, messageTemplateParameters.Length);
+            SelfLog.WriteLine("Named property count does not match parameter count: {0}", template);
+        }
+=======
+        if (namedProperties.Length != messageTemplateParameters.Length)
+        {
+            matchedRun = Math.Min(namedProperties.Length, messageTemplateParameters.Length);
+            if (namedProperties.Length < messageTemplateParameters.Length)
+                SelfLog.WriteLine("Extra arguments provided for named properties in: {0}", template);
+            else
+                SelfLog.WriteLine("Named property count does not match parameter count: {0}", template);
+        }
+>>>>>>> REPLACE
+```

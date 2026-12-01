@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n            .ForCondition(Subject?[code] != null)\n            .FailWith(\"Expected {context:JSON node} to have property {0}{reason}.\", code);\n=======\n            .ForCondition(Subject?.TryGetPropertyValue(code, out JsonNode? value) ?? false)\n            .FailWith(\"Expected {context:JSON node} to have property {0}{reason}.\", code);\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\n            .ForCondition(Subject?[code] is null)\n            .BecauseOf(because, becauseArgs)\n            .FailWith(\"Did not expect {context:JSON node} to have property {0}{reason}.\", code);\n=======\n            .ForCondition(!(Subject?.TryGetPropertyValue(code, out JsonNode? value) ?? false))\n            .BecauseOf(because, becauseArgs)\n            .FailWith(\"Did not expect {context:JSON node} to have property {0}{reason}.\", code);\n>>>>>>> REPLACE",
+  "tokens_in": 2457,
+  "tokens_out": 196,
+  "seconds": 1.45,
+  "cost_usd": 0.000308,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

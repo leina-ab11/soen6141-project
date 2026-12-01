@@ -1,0 +1,23 @@
+<<<<<<< SEARCH
+        if self.default is True and self.flag_value is not UNSET:
+            self.default = self.flag_value
+=======
+        if self.default is True and callable(self.flag_value):
+            self.default = self.flag_value()
+        elif self.default is True and self.flag_value is not UNSET:
+            self.default = self.flag_value
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        if self.flag_value is UNSET:
+            if self.is_flag:
+                self.flag_value = True
+            else:
+                self.flag_value = None
+=======
+        if self.flag_value is UNSET:
+            if self.is_flag:
+                self.flag_value = True if not callable(self.default) else self.default()
+            else:
+                self.flag_value = None
+>>>>>>> REPLACE

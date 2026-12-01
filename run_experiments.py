@@ -5,7 +5,7 @@ Run LLM repair experiments over the benchmark, in Python and C#.
 One runner, four configurations, the same oracle in both languages.
 
   baseline   one prompt, no help, 1 call            (the floor)
-  context    the buggy function only, not the file  (family A)
+  context    the same window plus the failing test's source (family A)
   feedback   show the test failure, retry           (family B, 3 calls)
   sample     3 candidates, tests pick the winner    (family C, 3 calls)
 
@@ -40,6 +40,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -69,7 +70,14 @@ TEST_TIMEOUT = 300
 INSTALL_TIMEOUT = 900
 BUILD_TIMEOUT = 900
 
-MAX_FILE_CHARS = 20000                    # ~5k tokens, keeps us inside 16K
+# The regression check runs the WHOLE test project, which on a large repo
+# (NLog's unit suite is thousands of tests) takes far longer than the
+# handful of targeted tests. Given its own budget, because sharing
+# TEST_TIMEOUT made a slow suite indistinguishable from a broken patch.
+SUITE_TIMEOUT = 900
+
+MAX_FILE_CHARS = 20000                    # ~5k tokens, floor for a single file
+TOTAL_SOURCE_CHARS = 44000                # ~11k tokens of source in total
 MAX_TEST_OUTPUT = 3000
 BUDGET = 3                                # model calls per technique
 
@@ -123,8 +131,11 @@ Reply with one or more edit blocks in exactly this format:
 >>>>>>> REPLACE
 
 Rules:
-- The SEARCH section must match the source character for character,
-  including indentation. Keep it short but unique.
+- Copy the SEARCH lines VERBATIM from the source shown above, including
+  indentation. Do not retype them from memory and do not reformat them.
+- Keep SEARCH short: 2 to 6 lines is ideal. Long blocks are more likely
+  to contain a transcription error and fail to apply.
+- Choose lines that appear exactly once in the file.
 - Do not modify test files.
 - Do not explain. Output only edit blocks."""
 
@@ -139,13 +150,21 @@ def log(msg):
         fh.write(msg + "\n")
 
 
+TIMEOUT_MARK = "TIMEOUT after "
+
+
+def timed_out(out):
+    """A timeout is not a test failure and must never be scored as one."""
+    return (out or "").startswith(TIMEOUT_MARK)
+
+
 def run(cmd, cwd=None, timeout=120):
     try:
         p = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True,
                            timeout=timeout, encoding="utf-8", errors="replace")
         return p.returncode, (p.stdout or "") + (p.stderr or "")
     except subprocess.TimeoutExpired:
-        return -1, f"TIMEOUT after {timeout}s"
+        return -1, f"{TIMEOUT_MARK}{timeout}s"
     except FileNotFoundError as e:
         return -1, f"COMMAND NOT FOUND: {e}"
 
@@ -255,72 +274,319 @@ def call_model(model_id, messages, run_index, temperature):
 # prompts
 # --------------------------------------------------------------------------
 
-def extract_function(content, lang):
-    """
-    Family A, cheap version: narrow the context to the enclosing
-    declaration rather than the whole file. This is the perfect-fault-
-    localisation assumption most Defects4J-era repair work makes.
-    """
-    if lang == "python":
-        starts = [i for i, l in enumerate(content.splitlines())
-                  if re.match(r"\s*(def|class)\s+\w+", l)]
-    else:
-        starts = [i for i, l in enumerate(content.splitlines())
-                  if re.search(r"\b(public|private|internal|protected)\b.*\(", l)]
-    if not starts:
-        return content[:MAX_FILE_CHARS]
-    # keep the largest slice that still fits
-    return content[:MAX_FILE_CHARS]
+HUNK_RE = re.compile(r"^@@ -(\d+)(?:,(\d+))? \+")
+DECL_RE = {
+    "python": re.compile(r"^(\s*)(?:@|def\s|class\s|async\s+def\s)"),
+    "csharp": re.compile(r"^(\s*)(?:\[|public\s|private\s|internal\s|protected\s|class\s|struct\s)"),
+}
 
 
-def build_prompt(inst, sources, test_output, technique, ablate="none"):
+def changed_lines(repo_path, merge, path):
+    """
+    Line ranges in the PRE-FIX file that the developer's patch touched.
+
+    Read straight from git, so no network call and no guessing. This is
+    the perfect-fault-localisation assumption: the model is told WHERE
+    the bug is and only has to work out WHAT is wrong with it. It is the
+    standard convention in Defects4J-era repair work and it is disclosed
+    as an assumption, not hidden.
+    """
+    code, out = run(["git", "diff", "-U0", f"{merge}~1", merge, "--", path],
+                    cwd=repo_path, timeout=120)
+    if code != 0:
+        return []
+    spans = []
+    for line in out.splitlines():
+        m = HUNK_RE.match(line)
+        if m:
+            a, b = int(m.group(1)), int(m.group(2) or 1)
+            spans.append((a, a + max(b, 1)))
+    return spans
+
+
+def localize(content, spans, lang, pad=70):
+    """
+    Cut windows around the changed regions, each grown out to the enclosing
+    declaration. A fix often touches two distant places in one file, so this
+    emits one window per cluster rather than one span covering both.
+
+    Returns (excerpt, whole_file_was_sent).
+    """
+    lines = content.splitlines(keepends=True)
+    if not spans or len(content) <= MAX_FILE_CHARS:
+        return content, len(content) <= MAX_FILE_CHARS
+
+    decl = DECL_RE.get(lang, DECL_RE["python"])
+
+    def grow(a, b):
+        lo = max(0, a - 1 - pad)
+        hi = min(len(lines), b + pad)
+        for i in range(lo, max(-1, lo - 250), -1):          # up to its declaration
+            if i < len(lines) and decl.match(lines[i]):
+                lo = i
+                break
+        base = len(lines[lo]) - len(lines[lo].lstrip()) if lo < len(lines) else 0
+        for i in range(hi, min(len(lines), hi + 250)):      # down to the next one
+            m = decl.match(lines[i])
+            if m and len(m.group(1)) <= base:
+                hi = i
+                break
+        return lo, hi
+
+    windows = sorted(grow(a, b) for a, b in spans)
+
+    merged = []
+    for lo, hi in windows:
+        if merged and lo <= merged[-1][1] + 10:
+            merged[-1][1] = max(merged[-1][1], hi)
+        else:
+            merged.append([lo, hi])
+
+    # if the windows add up to more than the file, just send the file
+    total = sum(sum(len(x) for x in lines[lo:hi]) for lo, hi in merged)
+    if total >= len(content):
+        return content, True
+
+    out, prev = [], 0
+    for lo, hi in merged:
+        out.append(f"# ... lines {prev + 1}-{lo} omitted ...\n" if lo > prev else "")
+        out.append("".join(lines[lo:hi]))
+        prev = hi
+    if prev < len(lines):
+        out.append(f"# ... lines {prev + 1}-{len(lines)} omitted ...\n")
+
+    excerpt = "".join(out)
+    if len(excerpt) > TOTAL_SOURCE_CHARS:
+        excerpt = excerpt[:TOTAL_SOURCE_CHARS] + "\n# ... cut ...\n"
+    return excerpt, False
+
+
+def build_prompt(inst, views, test_output, technique, ablate="none", extra=None):
     parts = [f"Repository: {inst['repo']}  ({inst['lang']})",
              f"Bug description: {inst['title']}", ""]
-    body = (inst.get("body") or "").strip()
-    if body:
-        parts += [f"Details: {body[:800]}", ""]
-    parts.append("Source file(s) containing the bug:")
-    for path, content in sources.items():
-        if technique == "context":
-            content = extract_function(content, inst["lang"])
-        if len(content) > MAX_FILE_CHARS:
-            content = content[:MAX_FILE_CHARS] + "\n# ... truncated ...\n"
-        parts.append(f"\n--- {path} ---\n{content}")
+    # The linked issue is included; the pull request body is NOT.
+    #
+    # An issue is written by the reporter before any fix exists, so it can
+    # only describe symptoms. A PR body is written by the person who just
+    # wrote the fix and routinely describes it - an audit of these 53
+    # instances found bodies naming the exact method added ("I added a
+    # private _default_map_has utility method"), the exact function to call
+    # ("the fix uses get_help_option_names()"), and the exact approach
+    # ("lazily resolving the default value at the time of use").
+    #
+    # Including those would leak the answer on roughly a quarter of the
+    # benchmark and inflate every success rate. Excluded by rule rather
+    # than case by case, so the criterion is reproducible.
+    issue = (inst.get("issue_title") or "").strip()
+    if issue:
+        closes = (inst.get("closes_issue") or "").strip()
+        parts += [f"Linked issue{f' #{closes}' if closes else ''}: {issue}", ""]
+    parts.append("The code containing the bug. Where a file is long you are "
+                 "shown the region the bug is in, not the whole file:")
+    localized = False
+    for path, (excerpt, whole) in views.items():
+        if not whole:
+            localized = True
+        parts.append(f"\n--- {path} ---\n{excerpt}")
+
+    # Family A: the same window, plus the source of the test that is failing.
+    if technique == "context" and extra:
+        parts.append("\nThe test that is failing, for reference. Do not edit it:")
+        for path, content in extra.items():
+            parts.append(f"\n--- {path} ---\n{content}")
     # Ablation: drop the failing test output, to measure how much of the
     # score comes from the error message rather than from the bug report.
     if ablate != "no-test-output":
         parts += ["", "Output of the failing test:", "```",
                   test_output[-MAX_TEST_OUTPUT:], "```"]
     parts += ["", "Produce the edit blocks that fix this bug."]
-    return "\n".join(parts)
+    return "\n".join(parts), localized
 
 
 # --------------------------------------------------------------------------
 # patch application
 # --------------------------------------------------------------------------
 
+OPEN_RE = re.compile(r"^\s*<{5,9}\s*(SEARCH)?\s*$")
+SEP_RE = re.compile(r"^\s*={5,9}\s*$")
+CLOSE_RE = re.compile(r"^\s*>{5,9}\s*(REPLACE|SEARCH)?\s*$")
+
+
 def parse_blocks(text):
-    return [(m.group(1), m.group(2)) for m in BLOCK_RE.finditer(text)]
+    """
+    Pull SEARCH/REPLACE pairs out of a model response.
+
+    Returns (blocks, strict) where `strict` is True only if the response
+    obeyed the exact format asked for. Small models get the idea right and
+    the punctuation wrong: they drop the word SEARCH, write >>>>>>> where a
+    ======= belongs, or swap the separator and the closing marker. Rejecting
+    those measures markup compliance rather than repair ability, so they are
+    accepted - and counted separately, so both numbers can be reported.
+    """
+    def has_marker(s):
+        return any(OPEN_RE.match(l) or SEP_RE.match(l) or CLOSE_RE.match(l)
+                   for l in s.splitlines())
+
+    strict = [(m.group(1), m.group(2)) for m in BLOCK_RE.finditer(text)]
+    # A stray marker swallowed into the body means the response was not
+    # really well-formed, however well the regex coped.
+    if strict and not any(has_marker(s) or has_marker(r) for s, r in strict):
+        return strict, True
+
+    blocks, lines = [], text.splitlines()
+    i, n = 0, len(lines)
+    while i < n:
+        if not OPEN_RE.match(lines[i]):
+            i += 1
+            continue
+        i += 1
+        search = []
+        while i < n and not (SEP_RE.match(lines[i]) or CLOSE_RE.match(lines[i])):
+            if OPEN_RE.match(lines[i]):
+                break
+            search.append(lines[i])
+            i += 1
+        if i >= n or OPEN_RE.match(lines[i]):
+            continue
+        # Consume the divider. Models sometimes emit two markers back to
+        # back (">>>>>>> REPLACE" then "======="); treat the run as one.
+        while i < n and (SEP_RE.match(lines[i]) or CLOSE_RE.match(lines[i])):
+            i += 1
+        replace = []
+        while i < n and not (SEP_RE.match(lines[i]) or CLOSE_RE.match(lines[i])
+                             or OPEN_RE.match(lines[i])):
+            replace.append(lines[i])
+            i += 1
+        if i < n and not OPEN_RE.match(lines[i]):
+            i += 1                                 # consume the closing marker
+        s = "\n".join(search).strip("\n")
+        r = "\n".join(replace).strip("\n")
+        if s.strip():
+            blocks.append((s, r))
+    return blocks, False
+
+
+def locate(content, search):
+    """
+    Find `search` in `content`, trying progressively looser matches.
+
+    Small models reproduce code almost-but-not-exactly: a trailing space
+    dropped, a tab turned into spaces, a block re-indented. Scoring those
+    as repair failures would measure the model's transcription accuracy
+    rather than its ability to fix bugs, so the matcher tolerates them.
+
+    How each patch matched is recorded in the results as `match_mode`, so
+    the proportion needing loose matching is reportable rather than hidden.
+
+    Returns (start, end, mode) or (None, None, reason).
+    """
+    if not search.strip():
+        return None, None, "empty_search"
+
+    # 1. exact
+    n_exact = content.count(search)
+    if n_exact == 1:
+        i = content.find(search)
+        return i, i + len(search), "exact"
+    if n_exact > 1:
+        return None, None, "ambiguous"
+
+    lines = content.splitlines(keepends=True)
+    slines = search.splitlines()
+    k = len(slines)
+    if k == 0 or k > len(lines):
+        return None, None, "no_match"
+
+    def span(i):
+        start = sum(len(x) for x in lines[:i])
+        return start, start + sum(len(x) for x in lines[i:i + k])
+
+    def scan(f):
+        want = [f(x) for x in slines]
+        return [i for i in range(len(lines) - k + 1)
+                if [f(x) for x in lines[i:i + k]] == want]
+
+    # 2. ignore trailing whitespace
+    hits = scan(lambda s: s.rstrip())
+    if len(hits) == 1:
+        return (*span(hits[0]), "trailing_ws")
+    if len(hits) > 1:
+        return None, None, "ambiguous"
+
+    # 3. ignore indentation and tab/space differences
+    hits = scan(lambda s: s.strip().replace("\t", " "))
+    if len(hits) == 1:
+        return (*span(hits[0]), "reindent")
+    if len(hits) > 1:
+        return None, None, "ambiguous"
+
+    # 4. ignore all internal whitespace (last resort, needs >= 2 real lines)
+    if len([s for s in slines if s.strip()]) >= 2:
+        squash = lambda s: re.sub(r"\s+", "", s)
+        hits = scan(squash)
+        if len(hits) == 1:
+            return (*span(hits[0]), "whitespace_only")
+        if len(hits) > 1:
+            return None, None, "ambiguous"
+
+    return None, None, "no_match"
+
+
+def reindent(replace, old_text):
+    """Shift `replace` to the indentation the file actually uses."""
+    def lead(block):
+        for ln in block.splitlines():
+            if ln.strip():
+                return ln[: len(ln) - len(ln.lstrip())]
+        return ""
+    want, have = lead(old_text), lead(replace)
+    if want == have:
+        return replace
+    out = []
+    for ln in replace.splitlines():
+        if not ln.strip():
+            out.append(ln)
+        elif have and ln.startswith(have):
+            out.append(want + ln[len(have):])
+        else:
+            out.append(want + ln.lstrip())
+    return "\n".join(out)
 
 
 def apply_blocks(repo_path, sources, blocks):
-    """Returns (ok, reason). ok=False means the output was INVALID."""
+    """Returns (ok, reason, mode). ok=False means the output was INVALID."""
     if not blocks:
-        return False, "no_edit_blocks"
+        return False, "no_edit_blocks", ""
     current = dict(sources)
+    modes = []
     for i, (search, replace) in enumerate(blocks, 1):
-        target = None
+        hit = None
         for path, content in current.items():
-            if content.count(search) == 1:
-                target = path
+            s, e, mode = locate(content, search)
+            if s is not None:
+                hit = (path, s, e, mode)
                 break
-        if target is None:
-            ambiguous = any(c.count(search) > 1 for c in current.values())
-            return False, f"block{i}_{'ambiguous' if ambiguous else 'no_match'}"
-        current[target] = current[target].replace(search, replace, 1)
+            if mode == "ambiguous":
+                hit = ("", 0, 0, "ambiguous")
+        if hit is None or hit[3] == "ambiguous":
+            why = "ambiguous" if hit else "no_match"
+            return False, f"block{i}_{why}", ""
+        path, s, e, mode = hit
+        text = current[path]
+        old = text[s:e]
+        body = replace if mode in ("exact", "trailing_ws") else reindent(replace, old)
+        # A line-based span swallows the final newline; the model's
+        # replacement rarely ends with one. Without this the next line
+        # gets welded onto the last replaced line.
+        if old.endswith("\n") and not body.endswith("\n"):
+            body += "\n"
+        current[path] = text[:s] + body + text[e:]
+        modes.append(mode)
     for path, content in current.items():
         (repo_path / path).write_text(content, encoding="utf-8")
-    return True, "applied"
+    worst = ("exact", "trailing_ws", "reindent", "whitespace_only")
+    mode = max(modes, key=worst.index) if modes else ""
+    return True, "applied", mode
 
 
 # --------------------------------------------------------------------------
@@ -381,6 +647,12 @@ class PythonBackend:
             self._ensure_install(force=True)
             _, out = run([str(self.py), "-m", "pytest", "-x", "-q", "--no-header", *tests],
                          cwd=self.path, timeout=TEST_TIMEOUT)
+        if timed_out(out):
+            # The failing-test output IS the prompt's error message.
+            # Feeding the model the literal string "TIMEOUT after 300s"
+            # would run a degraded experiment that still counts as a fair
+            # attempt. Skip the instance visibly instead.
+            return False, "pre-fix test run timed out"
         return True, out
 
     @staticmethod
@@ -408,10 +680,17 @@ class PythonBackend:
         tests = split_list(inst["test_files"])
         code, out = run([str(self.py), "-m", "pytest", "-x", "-q", "--no-header", *tests],
                         cwd=self.path, timeout=TEST_TIMEOUT)
+        if timed_out(out):
+            return False, "target_tests_timeout", out
         if code != 0:
             return False, "target_tests_fail", out
         code, out = run([str(self.py), "-m", "pytest", "-q", "--no-header"],
-                        cwd=self.path, timeout=TEST_TIMEOUT * 3)
+                        cwd=self.path, timeout=SUITE_TIMEOUT)
+        if timed_out(out):
+            # Reported separately: the patch may well be correct, we simply
+            # could not finish checking. Scoring it as a regression would
+            # understate the pass rate of whichever repo has a slow suite.
+            return False, "suite_timeout", out
         if code != 0:
             return False, "regression_in_suite", out
         return True, "fixed", out
@@ -507,14 +786,22 @@ class CSharpBackend:
                 out.append(n)
         return "|".join(f"FullyQualifiedName~{n}" for n in out)
 
+    # Restore results depend on BOTH the repo and the target framework we
+    # pin, and obj/ survives git clean. Caching on the repo alone leaves a
+    # stale project.assets.json whenever a later instance needs a different
+    # framework, and every such instance dies with NETSDK1005.
     def _restore(self, force=False):
-        if self.repo in self.RESTORED and not force:
+        key = (self.repo, self.tfm or "")
+        if key in self.RESTORED and not force:
             return True, ""
         code, out = run(["dotnet", "restore", str(self.proj)] + MSBUILD_PROPS,
                         timeout=INSTALL_TIMEOUT)
         if code == 0:
-            self.RESTORED.add(self.repo)
+            self.RESTORED.add(key)
         return code == 0, out[-800:]
+
+    STALE = ("NU1", "NETSDK1005", "project.assets.json",
+             "doesn't have a target for", "assets file")
 
     def _build(self):
         ok, out = self._restore()
@@ -525,13 +812,26 @@ class CSharpBackend:
         if self.tfm:
             cmd += ["-f", self.tfm]
         code, out = run(cmd, timeout=BUILD_TIMEOUT)
-        if code != 0 and "NU1" in out:
-            # A package reference changed between commits - restore again.
-            log("    package error - restoring again")
+
+        if code != 0 and any(s in out for s in self.STALE):
+            # Stale restore artefacts from a different commit or framework.
+            log("    stale restore - restoring again")
             ok, rout = self._restore(force=True)
             if not ok:
                 return False, rout
             code, out = run(cmd, timeout=BUILD_TIMEOUT)
+
+        if code != 0 and any(s in out for s in self.STALE):
+            # Still stale: obj/ itself is poisoned. Clear it and start over.
+            log("    clearing obj/ and restoring from scratch")
+            for d in self.path.rglob("obj"):
+                if d.is_dir():
+                    shutil.rmtree(d, ignore_errors=True)
+            ok, rout = self._restore(force=True)
+            if not ok:
+                return False, rout
+            code, out = run(cmd, timeout=BUILD_TIMEOUT)
+
         return code == 0, out[-800:]
 
     def setup(self, inst):
@@ -558,6 +858,12 @@ class CSharpBackend:
         if self.tfm:
             cmd += ["-f", self.tfm]
         _, out = run(cmd, timeout=TEST_TIMEOUT)
+        if timed_out(out):
+            # The failing-test output IS the prompt's error message.
+            # Feeding the model the literal string "TIMEOUT after 300s"
+            # would run a degraded experiment that still counts as a fair
+            # attempt. Skip the instance visibly instead.
+            return False, "pre-fix test run timed out"
         return True, out
 
     def compiles(self, inst):
@@ -571,13 +877,20 @@ class CSharpBackend:
         if self.tfm:
             cmd += ["-f", self.tfm]
         code, out = run(cmd, timeout=TEST_TIMEOUT)
+        if timed_out(out):
+            return False, "target_tests_timeout", out
         if code != 0:
             return False, "target_tests_fail", out
         cmd2 = (["dotnet", "test", str(self.proj), "--no-build", "--no-restore",
                  "-v", "quiet"] + MSBUILD_PROPS)
         if self.tfm:
             cmd2 += ["-f", self.tfm]
-        code, out = run(cmd2, timeout=TEST_TIMEOUT * 2)
+        code, out = run(cmd2, timeout=SUITE_TIMEOUT)
+        if timed_out(out):
+            # See the Python backend: a suite we could not finish is not a
+            # regression. NLog's unit suite is thousands of tests, so this
+            # distinction decides whether that repo's pass rate is real.
+            return False, "suite_timeout", out
         if code != 0:
             return False, "regression_in_suite", out
         return True, "fixed", out
@@ -593,12 +906,25 @@ def backend_for(inst):
 # --------------------------------------------------------------------------
 
 def judge(be, inst, sources, text, result):
-    """Fills applied / compiled / passed on `result`. Returns (passed, note)."""
-    blocks = parse_blocks(text)
-    result["n_blocks"] = len(blocks)
+    """
+    Fills applied / compiled / passed on `result`. Returns (passed, note).
 
-    applied, reason = apply_blocks(be.path, sources, blocks)
-    result["applied"] = int(applied)
+    For a multi-attempt technique the tiers are recorded as "did ANY attempt
+    reach this tier", not "did the last one". Otherwise a technique that
+    produces a usable patch on attempt 1 and a broken one on attempt 3 is
+    logged as invalid, and three attempts can score below one - which makes
+    validity incomparable across techniques of different budgets.
+    """
+    blocks, strict = parse_blocks(text)
+    result["n_blocks"] = len(blocks)
+    result["format_strict"] = max(int(result.get("format_strict") or 0), int(strict))
+
+    applied, reason, mode = apply_blocks(be.path, sources, blocks)
+    if applied:
+        result["applied"] = 1
+        result["match_mode"] = mode
+    elif not result.get("applied"):
+        result["match_mode"] = result.get("match_mode") or mode
     if not applied:
         result["reason"] = reason
         return False, reason
@@ -607,7 +933,7 @@ def judge(be, inst, sources, text, result):
     if compiled is None:
         result["compiled"] = ""              # Python: tier does not exist
     else:
-        result["compiled"] = int(compiled)
+        result["compiled"] = max(int(result["compiled"] or 0), int(compiled))
         if not compiled:
             result["reason"] = "compile_failed"
             return False, "compile_failed"
@@ -631,9 +957,26 @@ def run_one(inst, model_id, technique, be, sources, fail_output, ablate="none"):
         "applied": 0, "compiled": "", "passed": 0, "reason": "",
         "calls": 0, "tokens_in": 0, "tokens_out": 0,
         "seconds": 0.0, "cost_usd": 0.0, "cached": 1, "n_blocks": 0,
+        "match_mode": "", "localized": 0, "format_strict": 0,
     }
 
-    prompt = build_prompt(inst, sources, fail_output, technique, ablate)
+    # Perfect fault localisation: show the region the developer's patch
+    # touched, grown out to the enclosing declaration, rather than a file
+    # that may be 100,000 characters long.
+    views, extra = {}, {}
+    for path, content in sources.items():
+        spans = changed_lines(be.path, inst["merge_commit"], path)
+        views[path] = localize(content, spans, inst["lang"])
+    if technique == "context":
+        for rel in split_list(inst["test_files"]):
+            f = be.path / rel
+            if f.exists():
+                t = f.read_text(encoding="utf-8", errors="replace")
+                extra[rel] = t[:MAX_FILE_CHARS]
+
+    prompt, truncated = build_prompt(inst, views, fail_output, technique,
+                                     ablate, extra)
+    base["localized"] = int(truncated)
     messages = [{"role": "system", "content": SYSTEM_PROMPT},
                 {"role": "user", "content": prompt}]
 
@@ -646,8 +989,12 @@ def run_one(inst, model_id, technique, be, sources, fail_output, ablate="none"):
         if not resp["cached"]:
             base["cached"] = 0
 
+    # Model ids can hold "/" and ":" (an --extra-model slug), which would be
+    # read as a directory. Repo keeps its existing "__" convention so the
+    # patches already on disk stay consistently named.
+    safe = lambda s: re.sub(r"[^A-Za-z0-9._-]", "_", str(s))
     stem = (f"{inst['lang']}_{inst['repo'].replace('/', '__')}"
-            f"_{inst['pr_number']}_{model_id}_{label}")
+            f"_{inst['pr_number']}_{safe(model_id)}_{safe(label)}")
     PATCH_DIR.mkdir(exist_ok=True)
 
     inst_started = time.time()
@@ -751,8 +1098,18 @@ def write_results(rows):
         if key not in seen:
             seen.add(key)
             merged.append(r)
+    # Union of keys, so a results.csv written before a column was added
+    # does not crash the writer halfway through a night.
+    fields = []
+    for r in merged:
+        for k in r:
+            if k not in fields:
+                fields.append(k)
+    for r in merged:
+        for k in fields:
+            r.setdefault(k, "")
     with RESULTS.open("w", newline="", encoding="utf-8") as fh:
-        w = csv.DictWriter(fh, fieldnames=merged[0].keys())
+        w = csv.DictWriter(fh, fieldnames=fields)
         w.writeheader()
         w.writerows(merged)
 
@@ -813,14 +1170,39 @@ def main():
     ap.add_argument("--technique", choices=["baseline", "context", "feedback", "sample"])
     ap.add_argument("--ablate", default="none",
                     choices=["none", "no-test-output", "blind-retry"],
-                    help="no-test-output: drop the failing test from the prompt "
-                         "(baseline/context). blind-retry: retry without saying "
-                         "why it failed (feedback).")
+                    help="no-test-output: drop the failing test output from the "
+                         "prompt (baseline/context). blind-retry: retry without "
+                         "saying why it failed (feedback).")
     ap.add_argument("--model", action="append", choices=list(MODELS))
+    ap.add_argument("--extra-model", metavar="SLUG[:IN:OUT]",
+                    help="Register an extra OpenRouter model for a one-off "
+                         "validity probe, e.g. deepseek/deepseek-chat. "
+                         "Optionally append input and output prices per "
+                         "million tokens. Results are tagged 'probe:<slug>' so "
+                         "they stay out of the three-model comparison.")
     ap.add_argument("--lang", choices=["python", "csharp"])
     ap.add_argument("--limit", type=int)
     ap.add_argument("--summary", action="store_true")
+    ap.add_argument("--benchmark", metavar="CSV",
+                    help="Instance file to use instead of screened.csv. Used "
+                         "for the expanded-benchmark replication, so the "
+                         "frozen screened.csv stays untouched.")
+    ap.add_argument("--results", metavar="CSV",
+                    help="Results file to append to instead of results.csv. "
+                         "Keeps a replication run out of the finished results.")
     args = ap.parse_args()
+
+    # Rebind the module-level paths BEFORE anything reads them. Both the
+    # benchmark loader and write_results/resume read these globals, so a
+    # replication run on a different instance set writes to its own file
+    # and cannot overwrite or resume against the finished results.
+    global BENCHMARK, RESULTS
+    if args.benchmark:
+        BENCHMARK = Path(args.benchmark)
+        if not BENCHMARK.exists():
+            sys.exit(f"--benchmark {BENCHMARK} not found")
+    if args.results:
+        RESULTS = Path(args.results)
 
     if args.summary:
         summarize()
@@ -828,12 +1210,27 @@ def main():
     if not args.technique:
         sys.exit("--technique is required (baseline | context | feedback | sample)")
 
+    probe = None
+    if args.extra_model:
+        bits = args.extra_model.split(":")
+        slug = bits[0]
+        pin = float(bits[1]) if len(bits) > 1 else 0.0
+        pout = float(bits[2]) if len(bits) > 2 else 0.0
+        probe = f"probe:{slug}"
+        MODELS[probe] = {"name": slug, "price_in": pin, "price_out": pout}
+        log(f"probe model registered: {slug}")
+        if not pin and not pout:
+            log("  (no prices given - cost will report as $0 for this model)")
+
     instances = load_benchmark()
     if args.lang:
         instances = [i for i in instances if i["lang"] == args.lang]
     if args.limit:
         instances = instances[: args.limit]
-    models = args.model or list(MODELS)
+    if probe:
+        models = [probe]                     # a probe runs alone, never mixed in
+    else:
+        models = args.model or [m for m in MODELS if not m.startswith("probe:")]
 
     label = args.technique if args.ablate == "none" \
         else f"{args.technique}+{args.ablate}"

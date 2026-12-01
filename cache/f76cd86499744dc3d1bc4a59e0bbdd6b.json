@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n        if self.default_map is not None:\n            value = self.default_map.get(name, UNSET)\n\n            if call and callable(value):\n                return value()\n\n            return value\n\n        return UNSET\n=======\n        if self.default_map is not None:\n            value = self.default_map.get(name, UNSET)\n\n            if call and callable(value):\n                return value()\n\n            if value is UNSET:\n                return None\n\n            return value\n\n        return None\n>>>>>>> REPLACE",
+  "tokens_in": 3549,
+  "tokens_out": 99,
+  "seconds": 5.65,
+  "cost_usd": 0.002441,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

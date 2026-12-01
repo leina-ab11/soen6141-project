@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n            try:\n                _netrc = netrc(netrc_path).authenticators(host)\n                if _netrc:\n                    # Return with login / password\n                    login_i = 0 if _netrc[0] else 1\n                    return (_netrc[login_i], _netrc[2])\n            except (NetrcParseError, OSError):\n                # If there was a parsing error or a permissions issue reading the file,\n                # we'll just skip netrc auth unless explicitly asked to raise errors.\n                if raise_errors:\n                    raise\n=======\n            try:\n                _netrc = netrc(netrc_path).authenticators(host)\n                if _netrc and _netrc[0] and _netrc[1] and _netrc[2]:\n                    # Return with login / password\n                    return (_netrc[0], _netrc[2])\n            except (NetrcParseError, OSError):\n                # If there was a parsing error or a permissions issue reading the file,\n                # we'll just skip netrc auth unless explicitly asked to raise errors.\n                if raise_errors:\n                    raise\n>>>>>>> REPLACE",
+  "tokens_in": 1642,
+  "tokens_out": 239,
+  "seconds": 1.75,
+  "cost_usd": 0.000241,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

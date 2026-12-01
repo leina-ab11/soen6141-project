@@ -1,0 +1,11 @@
+{
+  "text": "```csharp\n<<<<<<< \n            if (ex is OperationCanceledException && timeoutCancellationTokenSource.IsCancellationRequested)\n            {\n                await onTimeoutAsync(context, timeout, actionTask, ex).ConfigureAwait(continueOnCapturedContext);\n                throw new TimeoutRejectedException(\"The delegate executed asynchronously through TimeoutPolicy did not complete within the timeout.\", ex);\n            }\n=======\n            if (ex is OperationCanceledException && timeoutCancellationTokenSource.IsCancellationRequested)\n            {\n                await onTimeoutAsync(context, timeout, actionTask, ex).ConfigureAwait(continueOnCapturedContext);\n                throw new TimeoutRejectedException($\"The delegate executed asynchronously through TimeoutPolicy did not complete within the timeout of {timeout}.\", ex);\n            }\n>>>>>>> REPLACE\n\n<<<<<<< \n            if (ex is OperationCanceledException && timeoutCancellationTokenSource.IsCancellationRequested)\n            {\n                onTimeout(context, timeout, actionTask, ex);\n                throw new TimeoutRejectedException(\"The delegate executed through TimeoutPolicy did not complete within the timeout.\", ex);\n            }\n=======\n            if (ex is OperationCanceledException && timeoutCancellationTokenSource.IsCancellationRequested)\n            {\n                onTimeout(context, timeout, actionTask, ex);\n                throw new TimeoutRejectedException($\"The delegate executed through TimeoutPolicy did not complete within the timeout of {timeout}.\", ex);\n            }\n>>>>>>> REPLACE\n```",
+  "tokens_in": 1811,
+  "tokens_out": 268,
+  "seconds": 5.47,
+  "cost_usd": 0.000267,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

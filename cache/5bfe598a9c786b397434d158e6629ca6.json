@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n            if (Errors?.Any() == true) {\n                string errorMessageDetails = \"\";\n                for (int i = 0; i < Errors.Count; i++) {\n                    errorMessageDetails += $\"[{i}]: {Errors[i].PropertyName}\\n\";\n                }\n                errorMessage = $\"{errorMessageBanner}\\n----\\nProperties with Validation Errors:\\n{errorMessageDetails}\";\n            }\n            else {\n                errorMessage = $\"{errorMessageBanner}\";\n            }\n=======\n            if (Errors?.Any() == true) {\n                string errorMessageDetails = \"\";\n                for (int i = 0; i < Errors.Count; i++) {\n                    errorMessageDetails += $\"[{i}]: {Errors[i].PropertyName ?? \"(null)\"}\\n\";\n                }\n                errorMessage = $\"{errorMessageBanner}\\n----\\nProperties with Validation Errors:\\n{errorMessageDetails}\";\n            }\n            else {\n                errorMessage = $\"{errorMessageBanner}\";\n            }\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\n            for (int i = 0; i < failures.Count; i++) {\n                errorMessageDetails += $\"[{i}]: {failures[i].ErrorMessage}\\n\";\n            }\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\n            for (int i = 0; i < failures.Count; i++) {\n                errorMessageDetails += $\"[{i}]: {failures[i].ErrorMessage} for property {failures[i].PropertyName ?? \"(null)\"}\\n\";\n            }\n>>>>>>> REPLACE",
+  "tokens_in": 1391,
+  "tokens_out": 288,
+  "seconds": 1.53,
+  "cost_usd": 0.000231,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

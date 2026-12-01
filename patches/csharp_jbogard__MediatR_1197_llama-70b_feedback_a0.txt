@@ -1,0 +1,56 @@
+<<<<<<< SEARCH
+    public static void SetGenericRequestHandlerRegistrationLimitations(MediatRServiceConfiguration configuration)
+    {
+        MaxGenericTypeParameters = configuration.MaxGenericTypeParameters;
+        MaxTypesClosing = configuration.MaxTypesClosing;
+        MaxGenericTypeRegistrations = configuration.MaxGenericTypeRegistrations;
+        RegistrationTimeout = configuration.RegistrationTimeout;
+    }
+=======
+    public static void SetGenericRequestHandlerRegistrationLimitations(MediatRServiceConfiguration configuration)
+    {
+        MaxGenericTypeParameters = configuration.MaxGenericTypeParameters == 0 ? int.MaxValue : configuration.MaxGenericTypeParameters;
+        MaxTypesClosing = configuration.MaxTypesClosing == 0 ? int.MaxValue : configuration.MaxTypesClosing;
+        MaxGenericTypeRegistrations = configuration.MaxGenericTypeRegistrations == 0 ? int.MaxValue : configuration.MaxGenericTypeRegistrations;
+        RegistrationTimeout = configuration.RegistrationTimeout == 0 ? Timeout.Infinite : configuration.RegistrationTimeout;
+    }
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    public static void AddMediatRClassesWithTimeout(IServiceCollection services, MediatRServiceConfiguration configuration)
+    {
+        using(var cts = new CancellationTokenSource(RegistrationTimeout))
+        {
+            try
+            {
+                AddMediatRClasses(services, configuration, cts.Token);
+            }
+            catch (OperationCanceledException)
+            {
+                throw new TimeoutException("The generic handler registration process timed out.");
+            }
+        }
+    }
+=======
+    public static void AddMediatRClassesWithTimeout(IServiceCollection services, MediatRServiceConfiguration configuration)
+    {
+        if (RegistrationTimeout == Timeout.Infinite)
+        {
+            AddMediatRClasses(services, configuration);
+        }
+        else
+        {
+            using(var cts = new CancellationTokenSource(RegistrationTimeout))
+            {
+                try
+                {
+                    AddMediatRClasses(services, configuration, cts.Token);
+                }
+                catch (OperationCanceledException)
+                {
+                    throw new TimeoutException("The generic handler registration process timed out.");
+                }
+            }
+        }
+    }
+>>>>>>> REPLACE

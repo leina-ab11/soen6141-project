@@ -1,0 +1,11 @@
+{
+  "text": "```diff\n<<<<<<< SEARCH\npublic bool IsChildChainOf(PropertyChain parentChain) {\n    return ToString().StartsWith(parentChain.ToString());\n}\n=======\npublic bool IsChildChainOf(PropertyChain parentChain) {\n    if (parentChain == null || parentChain._memberNames.Count == 0) {\n        return false;\n    }\n\n    var parentChainString = parentChain.ToString();\n    var currentChainString = ToString();\n\n    if (!currentChainString.StartsWith(parentChainString)) {\n        return false;\n    }\n\n    var parentChainParts = parentChainString.Split(ValidatorOptions.Global.PropertyChainSeparator);\n    var currentChainParts = currentChainString.Split(ValidatorOptions.Global.PropertyChainSeparator);\n\n    if (parentChainParts.Length >= currentChainParts.Length) {\n        return false;\n    }\n\n    for (int i = 0; i < parentChainParts.Length; i++) {\n        if (!parentChainParts[i].Equals(currentChainParts[i], StringComparison.Ordinal)) {\n            return false;\n        }\n    }\n\n    return true;\n}\n>>>>>>> REPLACE\n```",
+  "tokens_in": 1551,
+  "tokens_out": 214,
+  "seconds": 3.24,
+  "cost_usd": 0.000139,
+  "price_in": 0.07,
+  "price_out": 0.14,
+  "model": "microsoft/phi-4",
+  "cached": false
+}

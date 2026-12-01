@@ -1,0 +1,11 @@
+{
+  "text": "To fix the `ArgumentNullException` in the `TestValidationResult` class when encountering a `null` `PropertyName`, we can add a check for `null` before proceeding with the operations that assume a non-null `PropertyName`. Here is the modification:\n\n```diff\n<<<<<<< SEARCH\nif (shouldNormalizePropertyName ? NormalizePropertyName(x.PropertyName) == propertyName : x.PropertyName == propertyName)\n                           || (string.IsNullOrEmpty(x.PropertyName) && string.IsNullOrEmpty(propertyName))\n                           || propertyName == ValidationTestExtension.MatchAnyFailure);\n=======\nif (x.PropertyName == null && propertyName == null)\n    return true;\n\nif (shouldNormalizePropertyName ? NormalizePropertyName(x.PropertyName) == propertyName : x.PropertyName == propertyName)\n                           || (string.IsNullOrEmpty(x.PropertyName) && string.IsNullOrEmpty(propertyName))\n                           || propertyName == ValidationTestExtension.MatchAnyFailure)\n>>>>>>> REPLACE\n```\n\nThis edit ensures that if both `x.PropertyName` and `propertyName` are `null`, the predicate returns `true`, thus avoiding the `ArgumentNullException`.",
+  "tokens_in": 1367,
+  "tokens_out": 202,
+  "seconds": 2.64,
+  "cost_usd": 0.000124,
+  "price_in": 0.07,
+  "price_out": 0.14,
+  "model": "microsoft/phi-4",
+  "cached": false
+}

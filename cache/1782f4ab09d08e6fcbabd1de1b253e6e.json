@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n        if item.help:\n            return f\"{item.type},{item.value}\\t{item.help}\"\n\n        return f\"{item.type},{item.value}\"\n=======\n        if item.help:\n            return f\"{item.type},{item.value}\\n{item.help}\"\n\n        return f\"{item.type},{item.value}\"\n>>>>>>> REPLACE",
+  "tokens_in": 2648,
+  "tokens_out": 67,
+  "seconds": 3.61,
+  "cost_usd": 0.001815,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

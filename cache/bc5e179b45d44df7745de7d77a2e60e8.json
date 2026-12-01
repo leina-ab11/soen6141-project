@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n            using (var rsa = RSA.Create())\n            {\n                rsa.ImportParameters(LicenseKeyParameters);\n            }\n>>>>>>> REPLACE\n=======\n\n            using (var rsa = RSA.Create(\"System.Security.Cryptography.RSA, System.Security.Cryptography.Algorithms\"))\n            {\n                rsa.ImportParameters(LicenseKeyParameters);\n            }\n>>>>>>> REPLACE\n\nThis change ensures that the RSA instance is created using the `System.Security.Cryptography` implementation, rather than relying on the host app's CryptoProviderFactory. This isolates the license validation from the host app's CryptoProviderFactory, fixing the bug.",
+  "tokens_in": 2721,
+  "tokens_out": 117,
+  "seconds": 3.85,
+  "cost_usd": 0.00031,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

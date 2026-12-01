@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n        /// <summary>\n        /// Parse number\n        /// </summary>\n        /// <param name=\"negative\">negative number? minus should be parsed first.</param>\n        /// <returns></returns>\n        private ConditionExpression ParseNumber(bool negative)\n        {\n            string numberString = _tokenizer.TokenValue;\n            _tokenizer.GetNextToken();\n            if (numberString.IndexOf('.') >= 0)\n            {\n                var d = double.Parse(numberString, CultureInfo.InvariantCulture);\n                return new ConditionLiteralExpression(negative ? -d : d);\n            }\n\n            var i = int.Parse(numberString, CultureInfo.InvariantCulture);\n            return new ConditionLiteralExpression(negative ? -i : i);\n        }\n>>>>>>> REPLACE\n        /// <summary>\n        /// Parse number\n        /// </summary>\n        /// <param name=\"negative\">negative number? minus should be parsed first.</param>\n        /// <returns></returns>\n        private ConditionExpression ParseNumber(bool negative)\n        {\n            string numberString = _tokenizer.TokenValue;\n            _tokenizer.GetNextToken();\n            if (numberString.IndexOf('.') >= 0)\n            {\n                var d = double.Parse(numberString, CultureInfo.InvariantCulture);\n                return new ConditionLiteralExpression(negative ? -d : d);\n            }\n\n            if (long.TryParse(numberString, NumberStyles.None, CultureInfo.InvariantCulture, out long i))\n            {\n                return new ConditionLiteralExpression(negative ? -i : i);\n            }\n            else\n            {\n                throw new ConditionParseException($\"Number is outside the range of long: {numberString}\");\n            }\n        }",
+  "tokens_in": 3992,
+  "tokens_out": 319,
+  "seconds": 5.02,
+  "cost_usd": 0.000501,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

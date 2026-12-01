@@ -1,0 +1,59 @@
+```diff
+<<<<<<< SEARCH
+                if (NameComparer.Equals(fastProperty.Name, name))
+                {
+                    propertyValue = new PropertyValue(_object, fastProperty);
+                    return true;
+                }
+            }
+            propertyValue = default(PropertyValue);
+            return false;
+        }
+
+        /// <summary>
+        /// Scans properties for name
+        /// </summary>
+        private bool TryListLookupPropertyValue(string name, out PropertyValue propertyValue)
+        {
+            foreach (var item in this)
+            {
+                if (NameComparer.Equals(item.Name, name))
+                {
+                    propertyValue = item;
+                    return true;
+                }
+            }
+            propertyValue = default(PropertyValue);
+            return false;
+        }
+=======
+                if (NameComparer.Equals(fastProperty.Name, name))
+                {
+                    propertyValue = new PropertyValue(_object, fastProperty);
+                    return true;
+                }
+            }
+            propertyValue = default(PropertyValue);
+            return false;
+        }
+
+        /// <summary>
+        /// Scans properties for name
+        /// </summary>
+        private bool TryListLookupPropertyValue(string name, out PropertyValue propertyValue)
+        {
+            foreach (var item in this)
+            {
+                if (NameComparer.Equals(item.Name, name))
+                {
+                    propertyValue = new PropertyValue(item.Name, item.Value, item.TypeCode);
+                    return true;
+                }
+            }
+            propertyValue = default(PropertyValue);
+            return false;
+        }
+>>>>>>> REPLACE
+```
+
+This fix ensures that when accessing properties of an `ExpandoObject`, the keys are properly escaped by creating a new `PropertyValue` with the correct name, value, and type code.

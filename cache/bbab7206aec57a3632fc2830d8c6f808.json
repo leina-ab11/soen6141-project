@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n    def test_get_pager_file(self):\n        pass\n=======\n    def test_get_pager_file(self):\n        with get_pager_file() as pager:\n            pager.write(\"Hello, world!\")\n            pager.flush()\n        with get_pager_file(color=True) as pager:\n            pager.write(\"\\033[31mHello, world!\\033[0m\")\n            pager.flush()\n        with get_pager_file(color=False) as pager:\n            pager.write(\"\\033[31mHello, world!\\033[0m\")\n            pager.flush()\n>>>>>>> REPLACE",
+  "tokens_in": 2696,
+  "tokens_out": 116,
+  "seconds": 3.09,
+  "cost_usd": 0.000307,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

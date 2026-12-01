@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n    if not out:\n        file.flush()\n        return\n=======\n    if out is None:\n        file.flush()\n        return\n>>>>>>> REPLACE",
+  "tokens_in": 2243,
+  "tokens_out": 32,
+  "seconds": 2.53,
+  "cost_usd": 0.001512,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

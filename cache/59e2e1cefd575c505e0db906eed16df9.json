@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n        for line in terminal_text.splitlines():\n            yield self.decode_line(line)\n=======\n        for line in terminal_text.splitlines(keepends=True):\n            yield self.decode_line(line)\n>>>>>>> REPLACE",
+  "tokens_in": 1964,
+  "tokens_out": 43,
+  "seconds": 2.71,
+  "cost_usd": 0.001339,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

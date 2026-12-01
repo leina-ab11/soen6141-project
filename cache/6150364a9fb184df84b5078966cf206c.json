@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n        return args => new ValueTask<Exception?>(generatorDelegate(args.Context)!.Value.Exception);\n=======\n        return args => new ValueTask<Exception?>(generatorDelegate(args.Context)?.Value.Exception ?? null);\n>>>>>>> REPLACE",
+  "tokens_in": 1270,
+  "tokens_out": 48,
+  "seconds": 1.23,
+  "cost_usd": 0.000142,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

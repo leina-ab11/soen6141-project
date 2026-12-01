@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n    def get_help_option_names(self, ctx: Context) -> list[str]:\n        \"\"\"Returns the names for the help option.\"\"\"\n        all_names = set(ctx.help_option_names)\n        for param in self.params:\n            all_names.difference_update(param.opts)\n            all_names.difference_update(param.secondary_opts)\n        return list(all_names)\n=======\n    def get_help_option_names(self, ctx: Context) -> list[str]:\n        \"\"\"Returns the names for the help option.\"\"\"\n        all_names = set(ctx.help_option_names)\n        for param in self.params:\n            if param.name != 'help':\n                all_names.difference_update(param.opts)\n                all_names.difference_update(param.secondary_opts)\n        return list(all_names)\n>>>>>>> REPLACE",
+  "tokens_in": 2833,
+  "tokens_out": 151,
+  "seconds": 3.06,
+  "cost_usd": 0.000332,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

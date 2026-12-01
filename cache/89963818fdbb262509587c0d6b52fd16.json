@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n\t\tif (comparer.Compare(to, from) == -1) {\n\t\t\tthrow new ArgumentOutOfRangeException(nameof(to), \"To should be larger than from.\");\n\t\t}\n=======\n\t\tif (comparer.Compare(to, from) < 0) {\n\t\t\tthrow new ArgumentOutOfRangeException(nameof(to), \"To should be larger than from.\");\n\t\t}\n>>>>>>> REPLACE",
+  "tokens_in": 1119,
+  "tokens_out": 73,
+  "seconds": 3.8,
+  "cost_usd": 0.000812,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

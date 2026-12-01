@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n                login_i = 0 if _netrc[0] else 1\n                return (_netrc[login_i], _netrc[2])\n=======\n                if _netrc[0]:\n                    return (_netrc[0], _netrc[2])\n                elif _netrc[1]:\n                    return (_netrc[1], _netrc[2])\n>>>>>>> REPLACE",
+  "tokens_in": 1630,
+  "tokens_out": 83,
+  "seconds": 3.88,
+  "cost_usd": 0.001159,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

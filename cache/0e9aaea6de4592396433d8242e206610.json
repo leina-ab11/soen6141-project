@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n        return value.GetValue<JsonElement>().ValueKind == JsonValueKind.Number;\n=======\n        return value.ValueKind == JsonValueKind.Number;\n>>>>>>> REPLACE",
+  "tokens_in": 606,
+  "tokens_out": 34,
+  "seconds": 2.31,
+  "cost_usd": 0.000434,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

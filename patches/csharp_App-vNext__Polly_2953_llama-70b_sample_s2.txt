@@ -1,0 +1,29 @@
+<<<<<<< SEARCH
+            try
+            {
+                await entry.TaskFactory().ConfigureAwait(false);
+                entry.TaskCompletion.TrySetResult(null!);
+            }
+            catch (OperationCanceledException)
+            {
+                entry.TaskCompletion.TrySetCanceled();
+            }
+            catch (Exception e)
+            {
+                entry.TaskCompletion.TrySetException(e);
+            }
+>>>>>>> REPLACE
+            try
+            {
+                await entry.TaskFactory().ConfigureAwait(false);
+                entry.TaskCompletion.TrySetResult(null!);
+            }
+            catch (OperationCanceledException)
+            {
+                entry.TaskCompletion.TrySetCanceled();
+            }
+            catch (Exception e)
+            {
+                entry.TaskCompletion.TrySetException(e);
+                await Task.Yield(); // Yield to allow inline continuations to run
+            }

@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\nthrow new TimeoutRejectedException(\"The delegate executed asynchronously through TimeoutPolicy did not complete within the timeout.\", ex);\n=======\nthrow new TimeoutRejectedException(\"The delegate executed asynchronously through TimeoutPolicy did not complete within the timeout.\", timeout, ex);\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\nthrow new TimeoutRejectedException(\"The delegate executed through TimeoutPolicy did not complete within the timeout.\", ex);\n=======\nthrow new TimeoutRejectedException(\"The delegate executed through TimeoutPolicy did not complete within the timeout.\", timeout, ex);\n>>>>>>> REPLACE",
+  "tokens_in": 1831,
+  "tokens_out": 104,
+  "seconds": 4.08,
+  "cost_usd": 0.001312,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

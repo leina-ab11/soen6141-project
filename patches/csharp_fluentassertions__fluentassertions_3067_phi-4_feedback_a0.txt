@@ -1,0 +1,14 @@
+```diff
+<<<<<<< SEARCH
+    public TSelf WithTracing(ITraceWriter writer = null)
+    {
+        TraceWriter = writer ?? new StringBuilderTraceWriter();
+        return (TSelf)this;
+    }
+=======
+    public TSelf WithTracing(ITraceWriter writer = null)
+    {
+        TraceWriter = writer ?? new ThreadSafeStringBuilderTraceWriter();
+        return (TSelf)this;
+>>>>>>> REPLACE
+```

@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n        if (namedProperties.Length != messageTemplateParameters.Length)\n        {\n            matchedRun = Math.Min(namedProperties.Length, messageTemplateParameters.Length);\n            SelfLog.WriteLine(\"Named property count does not match parameter count: {0}\", template);\n        }\n=======\n        if (namedProperties.Length != messageTemplateParameters.Length)\n        {\n            matchedRun = Math.Min(namedProperties.Length, messageTemplateParameters.Length);\n            if (messageTemplateParameters.Length > namedProperties.Length)\n                SelfLog.WriteLine(\"Extra parameters provided for message template: {0}\", template);\n            else\n                SelfLog.WriteLine(\"Named property count does not match parameter count: {0}\", template);\n        }\n>>>>>>> REPLACE",
+  "tokens_in": 1284,
+  "tokens_out": 139,
+  "seconds": 5.54,
+  "cost_usd": 0.000986,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

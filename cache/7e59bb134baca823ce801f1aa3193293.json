@@ -1,0 +1,11 @@
+{
+  "text": "To backport the changes from `main` to the `stable` branch, we need to identify the changes made in the `main` branch related to the bug description and apply them to the `stable` branch. Based on the provided code and the context of the bug, it seems the issue is related to handling multi-line help strings in the `FishComplete` class.\n\nHere's the edit block that addresses the bug:\n\n```diff\n<<<<<<< SEARCH\n    def format_completion(self, item: CompletionItem) -> str:\n        help_ = item.help or \"_\"\n        value = item.value.replace(\":\", r\"\\:\")\n        return f\"{item.type}\\n{value}\\n{help_}\"\n=======\n    def format_completion(self, item: CompletionItem) -> str:\n        \"\"\"\n        .. versionchanged:: 8.4.0\n            Escape newlines in value and help to fix completion errors with\n            multi-line help strings.\n        \"\"\"\n        help_ = item.help or \"_\"\n        value = item.value.replace(\"\\n\", r\"\\n\")\n        help_escaped = help_.replace(\"\\n\", r\"\\n\")\n        return f\"{item.type}\\n{value}\\n{help_escaped}\"\n>>>>>>> REPLACE\n```\n\nThis change ensures that newlines in both the value and help fields are properly escaped, preventing issues with multi-line help strings in the Fish shell completion script.",
+  "tokens_in": 2803,
+  "tokens_out": 284,
+  "seconds": 5.51,
+  "cost_usd": 0.000236,
+  "price_in": 0.07,
+  "price_out": 0.14,
+  "model": "microsoft/phi-4",
+  "cached": false
+}

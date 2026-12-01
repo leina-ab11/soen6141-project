@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n            var direction = hasDash ? AlignmentDirection.Left : AlignmentDirection.Right;\n\n            alignmentValue = new(direction, Math.Abs(width));\n=======\n            var direction = hasDash ? AlignmentDirection.Left : AlignmentDirection.Right;\n\n            if (width == int.MinValue)\n            {\n                alignmentValue = null;\n            }\n            else\n            {\n                alignmentValue = new(direction, Math.Abs(width));\n            }\n>>>>>>> REPLACE",
+  "tokens_in": 2719,
+  "tokens_out": 84,
+  "seconds": 5.01,
+  "cost_usd": 0.001879,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

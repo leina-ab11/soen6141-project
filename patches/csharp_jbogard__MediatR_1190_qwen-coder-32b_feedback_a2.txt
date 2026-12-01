@@ -1,0 +1,11 @@
+<<<<<<< SEARCH
+            using (var rsa = RSA.Create())
+            {
+                rsa.ImportParameters(LicenseKeyParameters);
+            }
+=======
+            using (var rsa = CryptoProviderFactory.Default.CreateFromName("RSACryptoServiceProvider")?.CreateRsa() ?? RSA.Create())
+            {
+                rsa.ImportParameters(LicenseKeyParameters);
+            }
+>>>>>>> REPLACE

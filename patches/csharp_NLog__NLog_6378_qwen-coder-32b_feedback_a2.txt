@@ -1,0 +1,11 @@
+<<<<<<< SEARCH
+                return text.Replace(_searchFor, _replaceWith);
+=======
+                return text.Replace(_searchFor, _replaceWith, StringComparison.Ordinal);
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+                return StringHelpers.Replace(text, _searchFor, _replaceWith, stringComparer, WholeWords);
+=======
+                return StringHelpers.Replace(text, _searchFor, _replaceWith, IgnoreCase ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal, WholeWords);
+>>>>>>> REPLACE

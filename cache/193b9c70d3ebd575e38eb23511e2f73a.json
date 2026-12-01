@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n            throw new TimeoutRejectedException(\"The delegate executed asynchronously through TimeoutPolicy did not complete within the timeout.\", ex);\n>>>>>>> REPLACE\n            throw new TimeoutRejectedException($\"The delegate executed asynchronously through TimeoutPolicy did not complete within the timeout of {timeoutProvider(context)}.\", ex);\n\n<<<<<<< SEARCH\n            throw new TimeoutRejectedException(\"The delegate executed through TimeoutPolicy did not complete within the timeout.\", ex);\n>>>>>>> REPLACE\n            throw new TimeoutRejectedException($\"The delegate executed through TimeoutPolicy did not complete within the timeout of {timeoutProvider(context)}.\", ex);",
+  "tokens_in": 1926,
+  "tokens_out": 115,
+  "seconds": 3.17,
+  "cost_usd": 0.000229,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

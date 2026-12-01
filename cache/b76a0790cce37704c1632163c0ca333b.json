@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n            if (lastMember is PropertyInfo property)\n            {\n                var set = property.GetSetMethod(true);\n                il.Emit(OpCodes.Callvirt, set!); // SET\n            }\n            else\n            {\n                il.Emit(OpCodes.Stfld, (FieldInfo)lastMember); // SET\n            }\n>>>>>>> REPLACE\n            if (lastMember is PropertyInfo property)\n            {\n                var set = property.GetSetMethod(nonPublic: true);\n                if (set is null)\n                {\n                    throw new InvalidOperationException($\"Property '{property.Name}' does not have a setter and cannot be used as an output parameter.\");\n                }\n                il.Emit(OpCodes.Callvirt, set); // SET\n            }\n            else\n            {\n                il.Emit(OpCodes.Stfld, (FieldInfo)lastMember); // SET\n            }\n>>>>>>> REPLACE",
+  "tokens_in": 1926,
+  "tokens_out": 166,
+  "seconds": 6.6,
+  "cost_usd": 0.001437,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

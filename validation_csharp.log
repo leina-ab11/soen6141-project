@@ -292,3 +292,605 @@ Validated per repo:
 Done in 0.0 min
 Validated: 0
 Dropped:   0
+.NET SDK 10.0.402   runtimes installed: 6, 8, 10
+
+[1/12] NLog/NLog #6361: Update Sourcecode config and add missing file headers
+  cloning NLog/NLog (one time)
+  project: ManuallyLoadedExtension.csproj  framework: (project default)
+  -> dropped: no_test_methods_parsed
+
+[2/12] NLog/NLog #6380: ConditionParser - Support integer literals outside Int32 ran
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> validated: fail_to_pass
+
+[3/12] Humanizr/Humanizer #1969: Treat any whitespace as a word boundary when truncating from
+  cloning Humanizr/Humanizer (one time)
+  project: Humanizer.Tests.csproj  framework: (project default)
+  -> dropped: restore_failed_prefix
+
+[4/12] Humanizr/Humanizer #1953: Add Bits(double) extension for fractional bit values
+  project: Humanizer.Tests.csproj  framework: (project default)
+  -> dropped: restore_failed_prefix
+
+[5/12] fluentassertions/fluentassertions #3417: Bump StyleCop.Analyzers from 1.3.1-beta to 1.3.180
+  cloning fluentassertions/fluentassertions (one time)
+  project: FluentAssertions.Specs.csproj  framework: net8.0
+  -> dropped: build_failed_prefix
+
+[6/12] fluentassertions/fluentassertions #3354: JsonNodeAssertions.BeNumeric/NotBeNumeric no longer throw on
+  project: FluentAssertions.Specs.csproj  framework: net8.0
+  -> validated: fail_to_pass
+
+[7/12] DapperLib/Dapper #2275: Apply scalar conversions to unbuffered QueryAsync results
+  cloning DapperLib/Dapper (one time)
+  project: Dapper.Tests.csproj  framework: net10.0
+  -> dropped: tests_not_passing_after_fix(fail)
+
+[8/12] DapperLib/Dapper #2276: Clear stale column values before deserialization reads
+  project: Dapper.Tests.csproj  framework: net10.0
+  -> dropped: tests_not_passing_after_fix(fail)
+
+[9/12] restsharp/RestSharp #2390: Fix DefaultParameters not set up using a cached client insta
+  cloning restsharp/RestSharp (one time)
+  project: RestSharp.Tests.csproj  framework: (project default)
+  -> dropped: error_running_tests_prefix
+
+[10/12] restsharp/RestSharp #2414: Expose HTTP response trailing headers
+  project: RestSharp.Tests.csproj  framework: (project default)
+  -> dropped: build_failed_prefix
+
+[11/12] jbogard/MediatR #1197: Let 0 disable the generic registration and timeout limits
+  cloning jbogard/MediatR (one time)
+  project: MediatR.Tests.csproj  framework: net10.0
+  -> validated: fail_to_pass
+
+[12/12] jbogard/MediatR #1190: License validation: isolate from the host app's CryptoProvid
+  project: MediatR.Tests.csproj  framework: net10.0
+  -> validated: fail_to_pass
+
+============================================================
+Done in 18.7 min
+Validated: 4
+Dropped:   8
+
+Drop reasons:
+    2  restore_failed_prefix
+    2  build_failed_prefix
+    2  tests_not_passing_after_fix(fail)
+    1  no_test_methods_parsed
+    1  error_running_tests_prefix
+
+Validated per repo:
+    1  NLog/NLog
+    1  fluentassertions/fluentassertions
+    2  jbogard/MediatR
+.NET SDK 10.0.402   runtimes installed: 6, 8, 10
+
+[3/138] NLog/NLog #6376: Fix unobserved timeout exceptions after FlushAsync completes
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> validated: fail_to_pass
+
+[4/138] NLog/NLog #6378: ReplaceLayoutRendererWrapper - IgnoreCase with ordinal compa
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> validated: fail_to_pass
+
+[5/138] NLog/NLog #6377: ConsoleWordHighlightingRule - IgnoreCase should not depend o
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> validated: fail_to_pass
+
+[6/138] NLog/NLog #6360: One slnx for all the tools
+  -> dropped: no_test_csproj_found
+
+[7/138] NLog/NLog #6359: Modernize sourcecode checks
+  project: NLog.SourceCodeTests.csproj  framework: (project default)
+  -> dropped: no_test_methods_parsed
+
+[8/138] NLog/NLog #6348: LayoutParser - Fallback to Layout-Type-Alias when unknown La
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> validated: fail_to_pass
+
+[9/138] NLog/NLog #6308: DefaultJsonSerializer - Escape keys of expando objects
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> validated: fail_to_pass
+
+[10/138] NLog/NLog #6337: XmlParser - Replace line breaks and tabs in attribute values
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> dropped: tests_pass_before_fix
+
+[11/138] NLog/NLog #6335: ScopeContext - Optimize ScopeContextPropertyCollector for NE
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> dropped: tests_pass_before_fix
+
+[12/138] NLog/NLog #6327: NLog.RegEx - Introduced condition extension method regex-cou
+  project: NLog.RegEx.Tests.csproj  framework: (project default)
+  -> validated: fail_to_pass
+
+[13/138] NLog/NLog #6317: FileTarget - Improve legacy archive-logic with mixed-mode an
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> dropped: tests_pass_before_fix
+
+[14/138] NLog/NLog #6310: Introduced ConditionExpression.FromMethod to skip parsing
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> dropped: build_failed_prefix
+
+[15/138] NLog/NLog #6305: Logger - Fixed fallback when message template parsing fails 
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> validated: fail_to_pass
+
+[16/138] NLog/NLog #6303: XmlParser - Keep whitespace from character references in Inn
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> dropped: tests_pass_before_fix
+
+[17/138] NLog/NLog #6288: MemoryTarget - DumpOnError should report the initial error f
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> validated: fail_to_pass
+
+[18/138] NLog/NLog #6289: MemoryTarget - Introduced DumpInitialError
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> dropped: build_failed_prefix
+
+[19/138] NLog/NLog #6301: XmlParser - Adjust XML docs to explain AOT observation
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> dropped: tests_pass_before_fix
+
+[20/138] NLog/NLog #6257: More basic unit tests for ScatterGenerator
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> dropped: tests_pass_before_fix
+
+[21/138] NLog/NLog #6266: JsonLayout - Explicit assigned SuppressSpaces should win
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> validated: fail_to_pass
+
+[22/138] NLog/NLog #6267: JsonLayout - Escape lone surrogates so output stays valid UT
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> validated: fail_to_pass
+
+[23/138] NLog/NLog #6200: SimpleLayout - Marked Renderers-property as obsolete
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> dropped: tests_pass_before_fix
+
+[24/138] NLog/NLog #6246: AsyncTaskTarget - Added Jitter on Retry to reduce thundering
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> dropped: tests_pass_before_fix
+
+[25/138] NLog/NLog #6243: ConditionParser - Marked as obsolete, so it can become inter
+  project: NLog.RegEx.Tests.csproj  framework: (project default)
+  -> dropped: tests_pass_before_fix
+
+[26/138] NLog/NLog #6197: JsonAttribute - New constructor with JsonLayout and Encode =
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> dropped: tests_pass_before_fix
+
+[27/138] NLog/NLog #6216: ScopeContext - Simplify CaptureContextProperties when only n
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> dropped: tests_pass_before_fix
+
+[28/138] NLog/NLog #6225: AsyncTaskTarget - Fixed bug when using BatchSize=1 and doing
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> validated: fail_to_pass
+
+[29/138] NLog/NLog #6138: SimpleLayout skip Precalculate when INoAllocationStringValue
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> dropped: tests_pass_before_fix
+
+[30/138] NLog/NLog #6140: TryParseEnum - Apply Enum.TryParse<T> since better for AOT
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> dropped: tests_pass_before_fix
+
+[31/138] NLog/NLog #6149: LoggingRule - Updating FinalMinLevel should also update MinL
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> validated: fail_to_pass
+
+[32/138] NLog/NLog #6116: PropertyTypeConverter - Prioritize IFormattable ToString whe
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> validated: fail_to_pass
+
+[33/138] NLog/NLog #6126: FileTarget - Alert when FileName needs to be repaired
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> validated: fail_to_pass
+
+[34/138] NLog/NLog #6129: GZipFile - Support Header / Footer / WriteBom
+  project: NLog.Targets.AtomicFile.Tests.csproj  framework: (project default)
+  -> dropped: tests_pass_before_fix
+
+[35/138] NLog/NLog #6123: Layout.IsNullOrEmpty similar to string.IsNullOrEmpty
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> dropped: build_failed_prefix
+
+[36/138] NLog/NLog #6118: LoggingRule - Update FinalMinLevel to match NLog.config
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> validated: fail_to_pass
+
+[37/138] NLog/NLog #6105: MessageTemplateParameters - Reduce code complexity
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> dropped: no_test_methods_parsed
+
+[38/138] NLog/NLog #6106: LoggingRule - Added MinLevel property to match NLog.config
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> dropped: build_failed_prefix
+
+[39/138] NLog/NLog #6107: LoggingRule - Added WriteTo method to match NLog.config
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> dropped: build_failed_prefix
+
+[40/138] NLog/NLog #6113: FileTarget - Upfront validation of ArchiveSuffixFormat prope
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> dropped: tests_pass_before_fix
+
+[41/138] NLog/NLog #5949: CallSiteLayoutRenderer - Obsolete CleanNamesOfAnonymousDeleg
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> dropped: tests_pass_before_fix
+
+[42/138] NLog/NLog #6045: LoggingConfigurationParser - Report unrecognized options in 
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> dropped: tests_pass_before_fix
+
+[43/138] NLog/NLog #6076: Marked ConversionHelpers.TryParseEnum as obsolete
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> dropped: tests_pass_before_fix
+
+[44/138] NLog/NLog #6054: EventProperties - Format Dictionary Properties correctly
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> validated: fail_to_pass
+
+[45/138] NLog/NLog #6057: WhenEmpty - Support AppDomainFixedOutput optimization
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> dropped: tests_pass_before_fix
+
+[46/138] NLog/NLog #6047: LogEventInfo - Minor optimization of HasImmutableProperties
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> dropped: tests_pass_before_fix
+
+[47/138] NLog/NLog #6051: Failure to create type should be reported as error
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> validated: fail_to_pass
+
+[48/138] NLog/NLog #6027: FileTarget - Improve archive cleanup when using ArchiveSuffi
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> validated: fail_to_pass
+
+[49/138] NLog/NLog #6028: FileTarget - Fix archive cleanup when only single old file a
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> validated: fail_to_pass
+
+[50/138] NLog/NLog #6009: NullTarget - Avoid string-allocation upfront when FormatMess
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> dropped: build_failed_prefix
+
+[51/138] NLog/NLog #6013: ValueFormatter - Skip quotes for CaptureType.Stringify unles
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> validated: fail_to_pass
+
+[52/138] NLog/NLog #5998: FileTarget - Rolling to next directory should not fail
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> validated: fail_to_pass
+
+[53/138] NLog/NLog #5964: ColoredConsoleTarget - WholeWords should only highlight the 
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> validated: fail_to_pass
+
+[54/138] NLog/NLog #5996: FileTarget - Improve fallback logic when missing file system
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> dropped: tests_pass_before_fix
+
+[55/138] NLog/NLog #5979: FileTarget - Improve file-wildcard for archive cleanup
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> validated: fail_to_pass
+
+[56/138] NLog/NLog #5876: Log4JXmlEventLayout - Enforce MaxRecursionLimit = 0
+  project: NLog.Targets.Network.Tests.csproj  framework: (project default)
+  -> validated: fail_to_pass
+
+[57/138] NLog/NLog #5993: Revert: LogMessageTemplateFormatter - Also use IValueFormatt
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> validated: fail_to_pass
+
+[58/138] NLog/NLog #5975: ColoredConsoleTargetBenchmark - Removed global side-effects
+  project: NLog.Benchmarks.csproj  framework: (project default)
+  -> dropped: no_test_methods_parsed
+
+[59/138] NLog/NLog #5953: NLog.Targets.Network nuget-package links
+  project: NLog.Targets.ConcurrentFile.Tests.csproj  framework: (project default)
+  -> dropped: tests_pass_before_fix
+
+[60/138] NLog/NLog #5952: FileTarget - Close old files when reaching OpenFileCacheSize
+  project: NLog.Targets.ConcurrentFile.Tests.csproj  framework: (project default)
+  -> dropped: tests_not_passing_after_fix(fail)
+
+[61/138] NLog/NLog #5942: Verify ExpandoObject are still supported with NLog v6
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> dropped: tests_pass_before_fix
+
+[62/138] NLog/NLog #5940: Fixed SplunkTarget to include SplunkFields property
+  project: NLog.Targets.Network.Tests.csproj  framework: (project default)
+  -> dropped: build_failed_prefix
+
+[63/138] NLog/NLog #5929: XmlLoggingConfiguration - Improve handling of invalid XML
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> dropped: tests_not_passing_after_fix(fail)
+
+[64/138] NLog/NLog #5930: XmlParser - Handle XML comments after root-end-tag
+  project: NLog.Targets.ConcurrentFile.Tests.csproj  framework: (project default)
+  -> dropped: tests_pass_before_fix
+
+[65/138] NLog/NLog #5905: XmlParser - Allow InnerText with greater-than character
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> validated: fail_to_pass
+
+[66/138] NLog/NLog #5895: XmlParser - Fix handling of XML comment just before closing-
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> validated: fail_to_pass
+
+[67/138] NLog/NLog #5933: Handle invalid message template when skipping parameters arr
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> dropped: tests_not_passing_after_fix(fail)
+
+[68/138] NLog/NLog #5883: AsyncTargetWrapper - LogEventDropped and EventQueueGrow even
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> validated: fail_to_pass
+
+[69/138] NLog/NLog #5927: GelfLayout - Align with SplunkLayout
+  project: NLog.Targets.Network.Tests.csproj  framework: (project default)
+  -> validated: fail_to_pass
+
+[70/138] NLog/NLog #5936: NLog v5.5.1
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> validated: fail_to_pass
+
+[71/138] NLog/NLog #5931: Fixed Sonar code smells
+  project: NLog.Targets.Network.Tests.csproj  framework: (project default)
+  -> dropped: tests_pass_before_fix
+
+[72/138] NLog/NLog #5885: AsyncTargetWrapper - LogEventDropped and EventQueueGrow even
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> validated: fail_to_pass
+
+[73/138] NLog/NLog #5886: Version 6.0 RTM
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> dropped: tests_pass_before_fix
+
+[74/138] NLog/NLog #5881: DatabaseTarget - Constructor with dbConnectionFactory-delega
+  project: NLog.Database.Tests.csproj  framework: (project default)
+  -> dropped: tests_not_passing_after_fix(fail)
+
+[75/138] NLog/NLog #5880: DatabaseTarget - Only assign ConnectionString when specified
+  project: NLog.Database.Tests.csproj  framework: (project default)
+  -> dropped: tests_not_passing_after_fix(fail)
+
+[76/138] NLog/NLog #5859: LogEventInfo - New constructor with ReadOnlySpan MessageTemp
+  project: NLog.UnitTests.csproj  framework: (project default)
+  -> dropped: build_failed_prefix
+
+[79/138] fluentassertions/fluentassertions #3323: Fix potential NREs when using AssertionScope (#3178)
+  project: FluentAssertions.Specs.csproj  framework: net8.0
+  -> dropped: tests_pass_before_fix
+
+[80/138] fluentassertions/fluentassertions #3321: Prefer Count > 0 over Any()
+  project: FluentAssertions.Specs.csproj  framework: net8.0
+  -> dropped: tests_pass_before_fix
+
+[81/138] fluentassertions/fluentassertions #3301: Support asserting on delegates that return a value task
+  project: FluentAssertions.Specs.csproj  framework: net8.0
+  -> dropped: build_failed_prefix
+
+[82/138] fluentassertions/fluentassertions #3310: Fix typos
+  project: FluentAssertions.Specs.csproj  framework: net8.0
+  -> dropped: tests_pass_before_fix
+
+[83/138] fluentassertions/fluentassertions #3300: Fix Qodana-flagged possible multiple enumeration and unused 
+  project: FluentAssertions.Specs.csproj  framework: net8.0
+  -> dropped: tests_pass_before_fix
+
+[84/138] fluentassertions/fluentassertions #3295: Fix exception on `HaveProperty` on `JsonArray`
+  project: FluentAssertions.Specs.csproj  framework: net8.0
+  -> dropped: tests_pass_before_fix
+
+[85/138] fluentassertions/fluentassertions #3282: Fix JsonNodeAssertions.HaveProperty/NotHaveProperty for prop
+  project: FluentAssertions.Specs.csproj  framework: net8.0
+  -> validated: fail_to_pass
+
+[86/138] fluentassertions/fluentassertions #3257: Add `ThatSatisfy` for methods and properties
+  project: FluentAssertions.Specs.csproj  framework: net8.0
+  -> dropped: build_failed_prefix
+
+[87/138] fluentassertions/fluentassertions #3198: BeEmpty for IEnumerable<T> assertions now lists the first 10
+  project: FluentAssertions.Specs.csproj  framework: net8.0
+  -> validated: fail_to_pass
+
+[88/138] fluentassertions/fluentassertions #3193: Fixup Qodana issues
+  project: FluentAssertions.Equivalency.Specs.csproj  framework: net8.0
+  -> dropped: tests_pass_before_fix
+
+[89/138] fluentassertions/fluentassertions #3177: Cleanups from GH code quality
+  project: FluentAssertions.Specs.csproj  framework: net8.0
+  -> dropped: tests_pass_before_fix
+
+[90/138] fluentassertions/fluentassertions #3150: Prevent a crash while formatting a collection with nested em
+  project: FluentAssertions.Specs.csproj  framework: net8.0
+  -> validated: fail_to_pass
+
+[91/138] fluentassertions/fluentassertions #3151: Fix formatting exception when comparing strings containing b
+  project: FluentAssertions.Specs.csproj  framework: net8.0
+  -> validated: fail_to_pass
+
+[92/138] fluentassertions/fluentassertions #3111: Add support for MSTest4
+  -> dropped: no_test_csproj_found
+
+[93/138] fluentassertions/fluentassertions #3067: Ensured WithTracing is safe when used with BeEquivalentTo gl
+  project: FluentAssertions.Equivalency.Specs.csproj  framework: net8.0
+  -> validated: fail_to_pass
+
+[94/138] fluentassertions/fluentassertions #3079: Follow-up to #3076
+  project: FluentAssertions.Equivalency.Specs.csproj  framework: net8.0
+  -> dropped: tests_pass_before_fix
+
+[95/138] fluentassertions/fluentassertions #3069: Use .NET 9 SDK
+  project: FluentAssertions.Equivalency.Specs.csproj  framework: net8.0
+  -> dropped: tests_pass_before_fix
+
+[98/138] DapperLib/Dapper #2278: Select batch parameter readers by runtime type
+  project: Dapper.Tests.csproj  framework: net10.0
+  -> dropped: tests_not_passing_after_fix(fail)
+
+[99/138] DapperLib/Dapper #2274: Preserve primary exceptions in unbuffered grid reads
+  project: Dapper.Tests.csproj  framework: net10.0
+  -> validated: fail_to_pass
+
+[100/138] DapperLib/Dapper #2279: Report getter-only properties in output parameter errors
+  project: Dapper.Tests.csproj  framework: net10.0
+  -> validated: fail_to_pass
+
+[101/138] DapperLib/Dapper #2277: Complete output callbacks for queries without result sets
+  project: Dapper.Tests.csproj  framework: net10.0
+  -> dropped: tests_not_passing_after_fix(fail)
+
+[102/138] DapperLib/Dapper #2229: Fix MultiMapAsync disposing the reader before unbuffered res
+  project: Dapper.Tests.csproj  framework: net10.0
+  -> dropped: tests_not_passing_after_fix(fail)
+
+[103/138] DapperLib/Dapper #2221: Preserve Size set by type handlers for string parameters
+  project: Dapper.Tests.csproj  framework: net10.0
+  -> dropped: no_test_methods_parsed
+
+[104/138] DapperLib/Dapper #2245: Don't cancel the command after QueryUnbufferedAsync complete
+  project: Dapper.Tests.csproj  framework: net10.0
+  -> dropped: no_test_methods_parsed
+
+[105/138] DapperLib/Dapper #2214: Fixes QueryMultiple corrupting a later Query<T>'s DynamicPar
+  project: Dapper.Tests.csproj  framework: net10.0
+  -> dropped: tests_not_passing_after_fix(fail)
+
+[106/138] DapperLib/Dapper #2242: Fix false cache hit accounting on initial MultiMapAsync exec
+  project: Dapper.Tests.csproj  framework: net10.0
+  -> dropped: no_test_methods_parsed
+
+[107/138] DapperLib/Dapper #2218: Fix cache corruption due to CollectCacheGarbage call during 
+  project: Dapper.Tests.csproj  framework: net10.0
+  -> validated: fail_to_pass
+
+[108/138] DapperLib/Dapper #2271: Fix 2.1.86 unbox-gate regressions: array columns to interfac
+  project: Dapper.Tests.csproj  framework: net10.0
+  -> dropped: tests_not_passing_after_fix(fail)
+
+[109/138] DapperLib/Dapper #2225: DynamicParameters.AddParameters(IDbCommand): identity-free s
+  project: Dapper.Tests.csproj  framework: net10.0
+  -> dropped: build_failed_prefix
+
+[110/138] DapperLib/Dapper #2198: Fix segfault when ICustomQueryParameter is a value type (#21
+  project: Dapper.Tests.csproj  framework: net10.0
+  -> dropped: tests_not_passing_after_fix(fail)
+
+[113/138] restsharp/RestSharp #2403: Register default serializers lazily so a custom serializer c
+  project: RestSharp.Tests.Serializers.Json.csproj  framework: (project default)
+  -> dropped: error_running_tests_prefix
+
+[114/138] restsharp/RestSharp #2367: Add missing ConfigureAwait(false) to prevent deadlocks
+  project: RestSharp.Tests.Integrated.csproj  framework: (project default)
+  -> dropped: error_running_tests_prefix
+
+[115/138] restsharp/RestSharp #2363: Stop modifying HttpClient.DefaultRequestHeaders
+  project: RestSharp.Tests.csproj  framework: (project default)
+  -> dropped: error_running_tests_prefix
+
+[116/138] restsharp/RestSharp #2357: Quote multipart form parameter names by default (RFC 7578)
+  project: RestSharp.Tests.Integrated.csproj  framework: (project default)
+  -> dropped: error_running_tests_prefix
+
+[117/138] restsharp/RestSharp #2353: Fix credential property order on HttpClientHandler
+  project: RestSharp.Tests.csproj  framework: (project default)
+  -> dropped: error_running_tests_prefix
+
+[118/138] restsharp/RestSharp #2352: Surface root cause in ErrorMessage for wrapped exceptions
+  project: RestSharp.Tests.csproj  framework: (project default)
+  -> dropped: error_running_tests_prefix
+
+[119/138] restsharp/RestSharp #2350: Fix ResponseUri incorrect when FollowRedirects=false
+  project: RestSharp.Tests.Integrated.csproj  framework: (project default)
+  -> dropped: error_running_tests_prefix
+
+[120/138] restsharp/RestSharp #2349: Fix default parameter merging bugs, add MergedParameters to 
+  project: RestSharp.Tests.Integrated.csproj  framework: (project default)
+  -> dropped: build_failed_prefix
+
+[121/138] restsharp/RestSharp #2345: Fix pipe char encoding issue
+  project: RestSharp.InteractiveTests.csproj  framework: (project default)
+  -> dropped: build_failed_prefix
+
+[122/138] restsharp/RestSharp #2341: Fix OAuth1 double-encoding of RFC 3986 special characters in
+  project: RestSharp.Tests.csproj  framework: (project default)
+  -> dropped: error_running_tests_prefix
+
+[123/138] restsharp/RestSharp #2313: Replace url segment
+  project: RestSharp.Tests.csproj  framework: (project default)
+  -> dropped: error_running_tests_prefix
+
+[124/138] restsharp/RestSharp #2311: Allow treating unsuccessful status code as non-error, avoid 
+  project: RestSharp.Tests.Integrated.csproj  framework: (project default)
+  -> dropped: build_failed_prefix
+
+[125/138] restsharp/RestSharp #2297: Allow ignoring cookie exception
+  project: RestSharp.Tests.Integrated.csproj  framework: (project default)
+  -> dropped: build_failed_prefix
+
+[128/138] jbogard/MediatR #1175: Support license key via environment variable fallback
+  project: MediatR.Tests.csproj  framework: net10.0
+  -> dropped: build_failed_prefix
+
+[129/138] jbogard/MediatR #1174: Run license validation off the Mediator construction path
+  project: MediatR.Tests.csproj  framework: net10.0
+  -> validated: fail_to_pass
+
+[130/138] jbogard/MediatR #1171: Treat blank license key as unconfigured (#1170)
+  project: MediatR.Tests.csproj  framework: net10.0
+  -> validated: fail_to_pass
+
+[131/138] jbogard/MediatR #1157: Fix: Cryptic "No constructor" Error When ILoggerFactory Is N
+  project: MediatR.Tests.csproj  framework: net10.0
+  -> dropped: tests_pass_before_fix
+
+[132/138] jbogard/MediatR #1163: Log warning when perpetual license cannot be applied due to 
+  project: MediatR.Tests.csproj  framework: net10.0
+  -> validated: fail_to_pass
+
+[133/138] jbogard/MediatR #1159: De-duping notification handlers before dispatching
+  project: MediatR.Tests.csproj  framework: net10.0
+  -> dropped: tests_pass_before_fix
+
+[134/138] jbogard/MediatR #1158: Simplify CheckLicense to use GetRequiredService instead of f
+  project: MediatR.Tests.csproj  framework: net10.0
+  -> dropped: tests_pass_before_fix
+
+[135/138] jbogard/MediatR #1156: Handling F# assemblies correctly by catching reflection exce
+  project: MediatR.Tests.csproj  framework: net10.0
+  -> validated: fail_to_pass
+
+[136/138] jbogard/MediatR #1136: Allowing static license key values
+  project: MediatR.Tests.csproj  framework: (project default)
+  -> dropped: build_failed_prefix
+
+[137/138] jbogard/MediatR #1131: Adding direct .NET 4.x support
+  project: MediatR.Tests.csproj  framework: (project default)
+  -> dropped: error_running_tests_prefix
+
+[138/138] jbogard/MediatR #1129: Do not require non-public license classes to be registered; 
+  project: MediatR.Tests.csproj  framework: (project default)
+  -> dropped: build_failed_prefix
+
+============================================================
+Done in 86.2 min
+Validated: 43
+Dropped:   85
+
+Drop reasons:
+   38  tests_pass_before_fix
+   18  build_failed_prefix
+   11  tests_not_passing_after_fix(fail)
+   10  error_running_tests_prefix
+    6  no_test_methods_parsed
+    2  no_test_csproj_found
+
+Validated per repo:
+    3  DapperLib/Dapper
+   31  NLog/NLog
+    5  fluentassertions/fluentassertions
+    4  jbogard/MediatR

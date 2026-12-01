@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n        qualname = name or getattr(obj, \"__qualname__\", name)\n=======\n        qualname = getattr(obj, \"__qualname__\", name) or name\n>>>>>>> REPLACE",
+  "tokens_in": 2354,
+  "tokens_out": 40,
+  "seconds": 6.13,
+  "cost_usd": 0.001594,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

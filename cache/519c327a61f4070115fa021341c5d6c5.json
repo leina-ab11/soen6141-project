@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n            var i = int.Parse(numberString, CultureInfo.InvariantCulture);\n            return new ConditionLiteralExpression(negative ? -i : i);\n=======\n            if (long.TryParse(numberString, NumberStyles.Integer, CultureInfo.InvariantCulture, out long l))\n            {\n                return new ConditionLiteralExpression(negative ? -l : l);\n            }\n            else\n            {\n                throw new ConditionParseException($\"Number is too large to parse: {numberString}\");\n            }\n>>>>>>> REPLACE",
+  "tokens_in": 3945,
+  "tokens_out": 94,
+  "seconds": 4.21,
+  "cost_usd": 0.002698,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

@@ -1,0 +1,11 @@
+{
+  "text": "```diff\n<<<<<<< SEARCH\npublic static bool IsNumeric(this JsonValue value)\n{\n    return value.GetValue<JsonElement>().ValueKind == JsonValueKind.Number;\n}\n=======\npublic static bool IsNumeric(this JsonValue value)\n{\n    switch (value.ValueKind)\n    {\n        case JsonValueKind.Number:\n        case JsonValueKind.String:\n            return double.TryParse(value.GetString(), out _);\n        default:\n            return false;\n    }\n}\n>>>>>>> REPLACE\n```",
+  "tokens_in": 841,
+  "tokens_out": 94,
+  "seconds": 1.46,
+  "cost_usd": 7.2e-05,
+  "price_in": 0.07,
+  "price_out": 0.14,
+  "model": "microsoft/phi-4",
+  "cached": false
+}

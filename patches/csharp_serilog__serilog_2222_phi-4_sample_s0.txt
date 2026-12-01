@@ -1,0 +1,18 @@
+To address the issue where a `SelfLog` warning is emitted when extra arguments are provided, we need to ensure that the warning is correctly logged only when the number of named properties does not match the number of provided parameters. Here's the fix:
+
+```plaintext
+<<<<<<< SEARCH
+        if (namedProperties.Length != messageTemplateParameters.Length)
+        {
+            matchedRun = Math.Min(namedProperties.Length, messageTemplateParameters.Length);
+            SelfLog.WriteLine("Named property count does not match parameter count: {0}", template);
+        }
+=======
+        if (namedProperties.Length < messageTemplateParameters.Length)
+        {
+            SelfLog.WriteLine("Extra unnamed parameters provided for: {0}", template);
+        }
+>>>>>>> REPLACE
+```
+
+This edit ensures that the `SelfLog` warning is only issued when there are extra unnamed parameters, not just when the counts are unequal.

@@ -1,0 +1,31 @@
+```diff
+<<<<<<< SEARCH
+            if (ex is OperationCanceledException && timeoutCancellationTokenSource.IsCancellationRequested)
+            {
+                onTimeoutAsync(context, timeout, actionTask, ex).ConfigureAwait(continueOnCapturedContext);
+                throw new TimeoutRejectedException("The delegate executed asynchronously through TimeoutPolicy did not complete within the timeout.", ex);
+            }
+=======
+            if (ex is OperationCanceledException && timeoutCancellationTokenSource.IsCancellationRequested)
+            {
+                onTimeoutAsync(context, timeout, actionTask, ex).ConfigureAwait(continueOnCapturedContext);
+                throw new TimeoutRejectedException("The delegate executed asynchronously through TimeoutPolicy did not complete within the timeout.", ex, timeout);
+            }
+>>>>>>> REPLACE
+```
+
+```diff
+<<<<<<< SEARCH
+            if (ex is OperationCanceledException && timeoutCancellationTokenSource.IsCancellationRequested)
+            {
+                onTimeout(context, timeout, actionTask, ex);
+                throw new TimeoutRejectedException("The delegate executed through TimeoutPolicy did not complete within the timeout.", ex);
+            }
+=======
+            if (ex is OperationCanceledException && timeoutCancellationTokenSource.IsCancellationRequested)
+            {
+                onTimeout(context, timeout, actionTask, ex);
+                throw new TimeoutRejectedException("The delegate executed through TimeoutPolicy did not complete within the timeout.", ex, timeout);
+            }
+>>>>>>> REPLACE
+```

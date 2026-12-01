@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\nreturn args => new ValueTask<Exception?>(generatorDelegate(args.Context)?.Value.Exception);\n=======\nreturn args =>\n{\n    var outcome = generatorDelegate(args.Context);\n    return new ValueTask<Exception?>(outcome.HasValue ? outcome.Value.Exception : null);\n};\n>>>>>>> REPLACE",
+  "tokens_in": 1334,
+  "tokens_out": 57,
+  "seconds": 4.12,
+  "cost_usd": 0.000937,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

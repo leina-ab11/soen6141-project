@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\nusing(var cts = new CancellationTokenSource(RegistrationTimeout))\n=======\nusing(var cts = RegistrationTimeout > 0 ? new CancellationTokenSource(RegistrationTimeout) : CancellationToken.None)\n>>>>>>> REPLACE",
+  "tokens_in": 2758,
+  "tokens_out": 41,
+  "seconds": 4.08,
+  "cost_usd": 0.001861,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

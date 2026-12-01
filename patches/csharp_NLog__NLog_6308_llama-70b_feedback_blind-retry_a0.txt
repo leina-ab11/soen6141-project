@@ -1,0 +1,101 @@
+<<<<<<< SEARCH
+        private bool SerializeObjectProperties(ObjectReflectionCache.ObjectPropertyList objectPropertyList, StringBuilder destination, JsonSerializeOptions options,
+            SingleItemOptimizedHashSet<object> objectsInPath, int depth)
+        {
+            destination.Append('{');
+
+            string? jsonPropertyDelimeter = null;
+
+            foreach (var propertyValue in objectPropertyList)
+            {
+                var originalLength = destination.Length;
+
+                try
+                {
+                    if (!propertyValue.HasNameAndValue)
+                        continue;
+
+                    destination.Append(jsonPropertyDelimeter);
+
+                    QuoteValue(destination, propertyValue.Name);
+                    destination.Append(':');
+
+                    var objTypeCode = propertyValue.TypeCode;
+                    if (objTypeCode != TypeCode.Object)
+                    {
+                        SerializeSimpleTypeCodeValue((IConvertible?)propertyValue.Value, objTypeCode, destination, options);
+                    }
+                    else
+                    {
+                        if (!SerializeObject(propertyValue.Value, destination, options, objectsInPath, depth + 1))
+                        {
+                            destination.Length = originalLength;
+                            continue;
+                        }
+                    }
+
+                    if (jsonPropertyDelimeter is null)
+                        jsonPropertyDelimeter = options.SuppressSpaces ? "," : ", ";
+                }
+                catch
+                {
+                    // skip single property
+                    destination.Length = originalLength;
+                }
+            }
+
+            destination.Append('}');
+            return true;
+        }
+>>>>>>> REPLACE
+=======
+
+        private bool SerializeObjectProperties(ObjectReflectionCache.ObjectPropertyList objectPropertyList, StringBuilder destination, JsonSerializeOptions options,
+            SingleItemOptimizedHashSet<object> objectsInPath, int depth)
+        {
+            destination.Append('{');
+
+            string? jsonPropertyDelimeter = null;
+
+            foreach (var propertyValue in objectPropertyList)
+            {
+                var originalLength = destination.Length;
+
+                try
+                {
+                    if (!propertyValue.HasNameAndValue)
+                        continue;
+
+                    destination.Append(jsonPropertyDelimeter);
+
+                    AppendStringEscape(destination, propertyValue.Name, options, 0);
+                    destination.Append(':');
+
+                    var objTypeCode = propertyValue.TypeCode;
+                    if (objTypeCode != TypeCode.Object)
+                    {
+                        SerializeSimpleTypeCodeValue((IConvertible?)propertyValue.Value, objTypeCode, destination, options);
+                    }
+                    else
+                    {
+                        if (!SerializeObject(propertyValue.Value, destination, options, objectsInPath, depth + 1))
+                        {
+                            destination.Length = originalLength;
+                            continue;
+                        }
+                    }
+
+                    if (jsonPropertyDelimeter is null)
+                        jsonPropertyDelimeter = options.SuppressSpaces ? "," : ", ";
+                }
+                catch
+                {
+                    // skip single property
+                    destination.Length = originalLength;
+                }
+            }
+
+            destination.Append('}');
+            return true;
+        }
+>>>>>>> REPLACE

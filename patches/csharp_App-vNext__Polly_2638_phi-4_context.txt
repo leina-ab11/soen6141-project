@@ -1,0 +1,9 @@
+```diff
+<<<<<<< SEARCH
+        var maxQueuingCompounded = Math.Min(maxQueueingActions + maxParallelization, int.MaxValue);
+        var maxQueuedActionsSemaphore = new SemaphoreSlim(maxQueuingCompounded, maxQueuingCompounded);
+=======
+        var maxQueuingCompounded = Math.Min(maxQueueingActions, int.MaxValue - maxParallelization);
+        var maxQueuedActionsSemaphore = new SemaphoreSlim(maxQueuingCompounded, maxQueuingCompounded);
+>>>>>>> REPLACE
+```

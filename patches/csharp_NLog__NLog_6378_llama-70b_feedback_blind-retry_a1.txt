@@ -1,0 +1,16 @@
+<<<<<<< SEARCH
+            var stringComparer = IgnoreCase ? StringComparison.CurrentCultureIgnoreCase : StringComparison.CurrentCulture;
+>>>>>>> SEARCH
+======= 
+            var stringComparer = IgnoreCase ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
+            if (WholeWords)
+            {
+                var regex = new System.Text.RegularExpressions.Regex(System.Text.RegularExpressions.Regex.Escape(_searchFor), 
+                    IgnoreCase ? System.Text.RegularExpressions.RegexOptions.IgnoreCase : System.Text.RegularExpressions.RegexOptions.None);
+                return regex.Replace(text, _replaceWith);
+            }
+            else
+            {
+                return StringHelpers.Replace(text, _searchFor, _replaceWith, stringComparer, WholeWords);
+            }
+>>>>>>> REPLACE

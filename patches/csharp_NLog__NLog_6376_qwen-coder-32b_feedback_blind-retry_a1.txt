@@ -1,0 +1,13 @@
+<<<<<<< SEARCH
+            return TaskExtensions.Unwrap(Task.WhenAny(flushCompleted.Task, flushTimeout));
+=======
+            var resultTask = Task.WhenAny(flushCompleted.Task, flushTimeout);
+            resultTask.ContinueWith(t => 
+            {
+                if (t.Result != flushCompleted.Task)
+                {
+                    flushTimeoutHandler.Invoke(null);
+                }
+            }, TaskContinuationOptions.ExecuteSynchronously);
+            return TaskExtensions.Unwrap(resultTask);
+>>>>>>> REPLACE

@@ -1,0 +1,24 @@
+<<<<<<< SEARCH
+            try:
+                _netrc = netrc(netrc_path).authenticators(host)
+                if _netrc:
+                    # Return with login / password
+                    login_i = 0 if _netrc[0] else 1
+                    return (_netrc[login_i], _netrc[2])
+            except (NetrcParseError, OSError):
+                # If there was a parsing error or a permissions issue reading the file,
+                # we'll just skip netrc auth unless explicitly asked to raise errors.
+                if raise_errors:
+                    raise
+=======
+            try:
+                _netrc = netrc(netrc_path).authenticators(host)
+                if _netrc and _netrc[0] and _netrc[1] and _netrc[2]:
+                    # Return with login / password
+                    return (_netrc[0], _netrc[2])
+            except (NetrcParseError, OSError):
+                # If there was a parsing error or a permissions issue reading the file,
+                # we'll just skip netrc auth unless explicitly asked to raise errors.
+                if raise_errors:
+                    raise
+>>>>>>> REPLACE

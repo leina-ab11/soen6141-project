@@ -1,0 +1,36 @@
+```csharp
+<<<<<<< 
+            var flushTimeout = System.Threading.Tasks.Task.Delay(timeout, cancellationToken).ContinueWith(prevTask => throw new System.Threading.Tasks.TaskCanceledException("NLog LogFactory Flush Timeout"), CancellationToken.None, System.Threading.Tasks.TaskContinuationOptions.ExecuteSynchronously, System.Threading.Tasks.TaskScheduler.Default);
+            flushTimeout.ContinueWith(prevTask => flushTimeoutHandler.Invoke(null), CancellationToken.None, System.Threading.Tasks.TaskContinuationOptions.ExecuteSynchronously, System.Threading.Tasks.TaskScheduler.Default);
+            return System.Threading.Tasks.TaskExtensions.Unwrap(System.Threading.Tasks.Task.WhenAny(flushCompleted.Task, flushTimeout));
+>>>>>>> 
+=======
+            var flushTimeout = System.Threading.Tasks.Task.Delay(timeout, cancellationToken).ContinueWith(prevTask => 
+            {
+                try
+                {
+                    flushTimeoutHandler?.Invoke(null);
+                }
+                catch (Exception ex)
+                {
+                    InternalLogger.Error(ex, "Error invoking flush timeout handler");
+                }
+            }, CancellationToken.None, System.Threading.Tasks.TaskContinuationOptions.ExecuteSynchronously, System.Threading.Tasks.TaskScheduler.Default);
+            var task = System.Threading.Tasks.Task.WhenAny(flushCompleted.Task, flushTimeout);
+            task.ContinueWith(t => 
+            {
+                if (t.IsFaulted)
+                {
+                    if (t.Exception.InnerException is System.Threading.Tasks.TaskCanceledException)
+                    {
+                        throw t.Exception.InnerException;
+                    }
+                    else
+                    {
+                        InternalLogger.Error(t.Exception, "Error flushing log targets");
+                    }
+                }
+            }, System.Threading.Tasks.TaskContinuationOptions.OnlyOnFaulted);
+            return System.Threading.Tasks.TaskExtensions.Unwrap(task);
+>>>>>>> 
+```

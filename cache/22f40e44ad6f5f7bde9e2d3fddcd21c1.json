@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n        if isinstance(self.show_default, bool):\n            prompt_kwargs[\"show_default\"] = self.show_default\n=======\n        if self.show_default is not None:\n            prompt_kwargs[\"show_default\"] = self.show_default\n>>>>>>> REPLACE",
+  "tokens_in": 3538,
+  "tokens_out": 49,
+  "seconds": 2.93,
+  "cost_usd": 0.002384,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

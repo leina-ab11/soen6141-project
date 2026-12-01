@@ -1,0 +1,12 @@
+<<<<<<< SEARCH
+            var direction = hasDash ? AlignmentDirection.Left : AlignmentDirection.Right;
+
+            alignmentValue = new(direction, Math.Abs(width));
+=======
+            var direction = hasDash ? AlignmentDirection.Left : AlignmentDirection.Right;
+
+            if (width == int.MinValue)
+                width = 0; // Avoid OverflowException when negating int.MinValue
+
+            alignmentValue = new(direction, Math.Abs(width));
+>>>>>>> REPLACE

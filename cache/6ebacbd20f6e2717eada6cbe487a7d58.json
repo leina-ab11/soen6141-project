@@ -1,0 +1,11 @@
+{
+  "text": "```diff\n<<<<<<< SEARCH\n            await entry.TaskFactory().ConfigureAwait(false);\n            entry.TaskCompletion.TrySetResult(null!);\n=======\n            var task = entry.TaskFactory();\n            try\n            {\n                await task.ConfigureAwait(false);\n                entry.TaskCompletion.TrySetResult(null!);\n            }\n            catch (Exception ex)\n            {\n                entry.TaskCompletion.TrySetException(ex);\n            }\n>>>>>>> REPLACE\n```",
+  "tokens_in": 930,
+  "tokens_out": 82,
+  "seconds": 1.33,
+  "cost_usd": 7.7e-05,
+  "price_in": 0.07,
+  "price_out": 0.14,
+  "model": "microsoft/phi-4",
+  "cached": false
+}

@@ -1,0 +1,11 @@
+{
+  "text": "```diff\n<<<<<<< SEARCH\n            if (IgnoreCase || WholeWords)\n            {\n                var stringComparer = IgnoreCase ? StringComparison.CurrentCultureIgnoreCase : StringComparison.CurrentCulture;\n                return StringHelpers.Replace(text, _searchFor, _replaceWith, stringComparer, WholeWords);\n            }\n            else\n            {\n                return text.Replace(_searchFor, _replaceWith);\n            }\n=======\n            if (IgnoreCase || WholeWords)\n            {\n                var stringComparer = IgnoreCase ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;\n                return StringHelpers.Replace(text, _searchFor, _replaceWith, stringComparer, WholeWords);\n            }\n            else\n            {\n                return StringHelpers.Replace(text, _searchFor, _replaceWith, StringComparison.Ordinal, WholeWords);\n            }\n>>>>>>> REPLACE\n```",
+  "tokens_in": 2038,
+  "tokens_out": 154,
+  "seconds": 2.18,
+  "cost_usd": 0.000164,
+  "price_in": 0.07,
+  "price_out": 0.14,
+  "model": "microsoft/phi-4",
+  "cached": false
+}

@@ -1,0 +1,11 @@
+{
+  "text": "```diff\n<<<<<<< SEARCH\n            throw new TimeoutRejectedException(\"The delegate executed through TimeoutPolicy did not complete within the timeout.\", ex);\n=======\n            throw new TimeoutRejectedException(\"The delegate executed through TimeoutPolicy did not complete within the timeout.\", ex, timeout);\n>>>>>>> REPLACE\n```\n\n```diff\n<<<<<<< SEARCH\n            throw new TimeoutRejectedException(\"The delegate executed asynchronously through TimeoutPolicy did not complete within the timeout.\", ex);\n=======\n            throw new TimeoutRejectedException(\"The delegate executed asynchronously through TimeoutPolicy did not complete within the timeout.\", ex, timeout);\n>>>>>>> REPLACE\n```",
+  "tokens_in": 1787,
+  "tokens_out": 118,
+  "seconds": 2.29,
+  "cost_usd": 0.000142,
+  "price_in": 0.07,
+  "price_out": 0.14,
+  "model": "microsoft/phi-4",
+  "cached": false
+}

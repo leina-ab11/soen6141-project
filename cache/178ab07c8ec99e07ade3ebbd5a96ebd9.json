@@ -1,0 +1,11 @@
+{
+  "text": "```diff\n<<<<<<< SEARCH\ndef is_valid_cidr(string_network: str) -> bool:\n    \"\"\"\n    Very simple check of the cidr format in no_proxy variable.\n\n    :rtype: bool\n    \"\"\"\n    if string_network.count(\"/\") == 1:\n        try:\n            mask = int(string_network.split(\"/\")[1])\n        except ValueError:\n            return False\n\n        if mask < 1 or mask > 32:\n            return False\n\n        try:\n            socket.inet_aton(string_network.split(\"/\")[0])\n        except OSError:\n            return False\n    else:\n        return False\n    return True\n=======\ndef is_valid_cidr(string_network: str) -> bool:\n    \"\"\"\n    Very simple check of the cidr format in no_proxy variable.\n\n    :rtype: bool\n    \"\"\"\n    if string_network.count(\"/\") == 1:\n        try:\n            ip, mask = string_network.split(\"/\")\n            mask = int(mask)\n        except ValueError:\n            return False\n\n        if mask < 1 or mask > 32:\n            return False\n\n        try:\n            socket.inet_aton(ip)\n        except OSError:\n            return False\n    else:\n        return False\n    return True\n>>>>>>> REPLACE\n```",
+  "tokens_in": 1481,
+  "tokens_out": 251,
+  "seconds": 4.32,
+  "cost_usd": 0.000139,
+  "price_in": 0.07,
+  "price_out": 0.14,
+  "model": "microsoft/phi-4",
+  "cached": false
+}

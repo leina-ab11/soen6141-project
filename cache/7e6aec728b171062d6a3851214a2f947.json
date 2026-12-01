@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\nclass Sentinel(enum.Enum):\n    \"\"\"Enum used to define sentinel values.\n\n    .. seealso::\n\n        `PEP 661 - Sentinel Values <https://peps.python.org/pep-0661/>`_.\n    \"\"\"\n\n    UNSET = object()\n    FLAG_NEEDS_VALUE = object()\n\n    def __repr__(self) -> str:\n        return f\"{self.__class__.__name__}.{self.name}\"\n>>>>>>> REPLACE\n=======\n\nclass Sentinel(enum.Enum):\n    \"\"\"Enum used to define sentinel values.\n\n    .. seealso::\n\n        `PEP 661 - Sentinel Values <https://peps.python.org/pep-0661/>`_.\n    \"\"\"\n\n    UNSET = object()\n    FLAG_NEEDS_VALUE = object()\n\n    def __repr__(self) -> str:\n        return f\"{self.__class__.__name__}.{self.name}\"\n\n    def __copy__(self):\n        return self\n\n    def __deepcopy__(self, memo):\n        return self\n\n    def __reduce__(self):\n        return self.__class__, (self.name,)\n\n    def __reduce_ex__(self, protocol):\n        return self.__class__, (self.name,)\n>>>>>>> REPLACE",
+  "tokens_in": 534,
+  "tokens_out": 244,
+  "seconds": 2.52,
+  "cost_usd": 0.000131,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

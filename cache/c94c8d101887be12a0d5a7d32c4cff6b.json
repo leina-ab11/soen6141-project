@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\nvar singleItemArray = Subject?.Take(1).ToArray();\n=======\nvar firstTenItemsArray = Subject?.Take(10).ToArray();\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\n.FailWith(\"but found at least one item {0}.\", singleItemArray));\n=======\n.FailWith(\"but found {0} items: {1}.\", firstTenItemsArray.Length, string.Join(\", \", firstTenItemsArray.Select(x => Formatter.ToString(x))));\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\nvar singleItemArray = Subject?.Take(1).ToArray();\n=======\nvar firstTenItemsArray = Subject?.Take(10).ToArray();\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\n.FailWith(\"but found at least one item {0}.\", singleItemArray));\n=======\n.FailWith(\"but found {0} items: {1}.\", firstTenItemsArray?.Length ?? 0, string.Join(\", \", firstTenItemsArray?.Select(x => Formatter.ToString(x)) ?? Enumerable.Empty<string>()));\n>>>>>>> REPLACE",
+  "tokens_in": 3911,
+  "tokens_out": 199,
+  "seconds": 7.33,
+  "cost_usd": 0.00278,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

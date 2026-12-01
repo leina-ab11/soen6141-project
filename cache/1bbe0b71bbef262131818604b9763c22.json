@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n            hint = _(\"Try '{command} {option}' for help.\").format(\n                command=self.ctx.command_path, option=self.ctx.help_option_names[0]\n            )\n=======\n            hint = _(\"Try '{command} {option}' for help.\").format(\n                command=self.ctx.command_path, option=self.ctx.help_option_names[-1]\n            )\n>>>>>>> REPLACE",
+  "tokens_in": 2468,
+  "tokens_out": 75,
+  "seconds": 3.17,
+  "cost_usd": 0.000271,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

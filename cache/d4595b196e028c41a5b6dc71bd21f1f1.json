@@ -1,0 +1,11 @@
+{
+  "text": "```diff\n<<<<<<< SEARCH\n            if (lastMemberAccess is null\n                || (!(lastMemberAccess.Member is PropertyInfo)\n                    && !(lastMemberAccess.Member is FieldInfo)))\n            {\n                if (expression.Body.NodeType == ExpressionType.Convert\n                    && expression.Body.Type == typeof(object)\n                    && ((UnaryExpression)expression.Body).Operand is MemberExpression member)\n                {\n                    // It's got to be unboxed\n                    lastMemberAccess = member;\n                }\n                else\n                {\n                    ThrowInvalidChain();\n                }\n            }\n=======\n            if (lastMemberAccess is null\n                || (!(lastMemberAccess.Member is PropertyInfo)\n                    && !(lastMemberAccess.Member is FieldInfo)\n                    && !(lastMemberAccess.Member is PropertyInfo prop && prop.GetMethod.IsVirtual && prop.GetMethod.IsPublic && prop.GetMethod.GetParameters().Length == 0)))\n            {\n                if (expression.Body.NodeType == ExpressionType.Convert\n                    && expression.Body.Type == typeof(object)\n                    && ((UnaryExpression)expression.Body).Operand is MemberExpression member)\n                {\n                    // It's got to be unboxed\n                    lastMemberAccess = member;\n                }\n                else\n                {\n                    ThrowInvalidChain();\n                }\n            }\n>>>>>>> REPLACE\n```",
+  "tokens_in": 1714,
+  "tokens_out": 252,
+  "seconds": 4.82,
+  "cost_usd": 0.000155,
+  "price_in": 0.07,
+  "price_out": 0.14,
+  "model": "microsoft/phi-4",
+  "cached": false
+}

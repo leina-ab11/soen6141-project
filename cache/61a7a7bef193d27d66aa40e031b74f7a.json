@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\nif (!Errors.Any())\n\tthrow new ValidationTestException($\"Expected at least one validation error, but none were found.\");\n=======\nif (!Errors.Any())\n\tthrow new ValidationTestException($\"Expected at least one validation error, but none were found.\");\nforeach (var error in Errors)\n{\n\tif (error.PropertyName == null)\n\t{\n\t\tcontinue;\n\t}\n}\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\nerrorMessageDetails += $\"[{i}]: {Errors[i].PropertyName}\\n\";\n=======\nerrorMessageDetails += $\"[{i}]: {(Errors[i].PropertyName ?? \"null\")}\\n\";\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\nerrorMessageDetails += $\"[{i}]: {failures[i].ErrorMessage}\\n\";\n=======\nerrorMessageDetails += $\"[{i}]: {(failures[i].PropertyName ?? \"null\")} - {failures[i].ErrorMessage}\\n\";\n>>>>>>> REPLACE",
+  "tokens_in": 1387,
+  "tokens_out": 172,
+  "seconds": 6.46,
+  "cost_usd": 0.001087,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n    @pytest.mark.skipif(\n        sys.platform == \"darwin\" and sys.version_info >= (3, 14),\n        reason=\"Flaky on macOS with free-threaded Python 3.14\",\n    )\n=======\n    @pytest.mark.skipif(\n        sys.platform == \"darwin\" and sys.version_info >= (3, 14) and sys.flags._free_threaded,\n        reason=\"Flaky on macOS with free-threaded Python 3.14\",\n    )\n>>>>>>> REPLACE",
+  "tokens_in": 4749,
+  "tokens_out": 103,
+  "seconds": 1.92,
+  "cost_usd": 0.000508,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

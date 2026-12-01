@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n        if self.default is True and self.flag_value is not UNSET:\n            self.default = self.flag_value\n=======\n        if self.default is True and callable(self.flag_value):\n            self.default = self.flag_value()\n        elif self.default is True and self.flag_value is not UNSET:\n            self.default = self.flag_value\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\n        if self.flag_value is UNSET:\n            if self.is_flag:\n                self.flag_value = True\n            else:\n                self.flag_value = None\n=======\n        if self.flag_value is UNSET:\n            if self.is_flag:\n                self.flag_value = True if not callable(self.default) else self.default()\n            else:\n                self.flag_value = None\n>>>>>>> REPLACE",
+  "tokens_in": 2486,
+  "tokens_out": 153,
+  "seconds": 5.83,
+  "cost_usd": 0.001794,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

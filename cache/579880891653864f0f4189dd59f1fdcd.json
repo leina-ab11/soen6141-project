@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n    public EventProperty[] ConstructProperties(MessageTemplate messageTemplate, object?[] messageTemplateParameters)\n    {\n        if (messageTemplateParameters.Length == 0)\n        {\n            if (messageTemplate.NamedProperties != null || messageTemplate.PositionalProperties != null)\n                SelfLog.WriteLine(\"Required properties not provided for: {0}\", messageTemplate);\n\n            return NoProperties;\n        }\n>>>>>>> REPLACE\n=======\n\n    public EventProperty[] ConstructProperties(MessageTemplate messageTemplate, object?[] messageTemplateParameters)\n    {\n        if (messageTemplateParameters.Length == 0)\n        {\n            if (messageTemplate.NamedProperties != null || messageTemplate.PositionalProperties != null)\n                SelfLog.WriteLine(\"Required properties not provided for: {0}\", messageTemplate);\n\n            return NoProperties;\n        }\n        else if (messageTemplate.NamedProperties == null && messageTemplate.PositionalProperties == null)\n        {\n            SelfLog.WriteLine(\"Parameters provided for message template with no properties: {0}\", messageTemplate);\n            return NoProperties;\n        }\n>>>>>>> REPLACE",
+  "tokens_in": 3064,
+  "tokens_out": 211,
+  "seconds": 6.69,
+  "cost_usd": 0.000374,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

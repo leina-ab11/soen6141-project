@@ -1,0 +1,14 @@
+<<<<<<< SEARCH
+    def render_finish(self) -> None:
+        if self.hidden or not self._is_atty:
+            return
+        self.file.write(AFTER_BAR)
+        self.file.flush()
+=======
+    def render_finish(self) -> None:
+        if self.hidden or not self._is_atty:
+            return
+        self.render_progress()
+        self.file.write(AFTER_BAR)
+        self.file.flush()
+>>>>>>> REPLACE

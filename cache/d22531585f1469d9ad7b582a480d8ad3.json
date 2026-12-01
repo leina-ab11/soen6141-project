@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n    def get_completion_args(self) -> tuple[list[str], str]:\n        cwords = split_arg_string(os.environ[\"COMP_WORDS\"])\n        incomplete = os.environ[\"COMP_CWORD\"]\n        if incomplete:\n            incomplete = split_arg_string(incomplete)[0]\n        args = cwords[1:]\n\n        # Fish stores the partial word in both COMP_WORDS and\n        # COMP_CWORD, remove it from complete args.\n        if incomplete and args and args[-1] == incomplete:\n            args.pop()\n\n        return args, incomplete\n=======\n    def get_completion_args(self) -> tuple[list[str], str]:\n        cwords = split_arg_string(os.environ[\"COMP_WORDS\"])\n        cword = int(os.environ[\"COMP_CWORD\"])\n        args = cwords[1:cword]\n\n        try:\n            incomplete = cwords[cword]\n        except IndexError:\n            incomplete =      return args, incomplete\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\n        value = item.value.replace(\"\\n\", r\"\\n\")\n        help_escaped = help_.replace(\"\\n\", r\"\\n\")\n        return f\"{item.type}\\n{value}\\n{help_escaped}\"\n=======\n        value = item.value.replace(\"\\n\", r\"\\\\n\")\n        help_escaped = help_.replace(\"\\n\", r\"\\\\n\")\n        return f\"{item.type}\\n{value}\\n{help_escaped}\"\n>>>>>>> REPLACE",
+  "tokens_in": 2823,
+  "tokens_out": 288,
+  "seconds": 12.79,
+  "cost_usd": 0.002151,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

@@ -1,0 +1,11 @@
+{
+  "text": "To address the bug where a SelfLog warning is emitted when extra arguments are provided, we need to ensure that the warning is issued only when there are more arguments than expected. The current logic logs a warning if the counts don't match, regardless of whether there are extra arguments or not. Here's how we can adjust the code:\n\n```diff\n<<<<<<< SEARCH\n        if (result.Length != messageTemplateParameters.Length)\n            SelfLog.WriteLine(\"Positional property count does not match parameter count: {0}\", template);\n=======\n\n        if (messageTemplateParameters.Length > result.Length)\n            SelfLog.WriteLine(\"Extra positional parameters provided for: {0}\", template);\n>>>>>>> REPLACE\n\n        if (next != result.Length)\n            Array.Resize(ref result, next);\n```\n\n```diff\n<<<<<<< SEARCH\n        if (namedProperties.Length != messageTemplateParameters.Length)\n        {\n            matchedRun = Math.Min(namedProperties.Length, messageTemplateParameters.Length);\n            SelfLog.WriteLine(\"Named property count does not match parameter count: {0}\", template);\n        }\n=======\n        if (messageTemplateParameters.Length > namedProperties.Length)\n        {\n            matchedRun = namedProperties.Length;\n            SelfLog.WriteLine(\"Extra named parameters provided for: {0}\", template);\n        }\n>>>>>>> REPLACE\n```\n\nThese changes ensure that warnings are only logged when there are extra arguments provided, rather than simply when the counts don't match.",
+  "tokens_in": 1411,
+  "tokens_out": 282,
+  "seconds": 3.62,
+  "cost_usd": 0.000138,
+  "price_in": 0.07,
+  "price_out": 0.14,
+  "model": "microsoft/phi-4",
+  "cached": false
+}

@@ -1,0 +1,11 @@
+{
+  "text": "```diff\n<<<<<<< SEARCH\n            var secondTask = scheduler.ScheduleTask(() => Task.CompletedTask);\n            secondTask.Wait(timeout);\n=======\n            var secondTask = scheduler.ScheduleTask(() => Task.CompletedTask);\n            await secondTask.ConfigureAwait(false);\n>>>>>>> REPLACE\n```",
+  "tokens_in": 1777,
+  "tokens_out": 54,
+  "seconds": 1.62,
+  "cost_usd": 0.000132,
+  "price_in": 0.07,
+  "price_out": 0.14,
+  "model": "microsoft/phi-4",
+  "cached": false
+}

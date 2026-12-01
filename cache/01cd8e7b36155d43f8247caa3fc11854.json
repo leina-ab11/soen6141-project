@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n            index = IgnoreCase ? haystack.IndexOf(needle, index, System.StringComparison.CurrentCultureIgnoreCase) : haystack.IndexOf(needle, index, StringComparison.Ordinal);\n=======\n            index = IgnoreCase ? haystack.IndexOf(needle, index, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.CompareOptions.IgnoreCase) : haystack.IndexOf(needle, index, StringComparison.Ordinal);\n>>>>>>> REPLACE",
+  "tokens_in": 3427,
+  "tokens_out": 74,
+  "seconds": 3.56,
+  "cost_usd": 0.000366,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n    def __getattr__(self, name: str) -> Any:\n        return getattr(self.__file, name)\n=======\n    def __getattr__(self, name: str) -> Any:\n        if name == \"isatty\":\n            return False\n        return getattr(self.__file, name)\n>>>>>>> REPLACE",
+  "tokens_in": 614,
+  "tokens_out": 65,
+  "seconds": 2.35,
+  "cost_usd": 8.2e-05,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

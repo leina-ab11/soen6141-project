@@ -1,0 +1,11 @@
+{
+  "text": "```csharp\n<<<<<<< \n            var flushTimeout = System.Threading.Tasks.Task.Delay(timeout, cancellationToken).ContinueWith(prevTask => throw new System.Threading.Tasks.TaskCanceledException(\"NLog LogFactory Flush Timeout\"), CancellationToken.None, System.Threading.Tasks.TaskContinuationOptions.ExecuteSynchronously, System.Threading.Tasks.TaskScheduler.Default);\n            flushTimeout.ContinueWith(prevTask => flushTimeoutHandler.Invoke(null), CancellationToken.None, System.Threading.Tasks.TaskContinuationOptions.ExecuteSynchronously, System.Threading.Tasks.TaskScheduler.Default);\n            return System.Threading.Tasks.TaskExtensions.Unwrap(System.Threading.Tasks.Task.WhenAny(flushCompleted.Task, flushTimeout));\n>>>>>>> \n=======\n            var flushTimeout = System.Threading.Tasks.Task.Delay(timeout, cancellationToken).ContinueWith(prevTask => \n            {\n                try\n                {\n                    flushTimeoutHandler?.Invoke(null);\n                }\n                catch (Exception ex)\n                {\n                    InternalLogger.Error(ex, \"Error invoking flush timeout handler\");\n                }\n            }, CancellationToken.None, System.Threading.Tasks.TaskContinuationOptions.ExecuteSynchronously, System.Threading.Tasks.TaskScheduler.Default);\n            var task = System.Threading.Tasks.Task.WhenAny(flushCompleted.Task, flushTimeout);\n            task.ContinueWith(t => \n            {\n                if (t.IsFaulted)\n                {\n                    if (t.Exception.InnerException is System.Threading.Tasks.TaskCanceledException)\n                    {\n                        throw t.Exception.InnerException;\n                    }\n                    else\n                    {\n                        InternalLogger.Error(t.Exception, \"Error flushing log targets\");\n                    }\n                }\n            }, System.Threading.Tasks.TaskContinuationOptions.OnlyOnFaulted);\n            return System.Threading.Tasks.TaskExtensions.Unwrap(task);\n>>>>>>> \n```",
+  "tokens_in": 2443,
+  "tokens_out": 321,
+  "seconds": 4.01,
+  "cost_usd": 0.000347,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

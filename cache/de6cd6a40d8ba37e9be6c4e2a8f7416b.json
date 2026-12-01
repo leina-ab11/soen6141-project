@@ -1,0 +1,11 @@
+{
+  "text": "To fix the `ArgumentNullException` when a failure has a `null` `PropertyName`, we need to ensure that the code handles `null` property names gracefully. This involves checking for `null` before accessing properties that could throw exceptions. The issue lies in the `ShouldHaveValidationError` and `ShouldNotHaveValidationError` methods.\n\nHere are the necessary edit blocks:\n\n```diff\n<<<<<<< SEARCH\n\t\t} else {\n\t\t\terrorMessage = $\"{errorMessageBanner}\";\n\t\t}\n\n\t\tthrow new ValidationTestException(errorMessage);\n\t}\n\n\tprivate void ShouldNotHaveValidationError(string propertyName, bool shouldNormalizePropertyName) {\n\t\tvar failures = Errors.Where(x => (shouldNormalizePropertyName ? NormalizePropertyName(x.PropertyName) == propertyName : x.PropertyName == propertyName)\n\t\t                                 || (string.IsNullOrEmpty(x.PropertyName) && string.IsNullOrEmpty(propertyName))\n\t\t                                 || propertyName == ValidationTestExtension.MatchAnyFailure\n\t\t).ToList();\n=======\n\t\t} else {\n\t\t\terrorMessage = $\"{errorMessageBanner}\";\n\t\t}\n\n\t\tthrow new ValidationTestException(errorMessage);\n\t}\n\n\tprivate void ShouldNotHaveValidationError(string propertyName, bool shouldNormalizePropertyName) {\n\t\tvar failures = Errors.Where(x => \n\t\t\t(x.PropertyName != null && (shouldNormalizePropertyName ? NormalizePropertyName(x.PropertyName) == propertyName : x.PropertyName == propertyName))\n\t\t\t|| (x.PropertyName == null && string.IsNullOrEmpty(propertyName))\n\t\t\t|| propertyName == ValidationTestExtension.MatchAnyFailure\n\t\t).ToList();\n>>>>>>> REPLACE\n```\n\nThis change ensures that we check if `x.PropertyName` is not `null` before attempting to use it in comparisons or normalizations.",
+  "tokens_in": 1367,
+  "tokens_out": 324,
+  "seconds": 4.65,
+  "cost_usd": 0.000141,
+  "price_in": 0.07,
+  "price_out": 0.14,
+  "model": "microsoft/phi-4",
+  "cached": false
+}

@@ -1,0 +1,27 @@
+```diff
+<<<<<<< SEARCH
+        var singleItemArray = Subject?.Take(1).ToArray();
+
+        assertionChain
+            .BecauseOf(because, becauseArgs)
+            .WithExpectation("Expected {context:collection} to be empty{reason}, ", chain => chain
+                .Given(() => singleItemArray)
+                .ForCondition(subject => subject is not null)
+                .FailWith("but found <null>.")
+                .Then
+                .ForCondition(subject => subject.Length == 0)
+                .FailWith("but found at least one item {0}.", singleItemArray));
+=======
+        var firstTenItems = Subject?.Take(10).ToArray();
+
+        assertionChain
+            .BecauseOf(because, becauseArgs)
+            .WithExpectation("Expected {context:collection} to be empty{reason}, ", chain => chain
+                .Given(() => firstTenItems)
+                .ForCondition(subject => subject is not null)
+                .FailWith("but found <null>.")
+                .Then
+                .ForCondition(subject => subject.Length == 0)
+                .FailWith("but found at least one item {0}.", () => $"[{string.Join(", ", firstTenItems)}]"));
+>>>>>>> REPLACE
+```

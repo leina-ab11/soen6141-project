@@ -1,0 +1,11 @@
+{
+  "text": "```diff\n<<<<<<< SEARCH\npublic ITestValidationWith ShouldHaveValidationErrorFor<TProperty>(Expression<Func<T, TProperty>> memberAccessor) {\n\tstring propertyName = ValidatorOptions.Global.PropertyNameResolver(typeof(T), memberAccessor.GetMember(), memberAccessor);\n\treturn ShouldHaveValidationError(propertyName, true);\n}\n\npublic void ShouldNotHaveValidationErrorFor<TProperty>(Expression<Func<T, TProperty>> memberAccessor) {\n\tstring propertyName = ValidatorOptions.Global.PropertyNameResolver(typeof(T), memberAccessor.GetMember(), memberAccessor);\n\tShouldNotHaveValidationError(propertyName, true);\n}\n=======\npublic ITestValidationWith ShouldHaveValidationErrorFor<TProperty>(Expression<Func<T, TProperty>> memberAccessor) {\n\tstring propertyName = ValidatorOptions.Global.PropertyNameResolver(typeof(T), memberAccessor.GetMember(), memberAccessor);\n\treturn ShouldHaveValidationError(propertyName ?? string.Empty, true);\n}\n\npublic void ShouldNotHaveValidationErrorFor<TProperty>(Expression<Func<T, TProperty>> memberAccessor) {\n\tstring propertyName = ValidatorOptions.Global.PropertyNameResolver(typeof(T), memberAccessor.GetMember(), memberAccessor);\n\tShouldNotHaveValidationError(propertyName ?? string.Empty, true);\n}\n>>>>>>> REPLACE\n```",
+  "tokens_in": 1851,
+  "tokens_out": 224,
+  "seconds": 2.73,
+  "cost_usd": 0.000161,
+  "price_in": 0.07,
+  "price_out": 0.14,
+  "model": "microsoft/phi-4",
+  "cached": false
+}

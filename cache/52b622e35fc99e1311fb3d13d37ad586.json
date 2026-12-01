@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n        if subcommand_metavar is None:\n            if chain:\n                subcommand_metavar = \"COMMAND1 [ARGS]... [COMMAND2 [ARGS]...]...\"\n            else:\n                subcommand_metavar = \"COMMAND [ARGS]...\"\n=======\n        if subcommand_metavar is None:\n            if chain:\n                subcommand_metavar = \"[COMMAND1 [ARGS]...]... [COMMAND2 [ARGS]...]...\"\n            else:\n                subcommand_metavar = \"[COMMAND [ARGS]]\"\n>>>>>>> REPLACE",
+  "tokens_in": 1663,
+  "tokens_out": 106,
+  "seconds": 5.16,
+  "cost_usd": 0.001204,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

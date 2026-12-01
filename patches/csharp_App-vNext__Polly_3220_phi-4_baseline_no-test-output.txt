@@ -1,0 +1,21 @@
+```diff
+<<<<<<< SEARCH
+    public static implicit operator Func<FaultGeneratorArguments, ValueTask<Exception?>>(FaultGenerator generator)
+    {
+        Guard.NotNull(generator);
+
+        var generatorDelegate = generator._helper.CreateGenerator();
+
+        return args => new ValueTask<Exception?>(generatorDelegate(args.Context)!.Value.Exception);
+    }
+=======
+    public static implicit operator Func<FaultGeneratorArguments, ValueTask<Exception?>>(FaultGenerator generator)
+    {
+        Guard.NotNull(generator);
+
+        var generatorDelegate = generator._helper.CreateGenerator();
+
+        return args => new ValueTask<Exception?>(generatorDelegate(args.Context) is { Exception: { } exception } ? exception : null);
+    }
+>>>>>>> REPLACE
+```

@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n        private void QuoteValue(StringBuilder destination, string value)\n        {\n            destination.Append('\"');\n            destination.Append(value);\n            destination.Append('\"');\n        }\n>>>>>>> REPLACE\n=======\n\n        private void QuoteValue(StringBuilder destination, string value)\n        {\n            destination.Append('\"');\n            PerformJsonEscapeWhenNeeded(new StringBuilder(value), 0, true);\n            destination.Append('\"');\n            destination.Append(destination.ToString().Substring(1));\n        }\n        // However, a more efficient solution would be to directly call AppendStringEscape\n        // Here is the efficient solution:\n        private void QuoteValue(StringBuilder destination, string value)\n        {\n            destination.Append('\"');\n            AppendStringEscape(destination, value, true, 0);\n            destination.Append('\"');\n        }\n>>>>>>> REPLACE",
+  "tokens_in": 3959,
+  "tokens_out": 157,
+  "seconds": 7.46,
+  "cost_usd": 0.000446,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

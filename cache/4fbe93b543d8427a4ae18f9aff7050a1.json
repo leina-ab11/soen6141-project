@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n_SOURCE_BASH = \"\"\"\\\n%(complete_func)s() {\n    local IFS=$'\\\\n'\n    local response\n\n    response=$(env COMP_WORDS=\"${COMP_WORDS[*]}\" COMP_CWORD=$COMP_CWORD \\\n%(complete_var)s=bash_complete $1)\n\n    for completion in $response; do\n        IFS=',' read type value <<< \"$completion\"\n=======\n_SOURCE_BASH = \"\"\"\\\n%(complete_func)s() {\n    local IFS=$'\\\\n'\n    local response\n\n    response=$(env COMP_WORDS=\"${COMP_WORDS[*]}\" COMP_CWORD=$COMP_CWORD \\\n%(complete_var)s=bash_complete $1)\n\n    for completion in $response; do\n        IFS=',' read -r type value <<< \"$completion\"\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\n_SOURCE_ZSH = \"\"\"\\\n#compdef %(prog_name)s\n\n%(complete_func)s() {\n    local -a completions\n    local -a completions_with_descriptions\n    local -a response\n    (( ! $+commands[%(prog_name)s] )) && return 1\n\n    response=(\"${(@f)$(env COMP_WORDS=\"${words[*]}\" COMP_CWORD=$((CURRENT-1)) \\\n%(complete_var)s=zsh_complete %(prog_name)s)}\")\n=======\n_SOURCE_ZSH = \"\"\"\\\n#compdef %(prog_name)s\n\n%(complete_func)s() {\n    local -a completions\n    local -a completions_with_descriptions\n    local -a response\n    (( ! $+commands[%(prog_name)s] )) && return 1\n\n    response=(\"${(@f)$(env COMP_WORDS=\"${words[*]}\" COMP_CWORD=$((CURRENT-1)) \\\n%(complete_var)s=zsh_complete %(prog_name)s)}\" | tr '\\\\r' '\\\\n')\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\n_SOURCE_FISH = \"\"\"\\\nfunction %(complete_func)s;\n    set -l response (env %(complete_var)s=fish_complete COMP_WORDS=(commandline -cp) \\\nCOMP_CWORD=(commandline -t) %(prog_name)s);\n=======\n_SOURCE_FISH = \"\"\"\\\nfunction %(complete_func)s;\n    set -l response (env %(complete_var)s=fish_complete COMP_WORDS=(commandline -cp) \\\nCOMP_CWORD=(commandline -t) %(prog_name)s | tr '\\\\r' '\\\\n');\n>>>>>>> REPLACE",
+  "tokens_in": 1685,
+  "tokens_out": 482,
+  "seconds": 21.79,
+  "cost_usd": 0.001594,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

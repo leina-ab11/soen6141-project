@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n        self.console.print(error)\n=======\n        self.console.print(Text.from_markup(str(error)))\n>>>>>>> REPLACE",
+  "tokens_in": 2862,
+  "tokens_out": 23,
+  "seconds": 2.19,
+  "cost_usd": 0.001912,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

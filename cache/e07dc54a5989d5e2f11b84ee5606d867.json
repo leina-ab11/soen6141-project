@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n            var i = int.Parse(numberString, CultureInfo.InvariantCulture);\n            return new ConditionLiteralExpression(negative ? -i : i);\n=======\n            if (int.TryParse(numberString, NumberStyles.Integer, CultureInfo.InvariantCulture, out int i))\n            {\n                return new ConditionLiteralExpression(negative ? -i : i);\n            }\n            else\n            {\n                var l = long.Parse(numberString, CultureInfo.InvariantCulture);\n                return new ConditionLiteralExpression(negative ? -l : l);\n            }\n>>>>>>> REPLACE",
+  "tokens_in": 3823,
+  "tokens_out": 103,
+  "seconds": 4.46,
+  "cost_usd": 0.002626,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

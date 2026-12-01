@@ -1,0 +1,17 @@
+```diff
+<<<<<<< SEARCH
+    public Tracer Tracer => tracer ??= new Tracer(CurrentNode, TraceWriter);
+
+=======
+    private readonly object tracerLock = new object();
+    public Tracer Tracer => tracer ??= GetTracer();
+
+    private Tracer GetTracer()
+    {
+        lock (tracerLock)
+        {
+            return tracer ??= new Tracer(CurrentNode, TraceWriter);
+        }
+    }
+>>>>>>> REPLACE
+```

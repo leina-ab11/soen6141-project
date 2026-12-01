@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n            if hide_input:\n                echo(_(\"Error: The value you entered was invalid.\"), err=err)\n            else:\n                echo(_(\"Error: {e.message}\").format(e=e), err=err)\n=======\n            echo(_(\"Error: {e.message}\").format(e=e), err=err)\n>>>>>>> REPLACE",
+  "tokens_in": 2409,
+  "tokens_out": 67,
+  "seconds": 2.42,
+  "cost_usd": 0.000262,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

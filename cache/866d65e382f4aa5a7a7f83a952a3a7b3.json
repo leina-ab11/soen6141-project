@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n    def convert(\n        self, value: t.Any, param: Parameter | None, ctx: Context | None\n    ) -> ParamTypeValue:\n        try:\n            return self.func(value)\n        except ValueError as e:\n            try:\n                value = str(value)\n            except UnicodeError:\n                value = value.decode(\"utf-8\", \"replace\")\n\n            self.fail(str(e), param, ctx)\n=======\n    def convert(\n        self, value: t.Any, param: Parameter | None, ctx: Context | None\n    ) -> ParamTypeValue:\n        try:\n            return self.func(value)\n        except ValueError as e:\n            try:\n                value = str(value)\n            except UnicodeError:\n                value = value.decode(\"utf-8\", \"replace\")\n\n            self.fail(f\"Invalid value: {value}. {str(e)}\", param, ctx)\n>>>>>>> REPLACE",
+  "tokens_in": 1587,
+  "tokens_out": 183,
+  "seconds": 1.73,
+  "cost_usd": 0.000217,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

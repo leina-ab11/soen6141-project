@@ -1,0 +1,11 @@
+{
+  "text": "```diff\n<<<<<<< SEARCH\nprivate int FindNextWordForHighlighting(string needle, string haystack, int? prevIndex)\n{\n    int index = prevIndex.HasValue ? prevIndex.Value + needle.Length : 0;\n    while (index >= 0)\n    {\n        index = IgnoreCase ? haystack.IndexOf(needle, index, System.StringComparison.CurrentCultureIgnoreCase) : haystack.IndexOf(needle, index, StringComparison.Ordinal);\n        if (index < 0 || !WholeWords)\n            return index;\n\n        if (StringHelpers.IsWholeWord(haystack, needle, index) || ((index == 0 || !char.IsLetterOrDigit(needle[0])) && !char.IsLetterOrDigit(needle[needle.Length - 1])))\n            return index;\n\n        index += needle.Length;\n    }\n    return index;\n}\n=======\nprivate int FindNextWordForHighlighting(string needle, string haystack, int? prevIndex)\n{\n    int index = prevIndex.HasValue ? prevIndex.Value + needle.Length : 0;\n    StringComparison comparisonType = IgnoreCase ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;\n    while (index >= 0)\n    {\n        index = haystack.IndexOf(needle, index, comparisonType);\n        if (index < 0 || !WholeWords)\n            return index;\n\n        if (StringHelpers.IsWholeWord(haystack, needle, index) || ((index == 0 || !char.IsLetterOrDigit(needle[0])) && !char.IsLetterOrDigit(needle[needle.Length - 1])))\n            return index;\n\n        index += needle.Length;\n    }\n    return index;\n}\n>>>>>>> REPLACE\n```",
+  "tokens_in": 3593,
+  "tokens_out": 331,
+  "seconds": 3.73,
+  "cost_usd": 0.000298,
+  "price_in": 0.07,
+  "price_out": 0.14,
+  "model": "microsoft/phi-4",
+  "cached": false
+}

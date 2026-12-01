@@ -1,0 +1,11 @@
+{
+  "text": "```csharp\n<<<<<<< \nprivate ITestValidationWith ShouldHaveValidationError(string propertyName, bool shouldNormalizePropertyName) {\n    var result = new TestValidationContinuation(Errors);\n    result.ApplyPredicate(x => (shouldNormalizePropertyName ?  NormalizePropertyName(x.PropertyName) == propertyName : x.PropertyName == propertyName)\n                           || (string.IsNullOrEmpty(x.PropertyName) && string.IsNullOrEmpty(propertyName))\n                           || propertyName == ValidationTestExtension.MatchAnyFailure);\n>>>>>>> \n=======\nprivate ITestValidationWith ShouldHaveValidationError(string propertyName, bool shouldNormalizePropertyName) {\n    var result = new TestValidationContinuation(Errors);\n    result.ApplyPredicate(x => (x.PropertyName == null ? string.IsNullOrEmpty(propertyName) : \n        (shouldNormalizePropertyName ?  NormalizePropertyName(x.PropertyName) == propertyName : x.PropertyName == propertyName))\n                           || propertyName == ValidationTestExtension.MatchAnyFailure);\n>>>>>>> \n\n<<<<<<< \nprivate void ShouldNotHaveValidationError(string propertyName, bool shouldNormalizePropertyName) {\n    var failures = Errors.Where(x => (shouldNormalizePropertyName ? NormalizePropertyName(x.PropertyName) == propertyName : x.PropertyName == propertyName)\n                                    || (string.IsNullOrEmpty(x.PropertyName) && string.IsNullOrEmpty(propertyName))\n                                    || propertyName == ValidationTestExtension.MatchAnyFailure\n    ).ToList();\n>>>>>>> \n=======\nprivate void ShouldNotHaveValidationError(string propertyName, bool shouldNormalizePropertyName) {\n    var failures = Errors.Where(x => (x.PropertyName == null ? string.IsNullOrEmpty(propertyName) : \n        (shouldNormalizePropertyName ? NormalizePropertyName(x.PropertyName) == propertyName : x.PropertyName == propertyName))\n                                    || propertyName == ValidationTestExtension.MatchAnyFailure\n    ).ToList();\n>>>>>>> \n```",
+  "tokens_in": 1372,
+  "tokens_out": 326,
+  "seconds": 5.16,
+  "cost_usd": 0.000242,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

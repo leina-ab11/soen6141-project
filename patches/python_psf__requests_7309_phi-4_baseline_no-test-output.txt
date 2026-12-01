@@ -1,0 +1,19 @@
+```diff
+<<<<<<< SEARCH
+    key, value = param, True
+    index_of_equals = param.find("=")
+    if index_of_equals != -1:
+        key = param[:index_of_equals].strip(items_to_strip)
+        value = param[index_of_equals + 1 :].strip(items_to_strip)
+    params_dict[key.lower()] = value
+=======
+    key, value = param, True
+    index_of_equals = param.find("=")
+    if index_of_equals != -1:
+        key = param[:index_of_equals].strip(items_to_strip)
+        value = param[index_of_equals + 1 :].strip(items_to_strip)
+        if value.startswith(("'", '"')) and value.endswith(("'", '"')):
+            value = value[1:-1]
+    params_dict[key.lower()] = value
+>>>>>>> REPLACE
+```

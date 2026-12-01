@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n    public TSelf WithTracing(ITraceWriter writer = null)\n    {\n        TraceWriter = writer ?? new StringBuilderTraceWriter();\n        return (TSelf)this;\n    }\n=======\n    public TSelf WithTracing(ITraceWriter writer = null)\n    {\n        TraceWriter = writer ?? new ThreadSafeStringBuilderTraceWriter();\n        return (TSelf)this;\n    }\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\n    private Tracer tracer;\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\n    public Tracer Tracer => tracer ??= new Tracer(CurrentNode, TraceWriter);\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\n    public Tracer Tracer => tracer ??= new ThreadSafeTracer(CurrentNode, TraceWriter);\n>>>>>>> REPLACE",
+  "tokens_in": 3226,
+  "tokens_out": 145,
+  "seconds": 2.63,
+  "cost_usd": 0.000369,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

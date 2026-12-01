@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n            if self.executable and not os.access(value, os.X_OK):\n                self.fail(\n                    _(\"{name} {filename!r} is not executable.\").format(\n                        name=self.name.title(), filename=format_filename(value)\n                    ),\n                    param,\n                    ctx,\n                )\n>>>>>>> REPLACE\n<<<<<<< SEARCH\n            if self.executable and not os.access(rv, os.X_OK):\n                self.fail(\n                    _(\"{name} {filename!r} is not executable.\").format(\n                        name=self.name.title(), filename=format_filename(rv)\n                    ),\n                    param,\n                    ctx,\n                )\n>>>>>>> REPLACE",
+  "tokens_in": 1687,
+  "tokens_out": 124,
+  "seconds": 2.19,
+  "cost_usd": 0.000208,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

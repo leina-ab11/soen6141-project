@@ -1,0 +1,23 @@
+<<<<<<< SEARCH
+        if not isinstance(stream, MaybeStripAnsi):
+            if hasattr(stream, "buffer"):
+                # Real TextIO with buffer - unwrap and wrap in MaybeStripAnsi
+                stream = MaybeStripAnsi(stream.buffer, color=color, encoding=encoding)
+            elif not getattr(stream, "encoding", None):
+                # BinaryIO - wrap directly in MaybeStripAnsi
+                stream = MaybeStripAnsi(stream, color=color, encoding=encoding)
+            else:
+                # StringIO - add .color attribute only, no ANSI stripping
+                stream.color = color  # type: ignore[attr-defined]
+=======
+        if not isinstance(stream, MaybeStripAnsi):
+            if hasattr(stream, "buffer"):
+                # Real TextIO with buffer - unwrap and wrap in MaybeStripAnsi
+                stream = MaybeStripAnsi(stream.buffer, color=color, encoding=encoding)
+            elif not getattr(stream, "encoding", None):
+                # BinaryIO - wrap directly in MaybeStripAnsi
+                stream = MaybeStripAnsi(stream, color=color, encoding=encoding)
+            else:
+                # StringIO - add .color attribute only, no ANSI stripping
+                stream = MaybeStripAnsi(stream, color=color, encoding=encoding)
+>>>>>>> REPLACE

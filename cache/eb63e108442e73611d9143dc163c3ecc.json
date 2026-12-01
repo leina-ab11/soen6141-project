@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n        return value.GetValue<JsonElement>().ValueKind == JsonValueKind.Number;\n=======\n        var jsonElement = value.GetValue<JsonElement>();\n        return jsonElement.ValueKind == JsonValueKind.Number ||\n               jsonElement.ValueKind == JsonValueKind.Integer ||\n               jsonElement.ValueKind == JsonValueKind.Float;\n>>>>>>> REPLACE",
+  "tokens_in": 683,
+  "tokens_out": 68,
+  "seconds": 3.86,
+  "cost_usd": 0.000519,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

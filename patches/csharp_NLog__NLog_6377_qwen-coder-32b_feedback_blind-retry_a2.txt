@@ -1,0 +1,13 @@
+<<<<<<< SEARCH
+                index = IgnoreCase ? haystack.IndexOf(needle, index, System.StringComparison.CurrentCultureIgnoreCase) : haystack.IndexOf(needle, index, StringComparison.Ordinal);
+=======
+                index = IgnoreCase ? haystack.IndexOf(needle, index, StringComparison.OrdinalIgnoreCase) : haystack.IndexOf(needle, index, StringComparison.Ordinal);
+>>>>>>> REPLACE
+
+Let's try a more targeted approach by ensuring the comparison is explicitly set to `StringComparison.OrdinalIgnoreCase` without any other changes.
+
+<<<<<<< SEARCH
+                index = IgnoreCase ? haystack.IndexOf(needle, index, System.StringComparison.CurrentCultureIgnoreCase) : haystack.IndexOf(needle, index, StringComparison.Ordinal);
+=======
+                index = IgnoreCase ? haystack.IndexOf(needle, index, StringComparison.OrdinalIgnoreCase) : haystack.IndexOf(needle, index, StringComparison.Ordinal);
+>>>>>>> REPLACE

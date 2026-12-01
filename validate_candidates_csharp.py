@@ -357,7 +357,21 @@ def main():
     ap.add_argument("--repo")
     ap.add_argument("--framework",
                     help="force one TFM for every instance, e.g. net10.0")
+    ap.add_argument("--in", dest="infile", default=str(CANDIDATES),
+                    help="candidates CSV to read (default candidates_csharp.csv)")
+    ap.add_argument("--out", default=str(VALIDATED),
+                    help="where to write validated instances")
+    ap.add_argument("--drops", default=str(DROPS),
+                    help="where to write dropped candidates")
+    ap.add_argument("--per-repo", type=int,
+                    help="validate at most N candidates from each repository - "
+                         "use this to probe several repos cheaply before "
+                         "committing to a full run")
     args = ap.parse_args()
+
+    globals()["CANDIDATES"] = Path(args.infile)
+    globals()["VALIDATED"] = Path(args.out)
+    globals()["DROPS"] = Path(args.drops)
 
     if not CANDIDATES.exists():
         sys.exit(f"{CANDIDATES} not found - run the C# miner first.")
@@ -375,6 +389,15 @@ def main():
         rows = list(csv.DictReader(fh))
     if args.repo:
         rows = [r for r in rows if r["repo"] == args.repo]
+    if args.per_repo:
+        import collections as _c
+        seen = _c.Counter()
+        kept = []
+        for r in rows:
+            if seen[r['repo']] < args.per_repo:
+                seen[r['repo']] += 1
+                kept.append(r)
+        rows = kept
     if args.limit:
         rows = rows[: args.limit]
 

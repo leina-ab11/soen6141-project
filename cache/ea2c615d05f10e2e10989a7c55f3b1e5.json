@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n                await entry!.TaskFactory().ConfigureAwait(entry.ContinueOnCapturedContext);\n                entry.TaskCompletion.SetResult(null!);\n=======\n                var task = entry!.TaskFactory();\n                if (entry.ContinueOnCapturedContext)\n                {\n                    await task.ConfigureAwait(true);\n                }\n                else\n                {\n                    await task.ConfigureAwait(false);\n                }\n                entry.TaskCompletion.SetResult(null!);\n>>>>>>> REPLACE",
+  "tokens_in": 893,
+  "tokens_out": 86,
+  "seconds": 3.62,
+  "cost_usd": 0.000675,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

@@ -1,0 +1,27 @@
+To support incremental output in the pager, we need to modify the `echo_via_pager` function to write each line immediately instead of waiting for the entire text to be processed. This involves changing how the text is written to the pager.
+
+Here's the edit block to fix the bug:
+
+```diff
+@@ -551,12 +551,12 @@ def echo_via_pager(
+     if inspect.isgeneratorfunction(text_or_generator):
+         i = t.cast("t.Callable[[], cabc.Iterable[str]]", text_or_generator)()
+     elif isinstance(text_or_generator, str):
+         i = [text_or_generator]
+     else:
+         i = iter(t.cast("cabc.Iterable[str]", text_or_generator))
+
+-    # convert every element of i to a text type if necessary
+-    text_generator = (el if isinstance(el, str) else str(el) for el in i)
++    # convert every element of i to a text type if necessary and write immediately
++    for el in i:
++        text = el if isinstance(el, str) else str(el)
++        with get_pager_file(color=color) as pager:
++            pager.write(text + "\n")
+
+-    with get_pager_file(color=color) as pager:
+-        for text in itertools.chain(text_generator, "\n"):
+-            pager.write(text)
+```
+
+This change ensures that each line is written to the pager as soon as it is processed, allowing for incremental output.

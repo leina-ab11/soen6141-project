@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n            hint = _(\"Try '{command} {option}' for help.\").format(\n                command=self.ctx.command_path, option=self.ctx.help_option_names[0]\n            )\n            hint = f\"{hint}\\n\"\n=======\n            hint = _(\"Try '{command} {option}' for help.\").format(\n                command=self.ctx.command_path, option=self.ctx.help_option_names[-1]\n            )\n            hint = f\"{hint}\\n\"\n>>>>>>> REPLACE",
+  "tokens_in": 2465,
+  "tokens_out": 93,
+  "seconds": 4.12,
+  "cost_usd": 0.00172,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\nif (messageTemplateParameters.Length ==0)\n{\n    if (messageTemplate.NamedProperties != null || messageTemplate.PositionalProperties != null)\n        SelfLog.WriteLine(\"Required properties not provided for: {0}\", messageTemplate);\n\n    return NoProperties;\n}\n=======\nif (messageTemplateParameters.Length ==0)\n{\n    if (messageTemplate.NamedProperties != null || messageTemplate.PositionalProperties != null)\n        SelfLog.WriteLine(\"Required properties not provided for: {0}\", messageTemplate);\n}\nelse if (messageTemplateParameters.Length > 0 && (messageTemplate.NamedProperties == null || messageTemplate.PositionalProperties == null))\n{\n    SelfLog.WriteLine(\"Extra parameters provided for: {0}\", messageTemplate);\n}\n\nreturn NoProperties;\n>>>>>>> REPLACE",
+  "tokens_in": 1429,
+  "tokens_out": 155,
+  "seconds": 5.68,
+  "cost_usd": 0.001098,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

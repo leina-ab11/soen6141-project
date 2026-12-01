@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\nfor (var i = matchedRun; i < messageTemplateParameters.Length; ++i)\n{\n    var value = _valueConverter.CreatePropertyValue(messageTemplateParameters[i]);\n    result[i] = new(\"__\" + i, value);\n}\n=======\nfor (var i = matchedRun; i < messageTemplateParameters.Length; ++i)\n{\n    var value = _valueConverter.CreatePropertyValue(messageTemplateParameters[i]);\n    result[i] = new(\"__\" + i, value);\n    SelfLog.WriteLine(\"Extra parameter provided for: {0}, Parameter Index: {1}\", template, i);\n}\n>>>>>>> REPLACE",
+  "tokens_in": 1752,
+  "tokens_out": 124,
+  "seconds": 4.76,
+  "cost_usd": 0.00128,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

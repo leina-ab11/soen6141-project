@@ -1,0 +1,5 @@
+<<<<<<< SEARCH
+                index = IgnoreCase ? haystack.IndexOf(needle, index, System.StringComparison.CurrentCultureIgnoreCase) : haystack.IndexOf(needle, index, StringComparison.Ordinal);
+=======
+                index = IgnoreCase ? haystack.IndexOf(needle, index, StringComparison.OrdinalIgnoreCase) : haystack.IndexOf(needle, index, StringComparison.Ordinal);
+>>>>>>> REPLACE

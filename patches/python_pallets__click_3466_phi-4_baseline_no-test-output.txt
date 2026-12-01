@@ -1,0 +1,19 @@
+To address the bug of applying Unix line endings for shell completion output on Windows, we need to ensure that the output from the `echo` function uses Unix line endings (`\n`) instead of Windows line endings (`\r\n`). This can be achieved by modifying the `echo` calls to explicitly specify the newline character.
+
+Here are the necessary edit blocks:
+
+```diff
+<<<<<<< SEARCH
+    echo(comp.source())
+=======
+    echo(comp.source(), end='\n')
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    echo(comp.complete())
+=======
+    echo(comp.complete(), end='\n')
+>>>>>>> REPLACE
+```
+
+These changes ensure that the output from `echo` uses Unix line endings, which should resolve compatibility issues on Windows.

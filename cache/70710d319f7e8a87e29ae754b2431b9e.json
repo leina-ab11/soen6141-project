@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n        if help_option is not None:\n            params = [*params, help_option]\n=======\n        if help_option is not None and not any(p.name == 'help' for p in params):\n            params = [*params, help_option]\n>>>>>>> REPLACE",
+  "tokens_in": 2840,
+  "tokens_out": 54,
+  "seconds": 3.55,
+  "cost_usd": 0.001928,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

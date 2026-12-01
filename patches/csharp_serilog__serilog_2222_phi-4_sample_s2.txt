@@ -1,0 +1,33 @@
+To address the bug where a SelfLog warning is emitted when extra arguments are provided, we need to ensure that the warning is issued only when there are more arguments than expected. The current logic logs a warning if the counts don't match, regardless of whether there are extra arguments or not. Here's how we can adjust the code:
+
+```diff
+<<<<<<< SEARCH
+        if (result.Length != messageTemplateParameters.Length)
+            SelfLog.WriteLine("Positional property count does not match parameter count: {0}", template);
+=======
+
+        if (messageTemplateParameters.Length > result.Length)
+            SelfLog.WriteLine("Extra positional parameters provided for: {0}", template);
+>>>>>>> REPLACE
+
+        if (next != result.Length)
+            Array.Resize(ref result, next);
+```
+
+```diff
+<<<<<<< SEARCH
+        if (namedProperties.Length != messageTemplateParameters.Length)
+        {
+            matchedRun = Math.Min(namedProperties.Length, messageTemplateParameters.Length);
+            SelfLog.WriteLine("Named property count does not match parameter count: {0}", template);
+        }
+=======
+        if (messageTemplateParameters.Length > namedProperties.Length)
+        {
+            matchedRun = namedProperties.Length;
+            SelfLog.WriteLine("Extra named parameters provided for: {0}", template);
+        }
+>>>>>>> REPLACE
+```
+
+These changes ensure that warnings are only logged when there are extra arguments provided, rather than simply when the counts don't match.

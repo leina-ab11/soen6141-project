@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n\t\t                           || (string.IsNullOrEmpty(x.PropertyName) && string.IsNullOrEmpty(propertyName))\n\t\t                           || propertyName == ValidationTestExtension.MatchAnyFailure);\n=======\n\t\t                           || (x.PropertyName == null && propertyName == null)\n\t\t                           || (string.IsNullOrEmpty(x.PropertyName) && string.IsNullOrEmpty(propertyName))\n\t\t                           || propertyName == ValidationTestExtension.MatchAnyFailure);\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\n\t\t                                 || (string.IsNullOrEmpty(x.PropertyName) && string.IsNullOrEmpty(propertyName))\n\t\t                                 || propertyName == ValidationTestExtension.MatchAnyFailure\n=======\n\t\t                                 || (x.PropertyName == null && propertyName == null)\n\t\t                                 || (string.IsNullOrEmpty(x.PropertyName) && string.IsNullOrEmpty(propertyName))\n\t\t                                 || propertyName == ValidationTestExtension.MatchAnyFailure\n>>>>>>> REPLACE",
+  "tokens_in": 1202,
+  "tokens_out": 150,
+  "seconds": 5.32,
+  "cost_usd": 0.000943,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

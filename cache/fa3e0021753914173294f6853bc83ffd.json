@@ -1,0 +1,11 @@
+{
+  "text": "```diff\n<<<<<<< SEARCH\n                await onTimeoutAsync(context, timeout, actionTask, ex).ConfigureAwait(continueOnCapturedContext);\n                throw new TimeoutRejectedException(\"The delegate executed asynchronously through TimeoutPolicy did not complete within the timeout.\", ex);\n=======\n                await onTimeoutAsync(context, timeout, actionTask, ex).ConfigureAwait(continueOnCapturedContext);\n                throw new TimeoutRejectedException($\"The delegate executed asynchronously through TimeoutPolicy did not complete within the timeout of {timeout.TotalMilliseconds} milliseconds.\", ex);\n>>>>>>> REPLACE\n```\n\n```diff\n<<<<<<< SEARCH\n                onTimeout(context, timeout, actionTask, ex);\n                throw new TimeoutRejectedException(\"The delegate executed through TimeoutPolicy did not complete within the timeout.\", ex);\n=======\n                onTimeout(context, timeout, actionTask, ex);\n                throw new TimeoutRejectedException($\"The delegate executed through TimeoutPolicy did not complete within the timeout of {timeout.TotalMilliseconds} milliseconds.\", ex);\n>>>>>>> REPLACE\n```",
+  "tokens_in": 1955,
+  "tokens_out": 196,
+  "seconds": 3.23,
+  "cost_usd": 0.000164,
+  "price_in": 0.07,
+  "price_out": 0.14,
+  "model": "microsoft/phi-4",
+  "cached": false
+}

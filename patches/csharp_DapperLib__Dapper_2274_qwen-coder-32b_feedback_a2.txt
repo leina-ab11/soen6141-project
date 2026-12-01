@@ -1,0 +1,19 @@
+<<<<<<< SEARCH
+                    while (index == ResultIndex && await reader!.ReadAsync(cancel).ConfigureAwait(false))
+                    {
+                        yield return ConvertTo<T>(deserializer(reader));
+                    }
+=======
+                    try
+                    {
+                        while (index == ResultIndex && await reader!.ReadAsync(cancel).ConfigureAwait(false))
+                        {
+                            yield return ConvertTo<T>(deserializer(reader));
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        await OnAfterGridAsync(index).ConfigureAwait(false);
+                        throw new Exception("An error occurred while reading the grid.", ex);
+                    }
+>>>>>>> REPLACE

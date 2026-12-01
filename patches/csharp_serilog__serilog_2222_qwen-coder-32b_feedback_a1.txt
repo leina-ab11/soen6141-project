@@ -1,0 +1,21 @@
+<<<<<<< SEARCH
+if (messageTemplateParameters.Length ==0)
+{
+    if (messageTemplate.NamedProperties != null || messageTemplate.PositionalProperties != null)
+        SelfLog.WriteLine("Required properties not provided for: {0}", messageTemplate);
+
+    return NoProperties;
+}
+=======
+if (messageTemplateParameters.Length ==0)
+{
+    if (messageTemplate.NamedProperties != null || messageTemplate.PositionalProperties != null)
+        SelfLog.WriteLine("Required properties not provided for: {0}", messageTemplate);
+}
+else if (messageTemplate.NamedProperties == null && messageTemplate.PositionalProperties == null && messageTemplateParameters.Length > 0)
+{
+    SelfLog.WriteLine("Extra parameters provided for: {0}", messageTemplate);
+}
+
+return NoProperties;
+>>>>>>> REPLACE

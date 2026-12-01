@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n                await entry.TaskFactory().ConfigureAwait(false);\n                entry.TaskCompletion.TrySetResult(null!);\n=======\n                var task = entry.TaskFactory();\n                task.ConfigureAwait(false).GetAwaiter().OnCompleted(() =>\n                {\n                    if (task.IsFaulted)\n                    {\n                        entry.TaskCompletion.TrySetException(task.Exception.InnerExceptions);\n                    }\n                    else if (task.IsCanceled)\n                    {\n                        entry.TaskCompletion.TrySetCanceled();\n                    }\n                    else\n                    {\n                        entry.TaskCompletion.TrySetResult(null!);\n                    }\n                });\n>>>>>>> REPLACE",
+  "tokens_in": 870,
+  "tokens_out": 113,
+  "seconds": 4.14,
+  "cost_usd": 0.000687,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

@@ -1,0 +1,37 @@
+```diff
+<<<<<<< SEARCH
+    def format_arguments(self, ctx: Context, formatter: HelpFormatter) -> None:
+        """Writes the arguments that have a help record into the formatter."""
+        args = []
+        for param in self.get_params(ctx):
+            rv = param.get_help_record(ctx)
+            if rv is not None and isinstance(param, Argument):
+                args.append(rv)
+
+        if args:
+            with formatter.section(_("Positional arguments")):
+                formatter.write_dl(args)
+=======
+    def format_arguments(self, ctx: Context, formatter: HelpFormatter) -> None:
+        """Writes the arguments that have a help record into the formatter."""
+        args = []
+        for param in self.get_params(ctx):
+            rv = param.get_help_record(ctx)
+            if rv is not None and isinstance(param, Argument):
+                args.append(rv)
+
+        if args:
+            with formatter.section(_("Positional arguments")):
+                formatter.write_dl(args)
+        else:
+            # Ensure that all arguments are listed even if undocumented
+            for param in self.get_params(ctx):
+                if isinstance(param, Argument):
+                    metavar = param.make_metavar(ctx)
+                    help_text = param.help or ""
+                    args.append((metavar, help_text))
+            if args:
+                with formatter.section(_("Positional arguments")):
+                    formatter.write_dl(args)
+>>>>>>> REPLACE
+```

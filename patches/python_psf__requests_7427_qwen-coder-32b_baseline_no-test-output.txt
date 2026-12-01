@@ -1,0 +1,5 @@
+<<<<<<< SEARCH
+if mask < 1 or mask > 32:
+=======
+if mask < 0 or mask > 32:
+>>>>>>> REPLACE

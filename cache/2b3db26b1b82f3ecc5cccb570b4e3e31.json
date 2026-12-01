@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\nif (Errors?.Any() == true) {\n\tstring errorMessageDetails = \"\";\n\tfor (int i = 0; i < Errors.Count; i++) {\n\t\terrorMessageDetails += $\"[{i}]: {Errors[i].PropertyName}\\n\";\n\t}\n\terrorMessage = $\"{errorMessageBanner}\\n----\\nProperties with Validation Errors:\\n{errorMessageDetails}\";\n}\n=======\nif (Errors?.Any() == true) {\n\tstring errorMessageDetails = \"\";\n\tfor (int i = 0; i < Errors.Count; i++) {\n\t\tvar propertyName = Errors[i].PropertyName ?? \"<null>\";\n\t\terrorMessageDetails += $\"[{i}]: {propertyName}\\n\";\n\t}\n\terrorMessage = $\"{errorMessageBanner}\\n----\\nProperties with Validation Errors:\\n{errorMessageDetails}\";\n}\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\nfor (int i = 0; i < failures.Count; i++) {\n\terrorMessageDetails += $\"[{i}]: {failures[i].ErrorMessage}\\n\";\n}\n=======\nfor (int i = 0; i < failures.Count; i++) {\n\tvar propertyName = failures[i].PropertyName ?? \"<null>\";\n\terrorMessageDetails += $\"[{i}]: Property: {propertyName}, Error: {failures[i].ErrorMessage}\\n\";\n}\n>>>>>>> REPLACE",
+  "tokens_in": 1364,
+  "tokens_out": 257,
+  "seconds": 9.12,
+  "cost_usd": 0.001157,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

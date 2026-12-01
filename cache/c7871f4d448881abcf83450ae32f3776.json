@@ -1,0 +1,11 @@
+{
+  "text": "```csharp\n<<<<<<< SEARCH\npublic TSelf WithTracing(ITraceWriter writer = null)\n{\n    TraceWriter = writer ?? new StringBuilderTraceWriter();\n    return (TSelf)this;\n}\n=======\npublic TSelf WithTracing(ITraceWriter writer = null)\n{\n    if (writer == null)\n    {\n        writer = new SynchronizedTraceWriter(new StringBuilderTraceWriter());\n    }\n    else\n    {\n        writer = new SynchronizedTraceWriter(writer);\n    }\n    TraceWriter = writer;\n    return (TSelf)this;\n}\n>>>>>>> REPLACE\n```\n\n```csharp\n<<<<<<< SEARCH\n// No SynchronizedTraceWriter class\n=======\npublic class SynchronizedTraceWriter : ITraceWriter\n{\n    private readonly ITraceWriter innerWriter;\n    private readonly object lockObject = new object();\n\n    public SynchronizedTraceWriter(ITraceWriter innerWriter)\n    {\n        this.innerWriter = innerWriter;\n    }\n\n    public void Write(string message)\n    {\n        lock (lockObject)\n        {\n            innerWriter.Write(message);\n        }\n    }\n\n    public override string ToString()\n    {\n        lock (lockObject)\n        {\n            return innerWriter.ToString();\n        }\n    }\n}\n>>>>>>> REPLACE\n```",
+  "tokens_in": 4315,
+  "tokens_out": 245,
+  "seconds": 4.02,
+  "cost_usd": 0.00051,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

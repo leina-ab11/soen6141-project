@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n(result.ApplyPredicate(x => (shouldNormalizePropertyName ?  NormalizePropertyName(x.PropertyName) == propertyName : x.PropertyName == propertyName)\n||||||| ORIGINAL\n\t\t                           || (string.IsNullOrEmpty(x.PropertyName) && string.IsNullOrEmpty(propertyName))\n\t\t                           || propertyName == ValidationTestExtension.MatchAnyFailure);\n=======\n(result.ApplyPredicate(x => (shouldNormalizePropertyName ? NormalizePropertyName(x.PropertyName ?? \"\") == propertyName : (x.PropertyName ?? \"\") == propertyName)\n\t\t                           || (string.IsNullOrEmpty(x.PropertyName) && string.IsNullOrEmpty(propertyName))\n\t\t                           || propertyName == ValidationTestExtension.MatchAnyFailure);\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\n(failures = Errors.Where(x => (shouldNormalizePropertyName ? NormalizePropertyName(x.PropertyName) == propertyName : x.PropertyName == propertyName)\n||||||| ORIGINAL\n\t\t                                 || (string.IsNullOrEmpty(x.PropertyName) && string.IsNullOrEmpty(propertyName))\n\t\t                                 || propertyName == ValidationTestExtension.MatchAnyFailure\n\t\t).ToList();\n=======\n(failures = Errors.Where(x => (shouldNormalizePropertyName ? NormalizePropertyName(x.PropertyName ?? \"\") == propertyName : (x.PropertyName ?? \"\") == propertyName)\n\t\t                                 || (string.IsNullOrEmpty(x.PropertyName) && string.IsNullOrEmpty(propertyName))\n\t\t                                 || propertyName == ValidationTestExtension.MatchAnyFailure\n\t\t).ToList();\n>>>>>>> REPLACE",
+  "tokens_in": 1387,
+  "tokens_out": 257,
+  "seconds": 8.79,
+  "cost_usd": 0.001172,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

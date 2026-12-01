@@ -1,0 +1,25 @@
+<<<<<<< SEARCH
+            if style is None:
+                for renderable in renderables:
+                    extend(render(renderable, render_options))
+            else:
+                for renderable in renderables:
+                    extend(
+                        Segment.apply_style(
+                            render(renderable, render_options), self.get_style(style)
+                        )
+                    )
+=======
+            if style is None:
+                for renderable in renderables:
+                    extend(render(renderable, render_options))
+            else:
+                for renderable in renderables:
+                    extend(
+                        Segment.apply_style(
+                            render(renderable, render_options), 
+                            self.get_style(style), 
+                            self.get_style("on " + style) if style else None
+                        )
+                    )
+>>>>>>> REPLACE

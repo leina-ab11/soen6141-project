@@ -1,0 +1,28 @@
+<<<<<<< SEARCH
+    public ITestValidationWith ShouldHaveValidationErrorFor(string propertyName) {
+        return ShouldHaveValidationError(propertyName, false);
+    }
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    public ITestValidationWith ShouldHaveValidationErrorFor(string propertyName) {
+        if (string.IsNullOrEmpty(propertyName))
+            return ShouldHaveValidationError(ValidationTestExtension.MatchAnyFailure, false);
+        return ShouldHaveValidationError(propertyName, false);
+    }
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    public void ShouldNotHaveValidationErrorFor(string propertyName) {
+        ShouldNotHaveValidationError(propertyName, false);
+    }
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    public void ShouldNotHaveValidationErrorFor(string propertyName) {
+        if (string.IsNullOrEmpty(propertyName))
+            ShouldNotHaveValidationError(ValidationTestExtension.MatchAnyFailure, false);
+        else
+            ShouldNotHaveValidationError(propertyName, false);
+    }
+>>>>>>> REPLACE

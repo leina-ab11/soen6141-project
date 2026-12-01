@@ -1,0 +1,48 @@
+<<<<<<< SEARCH
+            throw new TimeoutRejectedException("The delegate executed asynchronously through TimeoutPolicy did not complete within the timeout.", ex);
+>>>>>>> REPLACE
+======= 
+            throw new TimeoutRejectedException($"The delegate executed asynchronously through TimeoutPolicy did not complete within the timeout of {timeout}.", ex);
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+            throw new TimeoutRejectedException("The delegate executed through TimeoutPolicy did not complete within the timeout.", ex);
+>>>>>>> REPLACE
+======= 
+            throw new TimeoutRejectedException($"The delegate executed through TimeoutPolicy did not complete within the timeout of {timeout}.", ex);
+>>>>>>> REPLACE
+
+Alternatively, you can also try to pass the timeout to the TimeoutRejectedException constructor if it has a parameter for that:
+
+<<<<<<< SEARCH
+    public class TimeoutRejectedException : Exception
+    {
+        public TimeoutRejectedException(string message) : base(message) { }
+    }
+>>>>>>> REPLACE
+======= 
+    public class TimeoutRejectedException : Exception
+    {
+        public TimeSpan Timeout { get; }
+        public TimeoutRejectedException(string message, TimeSpan timeout, Exception innerException = null) : base(message, innerException)
+        {
+            Timeout = timeout;
+        }
+    }
+>>>>>>> REPLACE
+
+Then you can pass the timeout when throwing the exception:
+
+<<<<<<< SEARCH
+            throw new TimeoutRejectedException("The delegate executed asynchronously through TimeoutPolicy did not complete within the timeout.", ex);
+>>>>>>> REPLACE
+======= 
+            throw new TimeoutRejectedException("The delegate executed asynchronously through TimeoutPolicy did not complete within the timeout.", timeout, ex);
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+            throw new TimeoutRejectedException("The delegate executed through TimeoutPolicy did not complete within the timeout.", ex);
+>>>>>>> REPLACE
+======= 
+            throw new TimeoutRejectedException("The delegate executed through TimeoutPolicy did not complete within the timeout.", timeout, ex);
+>>>>>>> REPLACE

@@ -1,0 +1,14 @@
+<<<<<<< SEARCH
+for (var i = matchedRun; i < messageTemplateParameters.Length; ++i)
+{
+    var value = _valueConverter.CreatePropertyValue(messageTemplateParameters[i]);
+    result[i] = new("__" + i, value);
+}
+=======
+for (var i = matchedRun; i < messageTemplateParameters.Length; ++i)
+{
+    var value = _valueConverter.CreatePropertyValue(messageTemplateParameters[i]);
+    result[i] = new("__" + i, value);
+    SelfLog.WriteLine("Extra parameter provided for: {0}, Parameter Index: {1}", template, i);
+}
+>>>>>>> REPLACE

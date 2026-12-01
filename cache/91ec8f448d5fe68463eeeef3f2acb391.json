@@ -1,0 +1,11 @@
+{
+  "text": "```diff\n<<<<<<< SEARCH\n\tif (comparer.Compare(to, from) == -1) {\n=======\n\tif (comparer.Compare(to, from) < 0) {\n>>>>>>> REPLACE\n\t\tthrow new ArgumentOutOfRangeException(nameof(to), \"To should be larger than from.\");\n\t}\n```",
+  "tokens_in": 1094,
+  "tokens_out": 57,
+  "seconds": 1.4,
+  "cost_usd": 8.5e-05,
+  "price_in": 0.07,
+  "price_out": 0.14,
+  "model": "microsoft/phi-4",
+  "cached": false
+}

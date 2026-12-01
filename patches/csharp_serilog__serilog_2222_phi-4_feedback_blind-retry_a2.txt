@@ -1,0 +1,67 @@
+```diff
+<<<<<<< SEARCH
+        if (messageTemplate.PositionalProperties != null)
+            return ConstructPositionalProperties(messageTemplate, messageTemplateParameters, messageTemplate.PositionalProperties);
+
+        return ConstructNamedProperties(messageTemplate, messageTemplateParameters);
+=======
+        if (messageTemplate.PositionalProperties != null)
+        {
+            var properties = ConstructPositionalProperties(messageTemplate, messageTemplateParameters, messageTemplate.PositionalProperties);
+            if (properties.Length != messageTemplateParameters.Length)
+            {
+                SelfLog.WriteLine("Positional property count does not match parameter count: {0}", messageTemplate);
+                for (var i = properties.Length; i < messageTemplateParameters.Length; i++)
+                {
+                    SelfLog.WriteLine("Extra positional argument provided: {0}", messageTemplateParameters[i]);
+                }
+            }
+            return properties;
+        }
+
+        var properties = ConstructNamedProperties(messageTemplate, messageTemplateParameters);
+        if (properties.Length != messageTemplateParameters.Length)
+        {
+            SelfLog.WriteLine("Named property count does not match parameter count: {0}", messageTemplate);
+            for (var i = properties.Length; i < messageTemplateParameters.Length; i++)
+            {
+                SelfLog.WriteLine("Extra named argument provided: {0}", messageTemplateParameters[i]);
+            }
+        }
+        return properties;
+>>>>>>> REPLACE
+```
+
+```diff
+<<<<<<< SEARCH
+        if (namedProperties.Length != messageTemplateParameters.Length)
+        {
+            matchedRun = Math.Min(namedProperties.Length, messageTemplateParameters.Length);
+            SelfLog.WriteLine("Named property count does not match parameter count: {0}", template);
+        }
+
+        var result = new EventProperty[messageTemplateParameters.Length];
+        for (var i = 0; i < matchedRun; ++i)
+=======
+        var result = new EventProperty[messageTemplateParameters.Length];
+        for (var i = 0; i < namedProperties.Length; ++i)
+        {
+            if (i >= messageTemplateParameters.Length)
+            {
+                SelfLog.WriteLine("Extra named property {0} in: {1}", namedProperties[i].PropertyName, template);
+                continue;
+            }
+            var property = namedProperties[i];
+            var value = messageTemplateParameters[i];
+            result[i] = ConstructProperty(property, value);
+        }
+
+        for (var i = namedProperties.Length; i < messageTemplateParameters.Length; ++i)
+        {
+            SelfLog.WriteLine("Extra named argument provided: {0}", messageTemplateParameters[i]);
+>>>>>>> REPLACE
+        var value = _valueConverter.CreatePropertyValue(messageTemplateParameters[i]);
+        result[i] = new("__" + i, value);
+        }
+        return result;
+```

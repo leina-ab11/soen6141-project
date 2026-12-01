@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\nif (messageTemplateParameters.Length ==0)\n{\n    if (messageTemplate.NamedProperties != null || messageTemplate.PositionalProperties != null)\n        SelfLog.WriteLine(\"Required properties not provided for: {0}\", messageTemplate);\n\n    return NoProperties;\n}\n=======\nif (messageTemplateParameters.Length ==0)\n{\n    if (messageTemplate.NamedProperties != null || messageTemplate.PositionalProperties != null)\n        SelfLog.WriteLine(\"Required properties not provided for: {0}\", messageTemplate);\n    else if (messageTemplateParameters.Length > 0)\n        SelfLog.WriteLine(\"Parameters provided for message template with no properties: {0}\", messageTemplate);\n\n    return NoProperties;\n}\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\nif (namedProperties.Length != messageTemplateParameters.Length)\n{\n    matchedRun = Math.Min(namedProperties.Length, messageTemplateParameters.Length);\n    SelfLog.WriteLine(\"Named property count does not match parameter count: {0}\", template);\n}\n=======\nif (namedProperties.Length != messageTemplateParameters.Length)\n{\n    matchedRun = Math.Min(namedProperties.Length, messageTemplateParameters.Length);\n    if (namedProperties.Length > messageTemplateParameters.Length)\n        SelfLog.WriteLine(\"Named property count does not match parameter count: {0}\", template);\n    else if (namedProperties.Length < messageTemplateParameters.Length)\n        SelfLog.WriteLine(\"Extra parameters provided for message template: {0}\", template);\n}\n>>>>>>> REPLACE",
+  "tokens_in": 3083,
+  "tokens_out": 286,
+  "seconds": 10.37,
+  "cost_usd": 0.002321,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

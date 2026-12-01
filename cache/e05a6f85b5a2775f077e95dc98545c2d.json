@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n        public Tracer Tracer => tracer ??= new Tracer(CurrentNode, TraceWriter);\n=======\n        public Tracer Tracer => tracer ??= new Tracer(CurrentNode, TraceWriter ?? NullTraceWriter.Instance);\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\n        public ITraceWriter TraceWriter { get; set; }\n=======\n        public ITraceWriter TraceWriter { get; set; } = NullTraceWriter.Instance;\n>>>>>>> REPLACE",
+  "tokens_in": 3237,
+  "tokens_out": 89,
+  "seconds": 3.69,
+  "cost_usd": 0.002225,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

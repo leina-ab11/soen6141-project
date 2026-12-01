@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n                if (addToCache) SetQueryCache(identity, info);\n=======\n                if (addToCache && !IsGridReaderOrAsyncQuery(identity)) SetQueryCache(identity, info);\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\n        private static CacheInfo GetCacheInfo(Identity identity, object? exampleParameters, bool addToCache)\n=======\n        private static CacheInfo GetCacheInfo(Identity identity, object? exampleParameters, bool addToCache)\n        {\n            if (IsGridReaderOrAsyncQuery(identity))\n            {\n                addToCache = false;\n            }\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\n        private static int GetNextSplit(int startIdx, string splitOn, DbDataReader reader)\n=======\n        private static bool IsGridReaderOrAsyncQuery(Identity identity)\n        {\n            // Implement logic to detect if the query is part of a GridReader or Async query\n            // This is a placeholder and should be replaced with actual detection logic\n            return identity.MethodName.Contains(\"GridReader\") || identity.MethodName.Contains(\"Async\");\n        }\n\n        private static int GetNextSplit(int startIdx, string splitOn, DbDataReader reader)\n>>>>>>> REPLACE",
+  "tokens_in": 1994,
+  "tokens_out": 229,
+  "seconds": 7.9,
+  "cost_usd": 0.001545,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

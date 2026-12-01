@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n    def format_arguments(self, ctx: Context, formatter: HelpFormatter) -> None:\n        \"\"\"Writes the arguments that have a help record into the formatter.\"\"\"\n        args = []\n        for param in self.get_params(ctx):\n            rv = param.get_help_record(ctx)\n            if rv is not None and isinstance(param, Argument):\n                args.append(rv)\n\n        if args:\n            with formatter.section(_(\"Positional arguments\")):\n                formatter.write_dl(args)\n>>>>>>> REPLACE\n=======\n\n    def format_arguments(self, ctx: Context, formatter: HelpFormatter) -> None:\n        \"\"\"Writes all the arguments into the formatter.\"\"\"\n        args = []\n        for param in self.get_params(ctx):\n            if isinstance(param, Argument):\n                if param.help is None:\n                    args.append((param.make_metavar(ctx), ''))\n                else:\n                    args.append((param.make_metavar(ctx), param.help))\n\n        if args:\n            with formatter.section(_(\"Positional arguments\")):\n                formatter.write_dl(args)\n>>>>>>> REPLACE",
+  "tokens_in": 2542,
+  "tokens_out": 205,
+  "seconds": 5.49,
+  "cost_usd": 0.00032,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

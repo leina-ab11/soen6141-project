@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n                if (throwConfigExceptions == false && !configurationItemFactory.LayoutRendererFactory.TryCreateInstance(typeName, out layoutRenderer))\n                {\n                    InternalLogger.Debug(\"Failed to create LayoutRenderer with unknown type-alias: '{0}'\", typeName);\n                    return new LiteralLayoutRenderer(string.Empty); // replace with empty values\n                }\n                else\n                {\n                    layoutRenderer = configurationItemFactory.LayoutRendererFactory.CreateInstance(typeName);\n                }\n=======\n                if (!configurationItemFactory.LayoutRendererFactory.TryCreateInstance(typeName, out layoutRenderer))\n                {\n                    if (!configurationItemFactory.AmbientRendererFactory.TryCreateInstance(typeName, out layoutRenderer))\n                    {\n                        InternalLogger.Debug(\"Failed to create LayoutRenderer with unknown type-alias: '{0}'\", typeName);\n                        return new LiteralLayoutRenderer(string.Empty); // replace with empty values\n                    }\n                    InternalLogger.Debug(\"Created LayoutRenderer using AmbientRendererFactory with type-alias: '{0}'\", typeName);\n                }\n>>>>>>> REPLACE",
+  "tokens_in": 3945,
+  "tokens_out": 200,
+  "seconds": 7.42,
+  "cost_usd": 0.002804,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\ndef should_strip_ansi(\n    stream: t.IO[t.Any] | None = None, color: bool | None = None\n) -> bool:\n    if color is None:\n        if stream is None:\n            stream = sys.stdin\n        elif hasattr(stream, \"color\"):\n            # ._termui_impl.MaybeStripAnsi handles stripping ansi itself,\n            # so we don't need to strip it here\n            return False\n        return not isatty(stream) and not _is_jupyter_kernel_output(stream)\n    return not color\n=======\ndef should_strip_ansi(\n    stream: t.IO[t.Any] | None = None, color: bool | None = None\n) -> bool:\n    if color is None:\n        if stream is None:\n            stream = sys.stdin\n        elif hasattr(stream, \"color\"):\n            # ._termui_impl.MaybeStripAnsi handles stripping ansi itself,\n            # so we don't need to strip it here\n            return False\n        if sys.platform == \"darwin\" and sys.implementation.name == \"cpython\" and sys.version_info >= (3, 14):\n            return True\n        return not isatty(stream) and not _is_jupyter_kernel_output(stream)\n    return not color\n>>>>>>> REPLACE",
+  "tokens_in": 4737,
+  "tokens_out": 263,
+  "seconds": 11.18,
+  "cost_usd": 0.003389,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

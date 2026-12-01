@@ -1,0 +1,11 @@
+{
+  "text": "```diff\n<<<<<<< SEARCH\n        var validator = new LicenseValidator(loggerFactory);\n        validator.Validate(_licenseAccessor.Current);\n=======\n        _licenseAccessor.InitiateLicenseValidation();\n>>>>>>> REPLACE\n```",
+  "tokens_in": 3149,
+  "tokens_out": 39,
+  "seconds": 1.36,
+  "cost_usd": 0.000226,
+  "price_in": 0.07,
+  "price_out": 0.14,
+  "model": "microsoft/phi-4",
+  "cached": false
+}

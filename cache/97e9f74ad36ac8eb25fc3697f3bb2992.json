@@ -1,0 +1,11 @@
+{
+  "text": "To address the bug described, we need to ensure that the `TimeoutRejectedException` includes the actual timeout value that was passed. The issue arises because the exception message is hardcoded and does not reflect the actual timeout value. We will modify the exception message to include the timeout value.\n\nHere are the necessary changes:\n\n```diff\n<<<<<<< SEARCH\n                throw new TimeoutRejectedException(\"The delegate executed through TimeoutPolicy did not complete within the timeout.\", ex);\n            }\n\n            throw;\n        }\n    }\n}\n=======\n                throw new TimeoutRejectedException($\"The delegate executed through TimeoutPolicy did not complete within the timeout of {timeout}.\", ex);\n            }\n\n            throw;\n        }\n    }\n}\n>>>>>>> REPLACE\n```\n\n```diff\n<<<<<<< SEARCH\n                throw new TimeoutRejectedException(\"The delegate executed asynchronously through TimeoutPolicy did not complete within the timeout.\", ex);\n            }\n\n            throw;\n        }\n    }\n}\n=======\n                throw new TimeoutRejectedException($\"The delegate executed asynchronously through TimeoutPolicy did not complete within the timeout of {timeout}.\", ex);\n            }\n\n            throw;\n        }\n    }\n}\n>>>>>>> REPLACE\n```\n\nThese changes ensure that the `TimeoutRejectedException` message includes the actual timeout value, which should resolve the issue described in the bug report.",
+  "tokens_in": 9784,
+  "tokens_out": 253,
+  "seconds": 4.55,
+  "cost_usd": 0.00072,
+  "price_in": 0.07,
+  "price_out": 0.14,
+  "model": "microsoft/phi-4",
+  "cached": false
+}

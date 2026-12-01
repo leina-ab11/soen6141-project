@@ -1,0 +1,17 @@
+<<<<<<< SEARCH
+    public static bool IsNumeric(this JsonValue value)
+    {
+        return value.GetValue<JsonElement>().ValueKind == JsonValueKind.Number;
+    }
+>>>>>>> REPLACE
+=======
+
+    public static bool IsNumeric(this JsonValue value)
+    {
+        if (value is JsonNode node && node is not JsonElement)
+        {
+            throw new ArgumentException("JsonValue is not a direct JsonElement", nameof(value));
+        }
+        return value.GetValue<JsonElement>().ValueKind == JsonValueKind.Number;
+    }
+>>>>>>> REPLACE

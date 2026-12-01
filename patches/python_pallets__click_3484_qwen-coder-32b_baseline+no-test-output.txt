@@ -1,0 +1,13 @@
+<<<<<<< SEARCH
+        existing_source = ctx.get_parameter_source(self.name)
+=======
+        existing_source = ctx.get_parameter_source(self.name) or ParameterSource.NONE
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        if is_winner:
+            ctx.set_parameter_source(self.name, source)
+=======
+        if is_winner or existing_source is ParameterSource.NONE:
+            ctx.set_parameter_source(self.name, source)
+>>>>>>> REPLACE

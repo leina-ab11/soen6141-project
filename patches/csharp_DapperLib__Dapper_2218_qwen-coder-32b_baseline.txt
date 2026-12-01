@@ -1,0 +1,29 @@
+<<<<<<< SEARCH
+                if (addToCache) SetQueryCache(identity, info);
+=======
+                if (addToCache && !IsGridReaderOrAsyncQuery(identity)) SetQueryCache(identity, info);
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        private static CacheInfo GetCacheInfo(Identity identity, object? exampleParameters, bool addToCache)
+=======
+        private static CacheInfo GetCacheInfo(Identity identity, object? exampleParameters, bool addToCache)
+        {
+            if (IsGridReaderOrAsyncQuery(identity))
+            {
+                addToCache = false;
+            }
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        private static int GetNextSplit(int startIdx, string splitOn, DbDataReader reader)
+=======
+        private static bool IsGridReaderOrAsyncQuery(Identity identity)
+        {
+            // Implement logic to detect if the query is part of a GridReader or Async query
+            // This is a placeholder and should be replaced with actual detection logic
+            return identity.MethodName.Contains("GridReader") || identity.MethodName.Contains("Async");
+        }
+
+        private static int GetNextSplit(int startIdx, string splitOn, DbDataReader reader)
+>>>>>>> REPLACE

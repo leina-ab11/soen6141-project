@@ -1,0 +1,11 @@
+{
+  "text": "```diff\n<<<<<<< SEARCH\n\t/// <summary>\n\t/// Checks if the current chain is the child of another chain.\n\t/// For example, if chain1 were for \"Parent.Child\" and chain2 were for \"Parent.Child.GrandChild\" then\n\t/// chain2.IsChildChainOf(chain1) would be true.\n\t/// </summary>\n\t/// <param name=\"parentChain\">The parent chain to compare</param>\n\t/// <returns>True if the current chain is the child of the other chain, otherwise false</returns>\n\tpublic bool IsChildChainOf(PropertyChain parentChain) {\n\t\treturn ToString().StartsWith(parentChain.ToString());\n\t}\n=======\n\t/// <summary>\n\t/// Checks if the current chain is the child of another chain.\n\t/// For example, if chain1 were for \"Parent.Child\" and chain2 were for \"Parent.Child.GrandChild\" then\n\t/// chain2.IsChildChainOf(chain1) would be true.\n\t/// </summary>\n\t/// <param name=\"parentChain\">The parent chain to compare</param>\n\t/// <returns>True if the current chain is the child of the other chain, otherwise false</returns>\n\tpublic bool IsChildChainOf(PropertyChain parentChain) {\n\t\tif (parentChain == null || parentChain._memberNames.Count == 0) return false;\n\t\tvar parentString = parentChain.ToString();\n\t\tvar childString = ToString();\n\t\treturn childString.Length > parentString.Length &&\n\t\t       childString.StartsWith(parentString) &&\n\t\t       (childString.Length == parentString.Length || childString[parentString.Length] == ValidatorOptions.Global.PropertyChainSeparator);\n\t}\n>>>>>>> REPLACE\n```",
+  "tokens_in": 1752,
+  "tokens_out": 343,
+  "seconds": 4.29,
+  "cost_usd": 0.000171,
+  "price_in": 0.07,
+  "price_out": 0.14,
+  "model": "microsoft/phi-4",
+  "cached": false
+}

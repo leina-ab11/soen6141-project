@@ -1,0 +1,19 @@
+```diff
+<<<<<<< SEARCH
+                await onTimeoutAsync(context, timeout, actionTask, ex).ConfigureAwait(continueOnCapturedContext);
+                throw new TimeoutRejectedException("The delegate executed asynchronously through TimeoutPolicy did not complete within the timeout.", ex);
+=======
+                await onTimeoutAsync(context, timeout, actionTask, ex).ConfigureAwait(continueOnCapturedContext);
+                throw new TimeoutRejectedException($"The delegate executed asynchronously through TimeoutPolicy did not complete within the timeout of {timeout.TotalMilliseconds} milliseconds.", ex);
+>>>>>>> REPLACE
+```
+
+```diff
+<<<<<<< SEARCH
+                onTimeout(context, timeout, actionTask, ex);
+                throw new TimeoutRejectedException("The delegate executed through TimeoutPolicy did not complete within the timeout.", ex);
+=======
+                onTimeout(context, timeout, actionTask, ex);
+                throw new TimeoutRejectedException($"The delegate executed through TimeoutPolicy did not complete within the timeout of {timeout.TotalMilliseconds} milliseconds.", ex);
+>>>>>>> REPLACE
+```

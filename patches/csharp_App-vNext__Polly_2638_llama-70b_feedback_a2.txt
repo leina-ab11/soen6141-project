@@ -1,0 +1,13 @@
+<<<<<<< SEARCH
+        var maxQueuingCompounded = Math.Min(maxQueueingActions + maxParallelization, int.MaxValue);
+        var maxQueuedActionsSemaphore = new SemaphoreSlim(maxQueuingCompounded, maxQueuingCompounded);
+>>>>>>> REPLACE
+======= 
+        var maxQueuingCompounded = checked(maxQueueingActions + maxParallelization) switch
+        {
+            < 0 => throw new ArgumentOutOfRangeException(nameof(maxQueueingActions), "The sum of maxQueueingActions and maxParallelization is negative"),
+            > int.MaxValue => int.MaxValue,
+            _ => checked(maxQueueingActions + maxParallelization)
+        };
+        var maxQueuedActionsSemaphore = new SemaphoreSlim(maxQueuingCompounded, maxQueuingCompounded);
+>>>>>>> REPLACE

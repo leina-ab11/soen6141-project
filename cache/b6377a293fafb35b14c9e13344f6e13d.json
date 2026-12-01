@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n                    while (index == ResultIndex && await reader!.ReadAsync(cancel).ConfigureAwait(false))\n                    {\n                        yield return ConvertTo<T>(deserializer(reader));\n                    }\n=======\n                    try\n                    {\n                        while (index == ResultIndex && await reader!.ReadAsync(cancel).ConfigureAwait(false))\n                        {\n                            yield return ConvertTo<T>(deserializer(reader));\n                        }\n                    }\n                    catch (Exception ex)\n                    {\n                        await OnAfterGridAsync(index).ConfigureAwait(false);\n                        throw new Exception(\"An error occurred while reading the grid.\", ex);\n                    }\n>>>>>>> REPLACE",
+  "tokens_in": 3354,
+  "tokens_out": 116,
+  "seconds": 5.2,
+  "cost_usd": 0.00233,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

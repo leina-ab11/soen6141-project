@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n    if fg:\n        try:\n            bits.append(f\"\\033[{_interpret_color(fg)}m\")\n        except KeyError:\n            raise TypeError(_(\"Unknown color {colour!r}\").format(colour=fg)) from None\n\n    if bg:\n        try:\n            bits.append(f\"\\033[{_interpret_color(bg, 10)}m\")\n        except KeyError:\n            raise TypeError(_(\"Unknown color {colour!r}\").format(colour=bg)) from None\n=======\n    if fg is not None:\n        try:\n            bits.append(f\"\\033[{_interpret_color(fg)}m\")\n        except (KeyError, ValueError):\n            raise TypeError(_(\"Unknown color {colour!r}\").format(colour=fg)) from None\n\n    if bg is not None:\n        try:\n            bits.append(f\"\\033[{_interpret_color(bg, 10)}m\")\n        except (KeyError, ValueError):\n            raise TypeError(_(\"Unknown color {colour!r}\").format(colour=bg)) from None\n>>>>>>> REPLACE",
+  "tokens_in": 3611,
+  "tokens_out": 223,
+  "seconds": 8.47,
+  "cost_usd": 0.002606,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

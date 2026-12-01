@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n            elif default_value == \"\":\n                default_string = '\"\"'\n            else:\n                default_string = str(default_value)\n=======\n            elif default_value == \"\":\n                default_string = '\"\"'\n            elif default_value is not None:\n                default_string = str(default_value)\n>>>>>>> REPLACE",
+  "tokens_in": 1653,
+  "tokens_out": 60,
+  "seconds": 1.96,
+  "cost_usd": 0.000185,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

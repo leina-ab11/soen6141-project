@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n\t\t\t|| (string.IsNullOrEmpty(x.PropertyName) && string.IsNullOrEmpty(propertyName))\n=======\n\t\t\t|| (x.PropertyName == null && propertyName == null) || (x.PropertyName == null && propertyName == string.Empty) || (x.PropertyName == string.Empty && propertyName == null)\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\n\t\t\t|| (string.IsNullOrEmpty(x.PropertyName) && string.IsNullOrEmpty(propertyName))\n=======\n\t\t\t|| (x.PropertyName == null && propertyName == null) || (x.PropertyName == null && propertyName == string.Empty) || (x.PropertyName == string.Empty && propertyName == null)\n>>>>>>> REPLACE",
+  "tokens_in": 1629,
+  "tokens_out": 124,
+  "seconds": 4.54,
+  "cost_usd": 0.001199,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

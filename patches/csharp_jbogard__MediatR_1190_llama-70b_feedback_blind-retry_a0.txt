@@ -1,0 +1,15 @@
+<<<<<<< SEARCH
+            using (var rsa = RSA.Create())
+            {
+                rsa.ImportParameters(LicenseKeyParameters);
+            }
+>>>>>>> REPLACE
+=======
+
+            using (var rsa = RSA.Create("System.Security.Cryptography.RSA, System.Security.Cryptography, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a"))
+            {
+                rsa.ImportParameters(LicenseKeyParameters);
+            }
+>>>>>>> REPLACE
+
+This change ensures that the RSA instance is created with a specific implementation, rather than relying on the default implementation provided by the host application's CryptoProviderFactory. This isolates the license validation from the host app's CryptoProviderFactory, fixing the bug.

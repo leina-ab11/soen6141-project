@@ -1,0 +1,47 @@
+```diff
+<<<<<<< SEARCH
+private void ShouldNotHaveValidationError(string propertyName, bool shouldNormalizePropertyName) {
+	var failures = Errors.Where(x => (shouldNormalizePropertyName ? NormalizePropertyName(x.PropertyName) == propertyName : x.PropertyName == propertyName)
+	                             || (string.IsNullOrEmpty(x.PropertyName) && string.IsNullOrEmpty(propertyName))
+	                             || propertyName == ValidationTestExtension.MatchAnyFailure
+	).ToList();
+
+	if (failures.Any()) {
+		var errorMessageBanner = $"Expected no validation errors for property {propertyName}";
+		if (propertyName == ValidationTestExtension.MatchAnyFailure) {
+			errorMessageBanner = "Expected no validation errors";
+		}
+		string errorMessageDetails = "";
+		for (int i = 0; i < failures.Count; i++) {
+			errorMessageDetails += $"[{i}]: {failures[i].ErrorMessage}\n";
+		}
+		var errorMessage = $"{errorMessageBanner}\n----\nValidation Errors:\n{errorMessageDetails}";
+		throw new ValidationTestException(errorMessage, failures);
+	}
+}
+=======
+private void ShouldNotHaveValidationError(string propertyName, bool shouldNormalizePropertyName) {
+	if (propertyName == null) {
+		throw new ArgumentNullException(nameof(propertyName), "Property name cannot be null.");
+	}
+
+	var failures = Errors.Where(x => (shouldNormalizePropertyName ? NormalizePropertyName(x.PropertyName) == propertyName : x.PropertyName == propertyName)
+	                             || (string.IsNullOrEmpty(x.PropertyName) && string.IsNullOrEmpty(propertyName))
+	                             || propertyName == ValidationTestExtension.MatchAnyFailure
+	).ToList();
+
+	if (failures.Any()) {
+		var errorMessageBanner = $"Expected no validation errors for property {propertyName}";
+		if (propertyName == ValidationTestExtension.MatchAnyFailure) {
+			errorMessageBanner = "Expected no validation errors";
+		}
+		string errorMessageDetails = "";
+		for (int i = 0; i < failures.Count; i++) {
+			errorMessageDetails += $"[{i}]: {failures[i].ErrorMessage}\n";
+		}
+		var errorMessage = $"{errorMessageBanner}\n----\nValidation Errors:\n{errorMessageDetails}";
+		throw new ValidationTestException(errorMessage, failures);
+	}
+}
+>>>>>>> REPLACE
+```

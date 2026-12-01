@@ -1,0 +1,91 @@
+```diff
+<<<<<<< SEARCH
+private async Task OnAfterGridAsync(int index)
+{
+    if (index != ResultIndex)
+    {
+        // not our data
+    }
+    else if (reader is null)
+    {
+        // nothing to do
+    }
+    else if (await reader.NextResultAsync(cancel).ConfigureAwait(false))
+    {
+        // readCount++;
+        _resultIndexAndConsumedFlag = index + 1;
+    }
+    else
+    {
+        // happy path; close the reader cleanly - no
+        // need for "Cancel" etc
+#if NET5_0_OR_GREATER
+        await reader.DisposeAsync();
+#else
+        reader.Dispose();
+#endif
+        reader = null!;
+        onCompleted?.Invoke(state);
+
+        await DisposeAsync();
+    }
+}
+=======
+private async Task OnAfterGridAsync(int index, Exception? exception = null)
+{
+    if (index != ResultIndex)
+    {
+        // not our data
+    }
+    else if (reader is null)
+    {
+        // nothing to do
+    }
+    else if (await reader.NextResultAsync(cancel).ConfigureAwait(false))
+    {
+        // readCount++;
+        _resultIndexAndConsumedFlag = index + 1;
+    }
+    else
+    {
+        // happy path; close the reader cleanly - no
+        // need for "Cancel" etc
+#if NET5_0_OR_GREATER
+        await reader.DisposeAsync();
+#else
+        reader.Dispose();
+#endif
+        reader = null!;
+        onCompleted?.Invoke(state);
+
+        await DisposeAsync();
+    }
+
+    if (exception != null)
+    {
+        throw exception;
+    }
+}
+>>>>>>> REPLACE
+
+private async IAsyncEnumerable<T> ReadUnbufferedAsync<T>(int index, Func<DbDataReader, object> deserializer, [EnumeratorCancellation] CancellationToken cancel)
+{
+    Exception? exception = null;
+    try
+    {
+        while (index == ResultIndex && await reader!.ReadAsync(cancel).ConfigureAwait(false))
+        {
+            yield return ConvertTo<T>(deserializer(reader));
+        }
+    }
+    catch (Exception ex)
+    {
+        exception = ex;
+        throw;
+    }
+    finally
+    {
+        await OnAfterGridAsync(index, exception).ConfigureAwait(false);
+    }
+}
+```

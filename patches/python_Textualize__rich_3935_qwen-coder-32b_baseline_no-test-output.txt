@@ -1,0 +1,5 @@
+<<<<<<< SEARCH
+        padding_width = self._get_padding_width(column._index)
+=======
+        padding_width = self._get_padding_width(column._index) if column._index != 0 else 0
+>>>>>>> REPLACE

@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n        for param in self.get_params(ctx):\n            rv.extend(param.get_usage_pieces(ctx))\n=======\n        for param in sorted(self.get_params(ctx), key=lambda p: p.name):\n            rv.extend(param.get_usage_pieces(ctx))\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\n        for param in self.get_params(ctx):\n            param.add_to_parser(parser, ctx)\n=======\n        for param in sorted(self.get_params(ctx), key=lambda p: p.name):\n            param.add_to_parser(parser, ctx)\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\n        for param in self.get_params(ctx):\n            param.handle_parse_result(ctx, opts, args)\n=======\n        for param in sorted(self.get_params(ctx), key=lambda p: p.name):\n            param.handle_parse_result(ctx, opts, args)\n>>>>>>> REPLACE",
+  "tokens_in": 1539,
+  "tokens_out": 157,
+  "seconds": 6.28,
+  "cost_usd": 0.001173,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

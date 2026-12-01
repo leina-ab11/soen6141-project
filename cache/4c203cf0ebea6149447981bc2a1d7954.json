@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\nif (comparer.Compare(to, from) == -1) {\n\tthrow new ArgumentOutOfRangeException(nameof(to), \"To should be larger than from.\");\n}\n=======\nif (comparer.Compare(to, from) < 0) {\n\tthrow new ArgumentOutOfRangeException(nameof(to), \"To should be larger than from.\");\n}\n>>>>>>> REPLACE",
+  "tokens_in": 1118,
+  "tokens_out": 65,
+  "seconds": 1.17,
+  "cost_usd": 0.000133,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n                    QuoteValue(destination, propertyValue.Name);\n                    destination.Append(':');\n=======\n                    destination.Append('\"');\n                    AppendStringEscape(destination, propertyValue.Name, options.EscapeUnicode, 0);\n                    destination.Append('\"');\n                    destination.Append(':');\n>>>>>>> REPLACE",
+  "tokens_in": 3377,
+  "tokens_out": 53,
+  "seconds": 2.85,
+  "cost_usd": 0.002282,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

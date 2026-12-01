@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n    echo(comp.source())\n    return 0\n\n    if instruction == \"complete\":\n        echo(comp.complete())\n        return 0\n=======\n    echo(comp.source().replace('\\r\\n', '\\n'))\n    return 0\n\n    if instruction == \"complete\":\n        echo(comp.complete().replace('\\r\\n', '\\n'))\n        return 0\n>>>>>>> REPLACE",
+  "tokens_in": 1701,
+  "tokens_out": 77,
+  "seconds": 1.98,
+  "cost_usd": 0.000195,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

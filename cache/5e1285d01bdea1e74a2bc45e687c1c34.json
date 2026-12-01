@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n    private ITestValidationWith ShouldHaveValidationError(string propertyName, bool shouldNormalizePropertyName) {\n        var result = new TestValidationContinuation(Errors);\n        result.ApplyPredicate(x => (shouldNormalizePropertyName ?  NormalizePropertyName(x.PropertyName) == propertyName : x.PropertyName == propertyName)\n                           || (string.IsNullOrEmpty(x.PropertyName) && string.IsNullOrEmpty(propertyName))\n                           || propertyName == ValidationTestExtension.MatchAnyFailure);\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\n    private ITestValidationWith ShouldHaveValidationError(string propertyName, bool shouldNormalizePropertyName) {\n        var result = new TestValidationContinuation(Errors);\n        result.ApplyPredicate(x => (x.PropertyName == null && string.IsNullOrEmpty(propertyName)) \n                           || (x.PropertyName != null && ((shouldNormalizePropertyName ?  NormalizePropertyName(x.PropertyName) == propertyName : x.PropertyName == propertyName)\n                           || propertyName == ValidationTestExtension.MatchAnyFailure));\n>>>>>>> REPLACE",
+  "tokens_in": 1859,
+  "tokens_out": 183,
+  "seconds": 8.2,
+  "cost_usd": 0.000244,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

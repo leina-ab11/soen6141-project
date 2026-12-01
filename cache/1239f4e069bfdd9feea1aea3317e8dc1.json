@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n    public static bool IsNumeric(this JsonValue value)\n    {\n        return value.GetValue<JsonElement>().ValueKind == JsonValueKind.Number;\n    }\n>>>>>>> REPLACE\n=======\n\n    public static bool IsNumeric(this JsonValue value)\n    {\n#if NET6_0_OR_GREATER\n        if (value is JsonNode node)\n        {\n            return node is JsonValue jsonValue && jsonValue.GetValue<JsonElement>().ValueKind == JsonValueKind.Number;\n        }\n#endif\n        return value.GetValue<JsonElement>().ValueKind == JsonValueKind.Number;\n    }\n>>>>>>> REPLACE",
+  "tokens_in": 590,
+  "tokens_out": 121,
+  "seconds": 2.01,
+  "cost_usd": 9.8e-05,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

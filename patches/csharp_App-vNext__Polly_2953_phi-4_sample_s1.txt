@@ -1,0 +1,97 @@
+```diff
+<<<<<<< SEARCH
+        var source = new TaskCompletionSource<object>();
+
+        _tasks.Enqueue(new Entry(taskFactory, source));
+        _semaphore.Release();
+        return source.Task;
+=======
+        var source = new TaskCompletionSource<object>();
+
+        _tasks.Enqueue(new Entry(taskFactory, source));
+        _semaphore.Release();
+        return source.Task.ContinueWith(t => ProcessNextTask(), TaskScheduler.Default);
+>>>>>>> REPLACE
+```
+
+```diff
+<<<<<<< SEARCH
+    private async Task StartProcessingAsync()
+    {
+        while (!_disposed)
+        {
+            await _semaphore.WaitAsync().ConfigureAwait(false);
+            if (_disposed || !_tasks.TryDequeue(out var entry))
+            {
+                return;
+            }
+
+            try
+            {
+                await entry.TaskFactory().ConfigureAwait(false);
+                entry.TaskCompletion.TrySetResult(null!);
+            }
+            catch (OperationCanceledException)
+            {
+                entry.TaskCompletion.TrySetCanceled();
+            }
+            catch (Exception e)
+            {
+                entry.TaskCompletion.TrySetException(e);
+            }
+        }
+    }
+=======
+    private async Task StartProcessingAsync()
+    {
+        while (!_disposed)
+        {
+            await _semaphore.WaitAsync().ConfigureAwait(false);
+            if (_disposed || !_tasks.TryDequeue(out var entry))
+            {
+                return;
+            }
+
+            try
+            {
+                await entry.TaskFactory().ConfigureAwait(false);
+                entry.TaskCompletion.TrySetResult(null!);
+            }
+            catch (OperationCanceledException)
+            {
+                entry.TaskCompletion.TrySetCanceled();
+            }
+            catch (Exception e)
+            {
+                entry.TaskCompletion.TrySetException(e);
+            }
+
+            await ProcessNextTask().ConfigureAwait(false);
+        }
+    }
+
+    private async Task ProcessNextTask()
+    {
+        await _semaphore.WaitAsync().ConfigureAwait(false);
+        if (!_tasks.TryDequeue(out var entry))
+        {
+            _semaphore.Release();
+            return;
+        }
+
+        try
+        {
+            await entry.TaskFactory().ConfigureAwait(false);
+            entry.TaskCompletion.TrySetResult(null!);
+        }
+        catch (OperationCanceledException)
+        {
+            entry.TaskCompletion.TrySetCanceled();
+        }
+        catch (Exception e)
+        {
+            entry.TaskCompletion.TrySetException(e);
+        }
+    }
+>>>>>>> REPLACE
+```

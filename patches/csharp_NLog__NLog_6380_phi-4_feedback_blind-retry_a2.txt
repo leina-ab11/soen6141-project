@@ -1,0 +1,40 @@
+```diff
+<<<<<<< SEARCH
+private ConditionExpression ParseNumber(bool negative)
+{
+    string numberString = _tokenizer.TokenValue;
+    _tokenizer.GetNextToken();
+    if (numberString.IndexOf('.') >= 0)
+    {
+        var d = double.Parse(numberString, CultureInfo.InvariantCulture);
+        return new ConditionLiteralExpression(negative ? -d : d);
+    }
+
+    var i = int.Parse(numberString, CultureInfo.InvariantCulture);
+    return new ConditionLiteralExpression(negative ? -i : i);
+}
+=======
+private ConditionExpression ParseNumber(bool negative)
+{
+    string numberString = _tokenizer.TokenValue;
+    _tokenizer.GetNextToken();
+    if (numberString.IndexOf('.') >= 0)
+    {
+        var d = double.Parse(numberString, CultureInfo.InvariantCulture);
+        return new ConditionLiteralExpression(negative ? -d : d);
+    }
+
+    if (long.TryParse(numberString, NumberStyles.Integer, CultureInfo.InvariantCulture, out long l))
+    {
+        return new ConditionLiteralExpression(negative ? -l : l);
+    }
+
+    if (int.TryParse(numberString, NumberStyles.Integer, CultureInfo.InvariantCulture, out int i))
+    {
+        return new ConditionLiteralExpression(negative ? -i : i);
+    }
+
+    throw new ConditionParseException($"Number '{numberString}' is outside the range of Int32.");
+}
+>>>>>>> REPLACE
+```

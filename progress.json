@@ -1,0 +1,10 @@
+{
+  "technique": "feedback+blind-retry",
+  "updated": "2026-12-01 17:23:13",
+  "completed": 72,
+  "remaining": 0,
+  "minutes_each": 1.91,
+  "eta_hours": 0.0,
+  "cost_usd": 0.1453,
+  "last": "DapperLib/Dapper#2218 phi-4 -> INVALID"
+}

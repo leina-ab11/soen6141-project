@@ -1,0 +1,10 @@
+<<<<<<< 
+    return args => new ValueTask<Exception?>(generatorDelegate(args.Context)!.Value.Exception);
+>>>>>>> 
+=======
+    return async args => 
+    {
+        var outcome = generatorDelegate(args.Context);
+        return outcome?.Value.Exception;
+    };
+>>>>>>> REPLACE

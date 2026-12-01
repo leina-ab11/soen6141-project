@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\nusing(var cts = new CancellationTokenSource(RegistrationTimeout))\n=======\nusing(var cts = RegistrationTimeout > 0 ? new CancellationTokenSource(RegistrationTimeout) : CancellationToken.None)\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\nif (MaxGenericTypeParameters > 0 && lists.Count > MaxGenericTypeParameters)\n=======\nif (MaxGenericTypeParameters != 0 && MaxGenericTypeParameters > lists.Count)\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\nif (MaxTypesClosing > 0 && list.Count > MaxTypesClosing)\n=======\nif (MaxTypesClosing != 0 && MaxTypesClosing > list.Count)\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\nif (MaxGenericTypeParameters > 0 && totalCombinations > MaxGenericTypeRegistrations)\n=======\nif (MaxGenericTypeParameters != 0 && MaxGenericTypeRegistrations > totalCombinations)\n>>>>>>> REPLACE",
+  "tokens_in": 2936,
+  "tokens_out": 162,
+  "seconds": 6.24,
+  "cost_usd": 0.0021,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

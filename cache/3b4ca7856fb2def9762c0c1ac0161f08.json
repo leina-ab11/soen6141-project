@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n        if self.deprecated:\n            label = _format_deprecated_label(self.deprecated)\n            help = f\"{help} {label}\" if help is not None else label\n=======\n        if self.deprecated:\n            label = _format_deprecated_label(self.deprecated)\n            help = f\"{help} {label}\" if help is not None else f\"({label})\"\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\n        if deprecated:\n            label = _format_deprecated_label(deprecated)\n            help = f\"{help} {label}\" if help is not None else label\n=======\n        if deprecated:\n            label = _format_deprecated_label(deprecated)\n            help = f\"{help} {label}\" if help is not None else f\"({label})\"\n>>>>>>> REPLACE",
+  "tokens_in": 3553,
+  "tokens_out": 158,
+  "seconds": 7.58,
+  "cost_usd": 0.002503,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

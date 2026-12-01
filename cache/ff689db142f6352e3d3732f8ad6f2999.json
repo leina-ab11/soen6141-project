@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n            if crop:\n                buffer_extend = self._buffer.extend\n                for line in Segment.split_and_crop_lines(\n                    new_segments, self.width, pad=False\n                ):\n                    buffer_extend(line)\n            else:\n                self._buffer.extend(new_segments)\n=======\n            if crop and not soft_wrap:\n                buffer_extend = self._buffer.extend\n                for line in Segment.split_and_crop_lines(\n                    new_segments, self.width, pad=False\n                ):\n                    buffer_extend(line)\n            else:\n                self._buffer.extend(new_segments)\n>>>>>>> REPLACE",
+  "tokens_in": 2919,
+  "tokens_out": 113,
+  "seconds": 5.04,
+  "cost_usd": 0.00204,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

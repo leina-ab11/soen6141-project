@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n            flushTimeoutHandler.Invoke(null);\n=======\n            if (!flushCompleted.Task.IsCompleted)\n            {\n                flushTimeoutHandler.Invoke(null);\n            }\n>>>>>>> REPLACE",
+  "tokens_in": 2051,
+  "tokens_out": 34,
+  "seconds": 2.44,
+  "cost_usd": 0.001388,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

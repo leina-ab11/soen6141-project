@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n            flushTimeout.ContinueWith(prevTask => flushTimeoutHandler.Invoke(null), CancellationToken.None, TaskContinuationOptions.ExecuteSynchronously, TaskScheduler.Default);\n=======\n            flushTimeout.ContinueWith(prevTask => \n            {\n                if (!prevTask.IsCanceled)\n                {\n                    flushTimeoutHandler.Invoke(null);\n                }\n            }, CancellationToken.None, TaskContinuationOptions.ExecuteSynchronously, TaskScheduler.Default);\n>>>>>>> REPLACE",
+  "tokens_in": 1885,
+  "tokens_out": 85,
+  "seconds": 3.83,
+  "cost_usd": 0.001329,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

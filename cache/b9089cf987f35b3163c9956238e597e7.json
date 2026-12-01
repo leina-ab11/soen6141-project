@@ -1,0 +1,11 @@
+{
+  "text": "```csharp\n<<<<<<< SEARCH\n            private void QuoteValue(StringBuilder destination, string value)\n            {\n                destination.Append('\"');\n                destination.Append(value);\n                destination.Append('\"');\n            }\n=======\n            private void QuoteValue(StringBuilder destination, string value)\n            {\n                destination.Append('\"');\n                AppendStringEscape(destination, value, true, 0);\n                destination.Append('\"');\n            }\n>>>>>>> REPLACE\n```",
+  "tokens_in": 3845,
+  "tokens_out": 83,
+  "seconds": 2.39,
+  "cost_usd": 0.000411,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

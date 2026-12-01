@@ -1,0 +1,44 @@
+<<<<<<< SEARCH
+        /// <summary>
+        /// Parse number
+        /// </summary>
+        /// <param name="negative">negative number? minus should be parsed first.</param>
+        /// <returns></returns>
+        private ConditionExpression ParseNumber(bool negative)
+        {
+            string numberString = _tokenizer.TokenValue;
+            _tokenizer.GetNextToken();
+            if (numberString.IndexOf('.') >= 0)
+            {
+                var d = double.Parse(numberString, CultureInfo.InvariantCulture);
+                return new ConditionLiteralExpression(negative ? -d : d);
+            }
+
+            var i = int.Parse(numberString, CultureInfo.InvariantCulture);
+            return new ConditionLiteralExpression(negative ? -i : i);
+        }
+>>>>>>> REPLACE
+        /// <summary>
+        /// Parse number
+        /// </summary>
+        /// <param name="negative">negative number? minus should be parsed first.</param>
+        /// <returns></returns>
+        private ConditionExpression ParseNumber(bool negative)
+        {
+            string numberString = _tokenizer.TokenValue;
+            _tokenizer.GetNextToken();
+            if (numberString.IndexOf('.') >= 0)
+            {
+                var d = double.Parse(numberString, CultureInfo.InvariantCulture);
+                return new ConditionLiteralExpression(negative ? -d : d);
+            }
+
+            if (long.TryParse(numberString, NumberStyles.None, CultureInfo.InvariantCulture, out long i))
+            {
+                return new ConditionLiteralExpression(negative ? -i : i);
+            }
+            else
+            {
+                throw new ConditionParseException($"Number is outside the range of long: {numberString}");
+            }
+        }

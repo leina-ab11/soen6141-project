@@ -1,0 +1,11 @@
+{
+  "text": "```plaintext\n<<<<<<< SEARCH\n            if (!int.TryParse(alignment, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var width))\n=======\n            if (!int.TryParse(alignment, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var width) && alignment != \"-2147483648\")\n>>>>>>> REPLACE\n```",
+  "tokens_in": 2701,
+  "tokens_out": 63,
+  "seconds": 1.75,
+  "cost_usd": 0.000198,
+  "price_in": 0.07,
+  "price_out": 0.14,
+  "model": "microsoft/phi-4",
+  "cached": false
+}

@@ -1,0 +1,123 @@
+<<<<<<< SEARCH
+            // Before we get all emitty...
+            var lookup = string.Join("|", names.ToArray());
+
+            var cache = CachedOutputSetters<T>.Cache;
+            var setter = (Action<object, DynamicParameters>?)cache[lookup];
+            if (setter is not null) goto MAKECALLBACK;
+
+            // Come on let's build a method, let's build it, let's build it now!
+            var dm = new DynamicMethod("ExpressionParam" + Guid.NewGuid().ToString(), null, new[] { typeof(object), GetType() }, true);
+            var il = dm.GetILGenerator();
+
+            il.Emit(OpCodes.Ldarg_0); // [object]
+            il.Emit(OpCodes.Castclass, typeof(T));    // [T]
+
+            // Count - 1 to skip the last member access
+            for (var i = 0; i < chain.Count - 1; i++)
+            {
+                var member = chain[i]?.Member;
+
+                if (member is PropertyInfo info)
+                {
+                    var get = info.GetGetMethod(true);
+                    il.Emit(OpCodes.Callvirt, get!); // [Member{i}]
+                }
+                else // Else it must be a field!
+                {
+                    il.Emit(OpCodes.Ldfld, (FieldInfo)member!); // [Member{i}]
+                }
+            }
+
+            var paramGetter = GetType().GetMethod("Get", new Type[] { typeof(string) })!.MakeGenericMethod(lastMemberAccess!.Type);
+
+            il.Emit(OpCodes.Ldarg_1); // [target] [DynamicParameters]
+            il.Emit(OpCodes.Ldstr, dynamicParamName); // [target] [DynamicParameters] [ParamName]
+            il.Emit(OpCodes.Callvirt, paramGetter); // [target] [value], it's already typed thanks to generic method
+
+            // GET READY
+            var lastMember = lastMemberAccess.Member;
+            if (lastMember is PropertyInfo property)
+            {
+                var set = property.GetSetMethod(true);
+                il.Emit(OpCodes.Callvirt, set!); // SET
+            }
+            else
+            {
+                il.Emit(OpCodes.Stfld, (FieldInfo)lastMember); // SET
+            }
+
+            il.Emit(OpCodes.Ret); // GO
+
+            setter = (Action<object, DynamicParameters>)dm.CreateDelegate(typeof(Action<object, DynamicParameters>));
+            lock (cache)
+            {
+                cache[lookup] = setter;
+            }
+>>>>>>> REPLACE
+=======
+
+            // Before we get all emitty...
+            var lookup = string.Join("|", names.ToArray());
+
+            var cache = CachedOutputSetters<T>.Cache;
+            var setter = (Action<object, DynamicParameters>?)cache[lookup];
+            if (setter is not null) goto MAKECALLBACK;
+
+            // Come on let's build a method, let's build it, let's build it now!
+            var dm = new DynamicMethod("ExpressionParam" + Guid.NewGuid().ToString(), null, new[] { typeof(object), GetType() }, true);
+            var il = dm.GetILGenerator();
+
+            il.Emit(OpCodes.Ldarg_0); // [object]
+            il.Emit(OpCodes.Castclass, typeof(T));    // [T]
+
+            // Count - 1 to skip the last member access
+            for (var i = 0; i < chain.Count - 1; i++)
+            {
+                var member = chain[i]?.Member;
+
+                if (member is PropertyInfo info)
+                {
+                    var get = info.GetGetMethod(true);
+                    il.Emit(OpCodes.Callvirt, get!); // [Member{i}]
+                }
+                else // Else it must be a field!
+                {
+                    il.Emit(OpCodes.Ldfld, (FieldInfo)member!); // [Member{i}]
+                }
+            }
+
+            var paramGetter = GetType().GetMethod("Get", new Type[] { typeof(string) })!.MakeGenericMethod(lastMemberAccess!.Type);
+
+            il.Emit(OpCodes.Ldarg_1); // [target] [DynamicParameters]
+            il.Emit(OpCodes.Ldstr, dynamicParamName); // [target] [DynamicParameters] [ParamName]
+            il.Emit(OpCodes.Callvirt, paramGetter); // [target] [value], it's already typed thanks to generic method
+
+            // GET READY
+            var lastMember = lastMemberAccess.Member;
+            if (lastMember is PropertyInfo property)
+            {
+                if (property.GetSetMethod(true) is null)
+                {
+                    throw new InvalidOperationException($"Expression '{expression}' references a getter-only property '{property.Name}' which cannot be used as an output parameter.");
+                }
+                var set = property.GetSetMethod(true);
+                il.Emit(OpCodes.Callvirt, set); // SET
+            }
+            else if (lastMember is FieldInfo field)
+            {
+                if (!field.IsPublic || !field.CanWrite)
+                {
+                    throw new InvalidOperationException($"Expression '{expression}' references a field '{field.Name}' which is not public or not writable and cannot be used as an output parameter.");
+                }
+                il.Emit(OpCodes.Stfld, field); // SET
+            }
+
+            il.Emit(OpCodes.Ret); // GO
+
+            setter = (Action<object, DynamicParameters>)dm.CreateDelegate(typeof(Action<object, DynamicParameters>));
+            lock (cache)
+            {
+                cache[lookup] = setter;
+            }
+>>>>>>> REPLACE

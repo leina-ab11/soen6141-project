@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< \n    return args => new ValueTask<Exception?>(generatorDelegate(args.Context)!.Value.Exception);\n>>>>>>> \n=======\n    return args => generatorDelegate(args.Context) is Outcome<VoidResult>.Exception ex ? new ValueTask<Exception?>(ex.Exception) : new ValueTask<Exception?>(null);\n>>>>>>> REPLACE",
+  "tokens_in": 1252,
+  "tokens_out": 65,
+  "seconds": 1.62,
+  "cost_usd": 0.000146,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

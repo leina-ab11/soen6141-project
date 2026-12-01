@@ -1,0 +1,99 @@
+<<<<<<< SEARCH
+            if (lastMember is PropertyInfo property)
+            {
+                var set = property.GetSetMethod(true);
+                il.Emit(OpCodes.Callvirt, set!); // SET
+            }
+            else
+            {
+                il.Emit(OpCodes.Stfld, (FieldInfo)lastMember); // SET
+            }
+>>>>>>> REPLACE
+=======
+
+            if (lastMember is PropertyInfo property)
+            {
+                var set = property.GetSetMethod(true);
+                if (set is null)
+                {
+                    throw new InvalidOperationException($"Expression '{expression}' references a getter-only property '{property.Name}' which cannot be used as an output parameter.");
+                }
+                il.Emit(OpCodes.Callvirt, set); // SET
+            }
+            else
+            {
+                il.Emit(OpCodes.Stfld, (FieldInfo)lastMember); // SET
+            }
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+            var lastMember = lastMemberAccess.Member;
+            if (lastMember is PropertyInfo property)
+            {
+                var set = property.GetSetMethod(true);
+                il.Emit(OpCodes.Callvirt, set!); // SET
+            }
+            else
+            {
+                il.Emit(OpCodes.Stfld, (FieldInfo)lastMember); // SET
+            }
+>>>>>>> REPLACE
+=======
+
+            var lastMember = lastMemberAccess.Member;
+            if (lastMember is PropertyInfo property)
+            {
+                var set = property.GetSetMethod(true);
+                if (set is null)
+                {
+                    throw new InvalidOperationException($"Expression '{expression}' references a getter-only property '{property.Name}' which cannot be used as an output parameter.");
+                }
+                il.Emit(OpCodes.Callvirt, set); // SET
+            }
+            else
+            {
+                il.Emit(OpCodes.Stfld, (FieldInfo)lastMember); // SET
+            }
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+            if (lastMemberAccess is null
+                || (!(lastMemberAccess.Member is PropertyInfo)
+                    && !(lastMemberAccess.Member is FieldInfo)))
+            {
+                if (expression.Body.NodeType == ExpressionType.Convert
+                    && expression.Body.Type == typeof(object)
+                    && ((UnaryExpression)expression.Body).Operand is MemberExpression member)
+                {
+                    // It's got to be unboxed
+                    lastMemberAccess = member;
+                }
+                else
+                {
+                    ThrowInvalidChain();
+                }
+            }
+>>>>>>> REPLACE
+=======
+
+            if (lastMemberAccess is null
+                || (!(lastMemberAccess.Member is PropertyInfo)
+                    && !(lastMemberAccess.Member is FieldInfo)))
+            {
+                if (expression.Body.NodeType == ExpressionType.Convert
+                    && expression.Body.Type == typeof(object)
+                    && ((UnaryExpression)expression.Body).Operand is MemberExpression member)
+                {
+                    // It's got to be unboxed
+                    lastMemberAccess = member;
+                }
+                else
+                {
+                    ThrowInvalidChain();
+                }
+            }
+            else if (lastMemberAccess.Member is PropertyInfo property && property.GetSetMethod(true) is null)
+            {
+                throw new InvalidOperationException($"Expression '{expression}' references a getter-only property '{property.Name}' which cannot be used as an output parameter.");
+            }
+>>>>>>> REPLACE

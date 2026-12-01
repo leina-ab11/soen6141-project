@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n        var maxQueuingCompounded = Math.Min(maxQueueingActions + maxParallelization, int.MaxValue);\n        var maxQueuedActionsSemaphore = new SemaphoreSlim(maxQueuingCompounded, maxQueuingCompounded);\n>>>>>>> REPLACE\n======= \n        var maxQueuingCompounded = checked(maxQueueingActions + maxParallelization) switch\n        {\n            < 0 => throw new ArgumentOutOfRangeException(nameof(maxQueueingActions), \"The sum of maxQueueingActions and maxParallelization is negative\"),\n            > int.MaxValue => int.MaxValue,\n            _ => checked(maxQueueingActions + maxParallelization)\n        };\n        var maxQueuedActionsSemaphore = new SemaphoreSlim(maxQueuingCompounded, maxQueuingCompounded);\n>>>>>>> REPLACE",
+  "tokens_in": 878,
+  "tokens_out": 153,
+  "seconds": 2.3,
+  "cost_usd": 0.000137,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

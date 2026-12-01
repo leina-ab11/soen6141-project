@@ -1,0 +1,59 @@
+<<<<<<< SEARCH
+    public EventProperty[] ConstructProperties(MessageTemplate messageTemplate, object?[] messageTemplateParameters)
+    {
+        if (messageTemplateParameters.Length == 0)
+        {
+            if (messageTemplate.NamedProperties != null || messageTemplate.PositionalProperties != null)
+                SelfLog.WriteLine("Required properties not provided for: {0}", messageTemplate);
+
+            return NoProperties;
+        }
+>>>>>>> REPLACE
+=======
+
+    public EventProperty[] ConstructProperties(MessageTemplate messageTemplate, object?[] messageTemplateParameters)
+    {
+        if (messageTemplate.NamedProperties == null && messageTemplate.PositionalProperties == null)
+        {
+            if (messageTemplateParameters.Length > 0)
+                SelfLog.WriteLine("Extra arguments provided for template with no properties: {0}", messageTemplate);
+            return NoProperties;
+        }
+        else if (messageTemplateParameters.Length == 0)
+        {
+            if (messageTemplate.NamedProperties != null || messageTemplate.PositionalProperties != null)
+                SelfLog.WriteLine("Required properties not provided for: {0}", messageTemplate);
+
+            return NoProperties;
+        }
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    public EventProperty[] ConstructProperties(MessageTemplate messageTemplate, ReadOnlySpan<object?> messageTemplateParameters)
+    {
+        if (messageTemplateParameters.Length == 0)
+        {
+            if (messageTemplate.NamedProperties != null || messageTemplate.PositionalProperties != null)
+                SelfLog.WriteLine("Required properties not provided for: {0}", messageTemplate);
+
+            return NoProperties;
+        }
+>>>>>>> REPLACE
+=======
+
+    public EventProperty[] ConstructProperties(MessageTemplate messageTemplate, ReadOnlySpan<object?> messageTemplateParameters)
+    {
+        if (messageTemplate.NamedProperties == null && messageTemplate.PositionalProperties == null)
+        {
+            if (messageTemplateParameters.Length > 0)
+                SelfLog.WriteLine("Extra arguments provided for template with no properties: {0}", messageTemplate);
+            return NoProperties;
+        }
+        else if (messageTemplateParameters.Length == 0)
+        {
+            if (messageTemplate.NamedProperties != null || messageTemplate.PositionalProperties != null)
+                SelfLog.WriteLine("Required properties not provided for: {0}", messageTemplate);
+
+            return NoProperties;
+        }
+>>>>>>> REPLACE

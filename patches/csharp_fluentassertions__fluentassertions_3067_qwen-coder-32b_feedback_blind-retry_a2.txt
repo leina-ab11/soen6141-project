@@ -1,0 +1,25 @@
+<<<<<<< SEARCH
+        public Tracer Tracer => tracer ??= new Tracer(CurrentNode, TraceWriter);
+=======
+        public Tracer Tracer => tracer ??= new Tracer(CurrentNode, TraceWriter ?? NullTraceWriter.Instance);
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        public ITraceWriter TraceWriter { get; set; }
+=======
+        public ITraceWriter TraceWriter { get; set; } = NullTraceWriter.Instance;
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        public TSelf WithTracing(ITraceWriter writer = null)
+        {
+            TraceWriter = writer ?? new StringBuilderTraceWriter();
+            return (TSelf)this;
+        }
+=======
+        public TSelf WithTracing(ITraceWriter writer = null)
+        {
+            TraceWriter = writer ?? NullTraceWriter.Instance;
+            return (TSelf)this;
+        }
+>>>>>>> REPLACE

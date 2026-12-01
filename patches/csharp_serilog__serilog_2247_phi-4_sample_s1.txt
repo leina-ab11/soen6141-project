@@ -1,0 +1,31 @@
+To address the `OverflowException` when the alignment width is `int.MinValue`, we need to ensure that the parsing logic handles the minimum integer value correctly. The issue arises because `int.MinValue` is negative, and attempting to take its absolute value results in an overflow.
+
+Here is the fix:
+
+```diff
+<<<<<<< SEARCH
+            if (!int.TryParse(alignment, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var width))
+                return new TextToken(rawText);
+
+            var hasDash = alignment[0] == '-';
+            var direction = hasDash ? AlignmentDirection.Left : AlignmentDirection.Right;
+
+            alignmentValue = new(direction, Math.Abs(width));
+=======
+            if (!int.TryParse(alignment, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var width))
+                return new TextToken(rawText);
+
+            var hasDash = alignment[0] == '-';
+            var direction = hasDash ? AlignmentDirection.Left : AlignmentDirection.Right;
+
+            // Handle int.MinValue case by checking for negative values
+            if (width < 0)
+            {
+                width = unchecked((uint)-width); // Convert to positive without overflow
+            }
+
+            alignmentValue = new(direction, (uint)width);
+>>>>>>> REPLACE
+```
+
+This change ensures that if `width` is negative, it is safely converted to a positive value using `unchecked((uint)-width)`, which avoids the overflow issue with `int.MinValue`.

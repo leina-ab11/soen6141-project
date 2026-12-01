@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n    def render_finish(self) -> None:\n        if self.hidden or not self._is_atty:\n            return\n        self.file.write(AFTER_BAR)\n        self.file.flush()\n=======\n    def render_finish(self) -> None:\n        if self.hidden or not self._is_atty:\n            return\n        self.render_progress()\n        self.file.write(AFTER_BAR)\n        self.file.flush()\n>>>>>>> REPLACE",
+  "tokens_in": 1559,
+  "tokens_out": 86,
+  "seconds": 2.24,
+  "cost_usd": 0.000183,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

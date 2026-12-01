@@ -1,0 +1,59 @@
+<<<<<<< SEARCH
+    if character in SPECIAL:
+        if character == "\u200d":
+            next(iter_characters)
+        elif last_measured_character:
+            total_width += last_measured_character in cell_table.narrow_to_wide
+            last_measured_character = None
+=======
+    if character in SPECIAL:
+        if character == "\u200d":
+            next(iter_characters)
+            if last_measured_character:
+                last_measured_character = None
+        elif last_measured_character:
+            total_width += last_measured_character in cell_table.narrow_to_wide
+            last_measured_character = None
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+    if (character := text[index]) in SPECIAL:
+        if character == "\u200d":
+            # zero width joiner
+            index += 2
+            if spans:
+                start, _end, cell_length = spans[-1]
+                spans[-1] = (start, index, cell_length)
+        elif last_measured_character:
+            # variation selector 16
+            index += 1
+            if spans:
+                start, _end, cell_length = spans[-1]
+                if last_measured_character in cell_table.narrow_to_wide:
+                    last_measured_character = None
+                    cell_length += 1
+                    total_width += 1
+                spans[-1] = (start, index, cell_length)
+        continue
+>>>>>>> SEARCH
+======= 
+    if (character := text[index]) in SPECIAL:
+        if character == "\u200d":
+            # zero width joiner
+            index += 2
+            if spans:
+                start, _end, cell_length = spans[-1]
+                spans[-1] = (start, index, cell_length)
+            last_measured_character = None
+        elif last_measured_character:
+            # variation selector 16
+            index += 1
+            if spans:
+                start, _end, cell_length = spans[-1]
+                if last_measured_character in cell_table.narrow_to_wide:
+                    last_measured_character = None
+                    cell_length += 1
+                    total_width += 1
+                spans[-1] = (start, index, cell_length)
+        continue
+>>>>>>> REPLACE

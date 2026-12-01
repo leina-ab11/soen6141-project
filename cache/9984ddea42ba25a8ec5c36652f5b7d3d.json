@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\nvar maxQueuingCompounded = Math.Min(maxQueueingActions + maxParallelization, int.MaxValue);\n=======\nvar maxQueuingCompounded = (long)maxQueueingActions + maxParallelization > int.MaxValue ? int.MaxValue : maxQueueingActions + maxParallelization;\n>>>>>>> REPLACE",
+  "tokens_in": 679,
+  "tokens_out": 62,
+  "seconds": 3.69,
+  "cost_usd": 0.00051,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

@@ -1,0 +1,23 @@
+<<<<<<< SEARCH
+        for param in self.get_params(ctx):
+            rv.extend(param.get_usage_pieces(ctx))
+=======
+        for param in sorted(self.get_params(ctx), key=lambda p: p.name):
+            rv.extend(param.get_usage_pieces(ctx))
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        for param in self.get_params(ctx):
+            param.add_to_parser(parser, ctx)
+=======
+        for param in sorted(self.get_params(ctx), key=lambda p: p.name):
+            param.add_to_parser(parser, ctx)
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+        for param in self.get_params(ctx):
+            param.handle_parse_result(ctx, opts, args)
+=======
+        for param in sorted(self.get_params(ctx), key=lambda p: p.name):
+            param.handle_parse_result(ctx, opts, args)
+>>>>>>> REPLACE

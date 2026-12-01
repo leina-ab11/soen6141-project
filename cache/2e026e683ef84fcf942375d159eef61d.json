@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n\t\treturn ToString().StartsWith(parentChain.ToString());\n=======\n\t\tif (parentChain.Count > Count) return false;\n\t\tfor (int i = 0; i < parentChain.Count; i++) {\n\t\t\tif (_memberNames[i] != parentChain._memberNames[i]) return false;\n\t\t}\n\t\treturn true;\n>>>>>>> REPLACE",
+  "tokens_in": 1776,
+  "tokens_out": 72,
+  "seconds": 3.58,
+  "cost_usd": 0.001244,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

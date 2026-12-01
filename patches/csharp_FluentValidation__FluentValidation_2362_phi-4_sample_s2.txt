@@ -1,0 +1,36 @@
+To fix the `ArgumentNullException` when a failure has a `null` `PropertyName`, we need to ensure that the code handles `null` property names gracefully. This involves checking for `null` before accessing properties that could throw exceptions. The issue lies in the `ShouldHaveValidationError` and `ShouldNotHaveValidationError` methods.
+
+Here are the necessary edit blocks:
+
+```diff
+<<<<<<< SEARCH
+		} else {
+			errorMessage = $"{errorMessageBanner}";
+		}
+
+		throw new ValidationTestException(errorMessage);
+	}
+
+	private void ShouldNotHaveValidationError(string propertyName, bool shouldNormalizePropertyName) {
+		var failures = Errors.Where(x => (shouldNormalizePropertyName ? NormalizePropertyName(x.PropertyName) == propertyName : x.PropertyName == propertyName)
+		                                 || (string.IsNullOrEmpty(x.PropertyName) && string.IsNullOrEmpty(propertyName))
+		                                 || propertyName == ValidationTestExtension.MatchAnyFailure
+		).ToList();
+=======
+		} else {
+			errorMessage = $"{errorMessageBanner}";
+		}
+
+		throw new ValidationTestException(errorMessage);
+	}
+
+	private void ShouldNotHaveValidationError(string propertyName, bool shouldNormalizePropertyName) {
+		var failures = Errors.Where(x => 
+			(x.PropertyName != null && (shouldNormalizePropertyName ? NormalizePropertyName(x.PropertyName) == propertyName : x.PropertyName == propertyName))
+			|| (x.PropertyName == null && string.IsNullOrEmpty(propertyName))
+			|| propertyName == ValidationTestExtension.MatchAnyFailure
+		).ToList();
+>>>>>>> REPLACE
+```
+
+This change ensures that we check if `x.PropertyName` is not `null` before attempting to use it in comparisons or normalizations.

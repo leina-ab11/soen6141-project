@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\npublic bool IsChildChainOf(PropertyChain parentChain) {\n    return ToString().StartsWith(parentChain.ToString());\n}\n=======\npublic bool IsChildChainOf(PropertyChain parentChain) {\n    var parentNames = parentChain._memberNames;\n    var childNames = _memberNames;\n\n    if (childNames.Count < parentNames.Count) {\n        return false;\n    }\n\n    for (int i = 0; i < parentNames.Count; i++) {\n        if (childNames[i] != parentNames[i]) {\n            return false;\n        }\n    }\n\n    return true;\n}\n>>>>>>> REPLACE",
+  "tokens_in": 2767,
+  "tokens_out": 124,
+  "seconds": 3.42,
+  "cost_usd": 0.000316,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

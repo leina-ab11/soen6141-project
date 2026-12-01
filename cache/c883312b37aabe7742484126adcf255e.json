@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n                index = IgnoreCase ? haystack.IndexOf(needle, index, System.StringComparison.CurrentCultureIgnoreCase) : haystack.IndexOf(needle, index, StringComparison.Ordinal);\n=======\n                index = IgnoreCase ? haystack.IndexOf(needle, index, StringComparison.OrdinalIgnoreCase) : haystack.IndexOf(needle, index, StringComparison.Ordinal);\n>>>>>>> REPLACE",
+  "tokens_in": 3286,
+  "tokens_out": 64,
+  "seconds": 3.39,
+  "cost_usd": 0.002233,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

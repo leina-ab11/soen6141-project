@@ -1,0 +1,19 @@
+```python
+<<<<<<< SEARCH
+    def _get_padding_width(self, column_index: int) -> int:
+        """Get extra width from padding."""
+        _, pad_right, _, pad_left = self.padding
+        if self.collapse_padding:
+            if column_index > 0:
+                pad_left = max(0, pad_left - pad_right)
+        return pad_left + pad_right
+=======
+    def _get_padding_width(self, column_index: int) -> int:
+        """Get extra width from padding."""
+        pad_left, pad_right, _, _ = self.padding
+        if self.collapse_padding:
+            if column_index > 0:
+                pad_left = max(0, pad_left - pad_right)
+        return pad_left + pad_right
+>>>>>>> REPLACE
+```

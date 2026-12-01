@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n        url = request.path_url\n        if url.startswith(\"//\"):  # Don't confuse urllib3\n            url = f\"/{url.lstrip('/')}\"\n=======\n        url = request.path_url\n        if url.startswith(\"//\"):  # Don't confuse urllib3\n            url = url.lstrip('/')\n>>>>>>> REPLACE",
+  "tokens_in": 1616,
+  "tokens_out": 68,
+  "seconds": 1.46,
+  "cost_usd": 0.000183,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

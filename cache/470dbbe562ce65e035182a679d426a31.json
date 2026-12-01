@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n                index = IgnoreCase ? haystack.IndexOf(needle, index, System.StringComparison.CurrentCultureIgnoreCase) : haystack.IndexOf(needle, index, StringComparison.Ordinal);\n=======\n                index = IgnoreCase ? haystack.IndexOf(needle, index, StringComparison.OrdinalIgnoreCase) : haystack.IndexOf(needle, index, StringComparison.Ordinal);\n>>>>>>> REPLACE\n\nLet's try a more targeted approach by ensuring the comparison is explicitly set to `StringComparison.OrdinalIgnoreCase` without any other changes.\n\n<<<<<<< SEARCH\n                index = IgnoreCase ? haystack.IndexOf(needle, index, System.StringComparison.CurrentCultureIgnoreCase) : haystack.IndexOf(needle, index, StringComparison.Ordinal);\n=======\n                index = IgnoreCase ? haystack.IndexOf(needle, index, StringComparison.OrdinalIgnoreCase) : haystack.IndexOf(needle, index, StringComparison.Ordinal);\n>>>>>>> REPLACE",
+  "tokens_in": 3453,
+  "tokens_out": 153,
+  "seconds": 7.92,
+  "cost_usd": 0.002432,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

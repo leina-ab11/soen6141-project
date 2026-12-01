@@ -1,0 +1,35 @@
+<<<<<<< SEARCH
+errorMessageDetails += $"[{i}]: {Errors[i].PropertyName}\n";
+=======
+errorMessageDetails += $"[{i}]: {(Errors[i].PropertyName ?? "null")}\n";
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+errorMessageDetails += $"[{i}]: {failures[i].ErrorMessage}\n";
+=======
+errorMessageDetails += $"[{i}]: {(failures[i].PropertyName ?? "null")} - {failures[i].ErrorMessage}\n";
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+result.ApplyPredicate(x => (shouldNormalizePropertyName ?  NormalizePropertyName(x.PropertyName) == propertyName : x.PropertyName == propertyName)
+=======
+result.ApplyPredicate(x => (shouldNormalizePropertyName ? NormalizePropertyName(x.PropertyName ?? "") == propertyName : (x.PropertyName ?? "") == propertyName)
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+|| (string.IsNullOrEmpty(x.PropertyName) && string.IsNullOrEmpty(propertyName))
+=======
+|| (string.IsNullOrEmpty(x.PropertyName ?? "") && string.IsNullOrEmpty(propertyName))
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+var failures = Errors.Where(x => (shouldNormalizePropertyName ? NormalizePropertyName(x.PropertyName) == propertyName : x.PropertyName == propertyName)
+=======
+var failures = Errors.Where(x => (shouldNormalizePropertyName ? NormalizePropertyName(x.PropertyName ?? "") == propertyName : (x.PropertyName ?? "") == propertyName)
+>>>>>>> REPLACE
+
+<<<<<<< SEARCH
+|| (string.IsNullOrEmpty(x.PropertyName) && string.IsNullOrEmpty(propertyName))
+=======
+|| (string.IsNullOrEmpty(x.PropertyName ?? "") && string.IsNullOrEmpty(propertyName))
+>>>>>>> REPLACE

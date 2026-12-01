@@ -1,0 +1,11 @@
+{
+  "text": "```csharp\n<<<<<<< SEARCH\npublic TSelf WithTracing(ITraceWriter writer = null)\n{\n    TraceWriter = writer ?? new StringBuilderTraceWriter();\n    return (TSelf)this;\n}\n=======\npublic TSelf WithTracing(ITraceWriter writer = null)\n{\n    if (writer == null)\n    {\n        writer = new ThreadSafeStringBuilderTraceWriter();\n    }\n    TraceWriter = writer;\n    return (TSelf)this;\n}\n>>>>>>> REPLACE\n```\n\n```csharp\n<<<<<<< SEARCH\npublic class StringBuilderTraceWriter : ITraceWriter\n{\n    private readonly StringBuilder builder = new StringBuilder();\n\n    public void Write(string message)\n    {\n        builder.AppendLine(message);\n    }\n\n    public override string ToString()\n    {\n        return builder.ToString();\n    }\n}\n=======\npublic class ThreadSafeStringBuilderTraceWriter : ITraceWriter\n{\n    private readonly StringBuilder builder = new StringBuilder();\n    private readonly object lockObject = new object();\n\n    public void Write(string message)\n    {\n        lock (lockObject)\n        {\n            builder.AppendLine(message);\n        }\n    }\n\n    public override string ToString()\n    {\n        lock (lockObject)\n        {\n            return builder.ToString();\n        }\n    }\n}\n>>>>>>> REPLACE\n```",
+  "tokens_in": 3246,
+  "tokens_out": 244,
+  "seconds": 6.45,
+  "cost_usd": 0.000403,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

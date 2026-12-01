@@ -1,0 +1,11 @@
+{
+  "text": "```diff\n<<<<<<< SEARCH\n    public static implicit operator Func<FaultGeneratorArguments, ValueTask<Exception?>>(FaultGenerator generator)\n    {\n        Guard.NotNull(generator);\n\n        var generatorDelegate = generator._helper.CreateGenerator();\n\n        return args => new ValueTask<Exception?>(generatorDelegate(args.Context)!.Value.Exception);\n    }\n=======\n    public static implicit operator Func<FaultGeneratorArguments, ValueTask<Exception?>>(FaultGenerator generator)\n    {\n        Guard.NotNull(generator);\n\n        var generatorDelegate = generator._helper.CreateGenerator();\n\n        return args => new ValueTask<Exception?>(generatorDelegate(args.Context) is { } outcome ? outcome.Exception : (Exception?)null);\n    }\n>>>>>>> REPLACE\n```",
+  "tokens_in": 1522,
+  "tokens_out": 143,
+  "seconds": 2.34,
+  "cost_usd": 0.000127,
+  "price_in": 0.07,
+  "price_out": 0.14,
+  "model": "microsoft/phi-4",
+  "cached": false
+}

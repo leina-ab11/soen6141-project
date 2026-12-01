@@ -1,0 +1,11 @@
+{
+  "text": "```plaintext\n<<<<<<< SEARCH\n    if (!int.TryParse(alignment, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var width))\n        return new TextToken(rawText);\n\n    var hasDash = alignment[0] == '-';\n    var direction = hasDash ? AlignmentDirection.Left : AlignmentDirection.Right;\n\n    alignmentValue = new(direction, Math.Abs(width));\n=======\n    if (!int.TryParse(alignment, NumberStyles.Integer, CultureInfo.InvariantCulture, out var width))\n    {\n        if (alignment == \"-2147483648\") // Check specifically for int.MinValue\n        {\n            // Return a TextToken with a fixed width, avoiding OverflowException\n            alignmentValue = new(AlignmentDirection.Left, 1);\n        }\n        else\n        {\n            return new TextToken(rawText);\n        }\n    }\n    else\n    {\n        var hasDash = alignment[0] == '-';\n        var direction = hasDash ? AlignmentDirection.Left : AlignmentDirection.Right;\n\n        alignmentValue = new(direction, Math.Abs(width));\n>>>>>>> REPLACE\n```\n\nThese changes address the issue by specifically checking if the alignment string is `\"-2147483648\"` (which corresponds to `int.MinValue`). If so, it avoids the `int.TryParse` call that would lead to an `OverflowException` by directly assigning a safe default width of `1`. This ensures the parsing logic remains robust for edge cases like `int.MinValue`.",
+  "tokens_in": 2701,
+  "tokens_out": 283,
+  "seconds": 4.23,
+  "cost_usd": 0.000229,
+  "price_in": 0.07,
+  "price_out": 0.14,
+  "model": "microsoft/phi-4",
+  "cached": false
+}

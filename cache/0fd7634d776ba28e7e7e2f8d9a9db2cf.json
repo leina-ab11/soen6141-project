@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n                # Otherwise, guess the type from the flag value.\n                else:\n                    self.type = types.convert_type(None, flag_value)\n=======\n                # Otherwise, guess the type from the flag value.\n                else:\n                    if isinstance(flag_value, (list, dict, set, tuple)):\n                        self.type = types.UNPROCESSED\n                    else:\n                        self.type = types.convert_type(None, flag_value)\n>>>>>>> REPLACE",
+  "tokens_in": 2784,
+  "tokens_out": 89,
+  "seconds": 4.37,
+  "cost_usd": 0.001926,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

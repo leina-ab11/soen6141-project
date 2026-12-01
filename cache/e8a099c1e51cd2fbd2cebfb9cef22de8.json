@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n            var stringComparer = IgnoreCase ? StringComparison.CurrentCultureIgnoreCase : StringComparison.CurrentCulture;\n            return StringHelpers.Replace(text, _searchFor, _replaceWith, stringComparer, WholeWords);\n>>>>>>> REPLACE\n<<<<<<< SEARCH\n            var stringComparer = IgnoreCase ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;\n            return StringHelpers.Replace(text, _searchFor, _replaceWith, stringComparer, WholeWords);\n>>>>>>> REPLACE",
+  "tokens_in": 1914,
+  "tokens_out": 83,
+  "seconds": 2.41,
+  "cost_usd": 0.000218,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n    (0xAE, 0x002FF),\n=======\n    (0xAE, 0x02FF),\n>>>>>>> REPLACE",
+  "tokens_in": 2824,
+  "tokens_out": 32,
+  "seconds": 2.75,
+  "cost_usd": 0.001896,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

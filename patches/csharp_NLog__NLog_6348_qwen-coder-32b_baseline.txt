@@ -1,0 +1,24 @@
+<<<<<<< SEARCH
+                if (throwConfigExceptions == false && !configurationItemFactory.LayoutRendererFactory.TryCreateInstance(typeName, out layoutRenderer))
+                {
+                    InternalLogger.Debug("Failed to create LayoutRenderer with unknown type-alias: '{0}'", typeName);
+                    return new LiteralLayoutRenderer(string.Empty); // replace with empty values
+                }
+                else
+                {
+                    layoutRenderer = configurationItemFactory.LayoutRendererFactory.CreateInstance(typeName);
+                }
+=======
+                if (!configurationItemFactory.LayoutRendererFactory.TryCreateInstance(typeName, out layoutRenderer))
+                {
+                    if (configurationItemFactory.AmbientRendererFactory.TryCreateInstance(typeName, out layoutRenderer))
+                    {
+                        InternalLogger.Debug("Created LayoutRenderer using AmbientRendererFactory for type-alias: '{0}'", typeName);
+                    }
+                    else
+                    {
+                        InternalLogger.Debug("Failed to create LayoutRenderer with unknown type-alias: '{0}'", typeName);
+                        return new LiteralLayoutRenderer(string.Empty); // replace with empty values
+                    }
+                }
+>>>>>>> REPLACE

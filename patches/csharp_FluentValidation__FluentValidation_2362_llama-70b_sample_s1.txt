@@ -1,0 +1,37 @@
+<<<<<<< 
+    private ITestValidationWith ShouldHaveValidationError(string propertyName, bool shouldNormalizePropertyName) {
+        var result = new TestValidationContinuation(Errors);
+        result.ApplyPredicate(x => (shouldNormalizePropertyName ?  NormalizePropertyName(x.PropertyName) == propertyName : x.PropertyName == propertyName)
+                           || (string.IsNullOrEmpty(x.PropertyName) && string.IsNullOrEmpty(propertyName))
+                           || propertyName == ValidationTestExtension.MatchAnyFailure);
+
+        if (result.Any()) {
+            return result;
+        }
+>>>>>>> 
+=======
+    private ITestValidationWith ShouldHaveValidationError(string propertyName, bool shouldNormalizePropertyName) {
+        var result = new TestValidationContinuation(Errors);
+        result.ApplyPredicate(x => x != null && ((shouldNormalizePropertyName ?  NormalizePropertyName(x.PropertyName) == propertyName : x.PropertyName == propertyName)
+                           || (string.IsNullOrEmpty(x.PropertyName) && string.IsNullOrEmpty(propertyName))
+                           || propertyName == ValidationTestExtension.MatchAnyFailure));
+
+        if (result.Any()) {
+            return result;
+        }
+>>>>>>> 
+
+<<<<<<< 
+    private void ShouldNotHaveValidationError(string propertyName, bool shouldNormalizePropertyName) {
+        var failures = Errors.Where(x => (shouldNormalizePropertyName ? NormalizePropertyName(x.PropertyName) == propertyName : x.PropertyName == propertyName)
+                                 || (string.IsNullOrEmpty(x.PropertyName) && string.IsNullOrEmpty(propertyName))
+                                 || propertyName == ValidationTestExtension.MatchAnyFailure
+        ).ToList();
+>>>>>>> 
+=======
+    private void ShouldNotHaveValidationError(string propertyName, bool shouldNormalizePropertyName) {
+        var failures = Errors.Where(x => x != null && ((shouldNormalizePropertyName ? NormalizePropertyName(x.PropertyName) == propertyName : x.PropertyName == propertyName)
+                                 || (string.IsNullOrEmpty(x.PropertyName) && string.IsNullOrEmpty(propertyName))
+                                 || propertyName == ValidationTestExtension.MatchAnyFailure
+        )).ToList();
+>>>>>>>

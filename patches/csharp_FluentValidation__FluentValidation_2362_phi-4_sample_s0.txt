@@ -1,0 +1,18 @@
+To fix the `ArgumentNullException` in the `TestValidationResult` class when encountering a `null` `PropertyName`, we can add a check for `null` before proceeding with the operations that assume a non-null `PropertyName`. Here is the modification:
+
+```diff
+<<<<<<< SEARCH
+if (shouldNormalizePropertyName ? NormalizePropertyName(x.PropertyName) == propertyName : x.PropertyName == propertyName)
+                           || (string.IsNullOrEmpty(x.PropertyName) && string.IsNullOrEmpty(propertyName))
+                           || propertyName == ValidationTestExtension.MatchAnyFailure);
+=======
+if (x.PropertyName == null && propertyName == null)
+    return true;
+
+if (shouldNormalizePropertyName ? NormalizePropertyName(x.PropertyName) == propertyName : x.PropertyName == propertyName)
+                           || (string.IsNullOrEmpty(x.PropertyName) && string.IsNullOrEmpty(propertyName))
+                           || propertyName == ValidationTestExtension.MatchAnyFailure)
+>>>>>>> REPLACE
+```
+
+This edit ensures that if both `x.PropertyName` and `propertyName` are `null`, the predicate returns `true`, thus avoiding the `ArgumentNullException`.

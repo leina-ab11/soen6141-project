@@ -1,0 +1,17 @@
+<<<<<<< SEARCH
+            var validateResult = Task.Run(() => handler.ValidateTokenAsync(licenseKey, parms)).GetAwaiter().GetResult();
+            if (!validateResult.IsValid)
+            {
+                _logger.LogCritical(validateResult.Exception, "Error validating the Lucky Penny software license key");
+            }
+>>>>>>> REPLACE
+=======
+
+            var validateResult = handler.ValidateToken(licenseKey, parms);
+            if (!validateResult.IsValid)
+            {
+                _logger.LogCritical(validateResult.Exception, "Error validating the Lucky Penny software license key");
+            }
+>>>>>>> REPLACE
+
+This change removes the use of `Task.Run` and `GetAwaiter().GetResult()` which can cause deadlocks in certain scenarios. Instead, it uses the synchronous `ValidateToken` method to validate the license key. This change should fix the bug that causes the license validation to deadlock under cold-start thread-pool starvation.

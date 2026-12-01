@@ -1,0 +1,11 @@
+{
+  "text": "```diff\n<<<<<<< SEARCH\n\t\tif (shouldNormalizePropertyName) {\n\t\t\tpropertyName = NormalizePropertyName(propertyName);\n\t\t}\n\n\t\tvar failures = Errors.Where(x => (shouldNormalizePropertyName ? NormalizePropertyName(x.PropertyName) == propertyName : x.PropertyName == propertyName)\n\t\t                                 || (string.IsNullOrEmpty(x.PropertyName) && string.IsNullOrEmpty(propertyName))\n\t\t                                 || propertyName == ValidationTestExtension.MatchAnyFailure\n\t\t).ToList();\n=======\n\t\tif (shouldNormalizePropertyName) {\n\t\t\tpropertyName = NormalizePropertyName(propertyName);\n\t\t}\n\n\t\tvar failures = Errors.Where(x => (shouldNormalizePropertyName ? NormalizePropertyName(x.PropertyName) ?? string.Empty == propertyName : x.PropertyName == propertyName)\n\t\t                                 || (x.PropertyName == null && string.IsNullOrEmpty(propertyName))\n\t\t                                 || propertyName == ValidationTestExtension.MatchAnyFailure\n\t\t).ToList();\n>>>>>>> REPLACE\n```",
+  "tokens_in": 1747,
+  "tokens_out": 172,
+  "seconds": 2.35,
+  "cost_usd": 0.000146,
+  "price_in": 0.07,
+  "price_out": 0.14,
+  "model": "microsoft/phi-4",
+  "cached": false
+}

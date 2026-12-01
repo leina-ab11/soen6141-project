@@ -1,0 +1,11 @@
+{
+  "text": "If the previous approach didn't resolve the issue, let's try a different approach by ensuring that the `TimeoutRejectedException` is correctly instantiated with the timeout information. Here's an alternative fix:\n\nFirst, ensure that the `TimeoutRejectedException` class has a constructor that accepts a `TimeSpan` for the timeout:\n\n```csharp\npublic class TimeoutRejectedException : Exception\n{\n    public TimeSpan Timeout { get; }\n\n    public TimeoutRejectedException(string message, Exception innerException, TimeSpan timeout)\n        : base(message, innerException)\n    {\n        Timeout = timeout;\n    }\n}\n```\n\nThen, modify the exception throwing lines to include the timeout:\n\n```diff\n<<<<<<< SEARCH\n            throw new TimeoutRejectedException(\"The delegate executed through TimeoutPolicy did not complete within the timeout.\", ex);\n=======\n            throw new TimeoutRejectedException(\"The delegate executed through TimeoutPolicy did not complete within the timeout.\", ex, timeout);\n>>>>>>> REPLACE\n```\n\n```diff\n<<<<<<< SEARCH\n            throw new TimeoutRejectedException(\"The delegate executed asynchronously through TimeoutPolicy did not complete within the timeout.\", ex);\n=======\n            throw new TimeoutRejectedException(\"The delegate executed asynchronously through TimeoutPolicy did not complete within the timeout.\", ex, timeout);\n>>>>>>> REPLACE\n```\n\nEnsure that the `TimeoutRejectedException` class is correctly defined to handle the additional `TimeSpan` parameter. This should ensure that the timeout information is properly passed and available in the exception.",
+  "tokens_in": 2177,
+  "tokens_out": 289,
+  "seconds": 4.46,
+  "cost_usd": 0.000193,
+  "price_in": 0.07,
+  "price_out": 0.14,
+  "model": "microsoft/phi-4",
+  "cached": false
+}

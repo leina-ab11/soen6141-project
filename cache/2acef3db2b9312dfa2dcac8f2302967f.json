@@ -1,0 +1,11 @@
+{
+  "text": "```diff\n<<<<<<< SEARCH\n\t\tShouldNotHaveValidationError(propertyName, true);\n=======\n\t\tif (propertyName == null)\n\t\t\tthrow new ArgumentNullException(nameof(propertyName), \"PropertyName cannot be null.\");\n\n\t\tShouldNotHaveValidationError(propertyName, true);\n>>>>>>> REPLACE\n```",
+  "tokens_in": 1177,
+  "tokens_out": 52,
+  "seconds": 1.72,
+  "cost_usd": 9e-05,
+  "price_in": 0.07,
+  "price_out": 0.14,
+  "model": "microsoft/phi-4",
+  "cached": false
+}

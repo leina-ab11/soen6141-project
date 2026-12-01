@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n            var i = int.Parse(numberString, CultureInfo.InvariantCulture);\n            return new ConditionLiteralExpression(negative ? -i : i);\n>>>>>>> REPLACE\n            if (long.TryParse(numberString, NumberStyles.None, CultureInfo.InvariantCulture, out long i))\n            {\n                return new ConditionLiteralExpression(negative ? -i : i);\n            }\n            else\n            {\n                throw new ConditionParseException($\"Number is outside the range of long: {numberString}\");\n            }",
+  "tokens_in": 3878,
+  "tokens_out": 95,
+  "seconds": 1.73,
+  "cost_usd": 0.000418,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

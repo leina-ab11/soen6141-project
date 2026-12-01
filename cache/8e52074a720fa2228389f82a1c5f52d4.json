@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n            var lastMember = lastMemberAccess.Member;\n            if (lastMember is PropertyInfo property)\n            {\n                var set = property.GetSetMethod(true);\n                il.Emit(OpCodes.Callvirt, set!); // SET\n            }\n            else\n            {\n                il.Emit(OpCodes.Stfld, (FieldInfo)lastMember); // SET\n            }\n>>>>>>> REPLACE\n=======\n\n            var lastMember = lastMemberAccess.Member;\n            if (lastMember is PropertyInfo property)\n            {\n                if (property.GetSetMethod(true) == null)\n                {\n                    throw new InvalidOperationException($\"Expression '{expression}' references a getter-only property '{property.Name}'. Output parameters must reference a property or field with a setter.\");\n                }\n                var set = property.GetSetMethod(true);\n                il.Emit(OpCodes.Callvirt, set); // SET\n            }\n            else\n            {\n                il.Emit(OpCodes.Stfld, (FieldInfo)lastMember); // SET\n            }\n>>>>>>> REPLACE",
+  "tokens_in": 2589,
+  "tokens_out": 196,
+  "seconds": 4.1,
+  "cost_usd": 0.000322,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

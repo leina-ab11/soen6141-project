@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n            try\n            {\n                await entry.TaskFactory().ConfigureAwait(false);\n                entry.TaskCompletion.TrySetResult(null!);\n            }\n            catch (OperationCanceledException)\n            {\n                entry.TaskCompletion.TrySetCanceled();\n            }\n            catch (Exception e)\n            {\n                entry.TaskCompletion.TrySetException(e);\n            }\n>>>>>>> REPLACE\n=======\n\n            try\n            {\n                await entry.TaskFactory().ConfigureAwait(false);\n            }\n            catch (OperationCanceledException)\n            {\n                entry.TaskCompletion.TrySetCanceled();\n            }\n            catch (Exception e)\n            {\n                entry.TaskCompletion.TrySetException(e);\n            }\n            finally\n            {\n                entry.TaskCompletion.TrySetResult(null!);\n            }\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\n    private async Task StartProcessingAsync()\n    {\n        while (!_disposed)\n        {\n            await _semaphore.WaitAsync().ConfigureAwait(false);\n            if (_disposed || !_tasks.TryDequeue(out var entry))\n            {\n                return;\n            }\n>>>>>>> REPLACE\n=======\n\n    private async Task StartProcessingAsync()\n    {\n        while (!_disposed)\n        {\n            await _semaphore.WaitAsync().ConfigureAwait(false);\n            if (_disposed || !_tasks.TryDequeue(out var entry))\n            {\n                return;\n            }\n\n            await Task.Yield(); // Allow other tasks to run\n>>>>>>> REPLACE",
+  "tokens_in": 1803,
+  "tokens_out": 268,
+  "seconds": 3.76,
+  "cost_usd": 0.000266,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

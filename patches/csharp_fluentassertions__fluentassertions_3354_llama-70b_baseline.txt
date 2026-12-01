@@ -1,0 +1,15 @@
+<<<<<<< SEARCH
+    public static bool IsNumeric(this JsonValue value)
+    {
+        return value.GetValue<JsonElement>().ValueKind == JsonValueKind.Number;
+    }
+=======
+    public static bool IsNumeric(this JsonValue value)
+    {
+        if (value is JsonElement jsonElement)
+        {
+            return jsonElement.ValueKind == JsonValueKind.Number;
+        }
+        return false;
+    }
+>>>>>>> REPLACE

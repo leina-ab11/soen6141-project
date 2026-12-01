@@ -1,0 +1,11 @@
+{
+  "text": "To address the bug where the help parameter is not being added to arguments, we need to ensure that the help option is correctly integrated into the command's parameters. The issue seems to be related to how the help option is being cached and applied. Here's the edit block to fix this:\n\n```diff\n<<<<<<< SEARCH\n        if self._help_option is None:\n            # Avoid circular import.\n            from .decorators import help_option\n\n            # Apply help_option decorator and pop resulting option\n            help_option(*help_option_names)(self)\n            self._help_option = self.params.pop()  # type: ignore[assignment]\n\n        return self._help_option\n=======\n        if self._help_option is None:\n            # Avoid circular import.\n            from .decorators import help_option\n\n            # Apply help_option decorator and add resulting option\n            self._help_option = help_option(*help_option_names)(self)\n            self.params.append(self._help_option)\n\n        return self._help_option\n>>>>>>> REPLACE\n```\n\nThis change ensures that the help option is added to the parameters list instead of being popped, which aligns with the intended behavior of including the help parameter in the command's arguments.",
+  "tokens_in": 3270,
+  "tokens_out": 241,
+  "seconds": 3.88,
+  "cost_usd": 0.000263,
+  "price_in": 0.07,
+  "price_out": 0.14,
+  "model": "microsoft/phi-4",
+  "cached": false
+}

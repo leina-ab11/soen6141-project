@@ -1,0 +1,11 @@
+{
+  "text": "```diff\n<<<<<<< SEARCH\n    .ForCondition(Subject?[code] != null)\n    .FailWith(\"Expected {context:JSON node} to have property {0}{reason}.\", code);\n=======\n    .ForCondition(Subject?[code] is not null)\n    .FailWith(\"Expected {context:JSON node} to have property {0}{reason}.\", code);\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\n    .ForCondition(Subject?[code] is null)\n    .BecauseOf(because, becauseArgs)\n    .FailWith(\"Did not expect {context:JSON node} to have property {0}{reason}.\", code);\n=======\n    .ForCondition(Subject?[code] == null)\n    .BecauseOf(because, becauseArgs)\n    .FailWith(\"Did not expect {context:JSON node} to have property {0}{reason}.\", code);\n>>>>>>> REPLACE\n```",
+  "tokens_in": 2005,
+  "tokens_out": 184,
+  "seconds": 2.83,
+  "cost_usd": 0.000166,
+  "price_in": 0.07,
+  "price_out": 0.14,
+  "model": "microsoft/phi-4",
+  "cached": false
+}

@@ -1,0 +1,74 @@
+```diff
+<<<<<<< SEARCH
+private static LayoutRenderer GetLayoutRenderer(string typeName, ConfigurationItemFactory configurationItemFactory, bool? throwConfigExceptions)
+{
+    LayoutRenderer? layoutRenderer = null;
+
+    try
+    {
+        if (throwConfigExceptions == false && !configurationItemFactory.LayoutRendererFactory.TryCreateInstance(typeName, out layoutRenderer))
+        {
+            InternalLogger.Debug("Failed to create LayoutRenderer with unknown type-alias: '{0}'", typeName);
+            return new LiteralLayoutRenderer(string.Empty); // replace with empty values
+        }
+        else
+        {
+            layoutRenderer = configurationItemFactory.LayoutRendererFactory.CreateInstance(typeName);
+        }
+    }
+    catch (NLogConfigurationException ex)
+    {
+        if (throwConfigExceptions ?? ex.MustBeRethrown())
+            throw;
+    }
+    catch (Exception ex)
+    {
+        var configException = new NLogConfigurationException($"Failed to parse layout containing type: {typeName} - {ex.Message}", ex);
+        if (throwConfigExceptions ?? configException.MustBeRethrown())
+        {
+            throw configException;
+        }
+    }
+
+    return layoutRenderer
+        ?? new LiteralLayoutRenderer(string.Empty); // replace with empty values
+}
+=======
+private static LayoutRenderer GetLayoutRenderer(string typeName, ConfigurationItemFactory configurationItemFactory, bool? throwConfigExceptions)
+{
+    LayoutRenderer? layoutRenderer = null;
+
+    try
+    {
+        if (throwConfigExceptions == false)
+        {
+            if (!configurationItemFactory.LayoutRendererFactory.TryCreateInstance(typeName, out layoutRenderer))
+            {
+                InternalLogger.Debug("Failed to create LayoutRenderer with unknown type-alias: '{0}'. Attempting fallback to Layout-Type-Alias.", typeName);
+                layoutRenderer = configurationItemFactory.LayoutRendererFactory.CreateInstance(typeName, true); // Attempt to create using alias
+            }
+        }
+        else
+        {
+            layoutRenderer = configurationItemFactory.LayoutRendererFactory.CreateInstance(typeName);
+        }
+    }
+    catch (NLogConfigurationException ex)
+    {
+        if (throwConfigExceptions ?? ex.MustBeRethrown())
+            throw;
+    }
+    catch (Exception ex)
+    {
+        var configException = new NLogConfigurationException($"Failed to parse layout containing type: {typeName} - {ex.Message}", ex);
+        if (throwConfigExceptions ?? configException.MustBeRethrown())
+        {
+            throw configException;
+        }
+    }
+
+    return layoutRenderer
+        ?? new LiteralLayoutRenderer(string.Empty); // replace with empty values
+}
+>>>>>>> REPLACE
+```

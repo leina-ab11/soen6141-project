@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< \n        var maxQueuingCompounded = Math.Min(maxQueueingActions + maxParallelization, int.MaxValue);\n        var maxQueuedActionsSemaphore = new SemaphoreSlim(maxQueuingCompounded, maxQueuingCompounded);\n>>>>>>> \n======= \n        var maxQueuedActionsSemaphore = new SemaphoreSlim(maxQueueingActions, maxQueueingActions);\n>>>>>>>",
+  "tokens_in": 637,
+  "tokens_out": 74,
+  "seconds": 2.24,
+  "cost_usd": 8.7e-05,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

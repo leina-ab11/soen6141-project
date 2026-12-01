@@ -1,0 +1,30 @@
+<<<<<<< 
+            try
+            {
+                await entry.TaskFactory().ConfigureAwait(false);
+                entry.TaskCompletion.TrySetResult(null!);
+            }
+            catch (OperationCanceledException)
+            {
+                entry.TaskCompletion.TrySetCanceled();
+            }
+            catch (Exception e)
+            {
+                entry.TaskCompletion.TrySetException(e);
+            }
+>>>>>>> 
+=======
+            try
+            {
+                await entry.TaskFactory().ConfigureAwait(false);
+                entry.TaskCompletion.TrySetResult(null!, continueOnCapturedContext: false);
+            }
+            catch (OperationCanceledException)
+            {
+                entry.TaskCompletion.TrySetCanceled(continueOnCapturedContext: false);
+            }
+            catch (Exception e)
+            {
+                entry.TaskCompletion.TrySetException(e, continueOnCapturedContext: false);
+            }
+>>>>>>>

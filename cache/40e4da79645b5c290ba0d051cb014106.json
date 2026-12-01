@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n        var validator = new LicenseValidator(loggerFactory);\n        validator.Validate(_licenseAccessor.Current);\n>>>>>>> REPLACE\n=======\n\n        Task.Run(() =>\n        {\n            var validator = new LicenseValidator(loggerFactory);\n            validator.Validate(_licenseAccessor.Current);\n        });\n>>>>>>> REPLACE",
+  "tokens_in": 3173,
+  "tokens_out": 56,
+  "seconds": 1.01,
+  "cost_usd": 0.000335,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

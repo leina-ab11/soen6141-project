@@ -1,0 +1,11 @@
+{
+  "text": "```csharp\n<<<<<<< \n    return args => new ValueTask<Exception?>(generatorDelegate(args.Context)!.Value.Exception);\n=======\n    return args => new ValueTask<Exception?>(generatorDelegate(args.Context)?.Value.Exception);\n>>>>>>> REPLACE\n```",
+  "tokens_in": 1527,
+  "tokens_out": 51,
+  "seconds": 1.95,
+  "cost_usd": 0.000169,
+  "price_in": 0.1,
+  "price_out": 0.32,
+  "model": "meta-llama/llama-3.3-70b-instruct",
+  "cached": false
+}

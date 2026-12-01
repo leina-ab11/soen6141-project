@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n            if not objects:\n                objects = (NewLine(),)\n=======\n            if not objects:\n                objects = (\"\",)\n>>>>>>> REPLACE",
+  "tokens_in": 4134,
+  "tokens_out": 31,
+  "seconds": 8.81,
+  "cost_usd": 0.002759,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

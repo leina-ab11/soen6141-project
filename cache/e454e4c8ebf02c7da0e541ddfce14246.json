@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n                    QuoteValue(destination, propertyValue.Name);\n                    destination.Append(':');\n=======\n                    destination.Append('\"');\n                    AppendStringEscape(destination, propertyValue.Name, options.EscapeUnicode, 0);\n                    destination.Append('\"');\n                    destination.Append(':');\n>>>>>>> REPLACE\n\n<<<<<<< SEARCH\n        private static void QuoteValue(StringBuilder destination, string value)\n        {\n            destination.Append('\"');\n            AppendStringEscape(destination, value, false, 0);\n            destination.Append('\"');\n        }\n=======\n        private static void QuoteValue(StringBuilder destination, string value)\n        {\n            AppendStringEscape(destination, value, false, 0);\n        }\n>>>>>>> REPLACE",
+  "tokens_in": 3454,
+  "tokens_out": 130,
+  "seconds": 5.57,
+  "cost_usd": 0.00241,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

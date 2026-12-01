@@ -1,0 +1,11 @@
+{
+  "text": "```diff\n<<<<<<< HEAD\n            await entry.TaskFactory().ConfigureAwait(false);\n            entry.TaskCompletion.TrySetResult(null!);\n=======\n            var task = entry.TaskFactory();\n            await task.ConfigureAwait(false);\n            entry.TaskCompletion.TrySetResult(null);\n>>>>>>> REPLACE\n```\n\n```diff\n<<<<<<< HEAD\n                await entry.TaskFactory().ConfigureAwait(false);\n                entry.TaskCompletion.TrySetResult(null!);\n=======\n                var task = entry.TaskFactory();\n                await task.ConfigureAwait(false);\n                entry.TaskCompletion.TrySetResult(null);\n>>>>>>> REPLACE\n```\n\nThe change allows the task to be awaited separately, avoiding any potential deadlock that could occur if `TrySetResult` is called inline in the same context as the awaited task.",
+  "tokens_in": 853,
+  "tokens_out": 146,
+  "seconds": 2.19,
+  "cost_usd": 8e-05,
+  "price_in": 0.07,
+  "price_out": 0.14,
+  "model": "microsoft/phi-4",
+  "cached": false
+}

@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n                entry.TaskCompletion.TrySetResult(null!);\n=======\n                entry.TaskCompletion.TrySetResult(null);\n>>>>>>> REPLACE",
+  "tokens_in": 1808,
+  "tokens_out": 26,
+  "seconds": 2.25,
+  "cost_usd": 0.001219,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

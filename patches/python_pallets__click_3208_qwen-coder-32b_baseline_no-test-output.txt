@@ -1,0 +1,11 @@
+<<<<<<< SEARCH
+            hint = _("Try '{command} {option}' for help.").format(
+                command=self.ctx.command_path, option=self.ctx.help_option_names[0]
+            )
+            hint = f"{hint}\n"
+=======
+            hint = _("Try '{command} {option}' for help.").format(
+                command=self.ctx.command_path, option=self.ctx.help_option_names[-1]
+            )
+            hint = f"{hint}\n"
+>>>>>>> REPLACE

@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n        return (\n            TextColumn(\"[progress.description]{task.description}\"),\n            BarColumn(),\n            TaskProgressColumn(),\n            TimeRemainingColumn(),\n        )\n=======\n        return (\n            TextColumn(\"[progress.description]{task.description}\"),\n            BarColumn(),\n            TextColumn(\"[progress.percentage]{task.percentage:>3.0f}%\"),\n            TimeRemainingColumn(),\n        )\n>>>>>>> REPLACE",
+  "tokens_in": 1759,
+  "tokens_out": 80,
+  "seconds": 4.44,
+  "cost_usd": 0.001241,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

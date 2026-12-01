@@ -1,0 +1,11 @@
+{
+  "text": "<<<<<<< SEARCH\n            key = param[:index_of_equals].strip(items_to_strip)\n            value = param[index_of_equals + 1 :].strip(items_to_strip)\n=======\n            key = param[:index_of_equals].strip(items_to_strip)\n            value = param[index_of_equals + 1:].lstrip(items_to_strip).rstrip('\"')\n>>>>>>> REPLACE",
+  "tokens_in": 1610,
+  "tokens_out": 72,
+  "seconds": 3.65,
+  "cost_usd": 0.001135,
+  "price_in": 0.66,
+  "price_out": 1.0,
+  "model": "qwen/qwen-2.5-coder-32b-instruct",
+  "cached": false
+}

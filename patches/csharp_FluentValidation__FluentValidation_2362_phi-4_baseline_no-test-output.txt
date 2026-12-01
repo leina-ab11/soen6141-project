@@ -1,0 +1,10 @@
+```diff
+<<<<<<< SEARCH
+		ShouldNotHaveValidationError(propertyName, true);
+=======
+		if (string.IsNullOrEmpty(propertyName))
+			return;
+
+		ShouldNotHaveValidationError(propertyName, true);
+>>>>>>> REPLACE
+```
