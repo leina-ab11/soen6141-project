@@ -17,6 +17,26 @@ It then prints a SUGGESTED verdict with the evidence behind it. The
 suggestion is not the decision. A human reads the evidence and decides,
 which is the whole point of the screening stage.
 
+RECALIBRATED for .NET repositories, and why - the weights below were set
+before any result was looked at:
+
+  * NLog, FluentAssertions, MediatR and Dapper keep NO in-repo changelog;
+    they publish release notes through GitHub Releases. The changelog
+    wording carried weight 2 and is simply absent for all of them, which
+    collapsed every instance to a tie. So when there is no changelog the
+    tool now gathers the diff and the issue body instead of guessing.
+
+  * A documentation change is now NEUTRAL, not evidence of a feature. In
+    these projects the docs cover configuration, so a doc change
+    accompanies a fix to configurable behaviour as readily as a new
+    capability. Treating it as a feature signal cancelled out explicit
+    fix wording like "no longer throws".
+
+  * The linked issue now carries weight 2, not 1. It is written by the
+    reporter BEFORE any fix exists, so it is the only pre-fix evidence
+    available, and the screening question is exactly "was something
+    behaving wrongly".
+
 Usage:
     python screen_evidence.py validated_csharp_v2.csv
     python screen_evidence.py validated_csharp_v2.csv --out evidence.md
@@ -32,6 +52,13 @@ import time
 import requests
 
 CHANGELOG = re.compile(r"(CHANGES|CHANGELOG|RELEASE[-_]?NOTES)\.(md|rst|txt)$", re.I)
+# A newly added public/protected member - C# or Python.
+NEW_MEMBER = re.compile(
+    r"^\s*(?:public|protected)\s+(?!override|partial\s+class)[\w<>\[\],?\s]+?"
+    r"\s(\w+)\s*[({=]|^\s*def\s+(?!_)(\w+)\s*\(")
+# A test method name, which in these repos reads as a sentence.
+TEST_NAME = re.compile(
+    r"(?:public\s+(?:async\s+)?(?:Task|void)\s+(\w+)\s*\(|def\s+(test_\w+)\s*\()")
 DOCS = re.compile(r"(^|/)docs?/|\.(md|rst)$", re.I)
 
 # How projects word a DEFECT being corrected.
@@ -88,6 +115,9 @@ def evidence(repo, number, headers):
         "source_files": [],
         "additions": pr.get("additions", 0),
         "deletions": pr.get("deletions", 0),
+        "source_diff": [],
+        "new_tests": [],
+        "new_members": [],
     }
 
     for f in files:
@@ -104,6 +134,30 @@ def evidence(repo, number, headers):
         elif name.endswith((".py", ".cs")) and "test" not in name.lower():
             out["source_files"].append(name)
             out["test_only"] = False
+            if patch:
+                out["source_diff"].append((name, patch))
+            # A PR that ADDS a public member is usually offering something
+            # new; one that only rewrites existing lines is usually
+            # correcting behaviour. Weak on its own, useful beside the issue.
+            for line in patch.splitlines():
+                if not line.startswith("+") or line.startswith("+++"):
+                    continue
+                m = NEW_MEMBER.search(line[1:])
+                if m:
+                    out["new_members"].append(m.group(0).strip())
+
+    # Test NAMES are unusually informative in these repos - they are written
+    # as sentences ("Should_return_unconfigured_license_for_missing_key").
+    for f in files:
+        name = f.get("filename", "")
+        if "test" not in name.lower() and "spec" not in name.lower():
+            continue
+        for line in (f.get("patch", "") or "").splitlines():
+            if not line.startswith("+") or line.startswith("+++"):
+                continue
+            m = TEST_NAME.search(line[1:])
+            if m:
+                out["new_tests"].append(m.group(1))
 
     # linked issue, from the usual closing keywords
     m = re.search(r"(?:closes|fixes|resolves)\s+#(\d+)", out["body"], re.I)
@@ -112,7 +166,8 @@ def evidence(repo, number, headers):
         try:
             iss = get(f"https://api.github.com/repos/{repo}/issues/{m.group(1)}",
                       headers).json()
-            out["issue"] = (m.group(1), iss.get("title", ""))
+            out["issue"] = (m.group(1), iss.get("title", ""),
+                            (iss.get("body") or "")[:900])
         except Exception:
             pass
     return out
@@ -134,7 +189,8 @@ def suggest(ev):
         if not FIX_WORDS.search(text) and not FEATURE_WORDS.search(text):
             reasons.append(f'changelog entry is ambiguous: "{text[:110]}"')
     else:
-        reasons.append("no changelog entry found — decide from the diff and issue")
+        reasons.append("no in-repo changelog in this project — the diff and the "
+                       "issue below are the evidence")
 
     if FIX_WORDS.search(ev["title"]):
         fix += 1
@@ -144,23 +200,28 @@ def suggest(ev):
         reasons.append(f'title reads as an addition: "{ev["title"][:70]}"')
 
     if ev["docs_touched"]:
-        feat += 1
-        reasons.append(f"documentation changed ({len(ev['docs_touched'])} file(s)) — "
-                       "usually means new capability")
+        # NEUTRAL by design: see the recalibration note at the top. In these
+        # projects the docs cover configuration, so this tracks a change in
+        # user-visible behaviour of either kind.
+        reasons.append(f"documentation changed ({len(ev['docs_touched'])} file(s)) "
+                       "— neutral in these repos, the docs cover configuration")
 
     # The linked issue is written by a REPORTER, before any fix exists, so
     # its wording is good evidence of whether something was actually wrong.
     if ev["issue"]:
-        num, itext = ev["issue"]
-        reasons.append(f'linked issue #{num}: "{itext[:80]}"')
-        if FIX_WORDS.search(itext) or re.search(
+        num, itext, ibody = ev["issue"]
+        reasons.append(f'linked issue #{num}: "{itext[:90]}"')
+        both = f"{itext}\n{ibody}"
+        if FIX_WORDS.search(both) or re.search(
                 r"\b(is not|isn't|does not|doesn't|should (be|not)|unexpected|"
-                r"error|bug|but it|instead of)\b", itext, re.I):
-            fix += 1
-            reasons.append("  the issue describes something behaving wrongly")
-        elif FEATURE_WORDS.search(itext):
-            feat += 1
-            reasons.append("  the issue asks for something new")
+                r"error|bug|but it|instead of|expected|actual|reproduce|throws?)\b",
+                both, re.I):
+            fix += 2          # weight 2: the only PRE-FIX evidence there is
+            reasons.append("  the reporter describes something behaving wrongly "
+                           "(weight 2 - written before any fix existed)")
+        elif FEATURE_WORDS.search(both):
+            feat += 2
+            reasons.append("  the reporter asks for something new (weight 2)")
 
     if ev["test_only"]:
         feat += 2
@@ -227,9 +288,48 @@ def main():
                f"`{ev['additions']}+/{ev['deletions']}-` across "
                f"{len(ev['source_files'])} source file(s)"
                + (f", {len(ev['docs_touched'])} doc file(s)" if ev["docs_touched"] else ""),
-               "",
-               f"https://github.com/{repo}/pull/{num}", "",
-               "my verdict: ______    reason: ______________________________", "", "---", ""]
+               ""]
+
+        # The reporter's own words. With no changelog this is the best
+        # evidence there is, so it is quoted rather than merely scored.
+        if ev["issue"] and ev["issue"][2].strip():
+            md += ["**the reporter wrote** (issue "
+                   f"#{ev['issue'][0]}):", ""]
+            for line in ev["issue"][2].strip().splitlines()[:14]:
+                md.append(f"> {line}")
+            md.append("")
+
+        if ev["new_members"]:
+            md += ["public members ADDED by this PR "
+                   "(a new capability usually adds one; a fix usually does not):", ""]
+            for mem in ev["new_members"][:6]:
+                md.append(f"- `{mem}`")
+            md.append("")
+
+        if ev["new_tests"]:
+            md += ["tests added — in these repos the names read as sentences, "
+                   "so they say what the author thought they were doing:", ""]
+            for t in ev["new_tests"][:8]:
+                md.append(f"- `{t}`")
+            md.append("")
+
+        # The diff itself. The question "did this correct behaviour or add
+        # behaviour" is usually answerable from it in a few seconds.
+        if ev["source_diff"]:
+            md += ["the change to the source:", ""]
+            budget = 2600
+            for name, patch in ev["source_diff"][:2]:
+                chunk = patch[:budget]
+                md += [f"`{name}`", "", "```diff", chunk.rstrip(),
+                       ("\n... diff truncated ..." if len(patch) > budget else ""),
+                       "```", ""]
+                budget -= len(chunk)
+                if budget <= 0:
+                    break
+
+        md += [f"https://github.com/{repo}/pull/{num}", "",
+               "my verdict: ______    reason: ______________________________",
+               "", "---", ""]
         time.sleep(0.2)
 
     open(args.out, "w", encoding="utf-8").write("\n".join(md))

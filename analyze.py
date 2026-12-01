@@ -19,6 +19,7 @@ Sections:
 import argparse
 import collections
 import csv
+import glob
 import os
 import sys
 
@@ -29,17 +30,39 @@ def pct(n, d):
     return f"{n/d:.0%}" if d else "-"
 
 
-def load_sizes():
+def load_sizes(benchmark=None):
+    """
+    Fix size per instance, for the difficulty control and the size-matched cut.
+
+    The benchmark file is read FIRST and is authoritative: it is the file that
+    defines which instances exist, so every instance in it has a size. The
+    validated*.csv files are a fallback for instances a benchmark row is
+    missing a size for.
+
+    Globbing validated*.csv matters. Hard-coding two filenames meant any
+    instance mined later - validated_v2.csv - got no size, which silently
+    dropped it from sections 4 and 5 rather than raising. A missing size has
+    to be loud, so the count is reported below.
+    """
     size = {}
-    for f in ("validated.csv", "validated_csharp.csv"):
-        if not os.path.exists(f):
+    files = sorted(glob.glob("validated*.csv"))
+    if benchmark and os.path.exists(benchmark):
+        files = files + [benchmark]          # last wins
+    for f in files:
+        try:
+            rows = list(csv.DictReader(open(f, newline="", encoding="utf-8")))
+        except OSError:
             continue
-        for r in csv.DictReader(open(f, newline="", encoding="utf-8")):
-            try:
-                size[(r["repo"], str(r["pr_number"]).strip())] = \
-                    int(r["source_lines_changed"])
-            except (KeyError, ValueError):
-                pass
+        for r in rows:
+            n = str(r.get("pr_number", "")).strip()
+            if n.endswith(".0"):
+                n = n[:-2]
+            for col in ("source_lines_changed", "lines_changed"):
+                try:
+                    size[(r["repo"], n)] = int(r[col])
+                    break
+                except (KeyError, TypeError, ValueError):
+                    continue
     return size
 
 
@@ -51,6 +74,10 @@ def main():
                     help="keep only instances that survived manual screening "
                          "(needs screened.csv). Headline numbers should use this: "
                          "otherwise they include PRs you judged not to be bug fixes.")
+    ap.add_argument("--benchmark", default="screened.csv",
+                    help="instance file --screened filters against. Point this "
+                         "at screened_expanded.csv for the replication run, or "
+                         "the frozen screened.csv filters the new instances out.")
     args = ap.parse_args()
 
     if not os.path.exists(args.results):
@@ -59,10 +86,10 @@ def main():
     rows = list(csv.DictReader(open(args.results, newline="", encoding="utf-8")))
 
     if args.screened:
-        if not os.path.exists("screened.csv"):
-            sys.exit("screened.csv not found - run screen_apply.py first")
+        if not os.path.exists(args.benchmark):
+            sys.exit(f"{args.benchmark} not found - run screen_apply.py first")
         keep = set()
-        for r in csv.DictReader(open("screened.csv", newline="", encoding="utf-8")):
+        for r in csv.DictReader(open(args.benchmark, newline="", encoding="utf-8")):
             n = str(r["pr_number"]).strip()
             if n.endswith(".0"):
                 n = n[:-2]
@@ -73,10 +100,22 @@ def main():
         print(f"[screened] {len(rows)} of {before} runs kept "
               f"({len(keep)} instances in the benchmark)\n")
         if not rows:
-            sys.exit("No runs matched screened.csv - check the PR number format.")
-    sizes = load_sizes()
+            sys.exit(f"No runs matched {args.benchmark} - check the PR number format.")
+    sizes = load_sizes(args.benchmark)
     for r in rows:
         r["_size"] = sizes.get((r["repo"], str(r["pr_number"]).strip()))
+
+    # A run with no known fix size is invisible in sections 4 and 5. Say so
+    # rather than quietly reporting a smaller table than the reader expects.
+    nosize = sorted({(r["repo"], r["pr_number"]) for r in rows if not r["_size"]})
+    if nosize:
+        print(f"[warning] {len(nosize)} instance(s) have no known fix size and "
+              f"are excluded from sections 4 and 5:")
+        for repo, num in nosize[:12]:
+            print(f"            {repo}#{num}")
+        if len(nosize) > 12:
+            print(f"            ... and {len(nosize) - 12} more")
+        print()
 
     out = []
     def say(s=""):

@@ -70,6 +70,12 @@ TEST_TIMEOUT = 300
 INSTALL_TIMEOUT = 900
 BUILD_TIMEOUT = 900
 
+# The regression check runs the WHOLE test project, which on a large repo
+# (NLog's unit suite is thousands of tests) takes far longer than the
+# handful of targeted tests. Given its own budget, because sharing
+# TEST_TIMEOUT made a slow suite indistinguishable from a broken patch.
+SUITE_TIMEOUT = 900
+
 MAX_FILE_CHARS = 20000                    # ~5k tokens, floor for a single file
 TOTAL_SOURCE_CHARS = 44000                # ~11k tokens of source in total
 MAX_TEST_OUTPUT = 3000
@@ -144,13 +150,21 @@ def log(msg):
         fh.write(msg + "\n")
 
 
+TIMEOUT_MARK = "TIMEOUT after "
+
+
+def timed_out(out):
+    """A timeout is not a test failure and must never be scored as one."""
+    return (out or "").startswith(TIMEOUT_MARK)
+
+
 def run(cmd, cwd=None, timeout=120):
     try:
         p = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True,
                            timeout=timeout, encoding="utf-8", errors="replace")
         return p.returncode, (p.stdout or "") + (p.stderr or "")
     except subprocess.TimeoutExpired:
-        return -1, f"TIMEOUT after {timeout}s"
+        return -1, f"{TIMEOUT_MARK}{timeout}s"
     except FileNotFoundError as e:
         return -1, f"COMMAND NOT FOUND: {e}"
 
@@ -633,6 +647,12 @@ class PythonBackend:
             self._ensure_install(force=True)
             _, out = run([str(self.py), "-m", "pytest", "-x", "-q", "--no-header", *tests],
                          cwd=self.path, timeout=TEST_TIMEOUT)
+        if timed_out(out):
+            # The failing-test output IS the prompt's error message.
+            # Feeding the model the literal string "TIMEOUT after 300s"
+            # would run a degraded experiment that still counts as a fair
+            # attempt. Skip the instance visibly instead.
+            return False, "pre-fix test run timed out"
         return True, out
 
     @staticmethod
@@ -660,10 +680,17 @@ class PythonBackend:
         tests = split_list(inst["test_files"])
         code, out = run([str(self.py), "-m", "pytest", "-x", "-q", "--no-header", *tests],
                         cwd=self.path, timeout=TEST_TIMEOUT)
+        if timed_out(out):
+            return False, "target_tests_timeout", out
         if code != 0:
             return False, "target_tests_fail", out
         code, out = run([str(self.py), "-m", "pytest", "-q", "--no-header"],
-                        cwd=self.path, timeout=TEST_TIMEOUT * 3)
+                        cwd=self.path, timeout=SUITE_TIMEOUT)
+        if timed_out(out):
+            # Reported separately: the patch may well be correct, we simply
+            # could not finish checking. Scoring it as a regression would
+            # understate the pass rate of whichever repo has a slow suite.
+            return False, "suite_timeout", out
         if code != 0:
             return False, "regression_in_suite", out
         return True, "fixed", out
@@ -831,6 +858,12 @@ class CSharpBackend:
         if self.tfm:
             cmd += ["-f", self.tfm]
         _, out = run(cmd, timeout=TEST_TIMEOUT)
+        if timed_out(out):
+            # The failing-test output IS the prompt's error message.
+            # Feeding the model the literal string "TIMEOUT after 300s"
+            # would run a degraded experiment that still counts as a fair
+            # attempt. Skip the instance visibly instead.
+            return False, "pre-fix test run timed out"
         return True, out
 
     def compiles(self, inst):
@@ -844,13 +877,20 @@ class CSharpBackend:
         if self.tfm:
             cmd += ["-f", self.tfm]
         code, out = run(cmd, timeout=TEST_TIMEOUT)
+        if timed_out(out):
+            return False, "target_tests_timeout", out
         if code != 0:
             return False, "target_tests_fail", out
         cmd2 = (["dotnet", "test", str(self.proj), "--no-build", "--no-restore",
                  "-v", "quiet"] + MSBUILD_PROPS)
         if self.tfm:
             cmd2 += ["-f", self.tfm]
-        code, out = run(cmd2, timeout=TEST_TIMEOUT * 2)
+        code, out = run(cmd2, timeout=SUITE_TIMEOUT)
+        if timed_out(out):
+            # See the Python backend: a suite we could not finish is not a
+            # regression. NLog's unit suite is thousands of tests, so this
+            # distinction decides whether that repo's pass rate is real.
+            return False, "suite_timeout", out
         if code != 0:
             return False, "regression_in_suite", out
         return True, "fixed", out
@@ -1143,7 +1183,26 @@ def main():
     ap.add_argument("--lang", choices=["python", "csharp"])
     ap.add_argument("--limit", type=int)
     ap.add_argument("--summary", action="store_true")
+    ap.add_argument("--benchmark", metavar="CSV",
+                    help="Instance file to use instead of screened.csv. Used "
+                         "for the expanded-benchmark replication, so the "
+                         "frozen screened.csv stays untouched.")
+    ap.add_argument("--results", metavar="CSV",
+                    help="Results file to append to instead of results.csv. "
+                         "Keeps a replication run out of the finished results.")
     args = ap.parse_args()
+
+    # Rebind the module-level paths BEFORE anything reads them. Both the
+    # benchmark loader and write_results/resume read these globals, so a
+    # replication run on a different instance set writes to its own file
+    # and cannot overwrite or resume against the finished results.
+    global BENCHMARK, RESULTS
+    if args.benchmark:
+        BENCHMARK = Path(args.benchmark)
+        if not BENCHMARK.exists():
+            sys.exit(f"--benchmark {BENCHMARK} not found")
+    if args.results:
+        RESULTS = Path(args.results)
 
     if args.summary:
         summarize()
