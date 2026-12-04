@@ -1,0 +1,6 @@
+report.aux
+report.log
+report.out
+*.synctex.gz
+pg-*.png
+*.log
