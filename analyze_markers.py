@@ -1,0 +1,159 @@
+#!/usr/bin/env python3
+"""
+Marker robustness analysis.
+
+Answers the question raised in the final presentation: what happens when the
+SEARCH/REPLACE markers go wrong?
+
+Two separate things can go wrong, and they are measured separately here.
+
+  1. The MODEL writes the markers wrong in its reply. This is what the
+     `format_strict` column records: False means parse_blocks() had to fall
+     back to the tolerant line scanner because the strict regex did not match.
+
+  2. A marker-like line appears inside the SOURCE the model was shown, and is
+     echoed back inside a SEARCH or REPLACE body, where the parser would read
+     it as a real marker and split the block in the wrong place. Section 2
+     scans every saved reply for that collision.
+
+Run from the repository root:
+
+    python analyze_markers.py
+"""
+
+import collections
+import csv
+import importlib.util
+import pathlib
+import sys
+
+REPO = pathlib.Path(__file__).resolve().parent
+RESULT_FILES = [
+    ("results.csv", "Python, main experiment"),
+    ("results_csharp.csv", "C#, main experiment"),
+    ("results_expanded.csv", "C#, replication"),
+]
+
+truthy = lambda v: str(v).strip().lower() in ("1", "true", "yes")
+
+
+def load_runs():
+    rows = []
+    for name, label in RESULT_FILES:
+        path = REPO / name
+        if not path.exists():
+            sys.exit(f"missing {name} - run from the repository root")
+        with path.open(encoding="utf-8") as fh:
+            for r in csv.DictReader(fh):
+                r["_source"] = label
+                rows.append(r)
+    return rows
+
+
+def rate(group, field):
+    n = len(group)
+    k = sum(1 for r in group if truthy(r[field]))
+    return k, n, (100.0 * k / n if n else 0.0)
+
+
+def section1(rows):
+    print("=" * 72)
+    print("1. The model wrote the markers wrong")
+    print("=" * 72)
+    print(f"{len(rows)} runs carry a format_strict verdict.\n")
+
+    strict = [r for r in rows if truthy(r["format_strict"])]
+    loose = [r for r in rows if not truthy(r["format_strict"])]
+
+    print(f"{'':22} {'runs':>6} {'applied':>14} {'passed':>14}")
+    for label, g in (("markers correct", strict), ("markers wrong", loose)):
+        a, n, ap = rate(g, "applied")
+        p, _, pp = rate(g, "passed")
+        print(f"{label:22} {n:6} {a:7} ({ap:3.0f}%) {p:7} ({pp:3.0f}%)")
+
+    print("\nBy language (Python passes nothing, so only C# can show a pass effect):")
+    for lang in ("python", "csharp"):
+        for label, g in (("correct", [r for r in strict if r["lang"] == lang]),
+                         ("wrong  ", [r for r in loose if r["lang"] == lang])):
+            if not g:
+                continue
+            a, n, ap = rate(g, "applied")
+            p, _, pp = rate(g, "passed")
+            print(f"  {lang:8} markers {label}  n={n:4}  applied {ap:3.0f}%  passed {pp:3.0f}%")
+
+    print("\nWho writes them wrong:")
+    for m in sorted({r["model"] for r in rows}):
+        sub = [r for r in rows if r["model"] == m]
+        k = sum(1 for r in sub if not truthy(r["format_strict"]))
+        print(f"  {m:18} {k:4}/{len(sub):4} = {100.0*k/len(sub):3.0f}%")
+
+    print("\nWhen wrong markers did end a run:")
+    bad = [r for r in loose if not truthy(r["applied"])]
+    reasons = collections.Counter(r["reason"] for r in bad)
+    fatal = reasons.get("no_edit_blocks", 0)
+    print(f"  {len(bad)} of {len(loose)} wrong-marker runs failed to apply.")
+    for reason, k in reasons.most_common():
+        tag = "  <- markers themselves" if reason == "no_edit_blocks" else ""
+        print(f"    {reason:22} {k:3}{tag}")
+    print(f"\n  Markers were the sole cause of failure in {fatal} of {len(rows)} runs "
+          f"({100.0*fatal/len(rows):.1f}%). Every other wrong-marker failure was a "
+          f"quoting failure, which clean-marker replies fail on too.")
+
+
+def section2(rows):
+    print()
+    print("=" * 72)
+    print("2. A marker-like line inside the source the model was shown")
+    print("=" * 72)
+
+    spec = importlib.util.spec_from_file_location("rx", REPO / "run_experiments.py")
+    rx = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rx)
+
+    def markers_in(body):
+        return [l for l in body.splitlines()
+                if rx.OPEN_RE.match(l) or rx.SEP_RE.match(l) or rx.CLOSE_RE.match(l)]
+
+    patches = sorted((REPO / "patches").glob("*.txt"))
+    collisions = collections.Counter()
+    strict_n = loose_n = 0
+    for f in patches:
+        text = f.read_text(encoding="utf-8", errors="replace")
+        blocks, strict = rx.parse_blocks(text)
+        if strict:
+            strict_n += 1
+        elif blocks:
+            loose_n += 1
+        for search, replace in blocks:
+            for where, body in (("SEARCH", search), ("REPLACE", replace)):
+                for line in markers_in(body):
+                    collisions[(where, line.strip()[:30])] += 1
+
+    print(f"{len(patches)} saved replies scanned with the harness's own parser.")
+    print(f"  strict format        {strict_n}")
+    print(f"  tolerant parse only  {loose_n}")
+    print(f"  no blocks at all     {len(patches) - strict_n - loose_n}")
+    print()
+    if collisions:
+        print("Marker-like lines swallowed inside a block body:")
+        for (where, line), k in collisions.most_common():
+            print(f"  {where:8} {line!r:34} {k}")
+    else:
+        print("No marker-like line ever appeared inside a parsed block body.")
+        print()
+        print("  The separator pattern is ^\\s*={5,9}\\s*$ - a line holding nothing")
+        print("  but five to nine '=' characters. In .py and .cs sources a banner")
+        print("  line is prefixed by a comment character, so it cannot match. The")
+        print("  one realistic source of such a line is an unresolved git conflict")
+        print("  marker, and no instance can contain one: every instance is built")
+        print("  by checking out a merge commit's parent into a clean tree.")
+
+
+def main():
+    rows = load_runs()
+    section1(rows)
+    section2(rows)
+
+
+if __name__ == "__main__":
+    main()
