@@ -12,3 +12,6 @@ cache/
 progress.json
 progress_title_only.json
 .DS_Store
+
+# bare clones used only to fetch developer fixes
+devfix/.bare/

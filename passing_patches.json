@@ -1,0 +1,339 @@
+[
+ {
+  "repo": "App-vNext/Polly",
+  "pr": "2638",
+  "blocks": [
+   {
+    "search": "var maxQueuingCompounded = Math.Min(maxQueueingActions + maxParallelization, int.MaxValue);",
+    "replace": "var maxQueuingCompounded = maxQueueingActions == int.MaxValue ? int.MaxValue : Math.Min(maxQueueingActions + maxParallelization, int.MaxValue);"
+   }
+  ],
+  "runs": [
+   "qwen-coder-32b/baseline",
+   "qwen-coder-32b/context"
+  ],
+  "file": "csharp_App-vNext__Polly_2638_qwen-coder-32b_context.txt"
+ },
+ {
+  "repo": "App-vNext/Polly",
+  "pr": "2638",
+  "blocks": [
+   {
+    "search": "var maxQueuingCompounded = Math.Min(maxQueueingActions + maxParallelization, int.MaxValue);\n    var maxQueuedActionsSemaphore = new SemaphoreSlim(maxQueuingCompounded, maxQueuingCompounded);",
+    "replace": "var maxQueuingCompounded = maxQueueingActions == int.MaxValue ? int.MaxValue : Math.Min(maxQueueingActions + maxParallelization, int.MaxValue);\n    var maxQueuedActionsSemaphore = new SemaphoreSlim(maxQueuingCompounded, maxQueuingCompounded);"
+   }
+  ],
+  "runs": [
+   "llama-70b/context"
+  ],
+  "file": "csharp_App-vNext__Polly_2638_llama-70b_context.txt"
+ },
+ {
+  "repo": "App-vNext/Polly",
+  "pr": "2638",
+  "blocks": [
+   {
+    "search": "var maxQueuingCompounded = Math.Min(maxQueueingActions + maxParallelization, int.MaxValue);",
+    "replace": "var maxQueuingCompounded = (long)maxQueueingActions + maxParallelization > int.MaxValue ? int.MaxValue : maxQueueingActions + maxParallelization;"
+   }
+  ],
+  "runs": [
+   "qwen-coder-32b/baseline+no-test-output"
+  ],
+  "file": "csharp_App-vNext__Polly_2638_qwen-coder-32b_baseline_no-test-output.txt"
+ },
+ {
+  "repo": "App-vNext/Polly",
+  "pr": "2827",
+  "blocks": [
+   {
+    "search": "throw new TimeoutRejectedException(\"The delegate executed asynchronously through TimeoutPolicy did not complete within the timeout.\", ex);",
+    "replace": "throw new TimeoutRejectedException(\"The delegate executed asynchronously through TimeoutPolicy did not complete within the timeout.\", timeout, ex);"
+   },
+   {
+    "search": "throw new TimeoutRejectedException(\"The delegate executed through TimeoutPolicy did not complete within the timeout.\", ex);",
+    "replace": "throw new TimeoutRejectedException(\"The delegate executed through TimeoutPolicy did not complete within the timeout.\", timeout, ex);"
+   }
+  ],
+  "runs": [
+   "qwen-coder-32b/baseline+no-test-output"
+  ],
+  "file": "csharp_App-vNext__Polly_2827_qwen-coder-32b_baseline_no-test-output.txt"
+ },
+ {
+  "repo": "App-vNext/Polly",
+  "pr": "2953",
+  "blocks": [
+   {
+    "search": "await entry.TaskFactory().ConfigureAwait(false);\n                entry.TaskCompletion.TrySetResult(null!);",
+    "replace": "var task = entry.TaskFactory();\n                task.ConfigureAwait(false).GetAwaiter().OnCompleted(() =>\n                {\n                    if (task.IsFaulted)\n                    {\n                        entry.TaskCompletion.TrySetException(task.Exception.InnerExceptions);\n                    }\n                    else if (task.IsCanceled)\n                    {\n                        entry.TaskCompletion.TrySetCanceled();\n                    }\n                    else\n                    {\n                        entry.TaskCompletion.TrySetResult(null!);\n                    }\n                });"
+   }
+  ],
+  "runs": [
+   "qwen-coder-32b/baseline"
+  ],
+  "file": "csharp_App-vNext__Polly_2953_qwen-coder-32b_baseline.txt"
+ },
+ {
+  "repo": "App-vNext/Polly",
+  "pr": "3220",
+  "blocks": [
+   {
+    "search": "public static implicit operator Func<FaultGeneratorArguments, ValueTask<Exception?>>(FaultGenerator generator)\n    {\n        Guard.NotNull(generator);\n\n        var generatorDelegate = generator._helper.CreateGenerator();\n\n        return args => new ValueTask<Exception?>(generatorDelegate(args.Context)!.Value.Exception);\n    }",
+    "replace": "public static implicit operator Func<FaultGeneratorArguments, ValueTask<Exception?>>(FaultGenerator generator)\n    {\n        Guard.NotNull(generator);\n\n        var generatorDelegate = generator._helper.CreateGenerator();\n\n        return args => new ValueTask<Exception?>(generatorDelegate(args.Context) is { Exception: { } exception } ? exception : (Exception?)null);\n    }"
+   }
+  ],
+  "runs": [
+   "phi-4/baseline"
+  ],
+  "file": "csharp_App-vNext__Polly_3220_phi-4_baseline.txt"
+ },
+ {
+  "repo": "App-vNext/Polly",
+  "pr": "3220",
+  "blocks": [
+   {
+    "search": "public static implicit operator Func<FaultGeneratorArguments, ValueTask<Exception?>>(FaultGenerator generator)\n    {\n        Guard.NotNull(generator);\n\n        var generatorDelegate = generator._helper.CreateGenerator();\n\n        return args => new ValueTask<Exception?>(generatorDelegate(args.Context)!.Value.Exception);\n    }",
+    "replace": "public static implicit operator Func<FaultGeneratorArguments, ValueTask<Exception?>>(FaultGenerator generator)\n    {\n        Guard.NotNull(generator);\n\n        var generatorDelegate = generator._helper.CreateGenerator();\n\n        return args => new ValueTask<Exception?>(generatorDelegate(args.Context) is { } outcome ? outcome.Exception : (Exception?)null);\n    }"
+   }
+  ],
+  "runs": [
+   "phi-4/context"
+  ],
+  "file": "csharp_App-vNext__Polly_3220_phi-4_context.txt"
+ },
+ {
+  "repo": "App-vNext/Polly",
+  "pr": "3220",
+  "blocks": [
+   {
+    "search": "public static implicit operator Func<FaultGeneratorArguments, ValueTask<Exception?>>(FaultGenerator generator)\n    {\n        Guard.NotNull(generator);\n\n        var generatorDelegate = generator._helper.CreateGenerator();\n\n        return args => new ValueTask<Exception?>(generatorDelegate(args.Context)!.Value.Exception);\n    }",
+    "replace": "public static implicit operator Func<FaultGeneratorArguments, ValueTask<Exception?>>(FaultGenerator generator)\n    {\n        Guard.NotNull(generator);\n\n        var generatorDelegate = generator._helper.CreateGenerator();\n\n        return args => new ValueTask<Exception?>(generatorDelegate(args.Context) is { Exception: { } exception } ? exception : null);\n    }"
+   }
+  ],
+  "runs": [
+   "phi-4/baseline+no-test-output"
+  ],
+  "file": "csharp_App-vNext__Polly_3220_phi-4_baseline_no-test-output.txt"
+ },
+ {
+  "repo": "AutoMapper/AutoMapper",
+  "pr": "4645",
+  "blocks": [
+   {
+    "search": "var validator = new LicenseValidator(loggerFactory);\n        validator.Validate(_licenseAccessor.Current);",
+    "replace": "Task.Run(() =>\n        {\n            var validator = new LicenseValidator(loggerFactory);\n            validator.Validate(_licenseAccessor.Current);\n        });"
+   }
+  ],
+  "runs": [
+   "qwen-coder-32b/baseline",
+   "qwen-coder-32b/baseline+no-test-output",
+   "qwen-coder-32b/context"
+  ],
+  "file": "csharp_AutoMapper__AutoMapper_4645_qwen-coder-32b_baseline_no-test-output.txt"
+ },
+ {
+  "repo": "AutoMapper/AutoMapper",
+  "pr": "4645",
+  "blocks": [
+   {
+    "search": "var validator = new LicenseValidator(loggerFactory);\n    validator.Validate(_licenseAccessor.Current);",
+    "replace": "Task.Run(() =>\n    {\n        var validator = new LicenseValidator(loggerFactory);\n        validator.Validate(_licenseAccessor.Current);\n    });"
+   }
+  ],
+  "runs": [
+   "llama-70b/baseline",
+   "llama-70b/context"
+  ],
+  "file": "csharp_AutoMapper__AutoMapper_4645_llama-70b_context.txt"
+ },
+ {
+  "repo": "FluentValidation/FluentValidation",
+  "pr": "2370",
+  "blocks": [
+   {
+    "search": "if (comparer.Compare(to, from) == -1) {\n\t\t\tthrow new ArgumentOutOfRangeException(nameof(to), \"To should be larger than from.\");\n\t\t}",
+    "replace": "if (comparer.Compare(to, from) < 0) {\n\t\t\tthrow new ArgumentOutOfRangeException(nameof(to), \"To should be larger than from.\");\n\t\t}"
+   }
+  ],
+  "runs": [
+   "phi-4/baseline",
+   "phi-4/baseline+no-test-output",
+   "phi-4/context",
+   "qwen-coder-32b/baseline",
+   "qwen-coder-32b/baseline+no-test-output"
+  ],
+  "file": "csharp_FluentValidation__FluentValidation_2370_phi-4_baseline_no-test-output.txt"
+ },
+ {
+  "repo": "FluentValidation/FluentValidation",
+  "pr": "2370",
+  "blocks": [
+   {
+    "search": "if (comparer.Compare(to, from) == -1) {\n    throw new ArgumentOutOfRangeException(nameof(to), \"To should be larger than from.\");\n}",
+    "replace": "if (comparer.Compare(to, from) < 0) {\n    throw new ArgumentOutOfRangeException(nameof(to), \"To should be larger than from.\");\n}"
+   }
+  ],
+  "runs": [
+   "llama-70b/baseline",
+   "llama-70b/context"
+  ],
+  "file": "csharp_FluentValidation__FluentValidation_2370_llama-70b_context.txt"
+ },
+ {
+  "repo": "FluentValidation/FluentValidation",
+  "pr": "2370",
+  "blocks": [
+   {
+    "search": "if (comparer.Compare(to, from) == -1) {",
+    "replace": "if (comparer.Compare(to, from) < 0) {"
+   }
+  ],
+  "runs": [
+   "qwen-coder-32b/context"
+  ],
+  "file": "csharp_FluentValidation__FluentValidation_2370_qwen-coder-32b_context.txt"
+ },
+ {
+  "repo": "FluentValidation/FluentValidation",
+  "pr": "2370",
+  "blocks": [
+   {
+    "search": "if (comparer.Compare(to, from) == -1) {\n\tthrow new ArgumentOutOfRangeException(nameof(to), \"To should be larger than from.\");\n}",
+    "replace": "if (comparer.Compare(to, from) < 0) {\n\tthrow new ArgumentOutOfRangeException(nameof(to), \"To should be larger than from.\");\n}"
+   }
+  ],
+  "runs": [
+   "llama-70b/baseline+no-test-output"
+  ],
+  "file": "csharp_FluentValidation__FluentValidation_2370_llama-70b_baseline_no-test-output.txt"
+ },
+ {
+  "repo": "FluentValidation/FluentValidation",
+  "pr": "2372",
+  "blocks": [
+   {
+    "search": "return ToString().StartsWith(parentChain.ToString());",
+    "replace": "if (parentChain.Count > Count) return false;\n\t\tfor (int i = 0; i < parentChain.Count; i++) {\n\t\t\tif (_memberNames[i] != parentChain._memberNames[i]) return false;\n\t\t}\n\t\treturn true;"
+   }
+  ],
+  "runs": [
+   "qwen-coder-32b/baseline",
+   "qwen-coder-32b/baseline+no-test-output"
+  ],
+  "file": "csharp_FluentValidation__FluentValidation_2372_qwen-coder-32b_baseline_no-test-output.txt"
+ },
+ {
+  "repo": "FluentValidation/FluentValidation",
+  "pr": "2372",
+  "blocks": [
+   {
+    "search": "/// <summary>\n    /// Checks if the current chain is the child of another chain.\n    /// For example, if chain1 were for \"Parent.Child\" and chain2 were for \"Parent.Child.GrandChild\" then\n    /// chain2.IsChildChainOf(chain1) would be true.\n    /// </summary>\n    /// <param name=\"parentChain\">The parent chain to compare</param>\n    /// <returns>True if the current chain is the child of the other chain, otherwise false</returns>\n    public bool IsChildChainOf(PropertyChain parentChain) {\n        return ToString().StartsWith(parentChain.ToString());\n    }",
+    "replace": "/// <summary>\n    /// Checks if the current chain is the child of another chain.\n    /// For example, if chain1 were for \"Parent.Child\" and chain2 were for \"Parent.Child.GrandChild\" then\n    /// chain2.IsChildChainOf(chain1) would be true.\n    /// </summary>\n    /// <param name=\"parentChain\">The parent chain to compare</param>\n    /// <returns>True if the current chain is the child of the other chain, otherwise false</returns>\n    public bool IsChildChainOf(PropertyChain parentChain) {\n        if (parentChain == null || parentChain._memberNames.Count == 0) {\n            return false;\n        }\n\n        if (_memberNames.Count < parentChain._memberNames.Count) {\n            return false;\n        }\n\n        for (int i = 0; i < parentChain._memberNames.Count; i++) {\n            if (_memberNames[i] != parentChain._memberNames[i]) {\n                return false;\n            }\n        }\n\n        return true;\n    }"
+   }
+  ],
+  "runs": [
+   "llama-70b/baseline"
+  ],
+  "file": "csharp_FluentValidation__FluentValidation_2372_llama-70b_baseline.txt"
+ },
+ {
+  "repo": "FluentValidation/FluentValidation",
+  "pr": "2372",
+  "blocks": [
+   {
+    "search": "return ToString().StartsWith(parentChain.ToString());",
+    "replace": "if (Count < parentChain.Count) return false;\n\t\tfor (int i = 0; i < parentChain.Count; i++) {\n\t\t\tif (_memberNames[i] != parentChain._memberNames[i]) return false;\n\t\t}\n\t\treturn true;"
+   }
+  ],
+  "runs": [
+   "qwen-coder-32b/context"
+  ],
+  "file": "csharp_FluentValidation__FluentValidation_2372_qwen-coder-32b_context.txt"
+ },
+ {
+  "repo": "FluentValidation/FluentValidation",
+  "pr": "2372",
+  "blocks": [
+   {
+    "search": "public bool IsChildChainOf(PropertyChain parentChain) {\n    return ToString().StartsWith(parentChain.ToString());\n}",
+    "replace": "public bool IsChildChainOf(PropertyChain parentChain) {\n    var parentNames = parentChain._memberNames;\n    var childNames = _memberNames;\n\n    if (childNames.Count < parentNames.Count) {\n        return false;\n    }\n\n    for (int i = 0; i < parentNames.Count; i++) {\n        if (childNames[i] != parentNames[i]) {\n            return false;\n        }\n    }\n\n    return true;\n}"
+   }
+  ],
+  "runs": [
+   "llama-70b/context"
+  ],
+  "file": "csharp_FluentValidation__FluentValidation_2372_llama-70b_context.txt"
+ },
+ {
+  "repo": "FluentValidation/FluentValidation",
+  "pr": "2372",
+  "blocks": [
+   {
+    "search": "/// <summary>\n/// Checks if the current chain is the child of another chain.\n/// For example, if chain1 were for \"Parent.Child\" and chain2 were for \"Parent.Child.GrandChild\" then\n/// chain2.IsChildChainOf(chain1) would be true.\n/// </summary>\n/// <param name=\"parentChain\">The parent chain to compare</param>\n/// <returns>True if the current chain is the child of the other chain, otherwise false</returns>\npublic bool IsChildChainOf(PropertyChain parentChain) {\n    return ToString().StartsWith(parentChain.ToString());\n}",
+    "replace": "/// <summary>\n/// Checks if the current chain is the child of another chain.\n/// For example, if chain1 were for \"Parent.Child\" and chain2 were for \"Parent.Child.GrandChild\" then\n/// chain2.IsChildChainOf(chain1) would be true.\n/// </summary>\n/// <param name=\"parentChain\">The parent chain to compare</param>\n/// <returns>True if the current chain is the child of the other chain, otherwise false</returns>\npublic bool IsChildChainOf(PropertyChain parentChain) {\n    var parentChainString = parentChain.ToString();\n    var currentChainString = ToString();\n    return currentChainString.StartsWith(parentChainString) &&\n           (currentChainString.Length == parentChainString.Length ||\n            currentChainString[parentChainString.Length] == ValidatorOptions.Global.PropertyChainSeparator[0]);\n}"
+   }
+  ],
+  "runs": [
+   "phi-4/context"
+  ],
+  "file": "csharp_FluentValidation__FluentValidation_2372_phi-4_context.txt"
+ },
+ {
+  "repo": "FluentValidation/FluentValidation",
+  "pr": "2372",
+  "blocks": [
+   {
+    "search": "/// <summary>\n    /// Checks if the current chain is the child of another chain.\n    /// For example, if chain1 were for \"Parent.Child\" and chain2 were for \"Parent.Child.GrandChild\" then\n    /// chain2.IsChildChainOf(chain1) would be true.\n    /// </summary>\n    /// <param name=\"parentChain\">The parent chain to compare</param>\n    /// <returns>True if the current chain is the child of the other chain, otherwise false</returns>\n    public bool IsChildChainOf(PropertyChain parentChain) {\n        return ToString().StartsWith(parentChain.ToString());\n    }",
+    "replace": "/// <summary>\n    /// Checks if the current chain is the child of another chain.\n    /// For example, if chain1 were for \"Parent.Child\" and chain2 were for \"Parent.Child.GrandChild\" then\n    /// chain2.IsChildChainOf(chain1) would be true.\n    /// </summary>\n    /// <param name=\"parentChain\">The parent chain to compare</param>\n    /// <returns>True if the current chain is the child of the other chain, otherwise false</returns>\n    public bool IsChildChainOf(PropertyChain parentChain) {\n        if (parentChain == null || parentChain._memberNames.Count == 0) return false;\n        if (_memberNames.Count < parentChain._memberNames.Count) return false;\n\n        for (int i = 0; i < parentChain._memberNames.Count; i++) {\n            if (_memberNames[i] != parentChain._memberNames[i]) return false;\n        }\n        return true;\n    }"
+   }
+  ],
+  "runs": [
+   "llama-70b/baseline+no-test-output"
+  ],
+  "file": "csharp_FluentValidation__FluentValidation_2372_llama-70b_baseline_no-test-output.txt"
+ },
+ {
+  "repo": "serilog/serilog",
+  "pr": "2247",
+  "blocks": [
+   {
+    "search": "if (!int.TryParse(alignment, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var width))\n                return new TextToken(rawText);",
+    "replace": "if (!int.TryParse(alignment, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var width) || width == int.MinValue)\n                return new TextToken(rawText);"
+   }
+  ],
+  "runs": [
+   "llama-70b/baseline",
+   "llama-70b/context"
+  ],
+  "file": "csharp_serilog__serilog_2247_llama-70b_context.txt"
+ },
+ {
+  "repo": "serilog/serilog",
+  "pr": "2247",
+  "blocks": [
+   {
+    "search": "if (!int.TryParse(alignment, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var width))\n    return new TextToken(rawText);",
+    "replace": "if (!int.TryParse(alignment, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var width) || width == int.MinValue)\n    return new TextToken(rawText);"
+   }
+  ],
+  "runs": [
+   "qwen-coder-32b/context"
+  ],
+  "file": "csharp_serilog__serilog_2247_qwen-coder-32b_context.txt"
+ },
+ {
+  "repo": "serilog/serilog",
+  "pr": "2247",
+  "blocks": [
+   {
+    "search": "if (!int.TryParse(alignment, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var width))",
+    "replace": "if (!int.TryParse(alignment, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var width) || width == int.MinValue)"
+   }
+  ],
+  "runs": [
+   "phi-4/baseline+no-test-output"
+  ],
+  "file": "csharp_serilog__serilog_2247_phi-4_baseline_no-test-output.txt"
+ }
+]

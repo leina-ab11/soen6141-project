@@ -1,0 +1,73 @@
+diff --git a/src/Polly/Bulkhead/BulkheadSemaphoreFactory.cs b/src/Polly/Bulkhead/BulkheadSemaphoreFactory.cs
+index 2a340a1..9317d45 100644
+--- a/src/Polly/Bulkhead/BulkheadSemaphoreFactory.cs
++++ b/src/Polly/Bulkhead/BulkheadSemaphoreFactory.cs
+@@ -7,7 +7,7 @@ internal static class BulkheadSemaphoreFactory
+     {
+         var maxParallelizationSemaphore = new SemaphoreSlim(maxParallelization, maxParallelization);
+ 
+-        var maxQueuingCompounded = Math.Min(maxQueueingActions + maxParallelization, int.MaxValue);
++        var maxQueuingCompounded = (int)Math.Min((long)maxQueueingActions + maxParallelization, int.MaxValue);
+         var maxQueuedActionsSemaphore = new SemaphoreSlim(maxQueuingCompounded, maxQueuingCompounded);
+ 
+         return (maxParallelizationSemaphore, maxQueuedActionsSemaphore);
+diff --git a/test/Polly.Specs/Bulkhead/BulkheadAsyncSpecs.cs b/test/Polly.Specs/Bulkhead/BulkheadAsyncSpecs.cs
+index 4417d35..fe69b97 100644
+--- a/test/Polly.Specs/Bulkhead/BulkheadAsyncSpecs.cs
++++ b/test/Polly.Specs/Bulkhead/BulkheadAsyncSpecs.cs
+@@ -63,6 +63,15 @@ public class BulkheadAsyncSpecs(ITestOutputHelper testOutputHelper) : BulkheadSp
+             .ParamName.ShouldBe("maxQueuingActions");
+     }
+ 
++    [Fact]
++    public void Should_not_throw_when_maxQueuingActions_is_int_MaxValue()
++    {
++        Action policy = () => Policy
++            .BulkheadAsync(1, int.MaxValue);
++
++        policy.ShouldNotThrow();
++    }
++
+     [Fact]
+     public void Should_throw_when_onBulkheadRejected_is_null()
+     {
+diff --git a/test/Polly.Specs/Bulkhead/BulkheadSpecs.cs b/test/Polly.Specs/Bulkhead/BulkheadSpecs.cs
+index 5cfb18d..12edd12 100644
+--- a/test/Polly.Specs/Bulkhead/BulkheadSpecs.cs
++++ b/test/Polly.Specs/Bulkhead/BulkheadSpecs.cs
+@@ -53,6 +53,15 @@ public class BulkheadSpecs(ITestOutputHelper testOutputHelper) : BulkheadSpecsBa
+             .ParamName.ShouldBe("maxParallelization");
+     }
+ 
++    [Fact]
++    public void Should_not_throw_when_maxQueuingActions_is_int_MaxValue()
++    {
++        Action policy = () => Policy
++            .Bulkhead(1, int.MaxValue);
++
++        policy.ShouldNotThrow();
++    }
++
+     [Fact]
+     public void Should_throw_when_maxQueuedActions_less_than_zero()
+     {
+diff --git a/test/Polly.Specs/Bulkhead/BulkheadTResultSpecs.cs b/test/Polly.Specs/Bulkhead/BulkheadTResultSpecs.cs
+index 9713d90..018e138 100644
+--- a/test/Polly.Specs/Bulkhead/BulkheadTResultSpecs.cs
++++ b/test/Polly.Specs/Bulkhead/BulkheadTResultSpecs.cs
+@@ -52,6 +52,15 @@ public class BulkheadTResultSpecs(ITestOutputHelper testOutputHelper) : Bulkhead
+             .ParamName.ShouldBe("maxParallelization");
+     }
+ 
++    [Fact]
++    public void Should_not_throw_when_maxQueuingActions_is_int_MaxValue()
++    {
++        Action policy = () => Policy
++            .Bulkhead<int>(1, int.MaxValue);
++
++        policy.ShouldNotThrow();
++    }
++
+     [Fact]
+     public void Should_throw_when_maxQueuingActions_less_than_zero()
+     {
