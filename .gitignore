@@ -15,3 +15,4 @@ progress_title_only.json
 
 # bare clones used only to fetch developer fixes
 devfix/.bare/
+.vscode/

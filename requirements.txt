@@ -1,0 +1,4 @@
+# Mining and experiment scripts. Python 3.11+.
+# The C# arm additionally needs the .NET SDK on PATH (dotnet restore/build/test).
+requests>=2.31
+python-dotenv>=1.0
