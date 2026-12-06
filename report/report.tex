@@ -432,15 +432,21 @@ is. A richer message is the obvious next experiment.
 \label{sec:r4}
 
 \begin{table}[t]
-\caption{Malformed edit markers across 906 runs.}
+\caption{Malformed edit markers. The pooled pass column is confounded
+by model and the within-model rows are the comparison; see text.}
 \label{tab:markers}
 \centering\small
 \begin{tabular}{lrrr}
 \toprule
  & runs & applied & passed \\
 \midrule
+\multicolumn{4}{l}{\footnotesize\emph{all 906 scored runs, pooled}}\\
 markers correct & 758 & 87\% & 13\% \\
-markers malformed & 148 & 81\% & \textbf{16\%} \\
+markers malformed & 148 & 81\% & 16\% \\
+\midrule
+\multicolumn{4}{l}{\footnotesize\emph{Llama on C\#: the only model that malforms often enough}}\\
+markers correct & 62 & 95\% & \textbf{40\%} \\
+markers malformed & 64 & 92\% & \textbf{36\%} \\
 \bottomrule
 \end{tabular}
 \end{table}
