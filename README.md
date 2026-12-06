@@ -369,6 +369,7 @@ common file; `--results` overrides this.
 | `data/results/results_ablation_title_only_csharp.csv` | 60 | the same ablation, C# |
 | `data/results/results_prescreening_superseded.csv` | 168 | executed before screening completed; superseded |
 | `data/results/results_probe_deepseek.csv` | 5 | a substantially stronger model on five Python instances |
+| `data/results/progress_ablation_title_only.json` | — | resume checkpoint written during the title-only ablation |
 
 Columns: `applied`, `compiled` and `passed` record the three outcome tiers;
 `format_strict` records marker compliance independently of whether a patch was
@@ -392,7 +393,25 @@ holds the developer fix for each verified instance as a unified diff.
 | `docs/analysis_outcomes_python.md`, `docs/analysis_outcomes_csharp.md`, `docs/analysis_outcomes_csharp_replication.md` | generated: outcome tiers by configuration and model, one file per arm |
 | `docs/evidence_construction_asymmetry.md` | generated: C2 checked against the data |
 | `docs/review_passing_patches.md` | generated: patch and developer-fix pairs |
+| `data/analysis/passing_patches.json` | generated: the 23 distinct passing patches, machine-readable |
 | `data/analysis/failure_taxonomy_python.json` | classification of Python failure modes |
+
+### Runners and logs
+
+The runners in `scripts/` are convenience wrappers that invoke
+`src/experiments/run_experiments.py` for a whole arm. They were used to launch
+the overnight batches and record nothing the CSVs do not.
+
+| file | contents |
+|---|---|
+| `scripts/run_csharp.bat`, `scripts/run_csharp_expanded.bat` | the C# main experiment and the replication, as run on Windows |
+| `scripts/overnight_pc.ps1`, `scripts/overnight_mac.sh` | overnight batch launchers, with preflight checks |
+| `logs/mining_csharp_pass2.log` | raw output of the C# expansion mining |
+| `logs/validation_python.log`, `logs/validation_csharp.log` | raw output of the oracle, per candidate |
+| `logs/experiments.log`, `logs/experiments_csharp.log` | raw output of the experiment runs, per call |
+
+The logs are retained as provenance: append-only records of what was run and
+when. Every figure in the report is computed from the CSVs, not from these.
 
 ## 7. Threats to validity
 
