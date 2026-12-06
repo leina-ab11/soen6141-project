@@ -93,10 +93,12 @@ BUDGET = 3                                # model calls per technique
 # starve the rest of the night. Checked between attempts.
 INSTANCE_BUDGET_MIN = 25
 
-# Context is capped at the smallest window across the three models
-# (Phi-4 is 16K). Letting Llama use 131K would make the comparison
-# about context size rather than about the technique.
-CONTEXT_CAP_TOKENS = 16000
+# The prompt is kept inside the smallest context window across the three
+# models (Phi-4, 16K). Letting Llama use its 131K would make the comparison
+# about context size rather than about the technique. This is enforced by the
+# character budget above (MAX_FILE_CHARS and TOTAL_SOURCE_CHARS) rather than
+# by a token guard: the largest prompt the study actually produced was 15,485
+# tokens, so the budget held, but nothing here would stop a larger one.
 
 MODELS = {
     "qwen-coder-32b": {"name": "qwen/qwen-2.5-coder-32b-instruct",

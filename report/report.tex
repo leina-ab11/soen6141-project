@@ -283,6 +283,17 @@ are used rather than pull-request \emph{descriptions}: 15 of 53 instances had PR
 bodies naming the exact method the developer added, which would have leaked the
 solution.
 
+\textbf{Prompt budget.} The same limits apply in both arms, with no
+language-conditional rule: at most 20,000 characters from any one source file,
+at most 44,000 characters of source in total, and the last 3,000 characters of
+the failing test's output. Replies are capped at 2,048 tokens per call. The
+budget exists so that every prompt fits inside the smallest context window
+among the three models, Phi-4's 16K: allowing Llama its 131K would have made
+the comparison a comparison of context sizes rather than of techniques. The
+largest prompt the study produced was 15,485 tokens and the medians were 3,782
+in Python and 1,757 in C\#, so the budget held throughout, though it is
+enforced by the character limits rather than by a token guard.
+
 Returned blocks are matched against the file in four tiers (exact, trailing
 whitespace, re-indented, whitespace-only), and a search string matching more
 than once is refused as \code{ambiguous} rather than guessed. Two separate
@@ -668,6 +679,11 @@ repository-derived benchmarks and were not systematically quantified here.
 configuration runs at 0. This is necessary for sampling to produce distinct
 draws, but it means the sampling row of Table~\ref{tab:tech} is not strictly
 budget-matched to the others in all respects.
+
+\textbf{Prompt budget not actively enforced.} Every prompt fitted inside the
+16K window, the largest being 15,485 tokens, but this follows from the
+character budget rather than from a check on token count. A larger source
+region would have exceeded the window without the harness objecting.
 
 \textbf{Partial verification.} Section~\ref{sec:r5} verified the single-call
 configurations only. Overfitting rates under feedback and sampling are unknown
