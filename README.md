@@ -354,6 +354,7 @@ common file; `--results` overrides this.
 | `data/validation/drops_csharp_pass2.csv` | 93 | rejected at validation, with reason |
 | `data/screening/screening_verdicts_frozen.csv` | 62 | manual verdicts, frozen set |
 | `data/screening/screening_drops.csv` | — | rejected at screening, with rationale |
+| `data/screening/screening_worksheet.numbers` | — | the Apple Numbers worksheet the manual verdicts were recorded in |
 | `data/screening/benchmark_frozen.csv` | **53** | **the frozen benchmark** (44 Python, 9 C#) |
 | `data/screening/benchmark_expansion_draft.csv` | 74 | intermediate; frozen set plus expansion candidates |
 | `data/screening/benchmark_full.csv` | **70** | **the complete benchmark** (44 Python, 26 C#) |
@@ -386,6 +387,8 @@ holds the developer fix for each verified instance as a unified diff.
 |---|---|
 | [`report/report.tex`](report/report.tex), `report/report.pdf` | the final report, IEEE conference format |
 | [`docs/slides.pdf`](docs/slides.pdf) | the final presentation, 12 slides |
+| `docs/slides-final.pptx` | the same deck as PowerPoint, as presented on 2 December |
+| `docs/slides-project-update.pptx` | the mid-project update presented on 28 October, 11 slides |
 | [`docs/verification_passing_patches.md`](docs/verification_passing_patches.md) | per-patch correctness analysis (C5) |
 | [`docs/method-qa.md`](docs/method-qa.md) | methodological questions and answers |
 | [`docs/screening_notes_expansion.md`](docs/screening_notes_expansion.md) | screening notes for the expansion set |
