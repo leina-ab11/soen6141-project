@@ -5,7 +5,7 @@ Turn data/results/results_python.csv into the numbers the report needs.
 Run on each machine, or on one machine after merging both data/results/results_python.csv files.
 
   python src/analysis/analyze_results.py                 # print the analysis
-  python src/analysis/analyze_results.py --md            # also write docs/analysis_outcomes.md
+  python src/analysis/analyze_results.py --md            # also write docs/analysis_outcomes_<arm>.md
 
 Sections:
   1. The three tiers, by technique and model
@@ -19,6 +19,7 @@ Sections:
 import argparse
 import collections
 import csv
+import pathlib
 import glob
 import os
 import sys
@@ -74,7 +75,7 @@ def load_sizes(benchmark=None):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--md", action="store_true", help="also write docs/analysis_outcomes.md")
+    ap.add_argument("--md", action="store_true", help="also write docs/analysis_outcomes_<arm>.md")
     ap.add_argument("--results", default=str(ROOT / "data/results/results_python.csv"))
     ap.add_argument("--screened", action="store_true",
                     help="keep only instances that survived manual screening "
@@ -266,8 +267,12 @@ def main():
     say()
 
     if args.md:
-        open(str(ROOT / "docs/analysis_outcomes.md"), "w", encoding="utf-8").write("\n".join(out) + "\n")
-        print("\n-> docs/analysis_outcomes.md")
+        # Name the output after the results file it describes, so running this
+        # on one arm cannot silently overwrite the write-up of another.
+        stem = pathlib.Path(args.results).stem.replace("results_", "")
+        dest = ROOT / f"docs/analysis_outcomes_{stem}.md"
+        dest.write_text("\n".join(out) + "\n", encoding="utf-8")
+        print(f"\n-> {dest.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

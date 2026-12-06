@@ -46,14 +46,14 @@ just a difference in how hard the instances are.
 
 | lang | fix size | runs | applied | passed |
 |---|---|---|---|---|
-| csharp | 1-5 lines | 99 | 89% | 30% |
-| csharp | 6-15 lines | 72 | 85% | 10% |
-| csharp | 16+ lines | 45 | 91% | 13% |
+| csharp | 1-5 lines | 63 | 95% | 44% |
+| csharp | 6-15 lines | 9 | 100% | 78% |
+| csharp | 16+ lines | 9 | 67% | 67% |
 
 ## 5. Size-matched comparison
 
 Only csharp results in this file. Merge the other machine's
-data/results/results_python.csv and rerun to get the cross-language cut.
+results_python.csv and rerun to get the cross-language cut.
 
 ## 6. Failure taxonomy
 

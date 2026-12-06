@@ -283,7 +283,8 @@ credentials:
 
 ```bash
 python src/analysis/report_numbers.py                  # all figures cited in the report
-python src/analysis/analyze_results.py --md            # outcome tiers by technique and model
+python src/analysis/analyze_results.py --md \
+       --results data/results/results_csharp.csv   # outcome tiers, one arm at a time
 python src/analysis/analyze_markers.py                 # the malformed-marker analysis
 python src/analysis/verify_construction_asymmetry.py   # the construction asymmetry (C2)
 python src/analysis/verify_passing_patches.py --no-fetch   # patch/developer-fix pairs (C5)
@@ -388,7 +389,7 @@ holds the developer fix for each verified instance as a unified diff.
 | [`docs/method-qa.md`](docs/method-qa.md) | methodological questions and answers |
 | [`docs/screening_notes_expansion.md`](docs/screening_notes_expansion.md) | screening notes for the expansion set |
 | `docs/screening_report.md` | generated: the construction funnel |
-| `docs/analysis_outcomes.md` | generated: outcome tiers by configuration and model |
+| `docs/analysis_outcomes_python.md`, `docs/analysis_outcomes_csharp.md`, `docs/analysis_outcomes_csharp_replication.md` | generated: outcome tiers by configuration and model, one file per arm |
 | `docs/evidence_construction_asymmetry.md` | generated: C2 checked against the data |
 | `docs/review_passing_patches.md` | generated: patch and developer-fix pairs |
 | `data/analysis/failure_taxonomy_python.json` | classification of Python failure modes |
