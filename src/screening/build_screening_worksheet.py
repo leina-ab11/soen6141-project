@@ -16,11 +16,11 @@ you to fill in:
     verdict   keep | drop
     why       a short reason, required for every drop
 
-Output: screening_verdicts_frozen.csv
+Output: data/screening/screening_verdicts_frozen.csv
 
 Usage:
-  python build_screening_worksheet.py
-  python build_screening_worksheet.py --lang python
+  python src/screening/build_screening_worksheet.py
+  python src/screening/build_screening_worksheet.py --lang python
 """
 
 import argparse
@@ -33,6 +33,12 @@ import time
 import requests
 from dotenv import load_dotenv
 
+# Every path below is resolved from the repository root, so these
+# scripts run correctly from any working directory.
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[2]
+
+
 load_dotenv()
 
 TOKEN = os.environ.get("GITHUB_TOKEN")
@@ -42,8 +48,8 @@ if not TOKEN:
 HEADERS = {"Authorization": f"token {TOKEN}",
            "Accept": "application/vnd.github+json"}
 
-SOURCES = [("python", "validated_python.csv"), ("csharp", "validated_csharp_pass1.csv")]
-OUTFILE = "screening_verdicts_frozen.csv"
+SOURCES = [("python", str(ROOT / "data/validation/validated_python.csv")), ("csharp", str(ROOT / "data/validation/validated_csharp_pass1.csv"))]
+OUTFILE = str(ROOT / "data/screening/screening_verdicts_frozen.csv")
 BODY_CHARS = 1200
 
 # "Fixes #123", "closes #45", "resolves gh-7"
@@ -146,7 +152,7 @@ def main():
     print("\nFill in 'verdict' (keep/drop) and 'why' for each row.")
     print("Drop: features, refactors, dependency bumps, test-only changes,")
     print("      merges, backports, docs. Keep: fixes to wrong behaviour.")
-    print("Then run:  python apply_screening.py")
+    print("Then run:  python src/screening/apply_screening.py")
 
 
 if __name__ == "__main__":

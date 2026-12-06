@@ -3,7 +3,7 @@
 Verify this machine is set up to run the final experiments.
 Run it in the project folder and paste the output.
 
-    python check_setup.py
+    python src/experiments/check_setup.py
 """
 
 import csv
@@ -12,6 +12,12 @@ import re
 import shutil
 import subprocess
 import sys
+
+# Every path below is resolved from the repository root, so these
+# scripts run correctly from any working directory.
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[2]
+
 
 ok_count = 0
 bad_count = 0
@@ -38,11 +44,11 @@ print()
 # ---- files -----------------------------------------------------------------
 print("Files")
 for f in ("run_experiments.py", "analyze_results.py", "apply_screening.py",
-          "benchmark_frozen.csv", ".env"):
+          str(ROOT / "data/screening/benchmark_frozen.csv"), ".env"):
     check(f, os.path.exists(f))
 print()
 
-# ---- is run_experiments.py the current version? ----------------------------
+# ---- is src/experiments/run_experiments.py the current version? ----------------------------
 print("run_experiments.py version")
 if os.path.exists("run_experiments.py"):
     src = open("run_experiments.py", encoding="utf-8").read()
@@ -61,8 +67,8 @@ print()
 
 # ---- benchmark -------------------------------------------------------------
 print("Frozen benchmark")
-if os.path.exists("benchmark_frozen.csv"):
-    rows = list(csv.DictReader(open("benchmark_frozen.csv", newline="", encoding="utf-8")))
+if os.path.exists(str(ROOT / "data/screening/benchmark_frozen.csv")):
+    rows = list(csv.DictReader(open(str(ROOT / "data/screening/benchmark_frozen.csv"), newline="", encoding="utf-8")))
     check("53 instances", len(rows) == 53, f"found {len(rows)}")
     langs = {}
     for r in rows:

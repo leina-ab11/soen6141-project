@@ -2,7 +2,7 @@
 """
 Apply the screening verdicts and freeze the benchmark.
 
-Reads screening_verdicts_frozen.csv (filled in by hand), checks it is complete, and
+Reads data/screening/screening_verdicts_frozen.csv (filled in by hand), checks it is complete, and
 writes the final instance set plus a record of what was excluded and
 why. The exclusion record is part of the benchmark, not bookkeeping:
 a benchmark whose author cannot say what was left out is not one you
@@ -13,14 +13,14 @@ languages, so a cross-language comparison is not dominated by one
 project.
 
 Outputs:
-  benchmark_frozen.csv          the benchmark: instances kept after screening
-  screening_drops.csv   everything excluded, with the reason given
-  screening_report.md   counts to paste into the report
+  data/screening/benchmark_frozen.csv          the benchmark: instances kept after screening
+  data/screening/screening_drops.csv   everything excluded, with the reason given
+  docs/screening_report.md   counts to paste into the report
 
 Usage:
-  python apply_screening.py                      # check + report only
-  python apply_screening.py --cap 8              # max 8 per repository
-  python apply_screening.py --cap 8 --balance    # also match language totals
+  python src/screening/apply_screening.py                      # check + report only
+  python src/screening/apply_screening.py --cap 8              # max 8 per repository
+  python src/screening/apply_screening.py --cap 8 --balance    # also match language totals
 """
 
 import argparse
@@ -30,10 +30,16 @@ import random
 import re
 import sys
 
-IN = "screening_verdicts_frozen.csv"
-KEPT = "benchmark_frozen.csv"
-DROPPED = "screening_drops.csv"
-REPORT = "screening_report.md"
+# Every path below is resolved from the repository root, so these
+# scripts run correctly from any working directory.
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[2]
+
+
+IN = str(ROOT / "data/screening/screening_verdicts_frozen.csv")
+KEPT = str(ROOT / "data/screening/benchmark_frozen.csv")
+DROPPED = str(ROOT / "data/screening/screening_drops.csv")
+REPORT = str(ROOT / "docs/screening_report.md")
 SEED = 6141          # fixed so the selection is reproducible
 
 
@@ -55,12 +61,12 @@ def write(path, rows):
 def join_validated(rows):
     """
     Carry merge_commit, test_files and the rest across from the validation
-    output. screening_verdicts_frozen.csv was written for human reading and drops them, but
+    output. data/screening/screening_verdicts_frozen.csv was written for human reading and drops them, but
     the experiment runner cannot set up an instance without them.
     """
     import os
     ref = {}
-    for f in ("validated_python.csv", "validated_csharp_pass1.csv"):
+    for f in (str(ROOT / "data/validation/validated_python.csv"), str(ROOT / "data/validation/validated_csharp_pass1.csv")):
         if not os.path.exists(f):
             continue
         with open(f, newline="", encoding="utf-8") as fh:
@@ -82,7 +88,7 @@ def join_validated(rows):
             if k in v and not r.get(k):
                 r[k] = v[k]
     if missing:
-        print(f"WARNING: {len(missing)} row(s) had no match in validated_python.csv:")
+        print(f"WARNING: {len(missing)} row(s) had no match in data/validation/validated_python.csv:")
         for m in missing[:8]:
             print(f"  {m}")
         print("  Those instances cannot be run. Check the repo and PR number.")
@@ -132,7 +138,7 @@ def main():
             print(f"  {r['repo']} #{r['pr_number']}  {r['title'][:55]}  -> {r['verdict']}")
         if len(unchecked) > 15:
             print(f"  ... and {len(unchecked) - 15} more")
-        sys.exit("\nThe verdicts in screening_verdicts_frozen.csv are a first pass, not your decision.\n"
+        sys.exit("\nThe verdicts in data/screening/screening_verdicts_frozen.csv are a first pass, not your decision.\n"
                  "Read each row, correct it where you disagree, and put y in 'checked'.")
 
     noreason = [r for r in rows

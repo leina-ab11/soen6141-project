@@ -8,12 +8,12 @@ Same logic as the Python miner, adapted for C#:
   - also records whether the repo pins an SDK via global.json, which
     matters for whether an old commit will still build
 
-Writes candidates_csharp_pass1.csv with the same columns as the Python
-candidates_python.csv, plus `lang`, so the two stay separate but parallel.
+Writes data/candidates/candidates_csharp_pass1.csv with the same columns as the Python
+data/candidates/candidates_python.csv, plus `lang`, so the two stay separate but parallel.
 
 Usage:
-  python mine_prs_csharp.py
-  python mine_prs_csharp.py --since 2025-06-01     # widen if counts are thin
+  python src/mining/mine_prs_csharp.py
+  python src/mining/mine_prs_csharp.py --since 2025-06-01     # widen if counts are thin
 """
 
 import argparse
@@ -25,6 +25,12 @@ from datetime import datetime
 
 import requests
 from dotenv import load_dotenv
+
+# Every path below is resolved from the repository root, so these
+# scripts run correctly from any working directory.
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[2]
+
 
 load_dotenv()
 
@@ -40,7 +46,7 @@ REPOS = [
 ]
 
 MAX_SOURCE_LINES = 50
-OUTFILE = "candidates_csharp_pass1.csv"   # default; --out overrides
+OUTFILE = str(ROOT / "data/candidates/candidates_csharp_pass1.csv")   # default; --out overrides
 
 # A .cs file is a test file if its path looks like a test project.
 # .NET convention is strong here: Foo.Tests/ , FooTests.cs , *.Test.cs

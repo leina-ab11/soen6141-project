@@ -15,7 +15,7 @@ on a local clone — not inferred from the diff.
 This is the fail-to-pass criterion from BugsInPy and Defects4J. A bug nobody
 can demonstrate is not a benchmark instance.
 
-### What actually ran, C# (`validate_candidates_csharp.py`, `validate()`)
+### What actually ran, C# (`src/validation/validate_candidates_csharp.py`, `validate()`)
 
 Six steps per candidate, all against a real clone:
 
@@ -39,7 +39,7 @@ Six steps per candidate, all against a real clone:
 The build is step 4; the tests are executed in steps 5 and 6. The verdict
 `tests_pass_before_fix` could not exist if the tests weren't run.
 
-### What actually ran, Python (`validate_candidates_python.py`)
+### What actually ran, Python (`src/validation/validate_candidates_python.py`)
 
 Same shape, with pytest: a per-repo venv, the package installed editable so a
 `git checkout` makes the new code live, then `pytest -x -q <the PR's test
@@ -110,10 +110,10 @@ passes after. So every validated instance was read by hand against one question.
 > **Was the old behaviour wrong, or merely absent?**
 
 Wrong → a defect, belongs in a repair benchmark. Absent → a feature request,
-does not. Every verdict in `screening_verdicts_frozen.csv` and `screening_evidence_expansion.md` carries a
+does not. Every verdict in `data/screening/screening_verdicts_frozen.csv` and `data/screening/screening_evidence_expansion.md` carries a
 written reason answering that question.
 
-### How the evidence was gathered (`gather_screening_evidence.py`)
+### How the evidence was gathered (`src/screening/gather_screening_evidence.py`)
 
 Per candidate, from the GitHub API: the changelog entry the PR added and how it
 is **worded** (projects classify their own changes), whether docs were touched,
@@ -155,8 +155,8 @@ Screening was committed to git **before** any replication result was inspected
 
 ## 4. "What are the percentages, and where do the numbers come from?"
 
-**The one-sentence answer.** Every percentage is computed by `analyze_results.py` from
-`results_python.csv`, which holds one row per (instance, model, technique) with the
+**The one-sentence answer.** Every percentage is computed by `src/analysis/analyze_results.py` from
+`data/results/results_python.csv`, which holds one row per (instance, model, technique) with the
 three outcome tiers recorded per row. Nothing is calculated by hand.
 
 ### The funnel — every number here is a `wc -l` on a file in the repo
@@ -172,7 +172,7 @@ three outcome tiers recorded per row. Nothing is calculated by hand.
 Frozen benchmark: **53 instances** (44 + 9) — every result in the deck.
 C# arm after the expansion: **26 instances** across 8 projects.
 
-### The expansion, per repository (`candidates_csharp_pass2.csv` vs `validated_csharp_pass2.csv`)
+### The expansion, per repository (`data/candidates/candidates_csharp_pass2.csv` vs `data/validation/validated_csharp_pass2.csv`)
 
 | repository | mined | validated | rate |
 |---|---|---|---|
@@ -196,11 +196,11 @@ would have been 68% NLog, measuring one project's defects rather than C#'s.
 
 ### Why candidates were dropped at validation — ask for this and you can answer it
 
-**Python, 20 dropped of 72** (`drops_python.csv`): 7 `tests_pass_before_fix`,
+**Python, 20 dropped of 72** (`data/validation/drops_python.csv`): 7 `tests_pass_before_fix`,
 7 `tests_not_passing_after_fix(fail)`, 4 `tests_not_passing_after_fix(collect)`,
 1 `no_tests_collected`, 1 `error_running_tests_prefix`.
 
-**C#, 20 dropped of 30** (`drops_csharp_pass1.csv`): 11 `tests_pass_before_fix`,
+**C#, 20 dropped of 30** (`data/validation/drops_csharp_pass1.csv`): 11 `tests_pass_before_fix`,
 7 `build_failed_prefix`, 2 `no_test_methods_parsed`.
 
 **Combined, 40 dropped of 102** — evenly split, 20 per arm. The commonest
@@ -278,7 +278,7 @@ implausible — none of them crashed.
 ### Read this first: the batch ran against the pre-screening benchmark
 
 The batch was launched around noon; screening was not committed until 15:25
-(`1333ea4`). It therefore ran `benchmark_expansion_draft.csv`, not `benchmark_full.csv`,
+(`1333ea4`). It therefore ran `data/screening/benchmark_expansion_draft.csv`, not `data/screening/benchmark_full.csv`,
 and covered **24 instances**: 21 of the 26 screened keepers, plus **3 PRs that
 screening later removed** (NLog#6348, NLog#6378, FluentAssertions#3198).
 Five keepers were never run (FA#3150, FA#3151, MediatR#1156, #1171, #1174).
@@ -358,8 +358,8 @@ Python stays at 0 even restricted to ≤5-line fixes, where C# is at its best.
 python -c "
 import csv
 B=lambda v:str(v).strip().lower() in ('true','1','yes')
-res=list(csv.DictReader(open('results_csharp_replication.csv')))
-keep={(s['repo'],str(int(s['pr_number']))) for s in csv.DictReader(open('benchmark_full.csv')) if s['lang']=='csharp'}
+res=list(csv.DictReader(open('data/results/results_csharp_replication.csv')))
+keep={(s['repo'],str(int(s['pr_number']))) for s in csv.DictReader(open('data/screening/benchmark_full.csv')) if s['lang']=='csharp'}
 K=[r for r in res if (r['repo'],str(int(r['pr_number']))) in keep]
 for t in ['baseline','feedback','feedback+blind-retry']:
     rows=[r for r in K if r['technique']==t]

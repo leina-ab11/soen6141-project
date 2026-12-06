@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-Turn results_python.csv into the numbers the report needs.
+Turn data/results/results_python.csv into the numbers the report needs.
 
-Run on each machine, or on one machine after merging both results_python.csv files.
+Run on each machine, or on one machine after merging both data/results/results_python.csv files.
 
-  python analyze_results.py                 # print the analysis
-  python analyze_results.py --md            # also write analysis_outcomes.md
+  python src/analysis/analyze_results.py                 # print the analysis
+  python src/analysis/analyze_results.py --md            # also write docs/analysis_outcomes.md
 
 Sections:
   1. The three tiers, by technique and model
@@ -22,6 +22,12 @@ import csv
 import glob
 import os
 import sys
+
+# Every path below is resolved from the repository root, so these
+# scripts run correctly from any working directory.
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[2]
+
 
 ORDER = {"baseline": 0, "context": 1, "feedback": 2, "sample": 3}
 
@@ -40,7 +46,7 @@ def load_sizes(benchmark=None):
     missing a size for.
 
     Globbing validated*.csv matters. Hard-coding two filenames meant any
-    instance mined later - validated_csharp_pass2.csv - got no size, which silently
+    instance mined later - data/validation/validated_csharp_pass2.csv - got no size, which silently
     dropped it from sections 4 and 5 rather than raising. A missing size has
     to be loud, so the count is reported below.
     """
@@ -68,16 +74,16 @@ def load_sizes(benchmark=None):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--md", action="store_true", help="also write analysis_outcomes.md")
-    ap.add_argument("--results", default="results_python.csv")
+    ap.add_argument("--md", action="store_true", help="also write docs/analysis_outcomes.md")
+    ap.add_argument("--results", default=str(ROOT / "data/results/results_python.csv"))
     ap.add_argument("--screened", action="store_true",
                     help="keep only instances that survived manual screening "
-                         "(needs benchmark_frozen.csv). Headline numbers should use this: "
+                         "(needs data/screening/benchmark_frozen.csv). Headline numbers should use this: "
                          "otherwise they include PRs you judged not to be bug fixes.")
-    ap.add_argument("--benchmark", default="benchmark_frozen.csv",
+    ap.add_argument("--benchmark", default=str(ROOT / "data/screening/benchmark_frozen.csv"),
                     help="instance file --screened filters against. Point this "
-                         "at benchmark_expansion_draft.csv for the replication run, or "
-                         "the frozen benchmark_frozen.csv filters the new instances out.")
+                         "at data/screening/benchmark_expansion_draft.csv for the replication run, or "
+                         "the frozen data/screening/benchmark_frozen.csv filters the new instances out.")
     args = ap.parse_args()
 
     if not os.path.exists(args.results):
@@ -87,7 +93,7 @@ def main():
 
     if args.screened:
         if not os.path.exists(args.benchmark):
-            sys.exit(f"{args.benchmark} not found - run apply_screening.py first")
+            sys.exit(f"{args.benchmark} not found - run src/screening/apply_screening.py first")
         keep = set()
         for r in csv.DictReader(open(args.benchmark, newline="", encoding="utf-8")):
             n = str(r["pr_number"]).strip()
@@ -260,8 +266,8 @@ def main():
     say()
 
     if args.md:
-        open("analysis_outcomes.md", "w", encoding="utf-8").write("\n".join(out) + "\n")
-        print("\n-> analysis_outcomes.md")
+        open(str(ROOT / "docs/analysis_outcomes.md"), "w", encoding="utf-8").write("\n".join(out) + "\n")
+        print("\n-> docs/analysis_outcomes.md")
 
 
 if __name__ == "__main__":

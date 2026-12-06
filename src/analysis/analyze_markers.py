@@ -18,7 +18,7 @@ Two separate things can go wrong, and they are measured separately here.
 
 Run from the repository root:
 
-    python analyze_markers.py
+    python src/analysis/analyze_markers.py
 """
 
 import collections
@@ -27,11 +27,15 @@ import importlib.util
 import pathlib
 import sys
 
-REPO = pathlib.Path(__file__).resolve().parent
+# Every path below is resolved from the repository root, so these
+# scripts run correctly from any working directory.
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+
+
 RESULT_FILES = [
-    ("results_python.csv", "Python, main experiment"),
-    ("results_csharp.csv", "C#, main experiment"),
-    ("results_csharp_replication.csv", "C#, replication"),
+    (str(ROOT / "data/results/results_python.csv"), "Python, main experiment"),
+    (str(ROOT / "data/results/results_csharp.csv"), "C#, main experiment"),
+    (str(ROOT / "data/results/results_csharp_replication.csv"), "C#, replication"),
 ]
 
 truthy = lambda v: str(v).strip().lower() in ("1", "true", "yes")
@@ -40,7 +44,7 @@ truthy = lambda v: str(v).strip().lower() in ("1", "true", "yes")
 def load_runs():
     rows = []
     for name, label in RESULT_FILES:
-        path = REPO / name
+        path = ROOT / name
         if not path.exists():
             sys.exit(f"missing {name} - run from the repository root")
         with path.open(encoding="utf-8") as fh:
@@ -106,7 +110,7 @@ def section2(rows):
     print("2. A marker-like line inside the source the model was shown")
     print("=" * 72)
 
-    spec = importlib.util.spec_from_file_location("rx", REPO / "run_experiments.py")
+    spec = importlib.util.spec_from_file_location("rx", ROOT / "src/experiments/run_experiments.py")
     rx = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(rx)
 
@@ -114,7 +118,7 @@ def section2(rows):
         return [l for l in body.splitlines()
                 if rx.OPEN_RE.match(l) or rx.SEP_RE.match(l) or rx.CLOSE_RE.match(l)]
 
-    patches = sorted((REPO / "patches").glob("*.txt"))
+    patches = sorted((ROOT / "data/patches").glob("*.txt"))
     collisions = collections.Counter()
     strict_n = loose_n = 0
     for f in patches:

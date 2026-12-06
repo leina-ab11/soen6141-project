@@ -1,7 +1,7 @@
 #!/bin/bash
 # Overnight run - MacBook, Python context only.
 #
-#   chmod +x overnight_mac.sh
+#   chmod +x scripts/overnight_mac.sh
 #   ./overnight_mac.sh
 #
 # caffeinate keeps the Mac awake for as long as this script runs.
@@ -18,8 +18,8 @@ if ! grep -q "OPENROUTER_API_KEY=." .env 2>/dev/null; then
   exit 1
 fi
 
-if [ ! -f benchmark_frozen.csv ]; then
-  echo "ERROR: benchmark_frozen.csv not found. Run apply_screening.py first."
+if [ ! -f data/screening/benchmark_frozen.csv ]; then
+  echo "ERROR: data/screening/benchmark_frozen.csv not found. Run src/screening/apply_screening.py first."
   exit 1
 fi
 
@@ -31,8 +31,8 @@ echo "using $PY" | tee -a "$LOG"
 
 caffeinate -i -s bash -c "
   echo '=== context / python ===' >> '$LOG'
-  $PY run_experiments.py --technique context --lang python 2>&1 | tee -a '$LOG'
+  $PY src/experiments/run_experiments.py --technique context --lang python 2>&1 | tee -a '$LOG'
 "
 
 echo "finished $(date)" | tee -a "$LOG"
-$PY run_experiments.py --summary 2>&1 | tee -a "$LOG"
+$PY src/experiments/run_experiments.py --summary 2>&1 | tee -a "$LOG"

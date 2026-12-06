@@ -13,14 +13,14 @@ A candidate is VALIDATED only if both expectations hold.
 Everything else is dropped, with the reason recorded.
 
 Outputs:
-  validated_python.csv  - instances that passed the oracle
-  drops_python.csv      - everything else, with a reason column
-  validation_python.log - full command output for debugging
+  data/validation/validated_python.csv  - instances that passed the oracle
+  data/validation/drops_python.csv      - everything else, with a reason column
+  logs/validation_python.log - full command output for debugging
 
 Usage:
-  python validate_candidates_python.py                 # all candidates
-  python validate_candidates_python.py --limit 5       # try 5 first (do this first!)
-  python validate_candidates_python.py --repo pallets/click
+  python src/validation/validate_candidates_python.py                 # all candidates
+  python src/validation/validate_candidates_python.py --limit 5       # try 5 first (do this first!)
+  python src/validation/validate_candidates_python.py --repo pallets/click
 """
 
 import argparse
@@ -32,10 +32,15 @@ import sys
 import time
 from pathlib import Path
 
-CANDIDATES = Path("candidates_python.csv")
-VALIDATED = Path("validated_python.csv")
-DROPS = Path("drops_python.csv")
-LOGFILE = Path("validation_python.log")
+# Every path below is resolved from the repository root, so these
+# scripts run correctly from any working directory.
+ROOT = Path(__file__).resolve().parents[2]
+
+
+CANDIDATES = Path(str(ROOT / "data/candidates/candidates_python.csv"))
+VALIDATED = Path(str(ROOT / "data/validation/validated_python.csv"))
+DROPS = Path(str(ROOT / "data/validation/drops_python.csv"))
+LOGFILE = Path(str(ROOT / "logs/validation_python.log"))
 WORKDIR = Path("work")          # clones + venvs live here
 TEST_TIMEOUT = 300              # seconds per pytest run
 INSTALL_TIMEOUT = 900           # seconds per pip install

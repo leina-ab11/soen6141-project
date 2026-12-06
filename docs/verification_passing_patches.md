@@ -10,7 +10,7 @@ This file records that reading.
 
 ## Method
 
-**Unit of analysis.** The 162-run C# main experiment (`results_csharp.csv`)
+**Unit of analysis.** The 162-run C# main experiment (`data/results/results_csharp.csv`)
 contains 78 passing runs, but they are not 78 patches: models converge, and the
 same edit is produced under several configurations. The unit here is the
 **distinct patch**, not the run.
@@ -192,10 +192,10 @@ Developer fix: after `int.TryParse`, return a `TextToken` when
 ## Reproducing this
 
 ```
-python verify_passing_patches.py          # regenerates the patch/fix pairs below
+python src/analysis/verify_passing_patches.py          # regenerates the patch/fix pairs below
 ```
 
 The developer fixes are fetched per instance from the merge commit recorded in
-`candidates_csharp_pass1.csv`; the model patches are read from `patches/` and parsed
+`data/candidates/candidates_csharp_pass1.csv`; the model patches are read from `patches/` and parsed
 with the harness's own `parse_blocks`, so what is compared here is exactly what
 the harness applied.

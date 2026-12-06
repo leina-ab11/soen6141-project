@@ -23,15 +23,15 @@ the column exists for both languages and is simply blank for Python
 rather than being collapsed away.
 
 Outputs:
-  results_python.csv     one row per (instance, model, technique, run)
+  data/results/results_python.csv     one row per (instance, model, technique, run)
   cache/          raw model responses, keyed by prompt hash - reruns are free
   patches/        every generated patch, for failure classification
 
 Usage:
-  python run_experiments.py --technique baseline --limit 2      # smoke test
-  python run_experiments.py --technique baseline                # the floor
-  python run_experiments.py --technique feedback --model phi-4
-  python run_experiments.py --summary                           # report only
+  python src/experiments/run_experiments.py --technique baseline --limit 2      # smoke test
+  python src/experiments/run_experiments.py --technique baseline                # the floor
+  python src/experiments/run_experiments.py --technique feedback --model phi-4
+  python src/experiments/run_experiments.py --summary                           # report only
 """
 
 import argparse
@@ -49,24 +49,29 @@ from pathlib import Path
 import requests
 from dotenv import load_dotenv
 
+# Every path below is resolved from the repository root, so these
+# scripts run correctly from any working directory.
+ROOT = Path(__file__).resolve().parents[2]
+
+
 load_dotenv()
 
 # --------------------------------------------------------------------------
 # configuration
 # --------------------------------------------------------------------------
 
-BENCHMARK = Path("benchmark_frozen.csv")          # preferred: post-screening
-FALLBACK = [Path("validated_python.csv"), Path("validated_csharp_pass1.csv")]
+BENCHMARK = Path(str(ROOT / "data/screening/benchmark_frozen.csv"))          # preferred: post-screening
+FALLBACK = [Path(str(ROOT / "data/validation/validated_python.csv")), Path(str(ROOT / "data/validation/validated_csharp_pass1.csv"))]
 
 # Default results file follows --lang, so the two arms can never write to
 # the same CSV. Override with --results.
-RESULTS = Path("results_python.csv")
-CACHE_DIR = Path("cache")
-PATCH_DIR = Path("patches")
-LOGFILE = Path("experiments.log")
+RESULTS = Path(str(ROOT / "data/results/results_python.csv"))
+CACHE_DIR = ROOT / "cache"
+PATCH_DIR = Path(str(ROOT / "data/patches"))
+LOGFILE = Path(str(ROOT / "logs/experiments.log"))
 
-WORK_PY = Path("work")                    # same clones the validators made
-WORK_CS = Path("work_csharp")
+WORK_PY = ROOT / "work"                    # same clones the validators made
+WORK_CS = ROOT / "work_csharp"
 
 TEST_TIMEOUT = 300
 INSTALL_TIMEOUT = 900
@@ -1081,7 +1086,7 @@ def load_benchmark():
                     r.setdefault("lang", "csharp" if "csharp" in p.name else "python")
                     rows.append(r)
     if not rows:
-        sys.exit("No benchmark found. Expected benchmark_frozen.csv, or validated*.csv.")
+        sys.exit("No benchmark found. Expected data/screening/benchmark_frozen.csv, or validated*.csv.")
     log(f"benchmark: {' + '.join(p.name for p in FALLBACK)} "
         f"({len(rows)} instances) - NOT SCREENED")
     return rows
@@ -1100,7 +1105,7 @@ def write_results(rows):
         if key not in seen:
             seen.add(key)
             merged.append(r)
-    # Union of keys, so a results_python.csv written before a column was added
+    # Union of keys, so a data/results/results_python.csv written before a column was added
     # does not crash the writer halfway through a night.
     fields = []
     for r in merged:
@@ -1122,7 +1127,7 @@ def write_results(rows):
 
 def summarize():
     if not RESULTS.exists():
-        sys.exit("No results_python.csv yet.")
+        sys.exit("No data/results/results_python.csv yet.")
     with RESULTS.open(newline="", encoding="utf-8") as fh:
         rows = list(csv.DictReader(fh))
 
@@ -1186,11 +1191,11 @@ def main():
     ap.add_argument("--limit", type=int)
     ap.add_argument("--summary", action="store_true")
     ap.add_argument("--benchmark", metavar="CSV",
-                    help="Instance file to use instead of benchmark_frozen.csv. Used "
+                    help="Instance file to use instead of data/screening/benchmark_frozen.csv. Used "
                          "for the expanded-benchmark replication, so the "
-                         "frozen benchmark_frozen.csv stays untouched.")
+                         "frozen data/screening/benchmark_frozen.csv stays untouched.")
     ap.add_argument("--results", metavar="CSV",
-                    help="Results file to append to instead of results_python.csv. "
+                    help="Results file to append to instead of data/results/results_python.csv. "
                          "Keeps a replication run out of the finished results.")
     args = ap.parse_args()
 
@@ -1206,7 +1211,7 @@ def main():
     if args.results:
         RESULTS = Path(args.results)
     elif args.lang:
-        RESULTS = Path(f"results_{args.lang}.csv")
+        RESULTS = ROOT / f"data/results/results_{args.lang}.csv"
 
     if args.summary:
         summarize()
@@ -1308,7 +1313,7 @@ def main():
                 f"{rate / 60:.1f} min each, ETA {eta_min / 60:.1f} h, "
                 f"${sum(x['cost_usd'] for x in results):.3f} spent]")
             try:
-                Path("progress.json").write_text(json.dumps({
+                (ROOT / "progress.json").write_text(json.dumps({
                     "technique": label,
                     "updated": time.strftime("%Y-%m-%d %H:%M:%S"),
                     "completed": len(results), "remaining": left,

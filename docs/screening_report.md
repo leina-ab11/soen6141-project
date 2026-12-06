@@ -30,7 +30,7 @@ Screened 62 validated instances by hand. Kept 53, excluded 9.
 | feature: adds a new public method Option.get_help_spec (#2516) | 1 |
 | Changes the design of the positional-arguments help section and alters Argument.get_help_record's return contract from 'tuple | None' to 'tuple'. The changelog describes new behaviour ('lists every argument', 'always returns a tuple'), in contrast to the explicit 'Fix' and 'no longer' entries for real defects in the same release. Documentation was updated in two files. | 1 |
 
-Full record in `screening_drops.csv`.
+Full record in `data/screening/screening_drops.csv`.
 
 ## Non-bug instances admitted by the oracle
 

@@ -53,7 +53,7 @@ just a difference in how hard the instances are.
 ## 5. Size-matched comparison
 
 Only csharp results in this file. Merge the other machine's
-results_python.csv and rerun to get the cross-language cut.
+data/results/results_python.csv and rerun to get the cross-language cut.
 
 ## 6. Failure taxonomy
 

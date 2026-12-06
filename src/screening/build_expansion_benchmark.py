@@ -19,12 +19,17 @@ Rule, in order:
      maintenance branch; keeping both counts one bug twice.
   4. Cap every project at 6 instances, most recently merged first, so no
      single project dominates the arm.
-  5. Carry the frozen benchmark_frozen.csv instances through unchanged.
+  5. Carry the frozen data/screening/benchmark_frozen.csv instances through unchanged.
 
-Output: benchmark_expansion_draft.csv, in benchmark_frozen.csv's schema.
+Output: data/screening/benchmark_expansion_draft.csv, in data/screening/benchmark_frozen.csv's schema.
 """
 import csv, re, collections
 from pathlib import Path
+
+# Every path below is resolved from the repository root, so these
+# scripts run correctly from any working directory.
+ROOT = Path(__file__).resolve().parents[2]
+
 
 CAP = 6
 RELEASE = re.compile(r"^\s*[\w.]*\s*v?\d+\.\d+(\.\d+)?\s*$", re.I)
@@ -35,7 +40,7 @@ SCHEMA = ["lang", "repo", "pr_number", "title", "body", "closes_issue",
           "why", "checked", "merge_commit", "test_files",
           "source_lines_changed", "merged_at"]
 
-new = [r for r in csv.DictReader(open("validated_csharp_pass2.csv", newline="", encoding="utf-8"))
+new = [r for r in csv.DictReader(open(str(ROOT / "data/validation/validated_csharp_pass2.csv"), newline="", encoding="utf-8"))
        if (r.get("repo") or "").strip()]
 print(f"input: {len(new)} validated instances")
 
@@ -85,7 +90,7 @@ for r, why in sorted(dropped, key=lambda x: x[0]["repo"]):
     print(f"  {r['repo'].split('/')[-1]}#{r['pr_number']:>5}  {why}")
 
 # 5 - carry the frozen benchmark through
-frozen = list(csv.DictReader(open("benchmark_frozen.csv", newline="", encoding="utf-8")))
+frozen = list(csv.DictReader(open(str(ROOT / "data/screening/benchmark_frozen.csv"), newline="", encoding="utf-8")))
 out = [r for r in frozen]
 
 for r in selected:
@@ -101,14 +106,14 @@ for r in selected:
         "source_lines_changed": r["source_lines_changed"],
         "merged_at": r["merged_at"]})
 
-with open("benchmark_expansion_draft.csv", "w", newline="", encoding="utf-8") as fh:
+with open(str(ROOT / "data/screening/benchmark_expansion_draft.csv"), "w", newline="", encoding="utf-8") as fh:
     w = csv.DictWriter(fh, fieldnames=SCHEMA, extrasaction="ignore")
     w.writeheader()
     w.writerows(out)
 
 cs = [r for r in out if r["lang"] == "csharp"]
 py = [r for r in out if r["lang"] == "python"]
-print(f"\n-> benchmark_expansion_draft.csv: {len(cs)} C# + {len(py)} Python")
+print(f"\n-> data/screening/benchmark_expansion_draft.csv: {len(cs)} C# + {len(py)} Python")
 print("\nC# arm by project:")
 for repo, n in collections.Counter(r["repo"] for r in cs).most_common():
     print(f"  {n:3d} ({100*n/len(cs):4.1f}%)  {repo}")

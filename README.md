@@ -112,7 +112,7 @@ addition, since a newly added feature's test also fails before and passes
 after. All 109 validated diffs were therefore examined manually and
 classified, with feature additions, refactorings, dependency updates and CI
 modifications excluded. Seventy instances were retained. Exclusion rationales
-are recorded in `screening_drops.csv` and `screening_report.md`.
+are recorded in `data/screening/screening_drops.csv` and `docs/screening_report.md`.
 
 ### 3.4 Localisation and freezing
 
@@ -282,11 +282,11 @@ committed data by the following, which require no network access and no API
 credentials:
 
 ```bash
-python report_numbers.py                  # all figures cited in the report
-python analyze_results.py --md            # outcome tiers by technique and model
-python analyze_markers.py                 # the malformed-marker analysis
-python verify_construction_asymmetry.py   # the construction asymmetry (C2)
-python verify_passing_patches.py --no-fetch   # patch/developer-fix pairs (C5)
+python src/analysis/report_numbers.py                  # all figures cited in the report
+python src/analysis/analyze_results.py --md            # outcome tiers by technique and model
+python src/analysis/analyze_markers.py                 # the malformed-marker analysis
+python src/analysis/verify_construction_asymmetry.py   # the construction asymmetry (C2)
+python src/analysis/verify_passing_patches.py --no-fetch   # patch/developer-fix pairs (C5)
 ```
 
 Omitting `--no-fetch` from the last command re-retrieves each developer fix
@@ -294,57 +294,80 @@ from its merge commit.
 
 ## 6. Repository structure
 
-Scripts resolve data files by bare filename relative to the repository root;
-relocating them requires corresponding edits to the scripts.
+Files are grouped by responsibility: each stage of the pipeline has its code
+in `src/` and its output in `data/`. Every script resolves paths from the
+repository root via `Path(__file__)`, so all of them may be run from any
+working directory.
+
+```
+src/        mining/       the two miners
+            validation/   the fail-to-pass oracle, one per language
+            screening/    evidence gathering, verdict application, benchmark assembly
+            experiments/  the repair harness and its preflight checks
+            analysis/     the scripts that produce every figure in the report
+scripts/    the overnight runners (.sh, .ps1, .bat)
+
+data/       candidates/   output of mining
+            validation/   output of the oracle: what passed, and why each rejection failed
+            screening/    manual verdicts and the three benchmark files
+            results/      one CSV per experiment
+            patches/      all 1,936 saved model replies
+            devfix/       the developer's own fix per verified instance
+            analysis/     derived JSON
+
+docs/       the report's companion write-ups, the slides, and generated analyses
+report/     report.tex, report.pdf, Makefile
+logs/       raw run logs from mining, validation and the experiments
+```
 
 ### Pipeline
 
 | stage | script | output |
 |---|---|---|
-| Mining | `mine_prs_python.py`, `mine_prs_csharp.py` | `candidates_*.csv` |
-| Validation | `validate_candidates_python.py`, `validate_candidates_csharp.py` | `validated_*.csv`, `drops_*.csv` |
-| Screening evidence | `gather_screening_evidence.py`, `build_screening_worksheet.py` | `screening_queue.csv`, `screening_evidence_expansion.md` |
-| Screening application | `apply_screening.py`, `apply_screening_expansion.py` | `benchmark_*.csv`, `screening_drops.csv` |
-| Expansion assembly | `build_expansion_benchmark.py` | `benchmark_expansion_draft.csv` |
-| Preflight | `check_setup.py`, `check_expansion_setup.py` | — |
-| Experiments | `run_experiments.py` | `results_*.csv`, `patches/` |
-| Analysis | `analyze_results.py`, `analyze_markers.py`, `verify_passing_patches.py`, `verify_construction_asymmetry.py`, `report_numbers.py` | the tables above |
+| Mining | `src/mining/mine_prs_python.py`, `src/mining/mine_prs_csharp.py` | `candidates_*.csv` |
+| Validation | `src/validation/validate_candidates_python.py`, `src/validation/validate_candidates_csharp.py` | `validated_*.csv`, `drops_*.csv` |
+| Screening evidence | `src/screening/gather_screening_evidence.py`, `src/screening/build_screening_worksheet.py` | `data/screening/screening_queue.csv`, `data/screening/screening_evidence_expansion.md` |
+| Screening application | `src/screening/apply_screening.py`, `src/screening/apply_screening_expansion.py` | `benchmark_*.csv`, `data/screening/screening_drops.csv` |
+| Expansion assembly | `src/screening/build_expansion_benchmark.py` | `data/screening/benchmark_expansion_draft.csv` |
+| Preflight | `src/experiments/check_setup.py`, `src/experiments/check_expansion_setup.py` | — |
+| Experiments | `src/experiments/run_experiments.py` | `results_*.csv`, `patches/` |
+| Analysis | `src/analysis/analyze_results.py`, `src/analysis/analyze_markers.py`, `src/analysis/verify_passing_patches.py`, `src/analysis/verify_construction_asymmetry.py`, `src/analysis/report_numbers.py` | the tables above |
 
-`run_experiments.py` derives its default output file from `--lang`
-(`results_python.csv`, `results_csharp.csv`), so the two arms cannot write to a
+`src/experiments/run_experiments.py` derives its default output file from `--lang`
+(`data/results/results_python.csv`, `data/results/results_csharp.csv`), so the two arms cannot write to a
 common file; `--results` overrides this.
 
 ### Benchmark data
 
 | file | rows | contents |
 |---|---|---|
-| `candidates_python.csv` | 72 | mined Python pull requests |
-| `candidates_csharp_pass1.csv` | 30 | mined C#, first pass |
-| `candidates_csharp_pass2_raw.csv` | 201 | mined C#, expansion, before repository exclusion |
-| `candidates_csharp_pass2.csv` | 138 | mined C#, expansion, after excluding Humanizer |
-| `validated_python.csv` | 52 | satisfied the oracle |
-| `validated_csharp_pass1.csv` | 10 | satisfied the oracle |
-| `validated_csharp_pass2.csv` | 47 | satisfied the oracle |
-| `drops_python.csv` | 20 | rejected at validation, with reason |
-| `drops_csharp_pass1.csv` | 20 | rejected at validation, with reason |
-| `drops_csharp_pass2.csv` | 93 | rejected at validation, with reason |
-| `screening_verdicts_frozen.csv` | 62 | manual verdicts, frozen set |
-| `screening_drops.csv` | — | rejected at screening, with rationale |
-| `benchmark_frozen.csv` | **53** | **the frozen benchmark** (44 Python, 9 C#) |
-| `benchmark_expansion_draft.csv` | 74 | intermediate; frozen set plus expansion candidates |
-| `benchmark_full.csv` | **70** | **the complete benchmark** (44 Python, 26 C#) |
+| `data/candidates/candidates_python.csv` | 72 | mined Python pull requests |
+| `data/candidates/candidates_csharp_pass1.csv` | 30 | mined C#, first pass |
+| `data/candidates/candidates_csharp_pass2_raw.csv` | 201 | mined C#, expansion, before repository exclusion |
+| `data/candidates/candidates_csharp_pass2.csv` | 138 | mined C#, expansion, after excluding Humanizer |
+| `data/validation/validated_python.csv` | 52 | satisfied the oracle |
+| `data/validation/validated_csharp_pass1.csv` | 10 | satisfied the oracle |
+| `data/validation/validated_csharp_pass2.csv` | 47 | satisfied the oracle |
+| `data/validation/drops_python.csv` | 20 | rejected at validation, with reason |
+| `data/validation/drops_csharp_pass1.csv` | 20 | rejected at validation, with reason |
+| `data/validation/drops_csharp_pass2.csv` | 93 | rejected at validation, with reason |
+| `data/screening/screening_verdicts_frozen.csv` | 62 | manual verdicts, frozen set |
+| `data/screening/screening_drops.csv` | — | rejected at screening, with rationale |
+| `data/screening/benchmark_frozen.csv` | **53** | **the frozen benchmark** (44 Python, 9 C#) |
+| `data/screening/benchmark_expansion_draft.csv` | 74 | intermediate; frozen set plus expansion candidates |
+| `data/screening/benchmark_full.csv` | **70** | **the complete benchmark** (44 Python, 26 C#) |
 
 ### Experimental results
 
 | file | runs | contents |
 |---|---|---|
-| `results_python.csv` | 528 | Python main experiment: 4 configurations × 3 models × 44 instances |
-| `results_csharp.csv` | 162 | C# main experiment: 6 configurations × 3 models × 9 instances |
-| `results_csharp_replication.csv` | 216 | C# replication (189 after screening, over 21 instances) |
-| `results_ablation_title_only_python.csv` | 415 | ablation: issue title supplied without defective code |
-| `results_ablation_title_only_csharp.csv` | 60 | the same ablation, C# |
-| `results_prescreening_superseded.csv` | 168 | executed before screening completed; superseded |
-| `results_probe_deepseek.csv` | 5 | a substantially stronger model on five Python instances |
+| `data/results/results_python.csv` | 528 | Python main experiment: 4 configurations × 3 models × 44 instances |
+| `data/results/results_csharp.csv` | 162 | C# main experiment: 6 configurations × 3 models × 9 instances |
+| `data/results/results_csharp_replication.csv` | 216 | C# replication (189 after screening, over 21 instances) |
+| `data/results/results_ablation_title_only_python.csv` | 415 | ablation: issue title supplied without defective code |
+| `data/results/results_ablation_title_only_csharp.csv` | 60 | the same ablation, C# |
+| `data/results/results_prescreening_superseded.csv` | 168 | executed before screening completed; superseded |
+| `data/results/results_probe_deepseek.csv` | 5 | a substantially stronger model on five Python instances |
 
 Columns: `applied`, `compiled` and `passed` record the three outcome tiers;
 `format_strict` records marker compliance independently of whether a patch was
@@ -364,11 +387,11 @@ holds the developer fix for each verified instance as a unified diff.
 | [`docs/verification_passing_patches.md`](docs/verification_passing_patches.md) | per-patch correctness analysis (C5) |
 | [`docs/method-qa.md`](docs/method-qa.md) | methodological questions and answers |
 | [`docs/screening_notes_expansion.md`](docs/screening_notes_expansion.md) | screening notes for the expansion set |
-| `screening_report.md` | generated: the construction funnel |
-| `analysis_outcomes.md` | generated: outcome tiers by configuration and model |
-| `evidence_construction_asymmetry.md` | generated: C2 checked against the data |
-| `review_passing_patches.md` | generated: patch and developer-fix pairs |
-| `failure_taxonomy_python.json` | classification of Python failure modes |
+| `docs/screening_report.md` | generated: the construction funnel |
+| `docs/analysis_outcomes.md` | generated: outcome tiers by configuration and model |
+| `docs/evidence_construction_asymmetry.md` | generated: C2 checked against the data |
+| `docs/review_passing_patches.md` | generated: patch and developer-fix pairs |
+| `data/analysis/failure_taxonomy_python.json` | classification of Python failure modes |
 
 ## 7. Threats to validity
 

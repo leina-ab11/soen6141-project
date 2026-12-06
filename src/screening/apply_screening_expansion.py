@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
 """
-Turn the verdicts written into screening_evidence_expansion.md into the final benchmark.
+Turn the verdicts written into data/screening/screening_evidence_expansion.md into the final benchmark.
 
 A verdict recorded in a markdown file changes nothing on its own: the
 analysis filters on MEMBERSHIP in the benchmark CSV, so an instance judged
 not to be a bug fix has to leave that file. This does that, and shows its
 working, so the exclusion is auditable rather than asserted.
 
-Reads  screening_evidence_expansion.md     - your verdicts, one per instance
-       benchmark_expansion_draft.csv
+Reads  data/screening/screening_evidence_expansion.md     - your verdicts, one per instance
+       data/screening/benchmark_expansion_draft.csv
 
-Writes benchmark_full.csv - the benchmark with your drops removed
+Writes data/screening/benchmark_full.csv - the benchmark with your drops removed
        screening_notes_expansion.md     - the audit trail: every verdict and its reason
 
-In screening_evidence_expansion.md, fill the line at the end of each entry:
+In data/screening/screening_evidence_expansion.md, fill the line at the end of each entry:
 
     my verdict: keep    reason: reporter says 0 should disable it and it does not
     my verdict: drop    reason: adds a capability, nothing was behaving wrongly
@@ -23,8 +23,8 @@ blank is reported and the instance is KEPT, because silently dropping an
 instance you did not rule on would be the worst of the three outcomes.
 
 Usage
-    python apply_screening_expansion.py
-    python apply_screening_expansion.py --dry-run     # report, write nothing
+    python src/screening/apply_screening_expansion.py
+    python src/screening/apply_screening_expansion.py --dry-run     # report, write nothing
 """
 
 import argparse
@@ -32,6 +32,11 @@ import csv
 import re
 import sys
 from pathlib import Path
+
+# Every path below is resolved from the repository root, so these
+# scripts run correctly from any working directory.
+ROOT = Path(__file__).resolve().parents[2]
+
 
 HEAD = re.compile(r"^###\s+\d+\.\s+(\S+?)#(\d+)\b")
 VERDICT = re.compile(r"^my verdict:\s*(.*?)\s*(?:reason:\s*(.*))?$", re.I)
@@ -48,9 +53,9 @@ def norm(n):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--evidence", default="screening_evidence_expansion.md")
-    ap.add_argument("--benchmark", default="benchmark_expansion_draft.csv")
-    ap.add_argument("--out", default="benchmark_full.csv")
+    ap.add_argument("--evidence", default=str(ROOT / "data/screening/screening_evidence_expansion.md"))
+    ap.add_argument("--benchmark", default=str(ROOT / "data/screening/benchmark_expansion_draft.csv"))
+    ap.add_argument("--out", default=str(ROOT / "data/screening/benchmark_full.csv"))
     ap.add_argument("--report", default="docs/screening_notes_expansion.md")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()

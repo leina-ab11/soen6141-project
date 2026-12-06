@@ -2,7 +2,7 @@
 """
 Validate mined C# bug-fix PRs against the fail-to-pass oracle.
 
-Mirrors validate_candidates_python.py, but for .NET:
+Mirrors src/validation/validate_candidates_python.py, but for .NET:
 
   1. Check out the commit BEFORE the fix.
   2. Copy in the PR's test files from the merged commit.
@@ -28,15 +28,15 @@ is the thing C# gives you that Python does not, and the whole cross-language
 comparison rests on it, so it is captured from the very first run.
 
 Outputs:
-  validated_csharp_pass1.csv   instances that passed the oracle
-  drops_csharp_pass1.csv       everything else, with a reason
-  validation_csharp.log  full command output
+  data/validation/validated_csharp_pass1.csv   instances that passed the oracle
+  data/validation/drops_csharp_pass1.csv       everything else, with a reason
+  logs/validation_csharp.log  full command output
 
 Usage:
-  python validate_candidates_csharp.py --limit 2      # do this first
-  python validate_candidates_csharp.py --framework net10.0
-  python validate_candidates_csharp.py --repo App-vNext/Polly
-  python validate_candidates_csharp.py
+  python src/validation/validate_candidates_csharp.py --limit 2      # do this first
+  python src/validation/validate_candidates_csharp.py --framework net10.0
+  python src/validation/validate_candidates_csharp.py --repo App-vNext/Polly
+  python src/validation/validate_candidates_csharp.py
 """
 
 import argparse
@@ -47,10 +47,15 @@ import sys
 import time
 from pathlib import Path
 
-CANDIDATES = Path("candidates_csharp_pass1.csv")
-VALIDATED = Path("validated_csharp_pass1.csv")
-DROPS = Path("drops_csharp_pass1.csv")
-LOGFILE = Path("validation_csharp.log")
+# Every path below is resolved from the repository root, so these
+# scripts run correctly from any working directory.
+ROOT = Path(__file__).resolve().parents[2]
+
+
+CANDIDATES = Path(str(ROOT / "data/candidates/candidates_csharp_pass1.csv"))
+VALIDATED = Path(str(ROOT / "data/validation/validated_csharp_pass1.csv"))
+DROPS = Path(str(ROOT / "data/validation/drops_csharp_pass1.csv"))
+LOGFILE = Path(str(ROOT / "logs/validation_csharp.log"))
 WORKDIR = Path("work_csharp")
 
 RESTORE_TIMEOUT = 900
@@ -358,7 +363,7 @@ def main():
     ap.add_argument("--framework",
                     help="force one TFM for every instance, e.g. net10.0")
     ap.add_argument("--in", dest="infile", default=str(CANDIDATES),
-                    help="candidates CSV to read (default candidates_csharp_pass1.csv)")
+                    help="candidates CSV to read (default data/candidates/candidates_csharp_pass1.csv)")
     ap.add_argument("--out", default=str(VALIDATED),
                     help="where to write validated instances")
     ap.add_argument("--drops", default=str(DROPS),

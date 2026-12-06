@@ -9,7 +9,7 @@ make the run resume over bad rows, a token with a space after the '='.
 Exits non-zero if anything is wrong, so the batch file can stop before
 spending hours. Run it from the project folder:
 
-    python check_expansion_setup.py
+    python src/experiments/check_expansion_setup.py
 """
 
 import csv
@@ -20,6 +20,11 @@ import subprocess
 import sys
 from pathlib import Path
 
+# Every path below is resolved from the repository root, so these
+# scripts run correctly from any working directory.
+ROOT = Path(__file__).resolve().parents[2]
+
+
 ok, bad, warn = [], [], []
 
 
@@ -29,8 +34,8 @@ def check(cond, good, why):
 
 
 # ---- the benchmark -------------------------------------------------------
-B = Path("benchmark_expansion_draft.csv")
-if check(B.exists(), f"{B} present", f"{B} MISSING - run: python build_expansion_benchmark.py"):
+B = Path(str(ROOT / "data/screening/benchmark_expansion_draft.csv"))
+if check(B.exists(), f"{B} present", f"{B} MISSING - run: python src/screening/build_expansion_benchmark.py"):
     rows = list(csv.DictReader(B.open(newline="", encoding="utf-8")))
     cs = [r for r in rows if r.get("lang") == "csharp"]
     check(len(rows) == 74, f"{B}: {len(rows)} instances (44 Python + 30 C#)",
@@ -46,7 +51,7 @@ if check(B.exists(), f"{B} present", f"{B} MISSING - run: python build_expansion
           "will skip them")
 
 # ---- the scripts are the patched ones ------------------------------------
-R = Path("run_experiments.py")
+R = ROOT / "src/experiments/run_experiments.py"
 if check(R.exists(), f"{R} present", f"{R} MISSING"):
     src = R.read_text(encoding="utf-8", errors="replace")
     check("--benchmark" in src, "run_experiments.py has --benchmark",
@@ -67,7 +72,7 @@ if check(A.exists(), f"{A} present", f"{A} MISSING"):
           "analyze_results.py is STALE (no --benchmark flag) - overwrite it")
 
 # ---- a clean start -------------------------------------------------------
-RES = Path("results_csharp_replication.csv")
+RES = Path(str(ROOT / "data/results/results_csharp_replication.csv"))
 if RES.exists():
     n = sum(1 for _ in csv.DictReader(RES.open(newline="", encoding="utf-8")))
     bad.append(f"{RES} still exists with {n} row(s). Those were written by the "

@@ -1,6 +1,6 @@
 # Tonight's run - Windows PC.
 #
-#   powershell -ExecutionPolicy Bypass -File .\overnight_pc.ps1
+#   powershell -ExecutionPolicy Bypass -File .\scripts/overnight_pc.ps1
 #
 # The C# chain runs in THIS window, in the foreground, because C# is where
 # things break and you are awake to see it. All three models, both
@@ -31,8 +31,8 @@ if (-not (Select-String -Path ".env" -Pattern "OPENROUTER_API_KEY=." -Quiet)) {
     Say "ERROR: OPENROUTER_API_KEY missing or empty in .env (no spaces around =)"
     exit 1
 }
-if (-not (Test-Path "benchmark_frozen.csv")) {
-    Say "ERROR: benchmark_frozen.csv not found. Run apply_screening.py first."
+if (-not (Test-Path "data/screening/benchmark_frozen.csv")) {
+    Say "ERROR: data/screening/benchmark_frozen.csv not found. Run src/screening/apply_screening.py first."
     exit 1
 }
 if (-not (Get-Command dotnet -ErrorAction SilentlyContinue)) {
@@ -52,7 +52,7 @@ try {
 $pyFile = Join-Path $PSScriptRoot "_track_python_$stamp.ps1"
 Set-Content -Path $pyFile -Encoding UTF8 -Value @"
 Set-Location '$PSScriptRoot'
-python run_experiments.py --technique baseline --lang python
+python src/experiments/run_experiments.py --technique baseline --lang python
 Write-Host 'Python baseline done.'
 "@
 
@@ -66,15 +66,15 @@ $py = Start-Process powershell `
 # --- the C# chain, here, where you can see it ------------------------------
 
 Say "=== baseline / csharp / all models ==="
-python run_experiments.py --technique baseline --lang csharp 2>&1 |
+python src/experiments/run_experiments.py --technique baseline --lang csharp 2>&1 |
     Tee-Object -FilePath $log -Append
 
 Say "=== context / csharp / all models ==="
-python run_experiments.py --technique context --lang csharp 2>&1 |
+python src/experiments/run_experiments.py --technique context --lang csharp 2>&1 |
     Tee-Object -FilePath $log -Append
 
 Say "C# COMPLETE - all models, both configurations."
 Say "Python baseline is still running in the minimized window."
 Say "Check progress.json any time. Leave the machine on and go to bed."
 
-python run_experiments.py --summary 2>&1 | Tee-Object -FilePath $log -Append
+python src/experiments/run_experiments.py --summary 2>&1 | Tee-Object -FilePath $log -Append

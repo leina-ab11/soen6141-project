@@ -4,8 +4,8 @@ Every figure quoted in the report, recomputed from the CSVs in this repository.
 
 Nothing in the report is typed from memory: run this and compare.
 
-    python report_numbers.py            # human-readable
-    python report_numbers.py --json     # machine-readable, for the LaTeX build
+    python src/analysis/report_numbers.py            # human-readable
+    python src/analysis/report_numbers.py --json     # machine-readable, for the LaTeX build
 """
 
 import argparse
@@ -15,12 +15,16 @@ import json
 import pathlib
 import sys
 
-REPO = pathlib.Path(__file__).resolve().parent
+# Every path below is resolved from the repository root, so these
+# scripts run correctly from any working directory.
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+
+
 T = lambda v: str(v).strip().lower() in ("1", "true", "yes")
 
 
 def read(name):
-    p = REPO / name
+    p = ROOT / name
     return list(csv.DictReader(p.open(encoding="utf-8"))) if p.exists() else []
 
 
@@ -35,11 +39,11 @@ def main():
     S = {}
 
     # ---------------------------------------------------------------- funnel
-    cand_py = read("candidates_python.csv")
-    cand_cs1 = read("candidates_csharp_pass1.csv")
-    cand_cs2 = read("candidates_csharp_pass2_raw.csv")
-    val_py, val_cs1, val_cs2 = read("validated_python.csv"), read("validated_csharp_pass1.csv"), read("validated_csharp_pass2.csv")
-    screened, screened_final = read("benchmark_frozen.csv"), read("benchmark_full.csv")
+    cand_py = read(str(ROOT / "data/candidates/candidates_python.csv"))
+    cand_cs1 = read(str(ROOT / "data/candidates/candidates_csharp_pass1.csv"))
+    cand_cs2 = read(str(ROOT / "data/candidates/candidates_csharp_pass2_raw.csv"))
+    val_py, val_cs1, val_cs2 = read(str(ROOT / "data/validation/validated_python.csv")), read(str(ROOT / "data/validation/validated_csharp_pass1.csv")), read(str(ROOT / "data/validation/validated_csharp_pass2.csv"))
+    screened, screened_final = read(str(ROOT / "data/screening/benchmark_frozen.csv")), read(str(ROOT / "data/screening/benchmark_full.csv"))
 
     S["mined_python"] = len(cand_py)
     S["mined_csharp"] = len(cand_cs1) + len(cand_cs2)
@@ -62,8 +66,8 @@ def main():
 
     # validation drops, by reason and by language
     drops = collections.defaultdict(collections.Counter)
-    for name, key in (("drops_python.csv", "python"), ("drops_csharp_pass1.csv", "csharp_first"),
-                      ("drops_csharp_pass2.csv", "csharp_expansion")):
+    for name, key in ((str(ROOT / "data/validation/drops_python.csv"), "python"), (str(ROOT / "data/validation/drops_csharp_pass1.csv"), "csharp_first"),
+                      (str(ROOT / "data/validation/drops_csharp_pass2.csv"), "csharp_expansion")):
         for r in read(name):
             drops[key][r.get("reason", "?")] += 1
     S["drops_python"] = dict(drops["python"])
@@ -79,10 +83,10 @@ def main():
     S["screening_drops_frozen"] = S["oracle_python"] + len(val_cs1) - S["frozen_total"]
 
     # ------------------------------------------------------------ experiments
-    py = read("results_python.csv")
-    cs = read("results_csharp.csv")
-    rep = read("results_csharp_replication.csv")
-    probe = read("results_probe_deepseek.csv")
+    py = read(str(ROOT / "data/results/results_python.csv"))
+    cs = read(str(ROOT / "data/results/results_csharp.csv"))
+    rep = read(str(ROOT / "data/results/results_csharp_replication.csv"))
+    probe = read(str(ROOT / "data/results/results_probe_deepseek.csv"))
     S["runs_python"] = len(py)
     S["runs_csharp"] = len(cs)
     S["runs_replication_raw"] = len(rep)
@@ -101,7 +105,7 @@ def main():
     S["csharp_by_technique"] = tech_table(cs)
 
     # replication, restricted to the 21 instances that survived screening
-    keep = {(r["repo"], r["pr_number"]) for r in read("benchmark_expansion_draft.csv")
+    keep = {(r["repo"], r["pr_number"]) for r in read(str(ROOT / "data/screening/benchmark_expansion_draft.csv"))
             if r.get("lang") == "csharp"} & {(r["repo"], r["pr_number"]) for r in rep}
     final_keep = {(r["repo"], r["pr_number"]) for r in screened_final if r.get("lang") == "csharp"}
     rep_screened = [r for r in rep if (r["repo"], r["pr_number"]) in final_keep]
@@ -166,8 +170,8 @@ def main():
                 sum(int(r["tokens_in"] or 0) for r in rows),
                 sum(int(r["tokens_out"] or 0) for r in rows))
 
-    everything = py + cs + rep + probe + read("results_ablation_title_only_python.csv") + \
-        read("results_ablation_title_only_csharp.csv") + read("results_prescreening_superseded.csv")
+    everything = py + cs + rep + probe + read(str(ROOT / "data/results/results_ablation_title_only_python.csv")) + \
+        read(str(ROOT / "data/results/results_ablation_title_only_csharp.csv")) + read(str(ROOT / "data/results/results_prescreening_superseded.csv"))
     S["total_runs_all"] = len(everything)
     S["cost_usd"], S["tokens_in"], S["tokens_out"] = spend(everything)
     S["cost_python"] = spend(py)[0]

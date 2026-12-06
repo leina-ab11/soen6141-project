@@ -5,6 +5,12 @@ import os, csv, time, requests
 from datetime import datetime
 from dotenv import load_dotenv
 
+# Every path below is resolved from the repository root, so these
+# scripts run correctly from any working directory.
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[2]
+
+
 
 load_dotenv()
 TOKEN = os.environ["GITHUB_TOKEN"]
@@ -99,12 +105,12 @@ def main():
         print("No candidates found.")
         return
 
-    with open("candidates_python.csv", "w", newline="", encoding="utf-8") as fh:
+    with open(str(ROOT / "data/candidates/candidates_python.csv"), "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=rows[0].keys())
         w.writeheader()
         w.writerows(rows)
 
-    print(f"\nTotal: {len(rows)} candidates -> candidates_python.csv")
+    print(f"\nTotal: {len(rows)} candidates -> data/candidates/candidates_python.csv")
     for repo in sorted({r["repo"] for r in rows}):
         print(f"  {repo}: {sum(1 for r in rows if r['repo'] == repo)}")
 
