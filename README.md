@@ -201,7 +201,7 @@ Total: **1,554 runs, 8.2M input and 0.66M output tokens, \$2.83.**
 | [`report/report.tex`](report/report.tex) | the final report (IEEE conference format) |
 | [`docs/verification_passing_patches.md`](docs/verification_passing_patches.md) | every passing patch read against the developer's fix |
 | [`docs/method-qa.md`](docs/method-qa.md) | method questions and answers, in detail |
-| [`docs/presentation-script.md`](docs/presentation-script.md) | the final presentation script |
+| [`docs/slides.pdf`](docs/slides.pdf) | the final presentation, 12 slides |
 | [`docs/screening_v2.md`](docs/screening_v2.md) | screening notes for the expansion |
 | `screening_report.md` | generated: the screening funnel |
 | `analysis.md` | generated: outcome tiers by technique and model |
