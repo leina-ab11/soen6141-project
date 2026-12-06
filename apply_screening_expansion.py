@@ -51,7 +51,7 @@ def main():
     ap.add_argument("--evidence", default="screening_evidence_expansion.md")
     ap.add_argument("--benchmark", default="benchmark_expansion_draft.csv")
     ap.add_argument("--out", default="benchmark_full.csv")
-    ap.add_argument("--report", default="screening_notes_expansion.md")
+    ap.add_argument("--report", default="docs/screening_notes_expansion.md")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
