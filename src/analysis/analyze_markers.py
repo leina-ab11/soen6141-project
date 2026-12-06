@@ -206,11 +206,116 @@ def section3(rows):
     print("    writes malformed markers is not the model those passes came from.")
 
 
+def section4(rows):
+    """The question asked at the final presentation: how did the models behave
+    when the markers came out malformed, and did it affect the quality of the
+    fixes?
+
+    Three things are needed to answer it, and the third is a correction.
+
+      (a) What the malformation actually is.
+      (b) Whether a malformed reply produced a worse patch. This must be
+          measured WITHIN a model. Across models it is confounded: 93% of
+          malformed replies come from Llama, which is also the model that
+          produces the most usable patches, so pooling makes malformed output
+          look better than well-formed output when it is not.
+      (c) Whether the patches that passed were correct, which needs the manual
+          verdicts rather than the oracle.
+    """
+    import collections
+    import re
+
+    print()
+    print("=" * 72)
+    print("4. Behaviour under malformed markers, and the quality of the fixes")
+    print("=" * 72)
+
+    spec = importlib.util.spec_from_file_location(
+        "rx2", ROOT / "src/experiments/run_experiments.py")
+    rx = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rx)
+
+    # (a) what the malformation is -----------------------------------------
+    kinds = collections.Counter()
+    for f in sorted((ROOT / "data/patches").glob("*.txt")):
+        text = f.read_text(encoding="utf-8", errors="replace")
+        blocks, strict = rx.parse_blocks(text)
+        if strict or not blocks:
+            continue
+        for line in text.splitlines():
+            stripped = line.strip()
+            if rx.OPEN_RE.match(line) and not re.match(r"^<{7} SEARCH$", stripped):
+                kinds[f"open marker written as {stripped!r}"] += 1
+            elif rx.SEP_RE.match(line) and stripped != "=======":
+                kinds[f"separator written as {stripped!r}"] += 1
+            elif rx.CLOSE_RE.match(line) and not re.match(r"^>{7} REPLACE$", stripped):
+                kinds[f"close marker written as {stripped!r}"] += 1
+
+    print("\n(a) What the malformation is\n")
+    for k, v in kinds.most_common(8):
+        print(f"    {v:5}  {k}")
+    print("\n    Two errors, not random mangling. Most often the keyword is")
+    print("    dropped and the bare bracket run is emitted; less often the")
+    print("    closing marker is labelled SEARCH instead of REPLACE. The")
+    print("    separator ======= is never malformed, and the bracket runs")
+    print("    themselves are always the right length and the right way round.")
+
+    # (b) within-model effect ----------------------------------------------
+    print("\n(b) Did a malformed reply produce a worse patch? Within each model,")
+    print("    C# only, since no Python run passes under any condition.\n")
+    print(f"    {'model':16} {'markers':12} {'runs':>5} {'applied':>9} {'passed':>9}")
+    for m in sorted({r["model"] for r in rows}):
+        for label, want in (("well-formed", True), ("malformed", False)):
+            g = [r for r in rows if r["model"] == m and r["lang"] == "csharp"
+                 and truthy(r["format_strict"]) == want]
+            if not g:
+                continue
+            a = sum(1 for r in g if truthy(r["applied"]))
+            p = sum(1 for r in g if truthy(r["passed"]))
+            print(f"    {m:16} {label:12} {len(g):5} {100*a/len(g):8.0f}% {100*p/len(g):8.0f}%")
+    print("\n    Only Llama writes malformed markers often enough to compare.")
+    print("    There the effect is small and negative: a few points of applied")
+    print("    and of passed, on a difference of about two instances. Pooling")
+    print("    the models reverses the sign, which is why it is not done here.")
+
+    # (c) correctness of the patches that passed ----------------------------
+    verdicts = ROOT / "data/analysis/passing_patch_verdicts.csv"
+    print("\n(c) Were the patches that passed correct?\n")
+    if not verdicts.exists():
+        print("    (data/analysis/passing_patch_verdicts.csv not found)")
+        return
+    import csv as _csv
+    key = {}
+    for r in _csv.DictReader(verdicts.open(encoding="utf-8")):
+        key[(r["repo"], r["pr_number"], r["model"], r["technique"])] = r["verdict"]
+    tab = collections.Counter()
+    # The verdicts cover the main experiment only. Several instances also
+    # appear in the replication, so the lookup must be restricted by source
+    # or those runs are counted a second time against the same verdict.
+    for r in [x for x in rows if x["_source"] == "C#, main experiment"]:
+        v = key.get((r["repo"], r["pr_number"], r["model"], r["technique"]))
+        if not v:
+            continue
+        tab[("well-formed" if truthy(r["format_strict"]) else "malformed", v)] += 1
+    for mk in ("well-formed", "malformed"):
+        tot = sum(n for (m, _), n in tab.items() if m == mk)
+        if not tot:
+            continue
+        parts = ", ".join(f"{tab[(mk, v)]} {v}"
+                          for v in ("correct", "overfitted", "divergent") if tab[(mk, v)])
+        print(f"    {mk:12} {tot:2} runs -> {parts}   ({100*tab[(mk,'correct')]/tot:.0f}% correct)")
+    n_mal = sum(n for (m, _), n in tab.items() if m == "malformed")
+    print(f"\n    The malformed cell holds {n_mal} runs. The direction is unfavourable,")
+    print("    but that many observations cannot carry a claim. This is reported as")
+    print("    a question the study is too small to settle, not as a result.")
+
+
 def main():
     rows = load_runs()
     section1(rows)
     section2(rows)
     section3(rows)
+    section4(rows)
 
 
 if __name__ == "__main__":

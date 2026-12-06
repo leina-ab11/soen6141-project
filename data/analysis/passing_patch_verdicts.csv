@@ -1,0 +1,35 @@
+repo,pr_number,model,technique,verdict,reason
+App-vNext/Polly,2638,qwen-coder-32b,baseline,overfitted,guards only the literal int.MaxValue
+App-vNext/Polly,2638,qwen-coder-32b,context,overfitted,guards only the literal int.MaxValue
+App-vNext/Polly,2638,llama-70b,context,overfitted,guards only the literal int.MaxValue
+App-vNext/Polly,2638,qwen-coder-32b,baseline+no-test-output,correct,comparison evaluated in long
+App-vNext/Polly,2827,qwen-coder-32b,baseline+no-test-output,correct,identical to the developer fix
+App-vNext/Polly,2953,qwen-coder-32b,baseline,divergent,loses the executor's serialisation guarantee
+App-vNext/Polly,3220,phi-4,baseline,correct,pattern-match equivalent of ?.Exception
+App-vNext/Polly,3220,phi-4,context,correct,pattern-match equivalent of ?.Exception
+App-vNext/Polly,3220,phi-4,baseline+no-test-output,correct,pattern-match equivalent of ?.Exception
+AutoMapper/AutoMapper,4645,qwen-coder-32b,baseline,overfitted,Task.Run uses the starved thread pool; nested wait left in place
+AutoMapper/AutoMapper,4645,qwen-coder-32b,context,overfitted,Task.Run uses the starved thread pool; nested wait left in place
+AutoMapper/AutoMapper,4645,qwen-coder-32b,baseline+no-test-output,overfitted,Task.Run uses the starved thread pool; nested wait left in place
+AutoMapper/AutoMapper,4645,llama-70b,baseline,overfitted,Task.Run uses the starved thread pool; nested wait left in place
+AutoMapper/AutoMapper,4645,llama-70b,context,overfitted,Task.Run uses the starved thread pool; nested wait left in place
+FluentValidation/FluentValidation,2370,qwen-coder-32b,baseline,correct,the developer's == -1 to < 0 change
+FluentValidation/FluentValidation,2370,phi-4,baseline,correct,the developer's == -1 to < 0 change
+FluentValidation/FluentValidation,2370,phi-4,context,correct,the developer's == -1 to < 0 change
+FluentValidation/FluentValidation,2370,qwen-coder-32b,baseline+no-test-output,correct,the developer's == -1 to < 0 change
+FluentValidation/FluentValidation,2370,phi-4,baseline+no-test-output,correct,the developer's == -1 to < 0 change
+FluentValidation/FluentValidation,2370,llama-70b,baseline,correct,the developer's == -1 to < 0 change
+FluentValidation/FluentValidation,2370,llama-70b,context,correct,the developer's == -1 to < 0 change
+FluentValidation/FluentValidation,2370,qwen-coder-32b,context,correct,the developer's == -1 to < 0 change
+FluentValidation/FluentValidation,2370,llama-70b,baseline+no-test-output,correct,the developer's == -1 to < 0 change
+FluentValidation/FluentValidation,2372,qwen-coder-32b,baseline,correct,element-wise ordinal comparison
+FluentValidation/FluentValidation,2372,qwen-coder-32b,baseline+no-test-output,correct,element-wise ordinal comparison
+FluentValidation/FluentValidation,2372,qwen-coder-32b,context,correct,element-wise ordinal comparison
+FluentValidation/FluentValidation,2372,llama-70b,context,correct,element-wise ordinal comparison
+FluentValidation/FluentValidation,2372,llama-70b,baseline,divergent,returns false for an empty parent chain
+FluentValidation/FluentValidation,2372,llama-70b,baseline+no-test-output,divergent,returns false for an empty parent chain
+FluentValidation/FluentValidation,2372,phi-4,context,divergent,keeps StartsWith with a separator check
+serilog/serilog,2247,llama-70b,baseline,correct,folds the int.MinValue guard into TryParse
+serilog/serilog,2247,llama-70b,context,correct,folds the int.MinValue guard into TryParse
+serilog/serilog,2247,qwen-coder-32b,context,correct,folds the int.MinValue guard into TryParse
+serilog/serilog,2247,phi-4,baseline+no-test-output,correct,folds the int.MinValue guard into TryParse

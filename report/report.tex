@@ -476,9 +476,26 @@ repair.
 
 Table~\ref{tab:markers} quantifies this over all 906 scored runs. Malformed
 markers occurred in 148 runs (16\%), overwhelmingly from one model: Llama 46\%,
-Phi-4 2\%, Qwen 1\%. Recovered patches applied slightly less often and
-\emph{passed slightly more} (16\% against 13\%); in C\#, where passing is
-possible at all, 34\% against 32\%.
+Phi-4 2\%, Qwen 1\%.
+
+\textbf{What the malformation is.} It is not random mangling. Across every
+recovered reply there are two errors only: the keyword is dropped and the bare
+bracket run emitted (\code{<<<<<<<} 79 times, \code{>>>>>>>} 52), or the
+closing marker is labelled \code{SEARCH} instead of \code{REPLACE} (30). The
+separator \code{=======} is never malformed, and the bracket runs are always
+the right length and the right way round. The models have the shape of the
+format and lose the words.
+
+\textbf{Whether it costs anything.} Pooled across models the recovered runs
+pass more often than the well-formed ones, 16\% against 13\%. That comparison
+is confounded and is not the finding: 93\% of malformed replies come from
+Llama, which is also the model producing the most usable patches, so pooling
+measures the model and not the formatting. Within Llama on C\#, where a pass is
+possible at all, well-formed replies applied 95\% and passed 40\% over 62 runs,
+and malformed replies applied 92\% and passed 36\% over 64. The effect is
+small, negative, and amounts to about two instances. Neither of the other two
+models writes malformed output often enough to compare: Phi-4 has seven such
+runs in the whole study and Qwen three.
 
 The decisive number is narrower. Of the 148 malformed runs, 28 failed to apply,
 and only 8 of those failed because no block could be recovered at all. The
@@ -541,6 +558,14 @@ tolerant equality, by contrast, replicated at identical counts. This is a
 reason to prefer the tolerant measure rather than a qualification of the
 result, but the dependence is disclosed because the headline finding rests on
 it.
+
+\textbf{Whether the fixes were worse.} Passing is a weaker question than
+correctness, so the manual verdicts of Section~\ref{sec:r5} were crossed
+against formatting. Of the 34 verified passing runs, 30 came from well-formed
+replies and were 70\% correct; the 4 from malformed replies were 25\% correct.
+The direction is unfavourable, but four observations settle nothing, and this
+is recorded as a question the study is too small to answer rather than as a
+result. It is the measurement a larger replication should make first.
 
 The methodological point is that edit-format compliance and repair ability are
 distinct skills, measured by distinct columns, and a benchmark that scores them

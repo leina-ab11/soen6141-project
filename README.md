@@ -234,7 +234,33 @@ concerns this level of feedback specifically.
 | markers malformed | 148 | 81% | **16%** |
 
 Malformed markers occurred in 16% of runs and were heavily concentrated in one
-model (Llama 46%, Phi-4 2%, Qwen 1%). Of the 148 affected runs, 28 failed to
+model (Llama 46%, Phi-4 2%, Qwen 1%).
+
+**How the models behave when the markers come out wrong.** Not randomly. There
+are two errors only: the keyword is dropped and the bare bracket run emitted
+(`<<<<<<<` 79 times, `>>>>>>>` 52), or the closing marker is labelled `SEARCH`
+instead of `REPLACE` (30). The separator `=======` is never malformed and the
+bracket runs are always the right length and the right way round — the models
+have the shape of the format and lose the words.
+
+**Does it affect the quality of the fixes?** Pooled, recovered runs pass more
+often than well-formed ones (16% against 13%), but that comparison is
+confounded and is not the finding: 93% of malformed replies come from Llama,
+which is also the model producing the most usable patches. Within Llama on C#:
+
+| | runs | applied | passed |
+|---|---|---|---|
+| well-formed | 62 | 95% | 40% |
+| malformed | 64 | 92% | 36% |
+
+A small negative effect, about two instances. Neither other model writes
+malformed output often enough to compare (Phi-4 has 7 such runs in the whole
+study, Qwen 3).
+
+On correctness rather than passing, the manual verdicts of 4.5 crossed against
+formatting give 30 well-formed passing runs at 70% correct and 4 malformed at
+25% correct. The direction is unfavourable but four observations settle
+nothing; this is recorded as a question the study is too small to answer. Of the 148 affected runs, 28 failed to
 apply, and only 8 of those failed because no block could be recovered; the
 remainder failed on quoting, which is also the dominant failure mode of
 well-formed output. An earlier harness revision that enforced strict marker
