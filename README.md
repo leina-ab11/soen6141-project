@@ -458,6 +458,16 @@ that row is not budget-matched in every respect.
 **Partial verification.** Patch correctness was assessed for single-call
 configurations only; overfitting rates under retry and sampling are unknown.
 
+**Defects in the measurement itself.** Six harness defects were found during
+the study, all of them silent: whole files sent instead of the localised
+region; strict edit-block parsing that ranked the largest model last; PR
+descriptions used as issue text, 15 of which named the developer's fix; a
+NuGet restore cached per repository rather than per framework, which silently
+skipped two of the nine C# instances (22% of that arm); validity recorded from
+the last attempt rather than any attempt; and a miner with no request timeout.
+Three of the six changed reported numbers. Section VI-A of the report gives
+each one and what it would otherwise have been written up as.
+
 ## 8. References
 
 1. R. Just, D. Jalali and M. D. Ernst. Defects4J: A database of existing

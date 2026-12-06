@@ -2,6 +2,7 @@
 """Mine candidate bug-fix PRs for an APR benchmark."""
 
 import os, csv, time, requests
+import sys
 from datetime import datetime
 from dotenv import load_dotenv
 
@@ -13,7 +14,9 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 load_dotenv()
-TOKEN = os.environ["GITHUB_TOKEN"]
+TOKEN = os.environ.get("GITHUB_TOKEN")
+if not TOKEN:
+    sys.exit("GITHUB_TOKEN not set. Put it in .env as GITHUB_TOKEN=... (no spaces); see .env.example.")
 HEADERS = {"Authorization": f"token {TOKEN}",
            "Accept": "application/vnd.github+json"}
 

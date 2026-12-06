@@ -595,6 +595,40 @@ budget-matched to the others in all respects.
 configurations only. Overfitting rates under feedback and sampling are unknown
 and could differ.
 
+\subsection{Defects in the measurement itself}
+
+Six defects were found in the harness during the study. They are reported
+because each was \emph{silent}: none raised an error, and each would have been
+written up as a property of the models or of the data rather than of the
+instrument.
+
+\begin{enumerate}[leftmargin=1.2em,itemsep=2pt,topsep=3pt]
+\item Whole files were sent instead of the localised region. One
+      \code{click} source file is 149,129 characters; the model saw a leading
+      chunk that did not contain the defect. Fixed by windowing on the
+      developer's own diff, as Section~\ref{sec:construction} describes.
+\item Strict edit-block parsing discarded recoverable output and ranked the
+      largest model last; admitting it moved Llama from 20\% to 60\% on C\#
+      (Section~\ref{sec:r4}).
+\item Pull-request \emph{descriptions} were initially used as the issue text,
+      and 15 of 53 named the exact method the developer added. Replaced by
+      issue reports, which are written before the fix.
+\item NuGet restore was cached per repository rather than per target
+      framework, so two of the nine C\# instances were silently skipped:
+      \textbf{22\% of that arm} was absent from an earlier run with no error
+      raised.
+\item Validity was recorded from the last attempt rather than from any
+      attempt, which made three attempts score below one, an impossibility
+      that is how the defect was noticed.
+\item The miner had no request timeout and hung indefinitely on a stalled
+      socket without erroring.
+\end{enumerate}
+
+Defects 1, 2 and 4 each changed reported numbers. That three of six were found
+only by disbelieving a plausible result is itself a finding about measurement
+in this setting, and it is the reason every figure in this report is
+regenerated from the committed data by script rather than transcribed.
+
 \section{Responsible Use and Cost}
 
 The entire study, comprising 1,554 runs and 8.2M input and 0.66M output tokens,

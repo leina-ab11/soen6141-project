@@ -19,6 +19,7 @@ Usage:
 import argparse
 import csv
 import os
+import sys
 import re
 import time
 from datetime import datetime
@@ -34,7 +35,9 @@ ROOT = Path(__file__).resolve().parents[2]
 
 load_dotenv()
 
-TOKEN = os.environ["GITHUB_TOKEN"]
+TOKEN = os.environ.get("GITHUB_TOKEN")
+if not TOKEN:
+    sys.exit("GITHUB_TOKEN not set. Put it in .env as GITHUB_TOKEN=... (no spaces); see .env.example.")
 HEADERS = {"Authorization": f"token {TOKEN}",
            "Accept": "application/vnd.github+json"}
 
