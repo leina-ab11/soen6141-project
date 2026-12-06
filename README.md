@@ -142,11 +142,11 @@ comparison isolates technique rather than compute.
 | configuration | calls | prompt content |
 |---|---|---|
 | `baseline+no-test-output` | 1 | issue title and localised defective region (ablation) |
-| `baseline` | 1 | the above plus failing test output |
+| `baseline` | 1 | issue title, localised defective region, and failing test output |
 | `context` | 1 | baseline plus the failing test's own source |
 | `sample` | 3 | three independent draws; first passing patch accepted |
 | `feedback+blind-retry` | 3 | three turns in one conversation (ablation) |
-| `feedback` | 3 | the above plus the identity of the failed check |
+| `feedback` | 3 | as blind retry, plus the identity of the check the previous patch failed |
 
 Patches are returned as `<<<<<<< SEARCH / ======= / >>>>>>> REPLACE` blocks and
 matched against the source in four tiers: exact, trailing-whitespace,
@@ -325,14 +325,18 @@ logs/       raw run logs from mining, validation and the experiments
 
 | stage | script | output |
 |---|---|---|
-| Mining | `src/mining/mine_prs_python.py`, `src/mining/mine_prs_csharp.py` | `candidates_*.csv` |
-| Validation | `src/validation/validate_candidates_python.py`, `src/validation/validate_candidates_csharp.py` | `validated_*.csv`, `drops_*.csv` |
+| Mining | `src/mining/mine_prs_python.py`, `src/mining/mine_prs_csharp.py` | `data/candidates/candidates_*.csv` |
+| Validation | `src/validation/validate_candidates_python.py`, `src/validation/validate_candidates_csharp.py` | `data/validation/validated_*.csv`, `data/validation/drops_*.csv` |
 | Screening evidence | `src/screening/gather_screening_evidence.py`, `src/screening/build_screening_worksheet.py` | `data/screening/screening_queue.csv`, `data/screening/screening_evidence_expansion.md` |
-| Screening application | `src/screening/apply_screening.py`, `src/screening/apply_screening_expansion.py` | `benchmark_*.csv`, `data/screening/screening_drops.csv` |
+| Screening application | `src/screening/apply_screening.py`, `src/screening/apply_screening_expansion.py` | `data/screening/benchmark_frozen.csv`, `data/screening/benchmark_full.csv`, `data/screening/screening_drops.csv`, `docs/screening_report.md` |
 | Expansion assembly | `src/screening/build_expansion_benchmark.py` | `data/screening/benchmark_expansion_draft.csv` |
-| Preflight | `src/experiments/check_setup.py`, `src/experiments/check_expansion_setup.py` | — |
-| Experiments | `src/experiments/run_experiments.py` | `results_*.csv`, `patches/` |
-| Analysis | `src/analysis/analyze_results.py`, `src/analysis/analyze_markers.py`, `src/analysis/verify_passing_patches.py`, `src/analysis/verify_construction_asymmetry.py`, `src/analysis/report_numbers.py` | the tables above |
+| Preflight | `src/experiments/check_setup.py`, `src/experiments/check_expansion_setup.py` | nothing; they only report whether the machine is ready |
+| Experiments | `src/experiments/run_experiments.py` | `data/results/results_*.csv`, `data/patches/`, `logs/experiments.log` |
+| Analysis — outcome tiers | `src/analysis/analyze_results.py` | printed; with `--md`, `docs/analysis_outcomes_<arm>.md` |
+| Analysis — marker robustness | `src/analysis/analyze_markers.py` | printed (Section 4.4) |
+| Analysis — patch correctness | `src/analysis/verify_passing_patches.py` | `docs/review_passing_patches.md`, `data/analysis/passing_patches.json`, `data/devfix/*.diff` |
+| Analysis — construction asymmetry | `src/analysis/verify_construction_asymmetry.py` | `docs/evidence_construction_asymmetry.md` |
+| Analysis — every reported figure | `src/analysis/report_numbers.py` | printed; with `--json`, machine-readable |
 
 `src/experiments/run_experiments.py` derives its default output file from `--lang`
 (`data/results/results_python.csv`, `data/results/results_csharp.csv`), so the two arms cannot write to a
