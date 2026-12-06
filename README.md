@@ -171,7 +171,21 @@ rejected as `ambiguous` rather than resolved heuristically.
 
 Outcomes are recorded at three tiers: `applied` (a patch was constructed and
 written), `compiled` (the project still builds) and `passed` (the target tests
-succeed). The intermediate tier exists only in the C# arm; in Python it is
+succeed). `passed` is stricter than the criterion that admitted the
+instance: the target tests must pass **and** the project's whole suite must
+then pass, so a patch that fixes the reported defect while breaking something
+else is recorded as `regression_in_suite`, not as a repair. That happened 13
+times — once in the main experiment, twelve in the replication. A suite that
+cannot finish inside its timeout is recorded separately as `suite_timeout`,
+never as a regression; no run reached that case. Both backends do this
+identically.
+
+Scoring on the target tests alone — the weaker rule much repair work
+reports — leaves the main experiment almost unchanged (only the no-test-output
+ablation moves, 37% to 41%) but raises the replication's baseline from 21% to
+27% and blind retry from 24% to 27%, at which point three attempts are no
+better than one. The claim that attempts buy repairs depends on the regression
+check in the replication arm. The intermediate tier exists only in the C# arm; in Python it is
 recorded as empty and never as a pass. This asymmetry is an object of study,
 not a deficiency in the data.
 
@@ -530,6 +544,18 @@ that row is not budget-matched in every respect.
 
 **Partial verification.** Patch correctness was assessed for single-call
 configurations only; overfitting rates under retry and sampling are unknown.
+
+**The model served is not pinned.** OpenRouter routes a slug such as
+`microsoft/phi-4` to whichever provider is available, and providers differ in
+quantisation and revision. No provider was pinned, so a run repeated later is
+not guaranteed the same backend.
+
+**Responses are cached**, keyed on model, messages, attempt index and
+temperature. The study is internally reproducible from its cache, which is not
+committed. A clean checkout re-queries: the sampling configuration runs at
+temperature 0.8 so its draws will differ, and even the temperature-0
+configurations are only approximately reproducible, since commercial inference
+is not bit-deterministic at zero.
 
 **Defects in the measurement itself.** Six harness defects were found during
 the study, all of them silent: whole files sent instead of the localised

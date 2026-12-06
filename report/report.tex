@@ -319,6 +319,29 @@ target tests pass). The middle tier exists only in C\#. In Python it is
 recorded blank, never as a pass. That asymmetry is the subject of this paper,
 not a gap in the data.
 
+\emph{Passed} is stricter than the fail-to-pass criterion used to admit the
+instance. A patch counts as passing only if the target tests pass \emph{and}
+the project's whole suite then passes as well, so a fix that repairs the
+reported defect while breaking something else is recorded as
+\code{regression\_in\_suite} rather than as a repair. This happened 13 times:
+once in the main experiment and twelve times in the replication. A suite that
+could not be finished inside its timeout is recorded separately as
+\code{suite\_timeout} and never as a regression, since not finishing a check
+is not evidence of breakage; in the event, no run reached that case. Both
+language backends implement this identically.
+
+The stricter rule is worth isolating because much repair work reports the
+weaker one. Scoring on the target tests alone leaves the main experiment
+almost unchanged, moving only the no-test-output ablation from 37\% to 41\%,
+but it raises the replication's baseline from 21\% to 27\% and its blind retry
+from 24\% to 27\%, at which point three attempts are no better than one. The
+claim that attempts buy repairs therefore depends on the regression check in
+the replication arm, and is reported here with that dependence stated.
+
+Both results matrices are complete: $9 \times 3 \times 6 = 162$ C\# runs and
+$44 \times 3 \times 4 = 528$ Python runs, with no missing cell and no
+duplicate.
+
 \section{Results}
 
 \subsection{R1: the language changes the benchmark before any model runs}
@@ -679,6 +702,22 @@ repository-derived benchmarks and were not systematically quantified here.
 configuration runs at 0. This is necessary for sampling to produce distinct
 draws, but it means the sampling row of Table~\ref{tab:tech} is not strictly
 budget-matched to the others in all respects.
+
+\textbf{The model served is not pinned.} Models are reached through
+OpenRouter, which routes a slug such as \code{microsoft/phi-4} to whichever
+provider is available. Providers differ in quantisation and may serve
+different revisions, and no provider was pinned, so a run repeated on another
+day is not guaranteed the same backend. This affects reproducibility rather
+than the within-study comparison, since all three models were called the same
+way within a single batch.
+
+\textbf{Responses are cached.} Each call is keyed on model, messages, attempt
+index and temperature, and replayed from disk when the key repeats. The study
+is therefore internally reproducible from its cache, which is not committed.
+Re-running from a clean checkout issues fresh calls, and the sampling
+configuration runs at temperature 0.8, so its draws will differ; the
+temperature-0 configurations are only approximately reproducible, since
+commercial inference is not bit-deterministic even at zero.
 
 \textbf{Prompt budget not actively enforced.} Every prompt fitted inside the
 16K window, the largest being 15,485 tokens, but this follows from the
