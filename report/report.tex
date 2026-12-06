@@ -113,9 +113,9 @@ Java benchmark and a Python benchmark, the difference may belong to the
 language, to the projects selected, or to the construction pipeline, and the
 published artifacts give no way to separate them.
 
-This project removes one of those three. A single pipeline---one miner, one
+This project removes one of those three. A single pipeline (one miner, one
 oracle, one screening protocol, one harness, one prompt, one patch
-parser---was pointed at Python and at C\#, with no rule changed between the
+parser) was pointed at Python and at C\#, with no rule changed between the
 arms. The question is not which language is easier to repair. It is narrower
 and answerable: \emph{where in the process does the language assert itself?}
 
@@ -129,8 +129,8 @@ construction, before any model is involved. The contributions are:
 \item Evidence that the compiler acts as a \emph{free screening oracle} in C\#
       and has no counterpart in Python, which changes what survives
       construction (Section~\ref{sec:r1}).
-\item A null result on repair technique at matched budget---feedback is worth
-      zero over blind retry---replicated on an independent set of 21 instances
+\item A null result on repair technique at matched budget. Feedback is worth
+      zero over blind retry, and this replicated on an independent set of 21 instances
       (Section~\ref{sec:r3}).
 \item A measurement showing that edit-format compliance and repair ability are
       independent, so strict-format scoring misranks models
@@ -241,7 +241,7 @@ a reproducibility decision and is listed among the threats in
 Section~\ref{sec:threats}.
 
 \subsection{Screening}
-The oracle cannot distinguish a bug fix from a feature addition---a new
+The oracle cannot distinguish a bug fix from a feature addition, because a new
 feature's test also fails before and passes after. All 109 surviving diffs were
 therefore read by hand and classified, dropping features, refactors, dependency
 bumps and CI changes. 70 instances remained, 44 Python and 26 C\#, across 11
@@ -283,8 +283,8 @@ are used rather than pull-request \emph{descriptions}: 15 of 53 instances had PR
 bodies naming the exact method the developer added, which would have leaked the
 solution.
 
-Returned blocks are matched against the file in four tiers---exact, trailing
-whitespace, re-indented, whitespace-only---and a search string matching more
+Returned blocks are matched against the file in four tiers (exact, trailing
+whitespace, re-indented, whitespace-only), and a search string matching more
 than once is refused as \code{ambiguous} rather than guessed. Two separate
 things are therefore recorded per run: \code{format\_strict}, whether the reply
 obeyed the exact marker syntax, and \code{applied}, whether a patch could be
@@ -321,7 +321,7 @@ exist. The candidate is rejected at the build step, before any test executes.
 This happened 7 times in the first C\# mining pass and 27 times across both.
 
 In Python, the same test \emph{runs}, raises \code{ImportError} or
-\code{AttributeError}, and that is a test failure---which is precisely what the
+\code{AttributeError}, and that is a test failure, which is precisely what the
 fail-to-pass oracle looks for. The feature therefore passes validation looking
 like a well-formed bug, and the only thing between it and the benchmark is a
 human reading the diff. The Python arm removed \textbf{zero} non-bugs
@@ -345,14 +345,15 @@ the evaluation it adds a tier at which a patch can die informatively.
 \midrule
 runs                      & 528 & 162 & 189 \\
 patch applied             & 82\% & 94\% & 88\% \\
-\;\;of those, failed to compile & --- & 13\% & 32\% \\
+\;\;of those, failed to compile & n/a & 13\% & 32\% \\
 passed                    & \textbf{0\%} & 48\% & 23\% \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Across 533 Python runs---four configurations, three models, 44 instances, plus
-a five-instance probe with a substantially stronger model---\textbf{not one
+Across 533 Python runs, spanning four configurations, three models and 44
+instances plus a five-instance probe with a substantially stronger model,
+\textbf{not one
 patch fixed a bug}. This is not a harness failure: 82\% of those patches parsed
 and applied cleanly to the file. The models produced syntactically valid,
 plausible-looking edits at scale, and none of them was right.
@@ -362,7 +363,7 @@ patch never applied, 75 failed because the quoted search text was not present
 in the file and 10 because the quoted text matched more than once and was
 refused rather than guessed; only 9 produced no edit block at all. Of the 434
 that did apply, 358 matched exactly, 73 needed re-indentation and 3 needed
-trailing-whitespace normalisation---so roughly 17\% of Python patches depended
+trailing-whitespace normalisation, so roughly 17\% of Python patches depended
 on the tolerant matcher to apply at all, and none of them fixed anything.
 
 Two confounds were checked and ruled out. Training contamination cannot
@@ -403,15 +404,15 @@ failing test's own source to a single call is worth 7 points.
 The last two rows are the result. Both are three calls in one conversation,
 where each attempt can see the ones already rejected. The difference is that
 the final row also tells the model \emph{which check its previous patch
-failed}. That information is worth \textbf{zero points}---not a small gain, but
+failed}. That information is worth \textbf{zero points}: not a small gain, but
 the same 15 passes out of 27.
 
 This was replicated on the 17 later instances plus 4 others, an independent set
 of 21 C\# bugs never used to develop the harness, in 189 runs. Baseline 13/63
 (21\%), blind retry 15/63 (24\%), feedback 15/63 (24\%). The equality
 replicated not merely as a percentage but \emph{as the same raw counts}. The
-magnitudes did not replicate---baseline fell from 41\% to 21\%, because nine
-bugs from four mature libraries were easier than 21 across eight---and the
+magnitudes did not replicate, as baseline fell from 41\% to 21\% because nine
+bugs from four mature libraries were easier than 21 across eight, and the
 honest claim is therefore the ordering and the equality, never the levels.
 
 The interpretation is that these models, in this setting, \emph{permute rather
@@ -445,7 +446,7 @@ markers malformed & 148 & 81\% & \textbf{16\%} \\
 \end{table}
 
 An early version of the harness required the exact marker syntax and discarded
-anything else. Under that rule Llama-3.3-70B---the largest model---scored
+anything else. Under that rule Llama-3.3-70B, the largest model, scored
 worst. Accepting malformed-but-recoverable blocks moved it from 20\% to 60\% on
 C\#: worst model to best, from a regular expression.
 
@@ -481,7 +482,7 @@ possible at all, 34\% against 32\%.
 
 The decisive number is narrower. Of the 148 malformed runs, 28 failed to apply,
 and only 8 of those failed because no block could be recovered at all. The
-other 20 failed on \emph{quoting}---the search text was not in the file---which
+other 20 failed on \emph{quoting}, meaning the search text was not in the file, which
 is the same reason well-formed replies fail. Malformed markers were therefore
 the sole cause of failure in \textbf{8 of 906 runs, 0.9\%}.
 
@@ -491,7 +492,7 @@ scanned with the harness's own parser and no such collision occurred. The
 separator pattern requires a line containing nothing but five to nine
 \code{=} characters; in \code{.py} and \code{.cs} sources a banner line carries
 a comment character and cannot match, and the one realistic source of such a
-line---an unresolved merge conflict marker---cannot appear, because every
+line, an unresolved merge conflict marker, cannot appear because every
 instance is a clean checkout of a merge commit's parent.
 
 The methodological point is that edit-format compliance and repair ability are
@@ -538,14 +539,14 @@ the nested wait in place. The constructor returns promptly, which is all the
 test asserts, and the deadlock remains reachable.
 
 Weighted by run, 24\% of passing runs carried an overfitted patch. Deflating
-the 41\% baseline accordingly gives roughly 31\% genuinely repaired---an
+the 41\% baseline accordingly gives roughly 31\% genuinely repaired: an
 estimate, since the retry and sampling configurations were not verified.
 
 The predictive property is a property of the \emph{test}, not of the model.
 Instances whose tests pin a value (\code{\#2370}, \code{\#2247}, \code{\#2827})
 produced no overfitted patch at all; the two instances whose tests assert a
-symptom---``does not throw for this input'', ``constructor returns
-promptly''---produced all of them. This sharpens the classical overfitting
+symptom (``does not throw for this input'', ``constructor returns
+promptly'') produced all of them. This sharpens the classical overfitting
 result~\cite{qi2014,smith2015} into benchmark-construction guidance: an
 instance whose test asserts absence of a symptom is weak evidence of repair,
 and should be flagged as such at screening time.
@@ -563,7 +564,7 @@ reported as descriptive and no significance is claimed.
 \textbf{Repository confound.} Three Python repositories are compared against
 eight C\# ones, selected separately, with different teams and testing cultures.
 \emph{Nothing here can be attributed to the language itself.} The design that
-would support such a claim---matched repository pairs across languages---is the
+would support such a claim, matched repository pairs across languages, is the
 natural continuation of this work.
 
 \textbf{Floor effect.} The Python arm is uniformly zero, so it contributes
@@ -596,7 +597,8 @@ and could differ.
 
 \section{Responsible Use and Cost}
 
-The entire study---1,554 runs, 8.2M input and 0.66M output tokens---cost
+The entire study, comprising 1,554 runs and 8.2M input and 0.66M output tokens,
+cost
 \$2.83. Cheapness is itself the responsible-AI finding. The Python arm produced
 528 patches, 82\% of which applied cleanly to the source, and \emph{zero} of
 which fixed anything, for \$1.07. A tool that emits plausible, well-formed,
@@ -627,7 +629,7 @@ failures into precise, early ones.
 
 What did \emph{not} differ is the technique result. At equal budget no
 configuration beat retrying, and telling the model which check its patch failed
-was worth zero points---a null result that replicated on 21 independent
+was worth zero points, a null result that replicated on 21 independent
 instances as the identical raw count. Two further measurements qualify what a
 pass rate means: malformed edit markers were fatal in 0.9\% of runs, so strict
 format scoring measures punctuation; and 24\% of passing runs carried a patch
