@@ -16,11 +16,11 @@ you to fill in:
     verdict   keep | drop
     why       a short reason, required for every drop
 
-Output: screening.csv
+Output: screening_verdicts_frozen.csv
 
 Usage:
-  python screen_helper.py
-  python screen_helper.py --lang python
+  python build_screening_worksheet.py
+  python build_screening_worksheet.py --lang python
 """
 
 import argparse
@@ -42,8 +42,8 @@ if not TOKEN:
 HEADERS = {"Authorization": f"token {TOKEN}",
            "Accept": "application/vnd.github+json"}
 
-SOURCES = [("python", "validated.csv"), ("csharp", "validated_csharp.csv")]
-OUTFILE = "screening.csv"
+SOURCES = [("python", "validated_python.csv"), ("csharp", "validated_csharp_pass1.csv")]
+OUTFILE = "screening_verdicts_frozen.csv"
 BODY_CHARS = 1200
 
 # "Fixes #123", "closes #45", "resolves gh-7"
@@ -146,7 +146,7 @@ def main():
     print("\nFill in 'verdict' (keep/drop) and 'why' for each row.")
     print("Drop: features, refactors, dependency bumps, test-only changes,")
     print("      merges, backports, docs. Keep: fixes to wrong behaviour.")
-    print("Then run:  python screen_apply.py")
+    print("Then run:  python apply_screening.py")
 
 
 if __name__ == "__main__":

@@ -37,8 +37,8 @@ print()
 
 # ---- files -----------------------------------------------------------------
 print("Files")
-for f in ("run_experiments.py", "analyze.py", "screen_apply.py",
-          "screened.csv", ".env"):
+for f in ("run_experiments.py", "analyze_results.py", "apply_screening.py",
+          "benchmark_frozen.csv", ".env"):
     check(f, os.path.exists(f))
 print()
 
@@ -61,8 +61,8 @@ print()
 
 # ---- benchmark -------------------------------------------------------------
 print("Frozen benchmark")
-if os.path.exists("screened.csv"):
-    rows = list(csv.DictReader(open("screened.csv", newline="", encoding="utf-8")))
+if os.path.exists("benchmark_frozen.csv"):
+    rows = list(csv.DictReader(open("benchmark_frozen.csv", newline="", encoding="utf-8")))
     check("53 instances", len(rows) == 53, f"found {len(rows)}")
     langs = {}
     for r in rows:
@@ -78,7 +78,7 @@ if os.path.exists("screened.csv"):
     has_2827 = any(r["pr_number"].strip() in ("2827", "2827.0") for r in rows)
     check("Polly#2827 is back in (the flipped verdict)", has_2827)
 else:
-    check("screened.csv present", False)
+    check("benchmark_frozen.csv present", False)
 print()
 
 # ---- credentials -----------------------------------------------------------

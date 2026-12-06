@@ -192,10 +192,10 @@ Developer fix: after `int.TryParse`, return a `TextToken` when
 ## Reproducing this
 
 ```
-python verify_patches.py          # regenerates the patch/fix pairs below
+python verify_passing_patches.py          # regenerates the patch/fix pairs below
 ```
 
 The developer fixes are fetched per instance from the merge commit recorded in
-`candidates_csharp.csv`; the model patches are read from `patches/` and parsed
+`candidates_csharp_pass1.csv`; the model patches are read from `patches/` and parsed
 with the harness's own `parse_blocks`, so what is compared here is exactly what
 the harness applied.

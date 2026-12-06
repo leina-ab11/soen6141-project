@@ -31,8 +31,8 @@ if (-not (Select-String -Path ".env" -Pattern "OPENROUTER_API_KEY=." -Quiet)) {
     Say "ERROR: OPENROUTER_API_KEY missing or empty in .env (no spaces around =)"
     exit 1
 }
-if (-not (Test-Path "screened.csv")) {
-    Say "ERROR: screened.csv not found. Run screen_apply.py first."
+if (-not (Test-Path "benchmark_frozen.csv")) {
+    Say "ERROR: benchmark_frozen.csv not found. Run apply_screening.py first."
     exit 1
 }
 if (-not (Get-Command dotnet -ErrorAction SilentlyContinue)) {

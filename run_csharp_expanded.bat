@@ -2,9 +2,9 @@
 REM ===================================================================
 REM  REPLICATION on the expanded C# benchmark - 30 instances, 8 repos.
 REM
-REM  This does NOT touch screened.csv or results.csv. The frozen
+REM  This does NOT touch benchmark_frozen.csv or results_python.csv. The frozen
 REM  9-instance results stay exactly as they are; this writes to
-REM  results_expanded.csv so the two sets can be reported side by side.
+REM  results_csharp_replication.csv so the two sets can be reported side by side.
 REM
 REM  Run from the project folder:   run_csharp_expanded.bat
 REM  Safe to re-run: finished (instance, model, technique) cells are
@@ -24,7 +24,7 @@ REM ===================================================================
 cd /d "%~dp0"
 
 echo ==================== PREFLIGHT ============================
-python check_expanded.py
+python check_expansion_setup.py
 if errorlevel 1 (
   echo.
   echo Preflight failed. Nothing was run. Fix the items above and try again.
@@ -32,7 +32,7 @@ if errorlevel 1 (
   exit /b 1
 )
 
-set B=--benchmark screened_expanded.csv --results results_expanded.csv --lang csharp
+set B=--benchmark benchmark_expansion_draft.csv --results results_csharp_replication.csv --lang csharp
 
 echo.
 echo ============ 1/3  baseline  (30 x 3 = 90 runs) ============
@@ -48,7 +48,7 @@ python run_experiments.py --technique feedback --ablate blind-retry %B%
 
 echo.
 echo ===================== ANALYSIS ============================
-python analyze.py --results results_expanded.csv --benchmark screened_expanded.csv --md
+python analyze_results.py --results results_csharp_replication.csv --benchmark benchmark_expansion_draft.csv --md
 
 echo.
 echo ===================== DONE ================================

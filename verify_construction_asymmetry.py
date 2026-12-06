@@ -12,7 +12,7 @@ If that is true, then:
   - the Python PRs you dropped in screening should be over-represented among
     the ones that only "failed" via a collection error
 
-Run it after screen_apply.py.  Output goes to finding1_evidence.md.
+Run it after apply_screening.py.  Output goes to evidence_construction_asymmetry.md.
 """
 
 import csv
@@ -43,14 +43,14 @@ def main():
     out = ["# Finding 1 - evidence", ""]
 
     # ---- C# side: what did the compiler throw out, and were they features? --
-    cs_drops = load("drops_csharp.csv")
+    cs_drops = load("drops_csharp_pass1.csv")
     build_fails = [r for r in cs_drops
                    if "build_failed_prefix" in col(r, "reason", "drop_reason", "why")]
 
     out += [f"## C#: dropped automatically at the build step ({len(build_fails)})", ""]
     if not build_fails:
         out.append("_No build_failed_prefix rows found - check the column name "
-                   "in drops_csharp.csv._")
+                   "in drops_csharp_pass1.csv._")
     hits = 0
     for r in build_fails:
         title = col(r, "title", "pr_title")
@@ -64,7 +64,7 @@ def main():
                 "Open the ones marked unclear before you present this number.", ""]
 
     # ---- Python side: which survivors only failed via a collection error? ---
-    val = load("validated.csv")
+    val = load("validated_python.csv")
     collect = [r for r in val
                if "collection" in col(r, "status", "oracle", "fail_mode",
                                       "reason", "note").lower()]
@@ -90,7 +90,7 @@ def main():
             out.append(f"- {col(r, 'repo')}#{col(r, 'pr_number', 'number')} - "
                        f"{col(r, 'title', 'pr_title')}")
     else:
-        out.append("_No collection-error marker found in validated.csv. "
+        out.append("_No collection-error marker found in validated_python.csv. "
                    "Check which column records the oracle outcome - the Python "
                    "validator distinguished fail_to_pass from "
                    "fail_to_pass_via_collection_error._")
@@ -102,9 +102,9 @@ def main():
             "", "Do not claim the language caused it. The repos differ as well "
             "as the languages, and that confound belongs in threats to validity."]
 
-    Path("finding1_evidence.md").write_text("\n".join(out), encoding="utf-8")
+    Path("evidence_construction_asymmetry.md").write_text("\n".join(out), encoding="utf-8")
     print("\n".join(out))
-    print("\n\nWritten to finding1_evidence.md")
+    print("\n\nWritten to evidence_construction_asymmetry.md")
 
 
 if __name__ == "__main__":

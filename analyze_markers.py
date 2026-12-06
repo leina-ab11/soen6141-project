@@ -29,9 +29,9 @@ import sys
 
 REPO = pathlib.Path(__file__).resolve().parent
 RESULT_FILES = [
-    ("results.csv", "Python, main experiment"),
+    ("results_python.csv", "Python, main experiment"),
     ("results_csharp.csv", "C#, main experiment"),
-    ("results_expanded.csv", "C#, replication"),
+    ("results_csharp_replication.csv", "C#, replication"),
 ]
 
 truthy = lambda v: str(v).strip().lower() in ("1", "true", "yes")

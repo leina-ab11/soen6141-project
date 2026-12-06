@@ -23,7 +23,7 @@ the column exists for both languages and is simply blank for Python
 rather than being collapsed away.
 
 Outputs:
-  results.csv     one row per (instance, model, technique, run)
+  results_python.csv     one row per (instance, model, technique, run)
   cache/          raw model responses, keyed by prompt hash - reruns are free
   patches/        every generated patch, for failure classification
 
@@ -55,10 +55,12 @@ load_dotenv()
 # configuration
 # --------------------------------------------------------------------------
 
-BENCHMARK = Path("screened.csv")          # preferred: post-screening
-FALLBACK = [Path("validated.csv"), Path("validated_csharp.csv")]
+BENCHMARK = Path("benchmark_frozen.csv")          # preferred: post-screening
+FALLBACK = [Path("validated_python.csv"), Path("validated_csharp_pass1.csv")]
 
-RESULTS = Path("results.csv")
+# Default results file follows --lang, so the two arms can never write to
+# the same CSV. Override with --results.
+RESULTS = Path("results_python.csv")
 CACHE_DIR = Path("cache")
 PATCH_DIR = Path("patches")
 LOGFILE = Path("experiments.log")
@@ -1079,7 +1081,7 @@ def load_benchmark():
                     r.setdefault("lang", "csharp" if "csharp" in p.name else "python")
                     rows.append(r)
     if not rows:
-        sys.exit("No benchmark found. Expected screened.csv, or validated*.csv.")
+        sys.exit("No benchmark found. Expected benchmark_frozen.csv, or validated*.csv.")
     log(f"benchmark: {' + '.join(p.name for p in FALLBACK)} "
         f"({len(rows)} instances) - NOT SCREENED")
     return rows
@@ -1098,7 +1100,7 @@ def write_results(rows):
         if key not in seen:
             seen.add(key)
             merged.append(r)
-    # Union of keys, so a results.csv written before a column was added
+    # Union of keys, so a results_python.csv written before a column was added
     # does not crash the writer halfway through a night.
     fields = []
     for r in merged:
@@ -1120,7 +1122,7 @@ def write_results(rows):
 
 def summarize():
     if not RESULTS.exists():
-        sys.exit("No results.csv yet.")
+        sys.exit("No results_python.csv yet.")
     with RESULTS.open(newline="", encoding="utf-8") as fh:
         rows = list(csv.DictReader(fh))
 
@@ -1184,11 +1186,11 @@ def main():
     ap.add_argument("--limit", type=int)
     ap.add_argument("--summary", action="store_true")
     ap.add_argument("--benchmark", metavar="CSV",
-                    help="Instance file to use instead of screened.csv. Used "
+                    help="Instance file to use instead of benchmark_frozen.csv. Used "
                          "for the expanded-benchmark replication, so the "
-                         "frozen screened.csv stays untouched.")
+                         "frozen benchmark_frozen.csv stays untouched.")
     ap.add_argument("--results", metavar="CSV",
-                    help="Results file to append to instead of results.csv. "
+                    help="Results file to append to instead of results_python.csv. "
                          "Keeps a replication run out of the finished results.")
     args = ap.parse_args()
 
@@ -1203,6 +1205,8 @@ def main():
             sys.exit(f"--benchmark {BENCHMARK} not found")
     if args.results:
         RESULTS = Path(args.results)
+    elif args.lang:
+        RESULTS = Path(f"results_{args.lang}.csv")
 
     if args.summary:
         summarize()

@@ -1,0 +1,10 @@
+{
+  "technique": "sample",
+  "updated": "2026-11-30 19:05:17",
+  "completed": 52,
+  "remaining": 0,
+  "minutes_each": 0.23,
+  "eta_hours": 0.0,
+  "cost_usd": 0.2943,
+  "last": "psf/requests#7205 qwen-coder-32b -> applied"
+}

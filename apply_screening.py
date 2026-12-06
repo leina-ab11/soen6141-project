@@ -2,7 +2,7 @@
 """
 Apply the screening verdicts and freeze the benchmark.
 
-Reads screening.csv (filled in by hand), checks it is complete, and
+Reads screening_verdicts_frozen.csv (filled in by hand), checks it is complete, and
 writes the final instance set plus a record of what was excluded and
 why. The exclusion record is part of the benchmark, not bookkeeping:
 a benchmark whose author cannot say what was left out is not one you
@@ -13,14 +13,14 @@ languages, so a cross-language comparison is not dominated by one
 project.
 
 Outputs:
-  screened.csv          the benchmark: instances kept after screening
+  benchmark_frozen.csv          the benchmark: instances kept after screening
   screening_drops.csv   everything excluded, with the reason given
   screening_report.md   counts to paste into the report
 
 Usage:
-  python screen_apply.py                      # check + report only
-  python screen_apply.py --cap 8              # max 8 per repository
-  python screen_apply.py --cap 8 --balance    # also match language totals
+  python apply_screening.py                      # check + report only
+  python apply_screening.py --cap 8              # max 8 per repository
+  python apply_screening.py --cap 8 --balance    # also match language totals
 """
 
 import argparse
@@ -30,8 +30,8 @@ import random
 import re
 import sys
 
-IN = "screening.csv"
-KEPT = "screened.csv"
+IN = "screening_verdicts_frozen.csv"
+KEPT = "benchmark_frozen.csv"
 DROPPED = "screening_drops.csv"
 REPORT = "screening_report.md"
 SEED = 6141          # fixed so the selection is reproducible
@@ -55,12 +55,12 @@ def write(path, rows):
 def join_validated(rows):
     """
     Carry merge_commit, test_files and the rest across from the validation
-    output. screening.csv was written for human reading and drops them, but
+    output. screening_verdicts_frozen.csv was written for human reading and drops them, but
     the experiment runner cannot set up an instance without them.
     """
     import os
     ref = {}
-    for f in ("validated.csv", "validated_csharp.csv"):
+    for f in ("validated_python.csv", "validated_csharp_pass1.csv"):
         if not os.path.exists(f):
             continue
         with open(f, newline="", encoding="utf-8") as fh:
@@ -82,7 +82,7 @@ def join_validated(rows):
             if k in v and not r.get(k):
                 r[k] = v[k]
     if missing:
-        print(f"WARNING: {len(missing)} row(s) had no match in validated.csv:")
+        print(f"WARNING: {len(missing)} row(s) had no match in validated_python.csv:")
         for m in missing[:8]:
             print(f"  {m}")
         print("  Those instances cannot be run. Check the repo and PR number.")
@@ -132,7 +132,7 @@ def main():
             print(f"  {r['repo']} #{r['pr_number']}  {r['title'][:55]}  -> {r['verdict']}")
         if len(unchecked) > 15:
             print(f"  ... and {len(unchecked) - 15} more")
-        sys.exit("\nThe verdicts in screening.csv are a first pass, not your decision.\n"
+        sys.exit("\nThe verdicts in screening_verdicts_frozen.csv are a first pass, not your decision.\n"
                  "Read each row, correct it where you disagree, and put y in 'checked'.")
 
     noreason = [r for r in rows

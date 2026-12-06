@@ -1,240 +1,448 @@
-# One Pipeline, Two Languages
+# One Pipeline, Two Languages: A Program Repair Benchmark in Python and C#
 
-A program repair benchmark built by a single pipeline and pointed at **Python**
-and **C#**, with no rule changed between the two arms.
+**Leina Abdelwahab** (40356770) · Gina Cody School of Engineering and Computer
+Science, Concordia University
+SOEN 6141 — AI-Driven Software Improvement and Repair, Fall 2026
 
-SOEN 6141 — AI-Driven Software Improvement and Repair · Concordia University,
-Fall 2026 · Leina Abdelwahab (40356770)
-
-**Report:** [`report/report.pdf`](report/report.pdf) — build with `cd report && make`
+**Report:** [`report/report.pdf`](report/report.pdf) · **Slides:** [`docs/slides.pdf`](docs/slides.pdf)
 
 ---
 
-## What this is
+## 1. Overview
 
-A repair benchmark is a fixed set of broken programs plus an automatic way to
-decide whether a proposed fix is correct. This one contains **70 instances
-across 11 repositories**, mined from merged pull requests, validated against a
-fail-to-pass oracle, and screened by hand with a written reason recorded for
-every rejection.
+This repository contains the artifact for a study of automated program repair
+(APR) benchmark construction. Its subject is methodological rather than
+technical: it asks what changes when a single benchmark-construction and
+evaluation pipeline is applied to two programming languages without
+modification.
 
-Existing benchmarks each cover one language and were each built by a different
-team using different rules, so a cross-language difference in repair results
-cannot be attributed to the language, the projects, or the pipeline. This
-project removes one of those three by using one pipeline for both arms. The
-question is not which language is easier to repair; it is *where in the process
-the language asserts itself.*
+Established repair benchmarks each target one language and were each produced
+by a different research group under different inclusion rules — Defects4J for
+Java, BugsInPy for Python, GitBug-Java for recent Java defects, SWE-bench for
+repository-level issues. A difference in repair performance observed across
+two such benchmarks is therefore confounded three ways: it may be attributable
+to the language, to the particular projects sampled, or to the construction
+pipeline itself. The published artifacts provide no means of separating these
+factors.
 
-### The three findings
+This study eliminates the third confound. One miner, one validation oracle,
+one screening protocol, one experimental harness, one prompt template and one
+patch parser were applied to a Python arm and a C# arm, with no rule altered
+between them. The research question is correspondingly narrow and empirically
+tractable: **at which stage of the benchmark lifecycle does the choice of
+language exert an effect?**
 
-1. **Construction.** The C# compiler rejected 7 non-bug candidates before any
-   test ran. In Python the identical pattern — a feature's new test run against
-   the old code — raises `ImportError`, which *is* a test failure, so the
-   fail-to-pass oracle accepts it. Python removed **zero** non-bugs
-   automatically; all 9 were caught by hand.
-2. **Calibration.** C# reaches a 41% baseline pass rate. Python returns
-   **zero** passes in 533 runs, despite 82% of its patches applying cleanly.
-3. **Technique.** At equal call budget, nothing beat simply retrying. Telling
-   the model *which check its patch failed* was worth **0 points** — the same
-   15 of 27. This replicated on 21 independent instances as the identical raw
-   count (15 of 63 both times).
+The resulting benchmark comprises **70 instances drawn from 11 repositories**,
+each validated against a fail-to-pass oracle and screened manually, with a
+documented exclusion rationale recorded for every rejected candidate. Fifty-
+three instances were frozen prior to any model execution. Evaluation covers
+three open-weight language models under six configurations, totalling 1,554
+runs at a marginal cost of US$2.83.
 
-One mechanism explains the first three: the compile step turns vague, late
-failures into precise, early ones.
+## 2. Contributions
 
-### Two things that qualify the numbers
+**C1 — A two-language repair benchmark produced by a single pipeline.** 70
+instances across 11 repositories, mined from merged pull requests dated after
+every evaluated model's training cutoff, with full provenance from candidate
+through rejection or inclusion.
 
-- **Malformed edit markers barely matter.** Across 906 runs they were the sole
-  cause of failure in **8 (0.9%)**. Patches recovered from malformed markers
-  passed at 16% against 13% for well-formed ones. Format compliance and repair
-  ability are different skills — see `analyze_markers.py`.
-- **A quarter of the passes are not repairs.** All 23 distinct passing C#
-  patches were read against the developer's own fix: 15 correct, 4 overfitted,
-  4 divergent. Reported pass rates are upper bounds —
-  see [`docs/verification_passing_patches.md`](docs/verification_passing_patches.md).
+**C2 — Evidence that compilation functions as a screening oracle.** In the C#
+arm the compiler rejected seven non-defect candidates before any test
+executed. In Python the structurally identical candidates satisfied the
+fail-to-pass criterion and required manual removal. The language therefore
+determines benchmark composition prior to any model being involved.
 
----
+**C3 — A null result on repair technique at matched budget.** Under equal call
+budgets, no configuration outperformed repeated sampling. Supplying the model
+with the identity of the check its previous patch failed yielded no
+improvement whatsoever. The result replicated on an independent set of 21
+instances at identical raw counts.
 
-## Reproducing the numbers
+**C4 — A separation of edit-format compliance from repair capability.**
+Malformed edit markers were the sole cause of failure in 8 of 906 runs (0.9%).
+Patches recovered from malformed output succeeded at a marginally higher rate
+than well-formed output, demonstrating that strict-format scoring measures a
+property of the parser rather than of the model.
 
-Everything quoted in the report is recomputed from the committed CSVs:
+**C5 — Manual verification of patch correctness.** All 23 distinct passing C#
+patches were compared against the corresponding developer fix. Four were
+overfitted to their tests, indicating that reported pass rates overstate
+repair by approximately one quarter.
+
+## 3. Methodology
+
+### 3.1 Mining
+
+Merged pull requests were retrieved from the GitHub API within a fixed date
+window and retained where they modified at least one test file and at least
+one non-test source file, with no more than 50 source lines changed. Test
+files were identified by path convention; generated artifacts (`obj/`, `bin/`,
+`*.Designer.cs`, `AssemblyInfo.cs`) were excluded from the source count.
+
+The Python arm covers `pallets/click`, `Textualize/rich` and `psf/requests`
+over January–September 2026. The C# arm covers ten repositories over June
+2025–November 2026. Both windows fall entirely after the training cutoffs of
+all three evaluated models (December 2023 and June 2024), which constitutes
+the study's contamination control. This is a property of the sampling frame
+rather than a post-hoc argument.
+
+### 3.2 Validation
+
+Each candidate was subjected to the fail-to-pass oracle introduced by
+Defects4J and adopted by BugsInPy. The procedure checks out the parent of the
+merge commit, applies only the pull request's test files, and requires those
+tests to fail; it then checks out the merge commit and requires the same tests
+to pass. Both conditions must hold. Of 303 candidates, 109 satisfied the
+criterion; each rejection was recorded with a machine-readable reason.
+
+Two adaptations were required for the C# arm. Because `dotnet test` selects
+tests by name rather than by path, test files were parsed for `[Fact]`,
+`[Theory]`, `[Test]` and `[TestMethod]` attributes and a filter expression
+constructed from the discovered method names. Because test projects commonly
+multi-target, the harness reads `TargetFrameworks` and pins build and test
+execution to the highest framework for which a runtime is installed.
+Additionally, `NuGetAudit` was disabled: the audit consults a live advisory
+database, which would otherwise make oracle outcomes a function of the
+execution date rather than of the code under test.
+
+### 3.3 Screening
+
+The fail-to-pass criterion cannot discriminate a defect repair from a feature
+addition, since a newly added feature's test also fails before and passes
+after. All 109 validated diffs were therefore examined manually and
+classified, with feature additions, refactorings, dependency updates and CI
+modifications excluded. Seventy instances were retained. Exclusion rationales
+are recorded in `screening_drops.csv` and `screening_report.md`.
+
+### 3.4 Localisation and freezing
+
+For each retained instance, `git diff -U0 <merge>~1 <merge>` identifies the
+lines modified by the developer's fix; each hunk is expanded to the enclosing
+declaration ±70 lines. This region, rather than the complete file, is supplied
+in the prompt. The study therefore assumes **perfect fault localisation**: the
+model is informed where the defect resides and need only produce the
+correction. This renders the task easier than unassisted APR and is disclosed
+as a limiting assumption rather than defended as a design decision.
+
+The benchmark was frozen at 53 instances (44 Python, 9 C#) before any model
+call was issued. The remaining 17 C# instances were mined and screened
+subsequently and are reported exclusively as an independent replication; they
+are never pooled with the frozen set. Admitting instances mid-experiment, when
+model performance on candidate instances is already observable, would
+constitute selection on the outcome.
+
+### 3.5 Experimental design
+
+Three open-weight models were evaluated via OpenRouter: Qwen2.5-Coder-32B,
+Phi-4 (14B) and Llama-3.3-70B. Temperature was fixed at 0 except for the
+sampling configuration, which requires 0.8 to yield distinct draws. All
+configurations were allotted an identical call budget of three, so that the
+comparison isolates technique rather than compute.
+
+| configuration | calls | prompt content |
+|---|---|---|
+| `baseline+no-test-output` | 1 | issue title and localised defective region (ablation) |
+| `baseline` | 1 | the above plus failing test output |
+| `context` | 1 | baseline plus the failing test's own source |
+| `sample` | 3 | three independent draws; first passing patch accepted |
+| `feedback+blind-retry` | 3 | three turns in one conversation (ablation) |
+| `feedback` | 3 | the above plus the identity of the failed check |
+
+Patches are returned as `<<<<<<< SEARCH / ======= / >>>>>>> REPLACE` blocks and
+matched against the source in four tiers: exact, trailing-whitespace,
+re-indented and whitespace-only. A search string matching more than once is
+rejected as `ambiguous` rather than resolved heuristically.
+
+Outcomes are recorded at three tiers: `applied` (a patch was constructed and
+written), `compiled` (the project still builds) and `passed` (the target tests
+succeed). The intermediate tier exists only in the C# arm; in Python it is
+recorded as empty and never as a pass. This asymmetry is an object of study,
+not a deficiency in the data.
+
+## 4. Results
+
+### 4.1 Construction (C2)
+
+| | Python | C# | total |
+|---|---|---|---|
+| candidates mined | 72 | 231 | 303 |
+| satisfied the oracle | 52 | 57 | 109 |
+| retained after screening | 44 | 26 | **70** |
+| frozen before evaluation | 44 | 9 | **53** |
+| added subsequently (replication) | 0 | 17 | 17 |
+
+Seven C# candidates were rejected at the build step, before any test executed,
+because the newly added test invoked an API that the fix itself introduced.
+The Python arm rejected no candidate automatically: the equivalent test raises
+`ImportError`, which the oracle correctly interprets as a failure, so such
+candidates pass validation and must be identified by manual inspection.
+
+### 4.2 Calibration (floor effect in the Python arm)
+
+| | Python | C# | C# replication |
+|---|---|---|---|
+| runs | 528 | 162 | 189 |
+| patch applied | 82% | 94% | 88% |
+| of applied, failed to compile | — | 13% | 32% |
+| passed | **0%** | 48% | 23% |
+
+Across 533 Python runs — four configurations, three models, 44 instances, plus
+a five-instance probe using a substantially more capable model — no patch
+repaired a defect. This is not attributable to harness failure: 82% of those
+patches parsed and applied cleanly. Two confounds were tested and rejected.
+Training contamination is excluded by the sampling window. Instance size is
+excluded by restriction: Python remains at 0 of 132 runs over the 11 instances
+whose fixes span five lines or fewer.
+
+The consequence is that the Python arm cannot rank techniques, since a floor
+effect at zero renders all configurations tied. The technique comparison
+therefore rests on the C# arm alone.
+
+### 4.3 Technique at matched budget (C3)
+
+| configuration | calls | passed | rate |
+|---|---|---|---|
+| baseline, no test output | 1 | 10/27 | 37% |
+| baseline | 1 | 11/27 | 41% |
+| context | 1 | 13/27 | 48% |
+| sample | 3 | 14/27 | 52% |
+| blind retry | 3 | 15/27 | 56% |
+| feedback (told which check failed) | 3 | 15/27 | **56%** |
+
+Pass rate increases with the number of attempts. The final two rows are
+identical: both issue three calls within one conversation, and the difference
+between them is that the latter also reports which check the previous patch
+failed. That information produced no improvement.
+
+The result was replicated on 21 C# instances not used during harness
+development, across 189 runs: baseline 13/63 (21%), blind retry 15/63 (24%),
+feedback 15/63 (24%). The equality replicated at identical raw counts. The
+magnitudes did not replicate — baseline fell from 41% to 21% — so the claim
+advanced is the ordering and the equality, not the levels.
+
+The interpretation offered is that these models permute rather than diagnose:
+retrying is effective because it resamples the output distribution, whereas
+diagnostic feedback is not exploited. A caveat applies: the retry message
+names the failing check only and omits the compiler diagnostic, so the finding
+concerns this level of feedback specifically.
+
+### 4.4 Format compliance versus repair capability (C4)
+
+| | runs | applied | passed |
+|---|---|---|---|
+| markers well-formed | 758 | 87% | 13% |
+| markers malformed | 148 | 81% | **16%** |
+
+Malformed markers occurred in 16% of runs and were heavily concentrated in one
+model (Llama 46%, Phi-4 2%, Qwen 1%). Of the 148 affected runs, 28 failed to
+apply, and only 8 of those failed because no block could be recovered; the
+remainder failed on quoting, which is also the dominant failure mode of
+well-formed output. An earlier harness revision that enforced strict marker
+syntax ranked the largest model last; admitting recoverable output moved it
+from 20% to 60% on C#.
+
+A complementary concern — that a marker-like line in the supplied source might
+be echoed back and mis-parsed — was tested by scanning all 1,936 saved replies
+with the harness parser. No such collision occurred, and the construction
+procedure precludes the only realistic source of one.
+
+### 4.5 Patch correctness (C5)
+
+| verdict | patches | runs |
+|---|---|---|
+| correct (equivalent to the developer fix) | 15 | 22 |
+| overfitted (defect remains reachable) | 4 | 8 |
+| divergent (differs outside the test) | 4 | 4 |
+| **total** | **23** | **34** |
+
+Verification was restricted to single-call configurations, for which the saved
+file is unambiguously the patch that passed. Weighted by run, 24% of passing
+runs carried an overfitted patch; deflating the 41% baseline accordingly
+yields approximately 31% genuine repair.
+
+The property predicting overfitting is a property of the test rather than of
+the model. Instances whose tests assert a specific value produced no
+overfitted patch; the two instances whose tests assert the absence of a
+symptom produced all of them. Full per-patch reasoning is given in
+[`docs/verification_passing_patches.md`](docs/verification_passing_patches.md).
+
+## 5. Reproduction
 
 ```bash
-python report_numbers.py          # every figure in the report
-python analyze.py --md            # the three outcome tiers, by technique and model
-python analyze_markers.py         # the malformed-marker analysis
-python verify_patches.py          # rebuild the patch / developer-fix pairs
-python verify_finding1.py         # the construction asymmetry, against the data
+pip install -r requirements.txt     # requests, python-dotenv
+cp .env.example .env                # add GITHUB_TOKEN and OPENROUTER_API_KEY
 ```
 
-Only `verify_patches.py` needs the network (it fetches each developer fix from
-the merge commit); pass `--no-fetch` to reuse `devfix/`.
+`.env` is excluded from version control; no credential is committed.
+Re-executing the experiments additionally requires Python 3.11+ and, for the
+C# arm, the .NET SDK.
 
-### Setup
+Every quantity reported in the report and above is recomputed from the
+committed data by the following, which require no network access and no API
+credentials:
 
 ```bash
-pip install -r requirements.txt          # requests, python-dotenv
-cp .env.example .env                     # then add your own keys
+python report_numbers.py                  # all figures cited in the report
+python analyze_results.py --md            # outcome tiers by technique and model
+python analyze_markers.py                 # the malformed-marker analysis
+python verify_construction_asymmetry.py   # the construction asymmetry (C2)
+python verify_passing_patches.py --no-fetch   # patch/developer-fix pairs (C5)
 ```
 
-`.env` is gitignored and holds `GITHUB_TOKEN` (mining) and `OPENROUTER_API_KEY`
-(experiments). No credential is committed. Re-running the experiments needs
-Python 3.11+ and, for the C# arm, the .NET SDK.
+Omitting `--no-fetch` from the last command re-retrieves each developer fix
+from its merge commit.
 
----
+## 6. Repository structure
 
-## The pipeline
+Scripts resolve data files by bare filename relative to the repository root;
+relocating them requires corresponding edits to the scripts.
 
-```
-GitHub PRs ──► candidates ──► validated ──► screened ──► frozen ──► results
-   mining        oracle        by hand      localised    + runs
-     303           109            70           53         1,554
-```
+### Pipeline
 
 | stage | script | output |
 |---|---|---|
-| 1. Mine | `mine_prs_python.py`, `mine_prs_csharp.py` | `candidates*.csv` |
-| 2. Validate (fail-to-pass oracle) | `validate_candidates.py`, `validate_candidates_csharp.py` | `validated*.csv`, `drops*.csv` |
-| 3. Gather screening evidence | `screen_evidence.py` | `evidence_v2.md` |
-| 4. Apply screening verdicts | `screen_apply.py`, `apply_screen_v2.py` | `screened*.csv`, `screening_drops.csv` |
-| 5. Run experiments | `run_experiments.py` | `results*.csv`, `patches/` |
-| 6. Analyse | `analyze.py`, `analyze_markers.py`, `verify_patches.py`, `report_numbers.py` | tables in the report |
+| Mining | `mine_prs_python.py`, `mine_prs_csharp.py` | `candidates_*.csv` |
+| Validation | `validate_candidates_python.py`, `validate_candidates_csharp.py` | `validated_*.csv`, `drops_*.csv` |
+| Screening evidence | `gather_screening_evidence.py`, `build_screening_worksheet.py` | `screening_queue.csv`, `screening_evidence_expansion.md` |
+| Screening application | `apply_screening.py`, `apply_screening_expansion.py` | `benchmark_*.csv`, `screening_drops.csv` |
+| Expansion assembly | `build_expansion_benchmark.py` | `benchmark_expansion_draft.csv` |
+| Preflight | `check_setup.py`, `check_expansion_setup.py` | — |
+| Experiments | `run_experiments.py` | `results_*.csv`, `patches/` |
+| Analysis | `analyze_results.py`, `analyze_markers.py`, `verify_passing_patches.py`, `verify_construction_asymmetry.py`, `report_numbers.py` | the tables above |
 
-**Stage 2 — the oracle.** Check out the parent of the merge commit; copy in
-*only* the PR's test files; run them and require failure; check out the merge
-commit; run them again and require success. Both must hold. This is the
-Defects4J / BugsInPy criterion.
+`run_experiments.py` derives its default output file from `--lang`
+(`results_python.csv`, `results_csharp.csv`), so the two arms cannot write to a
+common file; `--results` overrides this.
 
-**Stage 4 — screening.** The oracle cannot tell a bug fix from a feature: a new
-feature's test also fails before and passes after. Every validated diff was
-read by hand. Reasons for all rejections are in `screening_drops.csv` and
-`screening_report.md`.
+### Benchmark data
 
-**Stage 5 — localisation.** `git diff -U0 <merge>~1 <merge>` gives the lines
-the developer's fix touched; each hunk is grown to the enclosing declaration
-±70 lines. That region, not the whole file, goes in the prompt. This is
-*perfect fault localisation* — a disclosed assumption that makes the task
-easier than real APR.
-
----
-
-## The data files
-
-The scripts read these by bare filename from the repository root, so **do not
-move them** without updating the scripts.
-
-### Benchmark
-
-| file | rows | what |
+| file | rows | contents |
 |---|---|---|
-| `candidates.csv` | 72 | mined Python PRs |
-| `candidates_csharp.csv` | 30 | mined C#, first pass |
-| `candidates_csharp_v2.csv` | 201 | mined C#, expansion |
-| `candidates_csharp_v3.csv` | 138 | expansion after dropping Humanizer |
-| `validated.csv` / `validated_csharp.csv` / `validated_v2.csv` | 52 / 10 / 47 | passed the oracle |
-| `drops.csv` / `drops_csharp.csv` / `drops_v2.csv` | 20 / 20 / 93 | rejected, each with a reason |
-| `screening.csv` | 62 | hand verdicts, frozen set |
-| `screened.csv` | **53** | **the frozen benchmark** (44 Python + 9 C#) |
-| `screened_final.csv` | **70** | **the full benchmark** (44 Python + 26 C#) |
+| `candidates_python.csv` | 72 | mined Python pull requests |
+| `candidates_csharp_pass1.csv` | 30 | mined C#, first pass |
+| `candidates_csharp_pass2_raw.csv` | 201 | mined C#, expansion, before repository exclusion |
+| `candidates_csharp_pass2.csv` | 138 | mined C#, expansion, after excluding Humanizer |
+| `validated_python.csv` | 52 | satisfied the oracle |
+| `validated_csharp_pass1.csv` | 10 | satisfied the oracle |
+| `validated_csharp_pass2.csv` | 47 | satisfied the oracle |
+| `drops_python.csv` | 20 | rejected at validation, with reason |
+| `drops_csharp_pass1.csv` | 20 | rejected at validation, with reason |
+| `drops_csharp_pass2.csv` | 93 | rejected at validation, with reason |
+| `screening_verdicts_frozen.csv` | 62 | manual verdicts, frozen set |
+| `screening_drops.csv` | — | rejected at screening, with rationale |
+| `benchmark_frozen.csv` | **53** | **the frozen benchmark** (44 Python, 9 C#) |
+| `benchmark_expansion_draft.csv` | 74 | intermediate; frozen set plus expansion candidates |
+| `benchmark_full.csv` | **70** | **the complete benchmark** (44 Python, 26 C#) |
 
-### Results
+### Experimental results
 
-| file | runs | what |
+| file | runs | contents |
 |---|---|---|
-| `results.csv` | 528 | **Python** main experiment, 4 techniques × 3 models × 44 |
-| `results_csharp.csv` | 162 | **C#** main experiment, 6 configurations × 3 models × 9 |
-| `results_expanded.csv` | 216 | C# replication (189 after screening, on 21 instances) |
-| `results_title_only.csv` | 415 | ablation: title only, no buggy code |
-| `results_title_only_csharp.csv` | 60 | the same, C# |
-| `results_unscreened.csv` | 168 | pre-screening run, superseded |
-| `results_probe.csv` | 5 | a far stronger model on 5 Python instances |
+| `results_python.csv` | 528 | Python main experiment: 4 configurations × 3 models × 44 instances |
+| `results_csharp.csv` | 162 | C# main experiment: 6 configurations × 3 models × 9 instances |
+| `results_csharp_replication.csv` | 216 | C# replication (189 after screening, over 21 instances) |
+| `results_ablation_title_only_python.csv` | 415 | ablation: issue title supplied without defective code |
+| `results_ablation_title_only_csharp.csv` | 60 | the same ablation, C# |
+| `results_prescreening_superseded.csv` | 168 | executed before screening completed; superseded |
+| `results_probe_deepseek.csv` | 5 | a substantially stronger model on five Python instances |
 
-> **`results.csv` is Python only and `results_csharp.csv` is C#.**
-> `run_experiments.py` writes to `results.csv` by default, so pass
-> `--results results_csharp.csv` for the C# arm. Both arms writing the same
-> default is what caused a branch merge to silently drop the C# file; it was
-> recovered in commit `1864db0`.
+Columns: `applied`, `compiled` and `passed` record the three outcome tiers;
+`format_strict` records marker compliance independently of whether a patch was
+recoverable; `match_mode` records which of the four matching tiers applied the
+patch; `reason` records the failure cause.
 
-Outcome columns: `applied` (a patch was built and written), `compiled` (the
-project still builds — **C# only**, blank in Python by design) and `passed`
-(the target tests pass). `format_strict` records whether the reply obeyed the
-exact marker syntax, separately from whether a patch could be built from it.
-`match_mode` records which of the four matching tiers applied the patch.
+`patches/` holds all 1,936 saved model replies, named
+`<lang>_<repo>_<pr>_<model>_<configuration>[_a<n>|_s<n>].txt`. `devfix/`
+holds the developer fix for each verified instance as a unified diff.
 
-### Raw model output
+### Documents
 
-`patches/` holds all **1,936** saved replies, named
-`<lang>_<repo>_<pr>_<model>_<technique>[_a<n>|_s<n>].txt`. `devfix/` holds the
-developer's own fix for each verified instance, as a diff.
-
----
-
-## Experimental design
-
-Three open-weight models through OpenRouter: **Qwen2.5-Coder-32B**,
-**Phi-4 (14B)**, **Llama-3.3-70B**. Temperature 0 except sampling (0.8, which
-it needs to produce distinct draws). Equal call budget of 3 everywhere, so the
-comparison is between ideas rather than amounts of compute.
-
-| configuration | calls | what it adds |
-|---|---|---|
-| `baseline` | 1 | issue title, localised buggy region, failing test output |
-| `baseline+no-test-output` | 1 | baseline minus the test output (ablation) |
-| `context` | 1 | plus the failing test's own source |
-| `sample` | 3 | three independent draws, first passing patch wins |
-| `feedback+blind-retry` | 3 | three turns in one conversation (ablation) |
-| `feedback` | 3 | the same, plus a message naming which check failed |
-
-Patches come back as `<<<<<<< SEARCH / ======= / >>>>>>> REPLACE` blocks and
-are matched in four tiers — exact, trailing whitespace, re-indented,
-whitespace-only. A search string matching more than once is refused as
-`ambiguous`, never guessed.
-
-Total: **1,554 runs, 8.2M input and 0.66M output tokens, \$2.83.**
-
----
-
-## Documents
-
-| file | what |
+| file | contents |
 |---|---|
-| [`report/report.tex`](report/report.tex) | the final report (IEEE conference format) |
-| [`docs/verification_passing_patches.md`](docs/verification_passing_patches.md) | every passing patch read against the developer's fix |
-| [`docs/method-qa.md`](docs/method-qa.md) | method questions and answers, in detail |
+| [`report/report.tex`](report/report.tex), `report/report.pdf` | the final report, IEEE conference format |
 | [`docs/slides.pdf`](docs/slides.pdf) | the final presentation, 12 slides |
-| [`docs/screening_v2.md`](docs/screening_v2.md) | screening notes for the expansion |
-| `screening_report.md` | generated: the screening funnel |
-| `analysis.md` | generated: outcome tiers by technique and model |
-| `review_passing_patches.md` | generated: patch / developer-fix pairs |
-| `finding1_evidence.md` | generated: the construction asymmetry, checked against the data |
+| [`docs/verification_passing_patches.md`](docs/verification_passing_patches.md) | per-patch correctness analysis (C5) |
+| [`docs/method-qa.md`](docs/method-qa.md) | methodological questions and answers |
+| [`docs/screening_notes_expansion.md`](docs/screening_notes_expansion.md) | screening notes for the expansion set |
+| `screening_report.md` | generated: the construction funnel |
+| `analysis_outcomes.md` | generated: outcome tiers by configuration and model |
+| `evidence_construction_asymmetry.md` | generated: C2 checked against the data |
+| `review_passing_patches.md` | generated: patch and developer-fix pairs |
+| `failure_taxonomy_python.json` | classification of Python failure modes |
 
----
+## 7. Threats to validity
 
-## Known limitations
+Stated in full in Section VI of the report; summarised here.
 
-Stated in full in Section VI of the report. The short version:
+**Statistical power.** Nine C# instances across three models places every
+main-experiment figure on 27 runs, where a single changed outcome moves a
+percentage by 3.7 points. The 21-instance replication reduces this to 1.6
+points. One run was executed per configuration at temperature 0, so no
+variance estimate is available; technique differences are reported as
+descriptive and no significance is claimed.
 
-- **Nine C# instances × three models** means every main-experiment figure rests
-  on 27 runs; one changed outcome moves a percentage by 3.7 points.
-- **Different repositories** — 3 Python against 8 C#, chosen separately.
-  *Nothing here can be attributed to the language itself.*
-- **Python is uniformly zero**, so that arm cannot rank techniques at all.
-- **One run per configuration at temperature 0** — no variance estimate, so
-  technique differences are descriptive and no significance is claimed.
-- **The retry message is terse.** It names the failing check and does not
-  include the compiler diagnostic. The null result is about *this* level of
-  feedback.
-- **Disclosed assumptions**: perfect fault localisation, tolerant matching,
-  lenient marker parsing, and `NuGetAudit` disabled for reproducibility (the
-  audit consults a live advisory database, which would make oracle outcomes
-  depend on the date you run them).
-- **One suite is flaky.** Two identical Polly patches produced
-  `regression_in_suite` and `PASSED` on separate runs.
+**Repository confound.** Three Python repositories are compared against eight
+C# repositories, selected independently and maintained by different teams
+under different testing conventions. No finding here can be attributed to the
+language in isolation. Matched repository pairs across languages constitute
+the design required to support such a claim and are proposed as future work.
 
-## AI assistance
+**Floor effect.** The Python arm returns zero uniformly and therefore
+contributes nothing to the technique comparison.
 
-Disclosed in full at the end of the report, as the course policy requires.
-Claude (Anthropic) assisted with scripting, debugging, analysis tooling and
-writing. The research question, the experimental design, all 109 screening
-verdicts, and the correctness judgements in the patch verification are the
-author's own.
+**Sampling bias.** Source changes were capped at 50 lines and only pull
+requests introducing a test are eligible, so large fixes and untested fixes
+are excluded by construction. All eleven repositories are widely used,
+well-tested libraries.
+
+**Disclosed assumptions.** Perfect fault localisation, tolerant patch
+matching, lenient marker parsing and disabled NuGet auditing each render the
+task easier or the results more reproducible than a strict formulation would
+permit. Each is recorded as a column in the results so that its effect can be
+isolated.
+
+**Oracle reliability.** One repository's suite proved non-deterministic: two
+identical Polly patches produced `regression_in_suite` and `PASSED` on
+separate executions. Test flakiness is a recognised hazard of
+repository-derived benchmarks and was not systematically quantified.
+
+**Unmatched temperature.** The sampling configuration runs at temperature 0.8
+while all others run at 0, which is necessary for distinct draws but means
+that row is not budget-matched in every respect.
+
+**Partial verification.** Patch correctness was assessed for single-call
+configurations only; overfitting rates under retry and sampling are unknown.
+
+## 8. References
+
+1. R. Just, D. Jalali and M. D. Ernst. Defects4J: A database of existing
+   faults to enable controlled testing studies for Java programs. *ISSTA*,
+   2014.
+2. R. Widyasari et al. BugsInPy: A database of existing bugs in Python
+   programs to enable controlled testing and debugging studies. *ESEC/FSE*,
+   2020.
+3. A. Silva, N. Saavedra and M. Monperrus. GitBug-Java: A reproducible
+   benchmark of recent Java bugs. *MSR*, 2024.
+4. C. E. Jimenez et al. SWE-bench: Can language models resolve real-world
+   GitHub issues? *ICLR*, 2024.
+5. I. Bouzenia, P. Devanbu and M. Pradel. RepairAgent: An autonomous,
+   LLM-based agent for program repair. *ICSE*, 2025.
+6. Z. Qi, F. Long, S. Achour and M. Rinard. An analysis of patch plausibility
+   and correctness for generate-and-validate patch generation systems.
+   *ISSTA*, 2015.
+7. E. K. Smith, E. T. Barr, C. Le Goues and Y. Brun. Is the cure worse than
+   the disease? Overfitting in automated program repair. *ESEC/FSE*, 2015.
+
+The complete bibliography appears in the report.
+
+## 9. Disclosure of AI assistance
+
+In accordance with the course policy, the use of generative AI is disclosed in
+full in the report. In summary: Claude (Anthropic) was used as a programming
+and writing assistant for script development and debugging, for the design of
+the tolerant matching scheme, for the analysis tooling, for the structure and
+prose of the report, and as a reviewer of this repository. The research
+question, the experimental design, all 109 screening verdicts and the patch
+correctness judgements of Section 4.5 are the author's own work. The three
+evaluated models are the subjects of the experiment and had no role in
+producing the analysis.

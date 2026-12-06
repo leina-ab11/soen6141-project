@@ -9,7 +9,7 @@ make the run resume over bad rows, a token with a space after the '='.
 Exits non-zero if anything is wrong, so the batch file can stop before
 spending hours. Run it from the project folder:
 
-    python check_expanded.py
+    python check_expansion_setup.py
 """
 
 import csv
@@ -29,8 +29,8 @@ def check(cond, good, why):
 
 
 # ---- the benchmark -------------------------------------------------------
-B = Path("screened_expanded.csv")
-if check(B.exists(), f"{B} present", f"{B} MISSING - run: python build_expanded.py"):
+B = Path("benchmark_expansion_draft.csv")
+if check(B.exists(), f"{B} present", f"{B} MISSING - run: python build_expansion_benchmark.py"):
     rows = list(csv.DictReader(B.open(newline="", encoding="utf-8")))
     cs = [r for r in rows if r.get("lang") == "csharp"]
     check(len(rows) == 74, f"{B}: {len(rows)} instances (44 Python + 30 C#)",
@@ -57,17 +57,17 @@ if check(R.exists(), f"{R} present", f"{R} MISSING"):
     check("def timed_out" in src, "run_experiments.py distinguishes timeouts",
           "run_experiments.py is STALE (no timed_out helper) - overwrite it")
 
-A = Path("analyze.py")
+A = Path("analyze_results.py")
 if check(A.exists(), f"{A} present", f"{A} MISSING"):
     src = A.read_text(encoding="utf-8", errors="replace")
-    check("glob.glob" in src, "analyze.py globs validated*.csv for fix sizes",
-          "analyze.py is STALE (load_sizes hard-codes two filenames) - "
+    check("glob.glob" in src, "analyze_results.py globs validated*.csv for fix sizes",
+          "analyze_results.py is STALE (load_sizes hard-codes two filenames) - "
           "overwrite it, or sections 4 and 5 silently drop 21 instances")
-    check("--benchmark" in src, "analyze.py has --benchmark",
-          "analyze.py is STALE (no --benchmark flag) - overwrite it")
+    check("--benchmark" in src, "analyze_results.py has --benchmark",
+          "analyze_results.py is STALE (no --benchmark flag) - overwrite it")
 
 # ---- a clean start -------------------------------------------------------
-RES = Path("results_expanded.csv")
+RES = Path("results_csharp_replication.csv")
 if RES.exists():
     n = sum(1 for _ in csv.DictReader(RES.open(newline="", encoding="utf-8")))
     bad.append(f"{RES} still exists with {n} row(s). Those were written by the "

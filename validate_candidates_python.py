@@ -13,14 +13,14 @@ A candidate is VALIDATED only if both expectations hold.
 Everything else is dropped, with the reason recorded.
 
 Outputs:
-  validated.csv  - instances that passed the oracle
-  drops.csv      - everything else, with a reason column
-  validation.log - full command output for debugging
+  validated_python.csv  - instances that passed the oracle
+  drops_python.csv      - everything else, with a reason column
+  validation_python.log - full command output for debugging
 
 Usage:
-  python validate_candidates.py                 # all candidates
-  python validate_candidates.py --limit 5       # try 5 first (do this first!)
-  python validate_candidates.py --repo pallets/click
+  python validate_candidates_python.py                 # all candidates
+  python validate_candidates_python.py --limit 5       # try 5 first (do this first!)
+  python validate_candidates_python.py --repo pallets/click
 """
 
 import argparse
@@ -32,10 +32,10 @@ import sys
 import time
 from pathlib import Path
 
-CANDIDATES = Path("candidates.csv")
-VALIDATED = Path("validated.csv")
-DROPS = Path("drops.csv")
-LOGFILE = Path("validation.log")
+CANDIDATES = Path("candidates_python.csv")
+VALIDATED = Path("validated_python.csv")
+DROPS = Path("drops_python.csv")
+LOGFILE = Path("validation_python.log")
 WORKDIR = Path("work")          # clones + venvs live here
 TEST_TIMEOUT = 300              # seconds per pytest run
 INSTALL_TIMEOUT = 900           # seconds per pip install

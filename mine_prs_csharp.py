@@ -8,8 +8,8 @@ Same logic as the Python miner, adapted for C#:
   - also records whether the repo pins an SDK via global.json, which
     matters for whether an old commit will still build
 
-Writes candidates_csharp.csv with the same columns as the Python
-candidates.csv, plus `lang`, so the two stay separate but parallel.
+Writes candidates_csharp_pass1.csv with the same columns as the Python
+candidates_python.csv, plus `lang`, so the two stay separate but parallel.
 
 Usage:
   python mine_prs_csharp.py
@@ -40,7 +40,7 @@ REPOS = [
 ]
 
 MAX_SOURCE_LINES = 50
-OUTFILE = "candidates_csharp.csv"   # default; --out overrides
+OUTFILE = "candidates_csharp_pass1.csv"   # default; --out overrides
 
 # A .cs file is a test file if its path looks like a test project.
 # .NET convention is strong here: Foo.Tests/ , FooTests.cs , *.Test.cs
@@ -153,7 +153,7 @@ def main():
                          "repeat for several")
     ap.add_argument("--out", default=OUTFILE,
                     help="where to write the candidates (default "
-                         "candidates_csharp.csv). Use a different file to "
+                         "candidates_csharp_pass1.csv). Use a different file to "
                          "extend the benchmark without touching the frozen one.")
     args = ap.parse_args()
     since = datetime.strptime(args.since, "%Y-%m-%d")

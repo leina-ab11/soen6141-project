@@ -99,12 +99,12 @@ def main():
         print("No candidates found.")
         return
 
-    with open("candidates.csv", "w", newline="", encoding="utf-8") as fh:
+    with open("candidates_python.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=rows[0].keys())
         w.writeheader()
         w.writerows(rows)
 
-    print(f"\nTotal: {len(rows)} candidates -> candidates.csv")
+    print(f"\nTotal: {len(rows)} candidates -> candidates_python.csv")
     for repo in sorted({r["repo"] for r in rows}):
         print(f"  {repo}: {sum(1 for r in rows if r['repo'] == repo)}")
 

@@ -2,7 +2,7 @@
 """
 Validate mined C# bug-fix PRs against the fail-to-pass oracle.
 
-Mirrors validate_candidates.py, but for .NET:
+Mirrors validate_candidates_python.py, but for .NET:
 
   1. Check out the commit BEFORE the fix.
   2. Copy in the PR's test files from the merged commit.
@@ -28,8 +28,8 @@ is the thing C# gives you that Python does not, and the whole cross-language
 comparison rests on it, so it is captured from the very first run.
 
 Outputs:
-  validated_csharp.csv   instances that passed the oracle
-  drops_csharp.csv       everything else, with a reason
+  validated_csharp_pass1.csv   instances that passed the oracle
+  drops_csharp_pass1.csv       everything else, with a reason
   validation_csharp.log  full command output
 
 Usage:
@@ -47,9 +47,9 @@ import sys
 import time
 from pathlib import Path
 
-CANDIDATES = Path("candidates_csharp.csv")
-VALIDATED = Path("validated_csharp.csv")
-DROPS = Path("drops_csharp.csv")
+CANDIDATES = Path("candidates_csharp_pass1.csv")
+VALIDATED = Path("validated_csharp_pass1.csv")
+DROPS = Path("drops_csharp_pass1.csv")
 LOGFILE = Path("validation_csharp.log")
 WORKDIR = Path("work_csharp")
 
@@ -358,7 +358,7 @@ def main():
     ap.add_argument("--framework",
                     help="force one TFM for every instance, e.g. net10.0")
     ap.add_argument("--in", dest="infile", default=str(CANDIDATES),
-                    help="candidates CSV to read (default candidates_csharp.csv)")
+                    help="candidates CSV to read (default candidates_csharp_pass1.csv)")
     ap.add_argument("--out", default=str(VALIDATED),
                     help="where to write validated instances")
     ap.add_argument("--drops", default=str(DROPS),

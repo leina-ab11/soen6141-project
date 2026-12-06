@@ -1,6 +1,6 @@
 # Screening evidence
 
-21 candidates from `to_screen.csv`.
+21 candidates from `screening_queue.csv`.
 
 The suggestion below is **not the decision**. Each entry shows the
 project's own changelog wording, whether docs changed, and the linked

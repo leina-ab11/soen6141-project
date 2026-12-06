@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-Turn results.csv into the numbers the report needs.
+Turn results_python.csv into the numbers the report needs.
 
-Run on each machine, or on one machine after merging both results.csv files.
+Run on each machine, or on one machine after merging both results_python.csv files.
 
-  python analyze.py                 # print the analysis
-  python analyze.py --md            # also write analysis.md
+  python analyze_results.py                 # print the analysis
+  python analyze_results.py --md            # also write analysis_outcomes.md
 
 Sections:
   1. The three tiers, by technique and model
@@ -40,7 +40,7 @@ def load_sizes(benchmark=None):
     missing a size for.
 
     Globbing validated*.csv matters. Hard-coding two filenames meant any
-    instance mined later - validated_v2.csv - got no size, which silently
+    instance mined later - validated_csharp_pass2.csv - got no size, which silently
     dropped it from sections 4 and 5 rather than raising. A missing size has
     to be loud, so the count is reported below.
     """
@@ -68,16 +68,16 @@ def load_sizes(benchmark=None):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--md", action="store_true", help="also write analysis.md")
-    ap.add_argument("--results", default="results.csv")
+    ap.add_argument("--md", action="store_true", help="also write analysis_outcomes.md")
+    ap.add_argument("--results", default="results_python.csv")
     ap.add_argument("--screened", action="store_true",
                     help="keep only instances that survived manual screening "
-                         "(needs screened.csv). Headline numbers should use this: "
+                         "(needs benchmark_frozen.csv). Headline numbers should use this: "
                          "otherwise they include PRs you judged not to be bug fixes.")
-    ap.add_argument("--benchmark", default="screened.csv",
+    ap.add_argument("--benchmark", default="benchmark_frozen.csv",
                     help="instance file --screened filters against. Point this "
-                         "at screened_expanded.csv for the replication run, or "
-                         "the frozen screened.csv filters the new instances out.")
+                         "at benchmark_expansion_draft.csv for the replication run, or "
+                         "the frozen benchmark_frozen.csv filters the new instances out.")
     args = ap.parse_args()
 
     if not os.path.exists(args.results):
@@ -87,7 +87,7 @@ def main():
 
     if args.screened:
         if not os.path.exists(args.benchmark):
-            sys.exit(f"{args.benchmark} not found - run screen_apply.py first")
+            sys.exit(f"{args.benchmark} not found - run apply_screening.py first")
         keep = set()
         for r in csv.DictReader(open(args.benchmark, newline="", encoding="utf-8")):
             n = str(r["pr_number"]).strip()
@@ -231,7 +231,7 @@ def main():
         say("## 5. Size-matched comparison")
         say()
         say(f"Only {langs[0]} results in this file. Merge the other machine's")
-        say("results.csv and rerun to get the cross-language cut.")
+        say("results_python.csv and rerun to get the cross-language cut.")
         say()
 
     # ---- 6. taxonomy --------------------------------------------------------
@@ -260,8 +260,8 @@ def main():
     say()
 
     if args.md:
-        open("analysis.md", "w", encoding="utf-8").write("\n".join(out) + "\n")
-        print("\n-> analysis.md")
+        open("analysis_outcomes.md", "w", encoding="utf-8").write("\n".join(out) + "\n")
+        print("\n-> analysis_outcomes.md")
 
 
 if __name__ == "__main__":

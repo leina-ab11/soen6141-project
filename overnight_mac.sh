@@ -18,8 +18,8 @@ if ! grep -q "OPENROUTER_API_KEY=." .env 2>/dev/null; then
   exit 1
 fi
 
-if [ ! -f screened.csv ]; then
-  echo "ERROR: screened.csv not found. Run screen_apply.py first."
+if [ ! -f benchmark_frozen.csv ]; then
+  echo "ERROR: benchmark_frozen.csv not found. Run apply_screening.py first."
   exit 1
 fi
 

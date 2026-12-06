@@ -38,8 +38,8 @@ before any result was looked at:
     behaving wrongly".
 
 Usage:
-    python screen_evidence.py validated_csharp_v2.csv
-    python screen_evidence.py validated_csharp_v2.csv --out evidence.md
+    python gather_screening_evidence.py validated_csharp_v2.csv
+    python gather_screening_evidence.py validated_csharp_v2.csv --out evidence.md
 """
 
 import argparse
