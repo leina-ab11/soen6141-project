@@ -141,7 +141,10 @@ def main():
     say("| lang | technique | model | n | applied | compiled | passed |")
     say("|---|---|---|---|---|---|---|")
     keys = sorted({(r["lang"], r["technique"], r["model"]) for r in rows},
-                  key=lambda x: (x[0], ORDER.get(x[1], 9), x[2]))
+                  key=lambda x: (x[0], ORDER.get(x[1], 9), x[1], x[2]))
+    # x[1] is in the key as a tiebreak: techniques absent from ORDER all
+    # score 9, and without it the order falls back to set iteration, which
+    # varies between processes and makes the output non-reproducible.
     for lang, tech, model in keys:
         s = [r for r in rows if (r["lang"], r["technique"], r["model"]) == (lang, tech, model)]
         n = len(s)

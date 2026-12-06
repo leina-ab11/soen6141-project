@@ -16,11 +16,11 @@
 | csharp | sample | llama-70b | 9 | 100% | 100% | 67% |
 | csharp | sample | phi-4 | 9 | 100% | 78% | 22% |
 | csharp | sample | qwen-coder-32b | 9 | 100% | 89% | 67% |
-| csharp | feedback+blind-retry | llama-70b | 9 | 100% | 89% | 78% |
 | csharp | baseline+no-test-output | llama-70b | 9 | 100% | 67% | 22% |
-| csharp | feedback+blind-retry | phi-4 | 9 | 89% | 100% | 22% |
 | csharp | baseline+no-test-output | phi-4 | 9 | 89% | 100% | 33% |
 | csharp | baseline+no-test-output | qwen-coder-32b | 9 | 100% | 78% | 56% |
+| csharp | feedback+blind-retry | llama-70b | 9 | 100% | 89% | 78% |
+| csharp | feedback+blind-retry | phi-4 | 9 | 89% | 100% | 22% |
 | csharp | feedback+blind-retry | qwen-coder-32b | 9 | 89% | 88% | 67% |
 
 `compiled` is blank for Python by design: the tier does not exist there.
