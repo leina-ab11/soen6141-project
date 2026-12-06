@@ -495,6 +495,50 @@ a comment character and cannot match, and the one realistic source of such a
 line, an unresolved merge conflict marker, cannot appear because every
 instance is a clean checkout of a merge commit's parent.
 
+\begin{table}[t]
+\caption{What strict marker scoring would have given. C\# pass rate.}
+\label{tab:counterfactual}
+\centering\small
+\begin{tabular}{lrr}
+\toprule
+configuration & as scored & strict \\
+\midrule
+baseline, no test output & 37\% & 37\% \\
+baseline                 & 41\% & 33\% \\
+context                  & 48\% & 41\% \\
+\midrule
+\multicolumn{3}{l}{\footnotesize\emph{three-call rows: upper bounds, see text}}\\
+sample                   & 52\% & $\leq$41\% \\
+blind retry              & 56\% & $\leq$44\% \\
+\;\;+ told which check failed & 56\% & $\leq$37\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:counterfactual} answers the question directly: had the strict
+parser been kept, a malformed reply would have yielded no patch and the run
+would have failed. The two single-call configurations that carry test output
+lose 7 to 8 points, while the ablation without it is unchanged, because the
+model producing malformed markers is not the one those particular passes came
+from.
+
+The three-call rows can only be bounded. \code{format\_strict} is recorded as a
+maximum over a run's attempts, so a 1 means some attempt was well formed, not
+that the attempt which passed was; the strict figures for those rows are
+therefore upper bounds rather than values.
+
+Within that limit, one observation bears on Section~\ref{sec:r3}. The equality
+between blind retry and feedback does not survive strict scoring: the bound
+puts feedback below blind retry in the main experiment, while in the
+replication the strict figures run the other way, 21\% against 19\%. A
+difference that reverses sign between two datasets is the signature of noise,
+and here its source is identifiable, since it is introduced by discarding
+16\% of runs on a criterion shown above to be unrelated to repair. The
+tolerant equality, by contrast, replicated at identical counts. This is a
+reason to prefer the tolerant measure rather than a qualification of the
+result, but the dependence is disclosed because the headline finding rests on
+it.
+
 The methodological point is that edit-format compliance and repair ability are
 distinct skills, measured by distinct columns, and a benchmark that scores them
 together reports a property of its own parser as a property of the model.

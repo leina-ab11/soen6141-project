@@ -246,6 +246,30 @@ be echoed back and mis-parsed — was tested by scanning all 1,936 saved replies
 with the harness parser. No such collision occurred, and the construction
 procedure precludes the only realistic source of one.
 
+**What strict scoring would have given.** Had the original strict parser been
+kept, a malformed reply would have produced no patch and the run would have
+failed. On the single-call configurations, where one call gives one format
+verdict and the counterfactual is exact:
+
+| configuration | as scored | strict |
+|---|---|---|
+| baseline, no test output | 37% | 37% |
+| baseline | 41% | 33% |
+| context | 48% | 41% |
+
+The three-call configurations can only be bounded, because `format_strict` is
+recorded as a maximum over a run's attempts: a 1 means *some* attempt was well
+formed, not that the one which passed was.
+
+Within that limit, the equality between blind retry and feedback in 4.3 does
+not survive strict scoring, and the strict figures run in opposite directions
+in the two datasets. A difference that reverses sign between datasets is noise,
+and its source here is identifiable — discarding 16% of runs on a criterion
+shown above to be unrelated to repair. The tolerant equality replicated at
+identical counts. That is a reason to prefer the tolerant measure, but the
+dependence is disclosed because the headline finding rests on it. Section V-D
+of the report gives the full table; `analyze_markers.py` recomputes it.
+
 ### 4.5 Patch correctness (C5)
 
 | verdict | patches | runs |

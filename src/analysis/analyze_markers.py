@@ -153,10 +153,64 @@ def section2(rows):
         print("  by checking out a merge commit's parent into a clean tree.")
 
 
+def section3(rows):
+    """What the headline numbers would have been under strict marker scoring.
+
+    If the harness had kept the original strict parser, a malformed reply
+    would have produced no patch and the run would have failed. Recomputing
+    the pass rates on that rule answers the question directly.
+
+    One caveat governs how far this can be taken. format_strict is recorded as
+    a maximum over a run's attempts, so for the three-call configurations a 1
+    means only that SOME attempt was well formed, not that the attempt which
+    passed was. For those rows the figure below is therefore an upper bound on
+    what strict scoring would have given. For the single-call configurations
+    there is one attempt and one verdict, so the figure is exact.
+    """
+    print()
+    print("=" * 72)
+    print("3. The counterfactual: pass rates under strict marker scoring")
+    print("=" * 72)
+
+    # The replication is reported over the 21 instances that survived
+    # screening, not the 24 that were mined, so restrict it the same way.
+    import csv as _csv
+    keep = {(r["repo"], r["pr_number"]) for r in
+            _csv.DictReader((ROOT / "data/screening/benchmark_full.csv")
+                            .open(encoding="utf-8")) if r.get("lang") == "csharp"}
+    rows = [r for r in rows
+            if r["_source"] != "C#, replication" or (r["repo"], r["pr_number"]) in keep]
+
+    single = {"baseline", "context", "baseline+no-test-output"}
+    order = ["baseline+no-test-output", "baseline", "context",
+             "sample", "feedback+blind-retry", "feedback"]
+    for label, src in (("C# main experiment", "C#, main experiment"),
+                       ("C# replication", "C#, replication")):
+        g0 = [r for r in rows if r["_source"] == src]
+        if not g0:
+            continue
+        print(f"\n{label}")
+        print(f"  {'configuration':26} {'as scored':>11} {'strict':>11}  ")
+        for t in order:
+            g = [r for r in g0 if r["technique"] == t]
+            if not g:
+                continue
+            tol = sum(1 for r in g if truthy(r["passed"]))
+            st = sum(1 for r in g if truthy(r["passed"]) and truthy(r["format_strict"]))
+            mark = "" if t in single else "   (upper bound)"
+            print(f"  {t:26} {tol:3}/{len(g):<3} {100*tol/len(g):3.0f}%"
+                  f" {st:3}/{len(g):<3} {100*st/len(g):3.0f}%{mark}")
+    print("\n  Exact rows only (one call, one format verdict):")
+    print("    the two configurations that carry test output lose 7 to 8 points,")
+    print("    and the ablation without it is unchanged, because the model that")
+    print("    writes malformed markers is not the model those passes came from.")
+
+
 def main():
     rows = load_runs()
     section1(rows)
     section2(rows)
+    section3(rows)
 
 
 if __name__ == "__main__":
