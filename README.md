@@ -148,6 +148,22 @@ comparison isolates technique rather than compute.
 | `feedback+blind-retry` | 3 | three turns in one conversation (ablation) |
 | `feedback` | 3 | as blind retry, plus the identity of the check the previous patch failed |
 
+**Prompt budget**, identical in both arms with no language-conditional rule:
+
+| limit | value |
+|---|---|
+| any one source file | 20,000 characters |
+| source in the prompt, total | 44,000 characters |
+| failing test output | last 3,000 characters |
+| reply | 2,048 tokens per call |
+
+The budget keeps every prompt inside the smallest context window among the
+three models, Phi-4's 16K; letting Llama use its 131K would have made the
+study a comparison of context sizes rather than of techniques. Observed: the
+largest prompt was 15,485 tokens, with medians of 3,782 in Python and 1,757 in
+C#. It is enforced by the character limits, not by a token check, so a larger
+source region would have exceeded the window silently.
+
 Patches are returned as `<<<<<<< SEARCH / ======= / >>>>>>> REPLACE` blocks and
 matched against the source in four tiers: exact, trailing-whitespace,
 re-indented and whitespace-only. A search string matching more than once is
