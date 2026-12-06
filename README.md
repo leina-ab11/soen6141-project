@@ -262,8 +262,11 @@ recorded as a maximum over a run's attempts: a 1 means *some* attempt was well
 formed, not that the one which passed was.
 
 Within that limit, the equality between blind retry and feedback in 4.3 does
-not survive strict scoring, and the strict figures run in opposite directions
-in the two datasets. A difference that reverses sign between datasets is noise,
+not survive strict scoring: the bounds put feedback below blind retry in the
+main experiment (37% against 44%) and above it in the replication (21%
+against 19%). Bounds order nothing by themselves, but they cannot both be
+tight, so the two are unequal under strict scoring in at least one dataset and
+the sign of the gap is not stable across them. A difference that reverses sign between datasets is noise,
 and its source here is identifiable — discarding 16% of runs on a criterion
 shown above to be unrelated to repair. The tolerant equality replicated at
 identical counts. That is a reason to prefer the tolerant measure, but the

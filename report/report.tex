@@ -528,10 +528,13 @@ that the attempt which passed was; the strict figures for those rows are
 therefore upper bounds rather than values.
 
 Within that limit, one observation bears on Section~\ref{sec:r3}. The equality
-between blind retry and feedback does not survive strict scoring: the bound
-puts feedback below blind retry in the main experiment, while in the
-replication the strict figures run the other way, 21\% against 19\%. A
-difference that reverses sign between two datasets is the signature of noise,
+between blind retry and feedback does not survive strict scoring. The bounds
+put feedback below blind retry in the main experiment, 37\% against 44\%, and
+above it in the replication, 21\% against 19\%. Bounds order nothing on their
+own, but they cannot both be tight, so under strict scoring the two
+configurations are not equal in at least one of the two datasets, and the
+sign of the gap is not stable across them. A difference that reverses between
+two datasets is the signature of noise,
 and here its source is identifiable, since it is introduced by discarding
 16\% of runs on a criterion shown above to be unrelated to repair. The
 tolerant equality, by contrast, replicated at identical counts. This is a
