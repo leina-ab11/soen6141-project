@@ -551,10 +551,12 @@ that row is not budget-matched in every respect.
 **Partial verification.** Patch correctness was assessed for single-call
 configurations only; overfitting rates under retry and sampling are unknown.
 
-**The model served is not pinned.** OpenRouter routes a slug such as
-`microsoft/phi-4` to whichever provider is available, and providers differ in
-quantisation and revision. No provider was pinned, so a run repeated later is
-not guaranteed the same backend.
+**The provider behind each model was not fixed.** OpenRouter does not host
+the models; it forwards each request to one of several companies that do,
+chosen by availability. Those companies run the weights at different
+quantisations and may serve different revisions, so asking for
+`microsoft/phi-4` twice can mean two slightly different copies. No provider
+was specified, so a run repeated later is not guaranteed the same one.
 
 **Responses are cached**, keyed on model, messages, attempt index and
 temperature. The study is internally reproducible from its cache, which is not

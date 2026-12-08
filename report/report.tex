@@ -721,13 +721,15 @@ configuration runs at 0. This is necessary for sampling to produce distinct
 draws, but it means the sampling row of Table~\ref{tab:tech} is not strictly
 budget-matched to the others in all respects.
 
-\textbf{The model served is not pinned.} Models are reached through
-OpenRouter, which routes a slug such as \code{microsoft/phi-4} to whichever
-provider is available. Providers differ in quantisation and may serve
-different revisions, and no provider was pinned, so a run repeated on another
-day is not guaranteed the same backend. This affects reproducibility rather
-than the within-study comparison, since all three models were called the same
-way within a single batch.
+\textbf{The provider behind each model was not fixed.} The models were
+reached through OpenRouter, which does not host them: it forwards each request
+to one of several companies that do, chosen by availability. Those companies
+run the weights at different quantisations and may serve different revisions,
+so asking for \code{microsoft/phi-4} twice can mean two slightly different
+copies of the model. No provider was specified, so a run repeated months later
+is not guaranteed the same one. This limits reproducibility over time rather
+than the comparison made here, since every model in a given batch was reached
+the same way within the same window.
 
 \textbf{Responses are cached.} Each call is keyed on model, messages, attempt
 index and temperature, and replayed from disk when the key repeats. The study
@@ -850,7 +852,7 @@ evaluated, challenged and frequently redirected or rejected them. Several
 decisions in this paper came out of that argument rather than from either
 party alone, among them the treatment of a feature's test failing against
 pre-fix code, which began as a complaint from the author that dropping such
-pull requests seemed arbitrary and ended as Result~1.
+pull requests seemed arbitrary and ended as R1.
 
 \textbf{How the work developed.} The design was refined over the semester
 rather than fixed at the start. It began as a single-language repair baseline
