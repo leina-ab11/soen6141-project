@@ -323,8 +323,8 @@ environment per repository and installing pytest into it, so that no
 repository's dependencies could affect another's. The C\# arm ran on .NET SDK
 10.0.402. Because test projects commonly multi-target, the harness pins each
 to the highest framework for which a runtime is installed rather than letting
-the build choose: across the C\# runs this resolved to \code{net10.0} 123
-times, \code{net8.0} 30 times and \code{net6.0} 20 times. The two arms were
+the build choose: across the C\# experiment runs this resolved to \code{net10.0} 60 times,
+\code{net6.0} 20 and \code{net8.0} 4. The two arms were
 executed on different machines, which is immaterial to the comparison because
 no measurement is wall-clock sensitive, but is recorded for completeness.
 
@@ -385,8 +385,11 @@ not a gap in the data.
 instance. A patch counts as passing only if the target tests pass \emph{and}
 the project's whole suite then passes as well, so a fix that repairs the
 reported defect while breaking something else is recorded as
-\code{regression\_in\_suite} rather than as a repair. This happened 13 times:
-once in the main experiment and twelve times in the replication. A suite that
+\code{regression\_in\_suite} rather than as a repair. This happened 7 times
+across the runs reported here, once in the main experiment and six in the
+replication. The replication's raw file holds 12, but six of those fall on
+instances screening later rejected and are not counted anywhere in this
+paper. A suite that
 could not be finished inside its timeout is recorded separately as
 \code{suite\_timeout} and never as a regression, since not finishing a check
 is not evidence of breakage; in the event, no run reached that case. Both
@@ -464,7 +467,7 @@ on the tolerant matcher to apply at all, and none of them fixed anything.
 
 Two confounds were checked and ruled out. Training contamination cannot
 explain it, since both arms lie after all model cutoffs. Instance size cannot
-either: Python fixes are larger at the median (15 lines against 3.5), but
+either: Python fixes are larger at the median, 14.5 lines against 3, but
 restricting to the 11 instances with fixes of five lines or fewer leaves
 Python at 0 of 132 runs.
 

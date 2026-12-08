@@ -216,8 +216,10 @@ written), `compiled` (the project still builds) and `passed` (the target tests
 succeed). `passed` is stricter than the criterion that admitted the
 instance: the target tests must pass **and** the project's whole suite must
 then pass, so a patch that fixes the reported defect while breaking something
-else is recorded as `regression_in_suite`, not as a repair. That happened 13
-times — once in the main experiment, twelve in the replication. A suite that
+else is recorded as `regression_in_suite`, not as a repair. That happened 7
+times across the runs reported here — once in the main experiment, six in the
+replication. The replication's raw file holds 12, but six of those fall on
+instances screening later rejected and are counted nowhere. A suite that
 cannot finish inside its timeout is recorded separately as `suite_timeout`,
 never as a regression; no run reached that case. Both backends do this
 identically.
@@ -412,8 +414,8 @@ builds one virtual environment per repository and installs pytest into it, so
 no repository's dependencies affect another's. The C# arm ran on **.NET SDK
 10.0.402**. Test projects commonly multi-target, so the harness pins each to
 the highest framework with an installed runtime rather than letting the build
-choose — across the C# runs that resolved to `net10.0` 123 times, `net8.0` 30
-times and `net6.0` 20 times. The two arms were executed on different machines.
+choose — across the C# experiment runs that resolved to `net10.0`
+60 times, `net6.0` 20 and `net8.0` 4. The two arms were executed on different machines.
 
 Re-executing the experiments needs Python 3.11 or later and, for the C# arm,
 the .NET SDK.
