@@ -729,6 +729,7 @@ configurations only. Overfitting rates under feedback and sampling are unknown
 and could differ.
 
 \subsection{Defects in the measurement itself}
+\label{sec:threats-defects}
 
 Six defects were found in the harness during the study. They are reported
 because each was \emph{silent}: none raised an error, and each would have been
@@ -819,30 +820,56 @@ rejected candidate carries a written reason.
 
 Per the course policy, this section states which tools were used and for what.
 
-Claude (Anthropic) was used throughout as a programming and writing assistant.
-Specifically: it helped design and debug the mining, validation and experiment
-scripts; it proposed the four-tier tolerant matching scheme after strict
-parsing was found to misrank models; it wrote the analysis scripts that produce
-the tables in this report; it was used to find and diagnose six harness defects
-during the experimental run; it assisted with the structure and prose of this
-report and of the final presentation; and it was used as a reviewer, including
-to audit the repository, where it found that a branch merge had silently
-dropped the 162-run C\# result file behind every figure in
+\textbf{Origin and direction.} The project is the author's. The research
+question, that a single construction and evaluation pipeline run over two
+languages would show where in the process the language asserts itself, is the
+author's, as was the decision to abandon an earlier topic partway through the
+semester and pursue this one. Claude (Anthropic) was used as a programming and
+writing assistant throughout. The working pattern was an iterative exchange
+rather than dictation in either direction: the author set the direction and
+the constraints, Claude proposed designs and implementations, and the author
+evaluated, challenged and frequently redirected or rejected them. Several
+decisions in this paper came out of that argument rather than from either
+party alone, among them the treatment of a feature's test failing against
+pre-fix code, which began as a complaint from the author that dropping such
+pull requests seemed arbitrary and ended as Result~1.
+
+\textbf{How the work developed.} The design was refined over the semester
+rather than fixed at the start. It began as a single-language repair baseline
+and became a two-language comparison once the asymmetry in construction became
+visible. The benchmark was frozen at 53 instances before any model was run,
+and the 17 instances added later are reported as a separate replication rather
+than pooled, a discipline adopted deliberately once the risk of selecting on
+the outcome was recognised. Tolerant matching replaced strict parsing after
+strict scoring was found to misrank the models. The manual verification of
+passing patches in Section~\ref{sec:r5} was added after the pass rates were in
+hand, because a pass rate alone could not support the claim being made of it.
+Section~\ref{sec:r4} was extended in response to a question raised during the
+final presentation.
+
+\textbf{What Claude did.} It helped design and debug the mining, validation
+and experiment scripts; proposed the four-tier tolerant matching scheme; wrote
+the analysis scripts that produce the tables here; helped find and diagnose
+the six measurement defects in Section~\ref{sec:threats-defects}; assisted
+with the structure and prose of this report and the final presentation; and
+acted as a reviewer of the artifact, where it found that a branch merge had
+silently dropped the 162-run C\# result file behind every figure in
 Table~\ref{tab:tech}.
 
-The following were done by the author without model assistance: the choice of
-research question and experimental design; the manual screening of all 109
-validated candidates, including every keep/drop verdict and its written
-justification; and the correctness judgements in Section~\ref{sec:r5}.
+\textbf{What the author did without model assistance.} The choice of research
+question and the experimental design; the manual screening of all 109
+validated candidates, including every keep and drop verdict and its written
+justification; the correctness judgements in Section~\ref{sec:r5}; and the
+execution of the C\# arm, which was run on separate hardware.
 
-The three evaluated models (Qwen2.5-Coder, Phi-4, Llama~3.3) are the
-\emph{subjects} of the experiment, accessed through OpenRouter; they had no
-role in producing the analysis. No API key appears in the repository; all
+\textbf{The evaluated models.} Qwen2.5-Coder, Phi-4 and Llama~3.3 are the
+\emph{subjects} of the experiment, accessed through OpenRouter. They had no
+part in producing the analysis. No API key appears in the repository; all
 credentials are read from an untracked \code{.env}.
 
 Every figure in this report is regenerable from the committed data by the
-scripts named above, and the author can explain and defend each script and each
-screening verdict.
+scripts named above, and the author can explain and defend each script, each
+screening verdict and each correctness judgement.
 
 \begin{thebibliography}{99}
 \footnotesize

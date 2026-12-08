@@ -592,11 +592,34 @@ The complete bibliography appears in the report.
 ## 9. Disclosure of AI assistance
 
 In accordance with the course policy, the use of generative AI is disclosed in
-full in the report. In summary: Claude (Anthropic) was used as a programming
-and writing assistant for script development and debugging, for the design of
-the tolerant matching scheme, for the analysis tooling, for the structure and
-prose of the report, and as a reviewer of this repository. The research
-question, the experimental design, all 109 screening verdicts and the patch
-correctness judgements of Section 4.5 are the author's own work. The three
-evaluated models are the subjects of the experiment and had no role in
-producing the analysis.
+full at the end of the report. In summary:
+
+**The project is the author's.** The research question — that one construction
+and evaluation pipeline run over two languages would show where the language
+asserts itself — is the author's, as was the decision to abandon an earlier
+topic partway through the semester and pursue this one.
+
+**The working pattern was iterative.** Claude (Anthropic) was used as a
+programming and writing assistant throughout. The author set the direction and
+the constraints; Claude proposed designs and implementations; the author
+evaluated, challenged and frequently redirected or rejected them. Some
+conclusions came out of that argument rather than from either side alone —
+Result 1 began as the author's objection that dropping a pull request because
+a feature's test fails against pre-fix code seemed arbitrary.
+
+**The design was refined, not fixed at the outset.** It began as a
+single-language baseline and became a two-language comparison once the
+construction asymmetry appeared. The benchmark was frozen at 53 before any
+model ran, and the 17 later instances are reported as a separate replication
+rather than pooled. Tolerant matching replaced strict parsing after strict
+scoring was found to misrank the models. The manual patch verification was
+added after the pass rates were in hand, and section 4.4 was extended in
+response to a question raised at the final presentation.
+
+**Done without model assistance:** the choice of research question and
+experimental design; the manual screening of all 109 validated candidates with
+every verdict and its written justification; the correctness judgements in
+4.5; and running the C# arm, which was executed on separate hardware.
+
+**The three evaluated models** are the subjects of the experiment and had no
+part in producing the analysis.
