@@ -235,13 +235,20 @@ not a deficiency in the data.
 
 ### 4.1 Construction (C2)
 
-| | Python | C# | total |
+| stage | Python | C# | total |
 |---|---|---|---|
 | candidates mined | 72 | 231 | 303 |
 | satisfied the oracle | 52 | 57 | 109 |
 | retained after screening | 44 | 26 | **70** |
-| frozen before evaluation | 44 | 9 | **53** |
-| added subsequently (replication) | 0 | 17 | 17 |
+
+The same 70 instances divide again by *when* they were made — this is not a
+further stage of the funnel, and it sums back to 70:
+
+| | Python | C# | total |
+|---|---|---|---|
+| frozen before any model ran | 44 | 9 | 53 |
+| added afterwards (replication) | + 0 | + 17 | + 17 |
+| **the finished benchmark** | **44** | **26** | **70** |
 
 Seven C# candidates were rejected at the build step, before any test executed,
 because the newly added test invoked an API that the fix itself introduced.
