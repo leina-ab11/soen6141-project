@@ -73,6 +73,19 @@ repair by approximately one quarter.
 
 ### 3.1 Mining
 
+**Repositories were selected against five requirements**, all practical
+rather than scientific. A repository had to be public and open-source; a
+library rather than an application, so its suite is unit-level and finishes in
+minutes; tested with a framework the harness can drive (pytest in Python;
+xUnit, NUnit or MSTest in C#); active enough to supply merged pull requests
+touching code and tests inside the window; and — decisively — able to build
+and run its tests from an arbitrary historical commit. That last one fails
+most often, which is why the C# miner records whether a repository pins an SDK
+through `global.json`, and it is what removed `Humanizr/Humanizer`. No
+criterion refers to the defects themselves, so the selection cannot favour
+easy bugs, but it does confine the study to popular, well-tested libraries —
+recorded in section 7.
+
 Merged pull requests were retrieved from the GitHub API within a fixed date
 window and retained where they modified at least one test file and at least
 one non-test source file, with no more than 50 source lines changed. Test
@@ -119,10 +132,29 @@ execution date rather than of the code under test.
 
 The fail-to-pass criterion cannot discriminate a defect repair from a feature
 addition, since a newly added feature's test also fails before and passes
-after. All 109 validated diffs were therefore examined manually and
-classified, with feature additions, refactorings, dependency updates and CI
-modifications excluded. Seventy instances were retained. Exclusion rationales
-are recorded in `data/screening/screening_drops.csv` and `docs/screening_report.md`.
+after. All 109 validated diffs were therefore read individually against one
+rule: **keep a pull request only if it corrects behaviour that was wrong** — a
+crash, an incorrect result, or a mishandled edge case.
+
+Drops fall into six kinds, plus a seventh verdict for cases that cannot be
+argued either way:
+
+| dropped because it | |
+|---|---|
+| adds a feature, flag or option | |
+| is a pure refactor or rename | |
+| touches only documentation, type hints or formatting | |
+| touches only tests | |
+| is a dependency bump | |
+| is a merge commit rather than a fix | |
+| **unclear** — a case the author cannot argue should not become evidence | |
+
+The judgement was recorded, not remembered. `build_screening_worksheet.py`
+generates a worksheet carrying each pull request's body and the title of any
+issue it closes; every row is then marked `keep` or `drop` with a free-text
+reason, which the tooling requires for each drop. Seventy instances were
+retained. Exclusions and their reasons are in
+`data/screening/screening_drops.csv`, counts in `docs/screening_report.md`.
 
 ### 3.4 Localisation and freezing
 
@@ -367,8 +399,17 @@ cp .env.example .env                # add GITHUB_TOKEN and OPENROUTER_API_KEY
 ```
 
 `.env` is excluded from version control; no credential is committed.
-Re-executing the experiments additionally requires Python 3.11+ and, for the
-C# arm, the .NET SDK.
+
+**Versions used.** The Python arm ran on **CPython 3.13.15**; the harness
+builds one virtual environment per repository and installs pytest into it, so
+no repository's dependencies affect another's. The C# arm ran on **.NET SDK
+10.0.402**. Test projects commonly multi-target, so the harness pins each to
+the highest framework with an installed runtime rather than letting the build
+choose — across the C# runs that resolved to `net10.0` 123 times, `net8.0` 30
+times and `net6.0` 20 times. The two arms were executed on different machines.
+
+Re-executing the experiments needs Python 3.11 or later and, for the C# arm,
+the .NET SDK.
 
 Every quantity reported in the report and above is recomputed from the
 committed data by the following, which require no network access and no API

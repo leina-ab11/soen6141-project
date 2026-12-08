@@ -208,6 +208,19 @@ survived manual screening  & 44 & 26 & \textbf{70} \\
 \end{table}
 
 \subsection{Mining}
+Repositories were selected against five requirements, all practical rather
+than scientific. A repository had to be public and open-source; a library
+rather than an application, so its suite is unit-level and finishes in
+minutes; tested with a framework the harness can drive, meaning pytest in
+Python and xUnit, NUnit or MSTest in C\#; active enough to supply merged pull
+requests touching code and tests inside the window; and, decisively, able to
+build and run its tests from an arbitrary historical commit. The last fails
+most often, which is why the C\# miner records whether a repository pins an
+SDK through \code{global.json}, and it is what removed
+\code{Humanizr/Humanizer}. No criterion refers to the defects themselves, so
+the selection cannot favour easy bugs, but it does confine the study to
+popular, well-tested libraries, which Section~\ref{sec:threats} records.
+
 A miner queried the GitHub API for merged pull requests in a fixed date window
 and kept those that changed at least one test file \emph{and} at least one
 non-test source file, with no more than 50 source lines changed. Test files
@@ -254,11 +267,25 @@ Section~\ref{sec:threats}.
 
 \subsection{Screening}
 The oracle cannot distinguish a bug fix from a feature addition, because a new
-feature's test also fails before and passes after. All 109 surviving diffs were
-therefore read by hand and classified, dropping features, refactors, dependency
-bumps and CI changes. 70 instances remained, 44 Python and 26 C\#, across 11
-repositories. Every drop carries a written reason; the full set is in
-\code{data/screening/screening\_drops.csv} and \code{docs/screening\_report.md}.
+feature's test also fails before and passes after. All 109 surviving diffs
+were therefore read individually against one rule: keep a pull request only if
+it corrects behaviour that was wrong, meaning a crash, an incorrect result or
+a mishandled edge case. The drops fall into six kinds: a feature, flag or
+option added; a pure refactor or rename; a change touching only documentation,
+type hints or formatting; a change touching only tests; a dependency bump; and
+a merge commit rather than a fix. A seventh verdict, \emph{unclear}, also
+drops the instance, on the principle that a case the author cannot argue
+should not become evidence.
+
+The judgement was recorded rather than remembered. A worksheet was generated
+carrying each pull request's body and the title of any issue it closes, and
+every row was marked \code{keep} or \code{drop} with a free-text reason that
+the tooling requires for each drop. 70 instances remained, 44 Python and 26
+C\#, across 11 repositories. The exclusions and their reasons are in
+\code{data/screening/screening\_drops.csv} and the counts in
+\code{docs/screening\_report.md}. A benchmark whose author cannot say what was
+left out is not one that can be trusted, so that record is part of the
+artifact rather than bookkeeping.
 
 \subsection{Localisation and freezing}
 For each kept instance, \code{git diff -U0 <merge>\textasciitilde1 <merge>}
@@ -277,6 +304,17 @@ mid-experiment, when one can already see which bugs the models pass, selects
 data that flatters the result.
 
 \section{Experimental Design}
+
+\subsection{Environment}
+The Python arm ran on CPython 3.13.15, with the harness building one virtual
+environment per repository and installing pytest into it, so that no
+repository's dependencies could affect another's. The C\# arm ran on .NET SDK
+10.0.402. Because test projects commonly multi-target, the harness pins each
+to the highest framework for which a runtime is installed rather than letting
+the build choose: across the C\# runs this resolved to \code{net10.0} 123
+times, \code{net8.0} 30 times and \code{net6.0} 20 times. The two arms were
+executed on different machines, which is immaterial to the comparison because
+no measurement is wall-clock sensitive, but is recorded for completeness.
 
 \subsection{Models and budget}
 Three open-weight models were evaluated through OpenRouter:
@@ -512,8 +550,8 @@ markers malformed & 64 & 92\% & \textbf{36\%} \\
 
 An early version of the harness required the exact marker syntax and discarded
 anything else. Under that rule Llama-3.3-70B, the largest model, scored
-worst. Accepting malformed-but-recoverable blocks moved it from 20\% to 60\% on
-C\#: worst model to best, from a regular expression.
+worst; accepting malformed-but-recoverable blocks moved it from 20\% to 60\%
+on C\#, worst model to best, from a regular expression.
 
 \begin{table}[t]
 \caption{The two skills are not the same skill. Python: 44 baseline runs per
@@ -533,14 +571,11 @@ Llama 3.3     & 70B & \textbf{50\%} & \textbf{82\%} & \textbf{50\%} & \textbf{98
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:models} shows why this matters for ranking. The largest model is
-last on format compliance in both languages and first on producing a usable
-patch in both. Scoring strictly ranks it worst; scoring tolerantly ranks it
-best. The two columns measure different things, and only one of them is about
-repair.
-
-Table~\ref{tab:markers} quantifies this over all 906 scored runs. Malformed
-markers occurred in 148 runs (16\%), overwhelmingly from one model: Llama 46\%,
+Table~\ref{tab:models} generalises that: in both languages the largest model
+is last on format compliance and first on producing a usable patch, so the two
+columns measure different things and only one is about repair.
+Table~\ref{tab:markers} quantifies it over all 906 scored runs. Malformed
+markers occurred in 148 (16\%), overwhelmingly from one model: Llama 46\%,
 Phi-4 2\%, Qwen 1\%.
 
 \textbf{What the malformation is.} It is not random mangling. Across every
