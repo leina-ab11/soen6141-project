@@ -453,11 +453,16 @@ common file; `--results` overrides this.
 | `data/results/results_python.csv` | 528 | Python main experiment: 4 configurations × 3 models × 44 instances |
 | `data/results/results_csharp.csv` | 162 | C# main experiment: 6 configurations × 3 models × 9 instances |
 | `data/results/results_csharp_replication.csv` | 216 | C# replication (189 after screening, over 21 instances) |
-| `data/results/results_ablation_title_only_python.csv` | 415 | ablation: issue title supplied without defective code |
-| `data/results/results_ablation_title_only_csharp.csv` | 60 | the same ablation, C# |
-| `data/results/results_prescreening_superseded.csv` | 168 | executed before screening completed; superseded |
+| `data/results/results_ablation_title_only_python.csv` | 415 | **superseded.** Early runs over 52 instances, made before commit `10f139d` added the linked issue to the prompt; the description was the pull-request title alone. Not an ablation of the final design, and not reported |
+| `data/results/results_ablation_title_only_csharp.csv` | 60 | **superseded.** The same early configuration, 10 C# instances |
+| `data/results/results_prescreening_superseded.csv` | 168 | **superseded.** Executed before screening finished, so it covers instances later rejected |
 | `data/results/results_probe_deepseek.csv` | 5 | a substantially stronger model on five Python instances |
 | `data/results/progress_ablation_title_only.json` | — | resume checkpoint written during the title-only ablation |
+
+Three files are marked **superseded**: they were produced by earlier
+configurations of the harness and no figure in the report comes from them.
+They are kept because the project's own account of its measurement defects
+depends on the before-and-after being inspectable.
 
 Columns: `applied`, `compiled` and `passed` record the three outcome tiers;
 `format_strict` records marker compliance independently of whether a patch was

@@ -1,5 +1,20 @@
 #!/usr/bin/env python3
-"""Mine candidate bug-fix PRs for an APR benchmark."""
+"""
+Mine candidate bug-fix pull requests for the Python arm of the benchmark.
+
+Queries the GitHub API for merged pull requests in the configured
+repositories and keeps those that touch at least one test file and at least
+one non-test source file, with no more than 50 source lines changed. The
+output is a list of CANDIDATES: each is a possible bug, not a confirmed one.
+Validation against the fail-to-pass oracle happens next, in
+src/validation/validate_candidates_python.py, and manual screening after that.
+
+Needs GITHUB_TOKEN in .env (see .env.example).
+
+    python src/mining/mine_prs_python.py
+
+Writes data/candidates/candidates_python.csv.
+"""
 
 import os, csv, time, requests
 import sys

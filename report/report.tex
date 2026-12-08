@@ -462,6 +462,19 @@ compiler diagnostic or the assertion text. The finding is therefore that
 \emph{this} level of feedback is worth nothing, not that feedback in general
 is. A richer message is the obvious next experiment.
 
+\textbf{How evenly the pass rate is earned.} The aggregate hides a skew worth
+stating. Every one of the nine instances passed at least twice, so none is
+unsolvable and the benchmark does discriminate, but the distribution across
+the 18 runs per instance is wide: 18/18 for
+\code{FluentValidation\#2370}, then 13, 12, 10, 8, 7, 4, 4 and 2. The single
+easiest instance, a one-token change from \code{== -1} to \code{< 0},
+contributes 18 of the 78 passes, 23\% of them. Together with
+Section~\ref{sec:r5}, which finds that the passes on two further instances are
+substantially overfitted, this means a minority of the benchmark carries most
+of the measured success. With nine instances that is a property of the sample
+rather than a finding about repair, and it is the strongest argument for the
+larger replication reported above.
+
 \subsection{R4: format compliance and repair ability are independent}
 \label{sec:r4}
 
@@ -673,8 +686,13 @@ points but does not eliminate it. Only one run per configuration was performed,
 at temperature 0, so no variance estimate exists; technique differences are
 reported as descriptive and no significance is claimed.
 
-\textbf{Repository confound.} Three Python repositories are compared against
-eight C\# ones, selected separately, with different teams and testing cultures.
+\textbf{Repository confound.} The arms draw on different repositories,
+selected separately, with different teams and testing cultures. The breadth is
+also unequal and narrower than the benchmark's 11 repositories suggest: the
+Python arm's 44 instances come from 3 repositories and the main C\# arm's 9
+from 4, so the headline C\# figures rest on four projects. The replication is
+broader, 21 instances across 8 repositories, which is part of why its
+magnitudes differ.
 \emph{Nothing here can be attributed to the language itself.} The design that
 would support such a claim, matched repository pairs across languages, is the
 natural continuation of this work.

@@ -26,7 +26,6 @@ Usage:
 import argparse
 import csv
 import os
-import shutil
 import subprocess
 import sys
 import time
