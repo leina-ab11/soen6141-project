@@ -33,9 +33,11 @@ tractable: **at which stage of the benchmark lifecycle does the choice of
 language exert an effect?**
 
 The resulting benchmark comprises **70 instances drawn from 11 repositories**,
-each validated against a fail-to-pass oracle and screened manually, with a
-documented exclusion rationale recorded for every rejected candidate. Fifty-
-three instances were frozen prior to any model execution. Evaluation covers
+mined from **15 repositories queried in total**, each validated against a
+fail-to-pass oracle and screened manually, with a documented exclusion
+rationale recorded for every rejected candidate. Fifty-three instances were
+frozen prior to any model execution; the other 17 are reported as a separate
+replication. Evaluation covers
 three open-weight language models under six configurations, totalling 1,554
 runs at a marginal cost of US$2.83.
 
