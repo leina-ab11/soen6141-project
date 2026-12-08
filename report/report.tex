@@ -46,6 +46,9 @@
 \setlength{\abovecaptionskip}{3pt}
 \setlength{\belowcaptionskip}{3pt}
 \newcommand{\code}[1]{\texttt{\footnotesize #1}}
+\newcommand\blfootnote[1]{%
+  \begingroup\renewcommand\thefootnote{}\footnote{#1}%
+  \addtocounter{footnote}{-1}\endgroup}
 
 \begin{document}
 
@@ -98,6 +101,11 @@ engineering.
 \end{minipage}
 \end{@twocolumnfalse}
 ]
+
+\blfootnote{Artifact, including code, data and every intermediate result:
+\url{https://doi.org/10.5281/zenodo.PENDING}}
+% TODO replace PENDING with the Zenodo DOI once the deposit exists.
+% Source mirror: https://github.com/leina-ab11/soen6141-project
 
 \section{Introduction}
 
