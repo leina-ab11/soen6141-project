@@ -327,7 +327,7 @@ and its source here is identifiable — discarding 16% of runs on a criterion
 shown above to be unrelated to repair. The tolerant equality replicated at
 identical counts. That is a reason to prefer the tolerant measure, but the
 dependence is disclosed because the headline finding rests on it. Section V-D
-of the report gives the full table; `analyze_markers.py` recomputes it.
+of the report gives the full table; `src/analysis/analyze_markers.py` recomputes it.
 
 ### 4.5 Patch correctness (C5)
 
@@ -482,6 +482,7 @@ holds the developer fix for each verified instance as a unified diff.
 | `docs/analysis_outcomes_python.md`, `docs/analysis_outcomes_csharp.md`, `docs/analysis_outcomes_csharp_replication.md` | generated: outcome tiers by configuration and model, one file per arm |
 | `docs/evidence_construction_asymmetry.md` | generated: C2 checked against the data |
 | `docs/review_passing_patches.md` | generated: patch and developer-fix pairs |
+| `data/analysis/passing_patch_verdicts.csv` | the 34 manual correctness verdicts, one row per passing run |
 | `data/analysis/passing_patches.json` | generated: the 23 distinct passing patches, machine-readable |
 | `data/analysis/failure_taxonomy_python.json` | classification of Python failure modes |
 
