@@ -25,6 +25,9 @@
 \usepackage{url}
 \usepackage[hidelinks]{hyperref}
 \usepackage{microtype}
+% T1 turns << and >> into guillemets. The edit-block markers must print
+% as seven angle brackets, so the ligature is disabled in typewriter text.
+\DisableLigatures[<,>]{encoding = T1, family = tt*}
 
 \renewcommand{\thesection}{\Roman{section}}
 % IEEE convention: subsections DISPLAY as "A." but CROSS-REFERENCE as "V-A".
