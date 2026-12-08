@@ -79,11 +79,21 @@ one non-test source file, with no more than 50 source lines changed. Test
 files were identified by path convention; generated artifacts (`obj/`, `bin/`,
 `*.Designer.cs`, `AssemblyInfo.cs`) were excluded from the source count.
 
-The Python arm covers `pallets/click`, `Textualize/rich` and `psf/requests`
-over January–September 2026. The C# arm covers ten repositories over June
-2025–November 2026. Both windows fall entirely after the training cutoffs of
-all three evaluated models (December 2023 and June 2024), which constitutes
-the study's contamination control. This is a property of the sampling frame
+**Fifteen repositories were queried**: five Python over January–September
+2026 and ten C# over June 2025–November 2026. Eleven survive into the
+benchmark, and they drop out at three separate points:
+
+- `arrow-py/arrow` and `encode/httpx` produced no candidate matching the
+  filter, leaving the Python arm on `pallets/click`, `Textualize/rich` and
+  `psf/requests`.
+- `Humanizr/Humanizer` was excluded before validation; its build could not be
+  made to run.
+- `restsharp/RestSharp` reached validation but lost all 15 candidates there,
+  10 to test-runner errors and 5 to builds failing against pre-fix code.
+
+Both windows fall entirely after the training cutoffs of all three evaluated
+models (December 2023 and June 2024), which constitutes the study's
+contamination control. This is a property of the sampling frame
 rather than a post-hoc argument.
 
 ### 3.2 Validation

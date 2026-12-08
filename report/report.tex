@@ -213,9 +213,18 @@ and kept those that changed at least one test file \emph{and} at least one
 non-test source file, with no more than 50 source lines changed. Test files
 were identified by path convention; generated files (\code{obj/}, \code{bin/},
 \code{*.Designer.cs}, \code{AssemblyInfo.cs}) were never treated as source. The
-Python arm covers \code{pallets/click}, \code{Textualize/rich} and
-\code{psf/requests} over January--September 2026; the C\# arm covers ten
-repositories over June 2025--November 2026. This yielded 303 candidates.
+pipeline queried fifteen repositories in all, five Python over
+January--September 2026 and ten C\# over June 2025--November 2026, and they
+yielded 303 candidates. Repositories drop out at three separate points, so
+that count falls as the pipeline proceeds. Two of the five Python
+repositories, \code{arrow-py/arrow} and \code{encode/httpx}, produced no
+candidate matching the filter, leaving the arm resting on
+\code{pallets/click}, \code{Textualize/rich} and \code{psf/requests}. On the
+C\# side \code{Humanizr/Humanizer} was excluded before validation because its
+build could not be made to run, and \code{restsharp/RestSharp} reached
+validation but lost all 15 of its candidates there, 10 to test-runner errors
+and 5 to builds that failed against pre-fix code. Eleven repositories remain
+in the finished benchmark, three Python and eight C\#.
 
 The window placement is deliberate. Both arms lie entirely after the training
 cutoffs of all three evaluated models (December 2023 and June 2024), so a model
