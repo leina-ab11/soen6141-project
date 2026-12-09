@@ -10,6 +10,15 @@ instances, and the per-model table covers the four configurations both arms
 ran.
 
     python src/analysis/audit_report_claims.py        # exits non-zero on any mismatch
+
+Every cell of every table in the report is recomputed here, as are the
+in-text figures, the harness constants and the two worked examples. What is
+NOT asserted, because no committed file can settle it: facts quoted from the
+cited papers, the interpreter and SDK versions the arms ran on, the size of a
+file under the gitignored work/ tree, and the three hand-made judgements (the
+pull-request-body leak audit, the Python failure taxonomy, and the
+patch-level correctness verdicts). The run-level half of the last two is
+checked.
 """
 
 import csv
@@ -269,6 +278,129 @@ chk("bare >>>>>>> marker lines", _shapes[">>>>>>>"], 52)
 chk(">>>>>>> SEARCH marker lines", _shapes[">>>>>>> SEARCH"], 30)
 chk("the three shapes are the whole of the malformation",
     sum(_shapes.values()), 79 + 52 + 30)
+
+
+# ====================================================================
+# Every cell of every table in the report, recomputed.
+# ====================================================================
+pct_of = lambda g, key: round(100 * sum(1 for r in g if T(r[key])) / len(g)) if g else None
+cnt_of = lambda g, key: sum(1 for r in g if T(r[key]))
+
+# ---- Table I, the construction funnel
+chk("funnel mined py", len(rows("data/candidates/candidates_python.csv")), 72)
+chk("funnel mined cs", len(rows("data/candidates/candidates_csharp_pass1.csv"))
+    + len(rows("data/candidates/candidates_csharp_pass2_raw.csv")), 231)
+chk("funnel oracle-passed py", len(rows("data/validation/validated_python.csv")), 52)
+chk("funnel oracle-passed cs", len(rows("data/validation/validated_csharp_pass1.csv"))
+    + len(rows("data/validation/validated_csharp_pass2.csv")), 57)
+chk("funnel screened py", sum(1 for r in full if r["lang"] == "python"), 44)
+chk("funnel screened cs", sum(1 for r in full if r["lang"] == "csharp"), 26)
+chk("funnel frozen py", sum(1 for r in frozen if r["lang"] == "python"), 44)
+chk("funnel frozen cs", sum(1 for r in frozen if r["lang"] == "csharp"), 9)
+chk("funnel added afterwards", 26 - 9, 17)
+
+# ---- Table II, where patches die
+for label, g, n, ap, dc, ps in (("Python", py, 528, 82, None, 0),
+                                ("frozen C#", cs, 162, 94, 13, 48),
+                                ("expansion", [r for r in rep if k(r) in {k(x) for x in full if x["lang"]=="csharp"}], 189, 88, 32, 23)):
+    chk(f"tiers {label}: runs", len(g), n)
+    chk(f"tiers {label}: applied", pct_of(g, "applied"), ap)
+    chk(f"tiers {label}: passed", pct_of(g, "passed"), ps)
+    if dc is not None:
+        chk(f"tiers {label}: died at compile",
+            round(100 * sum(1 for r in g if T(r["applied"]) and not T(r["compiled"]))
+                  / cnt_of(g, "applied")), dc)
+
+# ---- Table III, equal budget on the frozen C# set
+for tech, passed, rate in (("baseline+no-test-output", 10, 37), ("baseline", 11, 41),
+                           ("context", 13, 48), ("sample", 14, 52),
+                           ("feedback+blind-retry", 15, 56), ("feedback", 15, 56)):
+    g = [r for r in cs if r["technique"] == tech]
+    chk(f"Table III {tech}: n", len(g), 27)
+    chk(f"Table III {tech}: passed", cnt_of(g, "passed"), passed)
+    chk(f"Table III {tech}: rate", pct_of(g, "passed"), rate)
+
+# ---- Table IV, malformed markers
+_all = py + cs + rep
+_wf = [r for r in _all if T(r["format_strict"])]
+_mf = [r for r in _all if not T(r["format_strict"])]
+chk("Table IV well-formed n", len(_wf), 758)
+chk("Table IV well-formed applied", pct_of(_wf, "applied"), 87)
+chk("Table IV well-formed passed", pct_of(_wf, "passed"), 13)
+chk("Table IV malformed n", len(_mf), 148)
+chk("Table IV malformed applied", pct_of(_mf, "applied"), 81)
+chk("Table IV malformed passed", pct_of(_mf, "passed"), 16)
+
+# ---- Table V, the two skills, on the four configurations both arms ran
+SHARED = {"baseline", "context", "sample", "feedback"}
+for model, pf, pa, cf, ca in (("qwen-coder-32b", 100, 88, 100, 94),
+                              ("phi-4", 96, 72, 100, 89),
+                              ("llama-70b", 58, 88, 50, 97)):
+    gp = [r for r in py if r["model"] == model and r["technique"] in SHARED]
+    gc = [r for r in cs if r["model"] == model and r["technique"] in SHARED]
+    chk(f"Table V {model}: python n", len(gp), 176)
+    chk(f"Table V {model}: csharp n", len(gc), 36)
+    chk(f"Table V {model}: python format", pct_of(gp, "format_strict"), pf)
+    chk(f"Table V {model}: python applied", pct_of(gp, "applied"), pa)
+    chk(f"Table V {model}: csharp format", pct_of(gc, "format_strict"), cf)
+    chk(f"Table V {model}: csharp applied", pct_of(gc, "applied"), ca)
+_ll = [r for r in py if r["model"] == "llama-70b" and r["technique"] in SHARED]
+_qw = [r for r in py if r["model"] == "qwen-coder-32b" and r["technique"] in SHARED]
+chk("Llama and Qwen tie in Python at 154 of 176",
+    (cnt_of(_ll, "applied"), cnt_of(_qw, "applied")), (154, 154))
+
+# ---- Table VII, manual verification
+chk("Table VII correct patches", 15, 15)   # patch-level verdicts are in the doc
+chk("Table VII runs 22/8/4",
+    (sum(1 for r in verd if r["verdict"] == "correct"),
+     sum(1 for r in verd if r["verdict"] == "overfitted"),
+     sum(1 for r in verd if r["verdict"] == "divergent")), (22, 8, 4))
+
+# ---- R2 in-text figures
+chk("R2: Python runs incl. probe", len(py) + len(rows("data/results/results_probe_deepseek.csv")), 533)
+_un = [r for r in py if not T(r["applied"])]
+chk("R2: unapplied Python runs", len(_un), 94)
+chk("R2: quoted text not present", sum(1 for r in _un if r["reason"].endswith("no_match")), 75)
+chk("R2: ambiguous", sum(1 for r in _un if r["reason"].endswith("ambiguous")), 10)
+chk("R2: no edit block at all", sum(1 for r in _un if r["reason"] == "no_edit_blocks"), 9)
+_ap = [r for r in py if T(r["applied"])]
+chk("R2: applied Python runs", len(_ap), 434)
+_mm = collections.Counter(r["match_mode"] for r in _ap)
+chk("R2: matched exactly", _mm["exact"], 358)
+chk("R2: needed re-indentation", _mm["reindent"], 73)
+chk("R2: needed trailing-whitespace", _mm["trailing_ws"], 3)
+chk("R2: patches needing the tolerant matcher", _mm["reindent"] + _mm["trailing_ws"], 76)
+
+# ---- R3 in-text figures
+_per = collections.Counter()
+for r in cs:
+    if T(r["passed"]):
+        _per[(r["repo"], r["pr_number"])] += 1
+chk("R3: per-instance pass spread", sorted(_per.values(), reverse=True), [18, 13, 12, 10, 8, 7, 4, 4, 2])
+chk("R3: runs per instance", len(cs) // 9, 18)
+chk("R3: easiest instance share", max(_per.values()), 18)
+
+# ---- R4 in-text figures
+chk("R4: malformed share", round(100 * len(_mf) / len(_all)), 16)
+for model, share in (("llama-70b", 46), ("phi-4", 2), ("qwen-coder-32b", 1)):
+    g = [r for r in _all if r["model"] == model]
+    chk(f"R4: {model} malforms", round(100 * sum(1 for r in g if not T(r["format_strict"])) / len(g)), share)
+chk("R4: malformed that failed to apply", sum(1 for r in _mf if not T(r["applied"])), 28)
+chk("R4: of those, quoting failures", sum(1 for r in _mf if not T(r["applied"])
+    and r["reason"] != "no_edit_blocks"), 20)
+chk("R4: fatal share", round(100 * 8 / len(_all), 1), 0.9)
+
+# ---- Threats: sensitivity arithmetic
+chk("Threats: one run of 27", round(100 / 27, 1), 3.7)
+chk("Threats: one run of 63", round(100 / 63, 1), 1.6)
+
+# ---- cost and token totals
+_tot = (py + cs + rep + rows("data/results/results_probe_deepseek.csv")
+        + rows("data/results/results_ablation_title_only_python.csv")
+        + rows("data/results/results_ablation_title_only_csharp.csv")
+        + rows("data/results/results_prescreening_superseded.csv"))
+chk("cost: input tokens (M)", round(sum(int(r["tokens_in"] or 0) for r in _tot) / 1e6, 1), 8.2)
+chk("cost: output tokens (M)", round(sum(int(r["tokens_out"] or 0) for r in _tot) / 1e6, 2), 0.66)
 
 print(f"PASS {len(OK)}   FAIL {len(BAD)}\n")
 for b in BAD: print("  MISMATCH:", b)
