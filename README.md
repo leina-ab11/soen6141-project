@@ -595,7 +595,7 @@ src/        mining/       the two miners
             screening/    evidence gathering, verdict application, benchmark assembly
             experiments/  the repair harness and its preflight checks
             analysis/     the scripts that produce every figure in the report
-scripts/    the overnight runners (.sh, .ps1, .bat)
+scripts/    the C# experiment chains (.bat) and the overnight runners (.sh, .ps1)
 
 data/       candidates/   output of mining
             validation/   output of the oracle: what passed, and why each rejection failed
@@ -603,10 +603,11 @@ data/       candidates/   output of mining
             results/      one CSV per experiment
             patches/      all 1,936 saved model replies
             devfix/       the developer's own fix per verified instance
-            analysis/     derived JSON
+            analysis/     derived results: the passing-patch set, the
+                          correctness verdicts, the failure taxonomy
 
 docs/       the report's companion write-ups, the slides, and generated analyses
-report/     report.tex, report.pdf, Makefile
+report/     the LaTeX source, the built PDF, and the Makefile that builds it
 logs/       raw run logs from mining, validation and the experiments
 ```
 
