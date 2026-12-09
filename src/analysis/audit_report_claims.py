@@ -402,6 +402,94 @@ _tot = (py + cs + rep + rows("data/results/results_probe_deepseek.csv")
 chk("cost: input tokens (M)", round(sum(int(r["tokens_in"] or 0) for r in _tot) / 1e6, 1), 8.2)
 chk("cost: output tokens (M)", round(sum(int(r["tokens_out"] or 0) for r in _tot) / 1e6, 2), 0.66)
 
+
+# ====================================================================
+# Read the report itself. Everything above compares the data against a
+# number written in THIS file; that is only half the chain. This section
+# parses report/report.tex and checks the numbers the report actually
+# prints, so a typo here cannot pass while the report is wrong.
+# ====================================================================
+TEX = (R / "report/report.tex").read_text(encoding="utf-8")
+
+def table_rows(label):
+    m = re.search(r"\\label\{" + re.escape(label) + r"\}(.*?)\\end\{tabular\}", TEX, re.S)
+    out = []
+    for raw in m.group(1).split("\\\\"):
+        if "&" not in raw or "toprule" in raw:
+            continue
+        cells = [re.sub(r"\\[a-zA-Z]+\{([^{}]*)\}", r"\1", c) for c in raw.split("&")]
+        cells = [re.sub(r"[\\{}$;~]", "", c).strip() for c in cells]
+        cells = [c.split("\n")[-1].strip() for c in cells]
+        out.append(cells)
+    return out
+
+def num(cell):
+    m = re.search(r"-?\d+(?:\.\d+)?", cell.replace(",", ""))
+    return float(m.group(0)) if m else None
+
+# ---- Table I: the funnel, as printed
+_f = {r[0].split("\n")[-1].strip(): [num(c) for c in r[1:]] for r in table_rows("tab:funnel")}
+chk("printed funnel: mined", _f["candidates mined"], [72, 231, 303])
+chk("printed funnel: through the oracle", _f["put through the oracle"], [72, 170, 242])
+chk("printed funnel: passed the oracle", _f["passed fail-to-pass oracle"], [52, 57, 109])
+chk("printed funnel: queued", _f["queued for manual screening"], [52, 31, 83])
+chk("printed funnel: survived screening", _f["survived manual screening"], [44, 26, 70])
+chk("printed funnel columns sum", [_f["survived manual screening"][0] + _f["survived manual screening"][1]],
+    [_f["survived manual screening"][2]])
+
+# ---- Table II: tiers, as printed, against the data
+_t = {r[0].split("\n")[-1].strip(): [num(c) for c in r[1:]] for r in table_rows("tab:tiers")}
+_arms = [py, cs, [r for r in rep if k(r) in {k(x) for x in full if x["lang"] == "csharp"}]]
+chk("printed tiers: runs", _t["runs"], [float(len(g)) for g in _arms])
+chk("printed tiers: applied", _t["patch applied"],
+    [float(round(100 * sum(1 for r in g if T(r["applied"])) / len(g))) for g in _arms])
+chk("printed tiers: passed", _t["passed"],
+    [float(round(100 * sum(1 for r in g if T(r["passed"])) / len(g))) for g in _arms])
+
+# ---- Table III: equal budget, as printed, against the data
+_order = ["baseline+no-test-output", "baseline", "context", "sample",
+          "feedback+blind-retry", "feedback"]
+_printed = [r for r in table_rows("tab:tech")]
+for tech, row in zip(_order, _printed):
+    g = [r for r in cs if r["technique"] == tech]
+    passed = sum(1 for r in g if T(r["passed"]))
+    chk(f"printed Table III {tech}: passed/n", [num(row[2]), num(row[2].split('/')[1])],
+        [float(passed), float(len(g))])
+    chk(f"printed Table III {tech}: rate", num(row[3]), float(round(100 * passed / len(g))))
+
+# ---- Table V: per-model, as printed, against the data
+SHARED2 = {"baseline", "context", "sample", "feedback"}
+for row in table_rows("tab:models"):
+    if row[0] not in ("Qwen2.5-Coder", "Phi-4", "Llama 3.3"):
+        continue
+    mid = {"Qwen2.5-Coder": "qwen-coder-32b", "Phi-4": "phi-4", "Llama 3.3": "llama-70b"}[row[0]]
+    gp = [r for r in py if r["model"] == mid and r["technique"] in SHARED2]
+    gc = [r for r in cs if r["model"] == mid and r["technique"] in SHARED2]
+    want = [float(round(100 * sum(1 for r in g if T(r[key])) / len(g)))
+            for g, key in ((gp, "format_strict"), (gp, "applied"), (gc, "format_strict"), (gc, "applied"))]
+    chk(f"printed Table V {row[0]}", [num(c) for c in row[2:6]], want)
+
+# ---- Table VII: verdicts, as printed, against the verdict file
+_v = {r[0].split()[0]: [num(c) for c in r[1:]] for r in table_rows("tab:verify") if r[0][0].islower()}
+chk("printed Table VII runs", [_v["correct"][1], _v["overfitted"][1], _v["divergent"][1]],
+    [float(sum(1 for r in verd if r["verdict"] == v)) for v in ("correct", "overfitted", "divergent")])
+chk("printed Table VII totals", [_v["correct"][0] + _v["overfitted"][0] + _v["divergent"][0]], [23.0])
+
+# ---- in-text figures, read out of the report's own prose
+def says(pattern, value, label):
+    m = re.search(pattern, " ".join(TEX.split()))
+    chk(label, float(m.group(1).replace(",", "")) if m else None, float(value))
+
+says(r"(\d[\d,]*) runs costing", 1554, "printed: total runs")
+says(r"costing \\\$(\d+\.\d+)", 2.83, "printed: total cost")
+says(r"zero passes in (\d+) runs", len(py) + len(rows("data/results/results_probe_deepseek.csv")), "printed: Python runs incl. probe")
+says(r"sole cause of failure in .{0,20}?(\d+) of 906", 8, "printed: fatal malformed runs")
+says(r"Of the (\d+) Python runs whose patch never applied", sum(1 for r in py if not T(r["applied"])), "printed: unapplied Python runs")
+says(r"Of the (\d+) that did apply", sum(1 for r in py if T(r["applied"])), "printed: applied Python runs")
+says(r"All (\d[\d,]*) saved replies", len(list((R / "data/patches").glob("*.txt"))), "printed: saved replies")
+says(r"(\d+) of those 434 depended on the tolerant", 76, "printed: tolerant-matcher patches")
+says(r"contributes (\d+) of the 78 passes", 18, "printed: easiest instance contribution")
+
 print(f"PASS {len(OK)}   FAIL {len(BAD)}\n")
 for b in BAD: print("  MISMATCH:", b)
 
