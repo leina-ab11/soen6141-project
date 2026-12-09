@@ -5,6 +5,7 @@ Science, Concordia University
 SOEN 6141 — AI-Driven Software Improvement and Repair, Fall 2026
 
 **Report:** [`report/report.pdf`](report/report.pdf) · **Slides:** [`docs/slides.pdf`](docs/slides.pdf)
+**Archived artifact:** [10.5281/zenodo.25021969](https://doi.org/10.5281/zenodo.25021969)
 
 ---
 
