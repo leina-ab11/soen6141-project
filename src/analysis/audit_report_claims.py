@@ -242,6 +242,34 @@ chk("queued for screening", len(selected), 21)
 chk("screening_queue.csv is exactly what the rules select",
     selected == {(r["repo"], r["pr_number"]) for r in rows("data/screening/screening_queue.csv")}, True)
 
+
+# ------------------------------------------------- the malformation shapes
+# 79/52/30 are counts of marker LINES across every recovered reply, not of
+# runs: they sum to 161 over 148 malformed runs because one reply can carry
+# several edit blocks. Counted exactly as analyze_markers.py counts them,
+# using the harness's own parser, over the replies that parse but are not
+# strict.
+import importlib.util
+_spec = importlib.util.spec_from_file_location("_rx", R / "src/experiments/run_experiments.py")
+_rx = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_rx)
+_shapes = collections.Counter()
+for _f in sorted((R / "data/patches").glob("*.txt")):
+    _text = _f.read_text(encoding="utf-8", errors="replace")
+    _blocks, _strict = _rx.parse_blocks(_text)
+    if _strict or not _blocks:
+        continue
+    for _line in _text.splitlines():
+        _st = _line.strip()
+        if _rx.OPEN_RE.match(_line) and not re.match(r"^<{7} SEARCH$", _st):
+            _shapes[_st] += 1
+        elif _rx.CLOSE_RE.match(_line) and not re.match(r"^>{7} REPLACE$", _st):
+            _shapes[_st] += 1
+chk("bare <<<<<<< marker lines", _shapes["<<<<<<<"], 79)
+chk("bare >>>>>>> marker lines", _shapes[">>>>>>>"], 52)
+chk(">>>>>>> SEARCH marker lines", _shapes[">>>>>>> SEARCH"], 30)
+chk("the three shapes are the whole of the malformation",
+    sum(_shapes.values()), 79 + 52 + 30)
+
 print(f"PASS {len(OK)}   FAIL {len(BAD)}\n")
 for b in BAD: print("  MISMATCH:", b)
 

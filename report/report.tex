@@ -682,11 +682,13 @@ markers occurred in 148 (16\%), overwhelmingly from one model: Llama 46\%,
 Phi-4 2\%, Qwen 1\%.
 
 \textbf{What the malformation is.} Not random mangling: across every recovered
-reply there are two errors only, the keyword dropped and the bare bracket run
-emitted (\code{<<<<<<<} 79 times, \code{>>>>>>>} 52), or the closing marker
-labelled \code{SEARCH} instead of \code{REPLACE} (30). The separator is never
-malformed and the bracket runs are always the right length and the right way
-round: the models have the shape of the format and lose the words.
+reply there are two errors only. Either the keyword is dropped and the bare
+bracket run emitted, or the closing marker is labelled \code{SEARCH} instead of
+\code{REPLACE}. Counted as marker \emph{lines}, since one reply can carry
+several edit blocks, that is 79 bare \code{<<<<<<<}, 52 bare \code{>>>>>>>}
+and 30 \code{>>>>>>> SEARCH} across the 148 malformed runs. The separator is
+never malformed and the bracket runs are always the right length and the right
+way round: the models have the shape of the format and lose the words.
 
 \textbf{Whether it costs anything.} Pooled, recovered runs pass more often than
 well-formed ones, 16\% against 13\%, but that is confounded and is not the

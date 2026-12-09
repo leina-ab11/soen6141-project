@@ -450,9 +450,11 @@ since whether a reply obeys the edit format does not depend on whether its
 instance was a genuine bug.
 
 **How the models behave when the markers come out wrong.** Not randomly. There
-are two errors only: the keyword is dropped and the bare bracket run emitted
-(`<<<<<<<` 79 times, `>>>>>>>` 52), or the closing marker is labelled `SEARCH`
-instead of `REPLACE` (30). The separator `=======` is never malformed and the
+are two errors only: the keyword is dropped and the bare bracket run emitted,
+or the closing marker is labelled `SEARCH` instead of `REPLACE`. Counted as
+marker *lines*, since one reply can carry several edit blocks, that is 79 bare
+`<<<<<<<`, 52 bare `>>>>>>>` and 30 `>>>>>>> SEARCH` across the 148 malformed
+runs. The separator `=======` is never malformed and the
 bracket runs are always the right length and the right way round — the models
 have the shape of the format and lose the words.
 
@@ -625,7 +627,7 @@ logs/       raw run logs from mining, validation and the experiments
 | Analysis — patch correctness | `src/analysis/verify_passing_patches.py` | `docs/review_passing_patches.md`, `data/analysis/passing_patches.json`, `data/devfix/*.diff` |
 | Analysis — construction asymmetry | `src/analysis/verify_construction_asymmetry.py` | `docs/evidence_construction_asymmetry.md` |
 | Analysis — every reported figure | `src/analysis/report_numbers.py` | printed; with `--json`, machine-readable |
-| Analysis — audit of the prose | `src/analysis/audit_report_claims.py` | 108 assertions that the report and this README match the CSVs, the harness source and the developer diffs, each at the scope it is quoted at; exits non-zero on a mismatch |
+| Analysis — audit of the prose | `src/analysis/audit_report_claims.py` | 112 assertions that the report and this README match the CSVs, the harness source and the developer diffs, each at the scope it is quoted at; exits non-zero on a mismatch |
 
 `src/experiments/run_experiments.py` derives its default output file from `--lang`
 (`data/results/results_python.csv`, `data/results/results_csharp.csv`), so the two arms cannot write to a
