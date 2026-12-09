@@ -51,6 +51,15 @@ def main():
     S["oracle_python"] = len(val_py)
     S["oracle_csharp"] = len(val_cs1) + len(val_cs2)
     S["oracle_total"] = S["oracle_python"] + S["oracle_csharp"]
+    # Not every validated candidate reached screening: the second C# pass was
+    # capped per repository, so the funnel needs the queued row to close.
+    _verdicts = read("data/screening/screening_verdicts_frozen.csv")
+    _queue = read("data/screening/screening_queue.csv")
+    S["queued_for_screening_python"] = sum(1 for r in _verdicts if r.get("lang") == "python")
+    S["queued_for_screening_csharp"] = (
+        sum(1 for r in _verdicts if r.get("lang") == "csharp") + len(_queue))
+    S["queued_for_screening_total"] = (S["queued_for_screening_python"]
+                                       + S["queued_for_screening_csharp"])
     S["benchmark_total"] = len(screened_final)
     S["benchmark_python"] = sum(1 for r in screened_final if r.get("lang") == "python")
     S["benchmark_csharp"] = sum(1 for r in screened_final if r.get("lang") == "csharp")
@@ -112,6 +121,25 @@ def main():
     S["runs_replication"] = len(rep_screened)
     S["replication_instances"] = len({(r["repo"], r["pr_number"]) for r in rep_screened})
     S["replication_by_technique"] = tech_table(rep_screened)
+
+    # The wider second run is not an independent sample: it repeats the nine
+    # frozen C# instances and adds 12 of the 17 screened in afterwards. The
+    # report decomposes it on that line, so the decomposition is computed here
+    # rather than typed into the prose.
+    frozen_cs = {(r["repo"], r["pr_number"]) for r in screened if r.get("lang") == "csharp"}
+    repeated = [r for r in rep_screened if (r["repo"], r["pr_number"]) in frozen_cs]
+    fresh = [r for r in rep_screened if (r["repo"], r["pr_number"]) not in frozen_cs]
+    S["replication_split"] = {
+        "repeated_instances": len({(r["repo"], r["pr_number"]) for r in repeated}),
+        "fresh_instances": len({(r["repo"], r["pr_number"]) for r in fresh}),
+        "repeated_by_technique": tech_table(repeated),
+        "fresh_by_technique": tech_table(fresh),
+        "fresh_runs": len(fresh),
+        "fresh_applied": sum(1 for r in fresh if T(r["applied"])),
+        "fresh_applied_pct": pct(sum(1 for r in fresh if T(r["applied"])), len(fresh)),
+        "fresh_died_at_compile": sum(1 for r in fresh if T(r["applied"]) and not T(r["compiled"])),
+        "fresh_passed": sum(1 for r in fresh if T(r["passed"])),
+    }
 
     # ------------------------------------------------------------ three tiers
     def tiers(rows, label):

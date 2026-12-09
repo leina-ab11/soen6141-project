@@ -66,7 +66,7 @@ a manual run.
 touching both a test file and a source file, with a fix of 50 source lines or
 fewer — and every subsequent filter is mechanical and written down.
 
-### The mining filters (`mine_prs_cssharp.py`)
+### The mining filters (`mine_prs_csharp.py`)
 
 - **A fixed repo list, chosen before mining**, all xUnit: FluentValidation,
   Polly, serilog, AutoMapper. Chosen for being real, actively maintained

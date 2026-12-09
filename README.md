@@ -36,8 +36,8 @@ The resulting benchmark comprises **70 instances drawn from 11 repositories**,
 mined from **15 repositories queried in total**, each validated against a
 fail-to-pass oracle and screened manually, with a documented exclusion
 rationale recorded for every rejected candidate. Fifty-three instances were
-frozen prior to any model execution; the other 17 are reported as a separate
-replication. Evaluation covers
+frozen prior to any model execution; the rest enter only through an extension
+of the C# arm, reported separately. Evaluation covers
 three open-weight language models under six configurations, totalling 1,554
 runs at a marginal cost of US$2.83.
 
@@ -49,16 +49,17 @@ every evaluated model's training cutoff, with full provenance from candidate
 through rejection or inclusion.
 
 **C2 — Evidence that compilation functions as a screening oracle.** In the C#
-arm the compiler rejected seven non-defect candidates before any test
-executed. In Python the structurally identical candidates satisfied the
-fail-to-pass criterion and required manual removal. The language therefore
+arm the compiler rejected 27 candidates at the build step before any test
+executed, 20 of them because the test referred to an API the pre-fix code did
+not have. In Python candidates of that kind satisfied the fail-to-pass
+criterion and required manual removal. The language therefore
 determines benchmark composition prior to any model being involved.
 
 **C3 — A null result on repair technique at matched budget.** Under equal call
 budgets, no configuration outperformed repeated sampling. Supplying the model
 with the identity of the check its previous patch failed yielded no
-improvement whatsoever. The result replicated on an independent set of 21
-instances at identical raw counts.
+improvement whatsoever. The result held at identical raw counts when the C#
+arm was extended to 21 instances, 12 of them new.
 
 **C4 — A separation of edit-format compliance from repair capability.**
 Malformed edit markers were the sole cause of failure in 8 of 906 runs (0.9%).
@@ -138,18 +139,34 @@ after. All 109 validated diffs were therefore read individually against one
 rule: **keep a pull request only if it corrects behaviour that was wrong** — a
 crash, an incorrect result, or a mishandled edge case.
 
-Drops fall into six kinds, plus a seventh verdict for cases that cannot be
-argued either way:
+Not every validated candidate was queued. `NLog` supplied 32 of the 47
+candidates validated in the second C# pass, so the queue took every candidate
+from `Dapper`, `FluentAssertions` and `MediatR` and capped `NLog` at its six
+most recent, rather than let one project supply two thirds of the new
+instances. That cap is on merge date and on nothing about the defect, and it
+predates the extended arm. 83 of the 109 validated candidates were therefore
+read; the other 26 were never queued.
 
-| dropped because it | |
+Thirteen of the 83 were dropped, nine from the frozen set and four from the
+expansion:
+
+| dropped because it | instances |
 |---|---|
-| adds a feature, flag or option | |
-| is a pure refactor or rename | |
-| touches only documentation, type hints or formatting | |
-| touches only tests | |
-| is a dependency bump | |
-| is a merge commit rather than a fix | |
-| **unclear** — a case the author cannot argue should not become evidence | |
+| adds a feature, or changes behaviour that was not wrong | 8 |
+| duplicates a fix already in the set | 2 |
+| touches only tests | 1 |
+| is a merge commit rather than a fix | 1 |
+| changed behaviour that was already correct | 1 |
+| **total** | **13** |
+
+Each drop carries a written reason rather than a category code alone, because
+the categories were not known in advance. Pure refactors, documentation-only
+changes and dependency bumps were all anticipated and none occurred, while
+duplication was not anticipated and occurred twice. A case that could not be
+argued either way would have been dropped rather than kept, since a case the
+author cannot defend should not become evidence, but no instance needed that
+rule: every verdict in `screening_verdicts_frozen.csv` is a plain `keep` or
+`drop`.
 
 The judgement was recorded, not remembered. `build_screening_worksheet.py`
 generates a worksheet carrying each pull request's body and the title of any
@@ -170,8 +187,9 @@ as a limiting assumption rather than defended as a design decision.
 
 The benchmark was frozen at 53 instances (44 Python, 9 C#) before any model
 call was issued. The remaining 17 C# instances were mined and screened
-subsequently and are reported exclusively as an independent replication; they
-are never pooled with the frozen set. Admitting instances mid-experiment, when
+subsequently, and the 12 of them that were run are reported exclusively in the
+extended C# arm described in section 4.3; they are never pooled with the frozen
+set. Admitting instances mid-experiment, when
 model performance on candidate instances is already observable, would
 constitute selection on the outcome.
 
@@ -220,7 +238,7 @@ instance: the target tests must pass **and** the project's whole suite must
 then pass, so a patch that fixes the reported defect while breaking something
 else is recorded as `regression_in_suite`, not as a repair. That happened 7
 times across the runs reported here — once in the main experiment, six in the
-replication. The replication's raw file holds 12, but six of those fall on
+extended arm. That arm's raw file holds 12, but six of those fall on
 instances screening later rejected and are counted nowhere. A suite that
 cannot finish inside its timeout is recorded separately as `suite_timeout`,
 never as a regression; no run reached that case. Both backends do this
@@ -228,10 +246,10 @@ identically.
 
 Scoring on the target tests alone — the weaker rule much repair work
 reports — leaves the main experiment almost unchanged (only the no-test-output
-ablation moves, 37% to 41%) but raises the replication's baseline from 21% to
+ablation moves, 37% to 41%) but raises the extended arm's baseline from 21% to
 27% and blind retry from 24% to 27%, at which point three attempts are no
 better than one. The claim that attempts buy repairs depends on the regression
-check in the replication arm. The intermediate tier exists only in the C# arm; in Python it is
+check in the extended arm. The intermediate tier exists only in the C# arm; in Python it is
 recorded as empty and never as a pass. This asymmetry is an object of study,
 not a deficiency in the data.
 
@@ -243,6 +261,7 @@ not a deficiency in the data.
 |---|---|---|---|
 | candidates mined | 72 | 231 | 303 |
 | satisfied the oracle | 52 | 57 | 109 |
+| queued for manual screening | 52 | 31 | 83 |
 | retained after screening | 44 | 26 | **70** |
 
 The same 70 instances divide again by *when* they were made — this is not a
@@ -251,18 +270,26 @@ further stage of the funnel, and it sums back to 70:
 | | Python | C# | total |
 |---|---|---|---|
 | frozen before any model ran | 44 | 9 | 53 |
-| added afterwards (replication) | + 0 | + 17 | + 17 |
+| added afterwards | + 0 | + 17 | + 17 |
 | **the finished benchmark** | **44** | **26** | **70** |
 
-Seven C# candidates were rejected at the build step, before any test executed,
-because the newly added test invoked an API that the fix itself introduced.
+Seven C# candidates were rejected at the build step in the first mining pass
+and 27 across both, before any test executed, because the newly added test
+invoked an API that the fix itself introduced. In 20 of the 27 the recorded
+compiler output names that cause directly (`CS1061`, `CS0117`, `CS0122`,
+`CS7036`, `CS1503`, `CS1929`, `CS0407` — a member, overload or type the test
+refers to and the pre-fix code does not have); the remaining seven recorded no
+diagnostic and are counted as build failures and nothing more.
+
 The Python arm rejected no candidate automatically: the equivalent test raises
 `ImportError`, which the oracle correctly interprets as a failure, so such
-candidates pass validation and must be identified by manual inspection.
+candidates pass validation and must be identified by manual inspection. All
+eight Python screening drops were caught that way, five of them features or
+behaviour changes rather than fixes.
 
 ### 4.2 Calibration (floor effect in the Python arm)
 
-| | Python | C# | C# replication |
+| | Python | C# | C# extended |
 |---|---|---|---|
 | runs | 528 | 162 | 189 |
 | patch applied | 82% | 94% | 88% |
@@ -297,11 +324,40 @@ identical: both issue three calls within one conversation, and the difference
 between them is that the latter also reports which check the previous patch
 failed. That information produced no improvement.
 
-The result was replicated on 21 C# instances not used during harness
-development, across 189 runs: baseline 13/63 (21%), blind retry 15/63 (24%),
-feedback 15/63 (24%). The equality replicated at identical raw counts. The
-magnitudes did not replicate — baseline fell from 41% to 21% — so the claim
-advanced is the ordering and the equality, not the levels.
+**The C# arm was then extended, not replicated.** The benchmark was grown from
+9 instances to 30 across 8 repositories (`data/screening/benchmark_expansion_draft.csv`),
+with the 9 frozen instances deliberately kept in so that the single-call rate
+could be checked at larger *n*, and baseline, feedback and the blind-retry
+ablation were re-run over all of them by `scripts/run_csharp_expanded.bat`.
+`context` was not re-run, so the extension compares attempts and explanation
+only.
+
+Of the 270 cells that implies, 54 never ran: six of the 30 instances were
+skipped at setup because a pre-fix build that had succeeded at validation no
+longer succeeded months later (see *Dependencies moved under the benchmark* in
+section 7). Screening then rejected 3 of the 24 instances that did run, and
+their runs are excluded everywhere in this document. What remains is 189 runs
+over 21 instances: the 9 frozen ones repeated and 12 of the 17 added afterwards.
+
+Baseline 13/63 (21%), blind retry 15/63 (24%), feedback 15/63 (24%). The
+equality held again at identical raw counts.
+
+Because the extended arm contains the original nine rather than avoiding them,
+it is decomposed rather than read as a second independent sample. On those nine
+it returned 13/27, 14/27 and 14/27 against the main run's 11/27, 15/27 and
+15/27: the same instances, the same models, temperature 0, moving by up to two
+runs, which is the only repeated measurement in the study and is the same size
+as the differences between configurations. On the 12 instances the main
+experiment had never seen, every configuration sat at the floor: 0/36, 1/36 and
+1/36, with 92 of those 108 runs producing a patch that applied and only 45 one
+that compiled.
+
+What is claimed, therefore, is the equality, which appears at both sizes of the
+arm. The levels do not transfer at all: baseline falls from 41% to 21% over the
+extended arm and to zero on the instances that were new. The nine frozen
+instances come from four mature libraries and are markedly easier than the rest
+of the C# arm, so every level reported above is a property of those nine rather
+than of C# repair.
 
 The interpretation offered is that these models permute rather than diagnose:
 retrying is effective because it resamples the output distribution, whereas
@@ -372,12 +428,12 @@ formed, not that the one which passed was.
 
 Within that limit, the equality between blind retry and feedback in 4.3 does
 not survive strict scoring: the bounds put feedback below blind retry in the
-main experiment (37% against 44%) and above it in the replication (21%
+main experiment (37% against 44%) and above it in the extended arm (21%
 against 19%). Bounds order nothing by themselves, but they cannot both be
 tight, so the two are unequal under strict scoring in at least one dataset and
 the sign of the gap is not stable across them. A difference that reverses sign between datasets is noise,
 and its source here is identifiable — discarding 16% of runs on a criterion
-shown above to be unrelated to repair. The tolerant equality replicated at
+shown above to be unrelated to repair. The tolerant equality held at
 identical counts. That is a reason to prefer the tolerant measure, but the
 dependence is disclosed because the headline finding rests on it. Section V-D
 of the report gives the full table; `src/analysis/analyze_markers.py` recomputes it.
@@ -514,7 +570,7 @@ common file; `--results` overrides this.
 |---|---|---|
 | `data/results/results_python.csv` | 528 | Python main experiment: 4 configurations × 3 models × 44 instances |
 | `data/results/results_csharp.csv` | 162 | C# main experiment: 6 configurations × 3 models × 9 instances |
-| `data/results/results_csharp_replication.csv` | 216 | C# replication (189 after screening, over 21 instances) |
+| `data/results/results_csharp_replication.csv` | 216 | The extended C# arm. The filename says *replication* for historical reasons; it is an extension, since it repeats the 9 frozen instances alongside new ones. 189 runs over 21 instances count in this document (the 9 frozen ones repeated plus 12 added afterwards); 27 runs on 3 instances screening later rejected are excluded |
 | `data/results/results_ablation_title_only_python.csv` | 415 | **superseded.** Early runs over 52 instances, made before commit `10f139d` added the linked issue to the prompt; the description was the pull-request title alone. Not an ablation of the final design, and not reported |
 | `data/results/results_ablation_title_only_csharp.csv` | 60 | **superseded.** The same early configuration, 10 C# instances |
 | `data/results/results_prescreening_superseded.csv` | 168 | **superseded.** Executed before screening finished, so it covers instances later rejected |
@@ -561,7 +617,7 @@ the overnight batches and record nothing the CSVs do not.
 
 | file | contents |
 |---|---|
-| `scripts/run_csharp.bat`, `scripts/run_csharp_expanded.bat` | the C# main experiment and the replication, as run on Windows |
+| `scripts/run_csharp.bat`, `scripts/run_csharp_expanded.bat` | the C# main experiment and the extended C# arm, as run on Windows |
 | `scripts/overnight_pc.ps1`, `scripts/overnight_mac.sh` | overnight batch launchers, with preflight checks |
 | `logs/mining_csharp_pass2.log` | raw output of the C# expansion mining |
 | `logs/validation_python.log`, `logs/validation_csharp.log` | raw output of the oracle, per candidate |
@@ -576,16 +632,34 @@ Stated in full in Section VI of the report; summarised here.
 
 **Statistical power.** Nine C# instances across three models places every
 main-experiment figure on 27 runs, where a single changed outcome moves a
-percentage by 3.7 points. The 21-instance replication reduces this to 1.6
-points. One run was executed per configuration at temperature 0, so no
-variance estimate is available; technique differences are reported as
-descriptive and no significance is claimed.
+percentage by 3.7 points. The 21-instance extended arm reduces this to 1.6
+points. One run was executed per configuration per instance at temperature 0,
+so the matrix carries no variance estimate; the one repeat that does exist, the
+nine frozen instances re-run in the extended arm, moved by up to two runs out
+of 27, which is the size of the technique differences themselves.
+Technique differences are reported as descriptive and no significance is
+claimed.
 
 **Repository confound.** Three Python repositories are compared against eight
 C# repositories, selected independently and maintained by different teams
-under different testing conventions. No finding here can be attributed to the
-language in isolation. Matched repository pairs across languages constitute
+under different testing conventions. The breadth is also narrower than the
+benchmark's 11 repositories suggest: the Python arm's 44 instances come from 3
+repositories and the main C# arm's 9 from 4, so every headline C# figure rests
+on four projects. The extended arm reaches 8 repositories but contains
+those same nine instances, and the 12 outside them return almost no passes, so
+breadth and difficulty move together and cannot be separated here. No finding
+here can be attributed to the language in isolation. Matched repository pairs across languages constitute
 the design required to support such a claim and are proposed as future work.
+
+**Dependencies moved under the benchmark.** Six of the 30 instances in the
+extended C# arm could not be run at all: a pre-fix build that had succeeded at
+validation failed at experiment time, because a transitive `xunit` change
+removed `Xunit.Abstractions` on four `MediatR` instances, a `net6.0` build no
+longer resolved `ConfigurationManager`, and an analyzer rule (`MA0183`) had
+been promoted to an error. Nothing in those repositories changed; the package
+graph above them did. A repository-derived C# benchmark therefore decays unless
+its restores are pinned, which this harness does not do beyond selecting a
+target framework. The skips are in `logs/experiments_csharp.log`.
 
 **Floor effect.** The Python arm returns zero uniformly and therefore
 contributes nothing to the technique comparison.
@@ -680,16 +754,36 @@ a feature's test fails against pre-fix code seemed arbitrary.
 **The design was refined, not fixed at the outset.** It began as a
 single-language baseline and became a two-language comparison once the
 construction asymmetry appeared. The benchmark was frozen at 53 before any
-model ran, and the 17 later instances are reported as a separate replication
-rather than pooled. Tolerant matching replaced strict parsing after strict
+model ran, and the instances added later are reported separately rather than
+pooled, as an extension of the C# arm. Tolerant matching replaced strict parsing after strict
 scoring was found to misrank the models. The manual patch verification was
 added after the pass rates were in hand, and section 4.4 was extended in
 response to a question raised at the final presentation.
 
 **Done without model assistance:** the choice of research question and
-experimental design; the manual screening of all 109 validated candidates with
+experimental design; the manual screening of all 83 queued candidates with
 every verdict and its written justification; the correctness judgements in
 4.5; and running the C# arm, which was executed on separate hardware.
 
 **The three evaluated models** are the subjects of the experiment and had no
 part in producing the analysis.
+
+## 10. License
+
+The code, documentation and generated analysis in this repository are released
+under the MIT License; see `LICENSE`.
+
+Two kinds of content in `data/` are not the author's own and are included for
+reproducibility rather than redistribution:
+
+- `data/devfix/*.diff` holds the developers' own fixes, extracted from the
+  upstream repositories named in each filename. Each remains under the licence
+  of the project it came from, and each is identified in
+  `data/screening/benchmark_full.csv` by repository, pull request number and
+  merge commit so it can be fetched from the source rather than taken from
+  here.
+- `data/patches/` and `data/results/` hold the output of the three evaluated
+  models, recorded as experimental measurements.
+
+The CSVs under `data/` also carry pull request titles and issue titles
+retrieved from the GitHub API, quoted as evidence for the screening verdicts.

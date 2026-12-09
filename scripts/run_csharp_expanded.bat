@@ -16,9 +16,17 @@ REM    2 feedback            -> does the technique gain hold?
 REM    3 blind-retry ablation-> was it the explanation or just the retry?
 REM  Stage 3 is the headline. Stages 1+2 are the minimum useful pair.
 REM
-REM  'context' is deliberately absent: the 21 new instances have no
-REM  linked-issue title, so context would be byte-identical to baseline
-REM  for 70% of the arm and the comparison would be meaningless.
+REM  'context' is deliberately absent: this run is about whether attempts
+REM  or explanation pay off at larger n, and re-running context as well
+REM  would have tripled the cost of that question. The consequence is
+REM  recorded in the report: the extended arm compares baseline, blind
+REM  retry and feedback only.
+REM
+REM  NOTE: an earlier version of this comment claimed context would be
+REM  identical to baseline on the new instances because they lack a
+REM  linked-issue title. That was wrong. 'context' adds the failing
+REM  test's own source to the prompt (run_experiments.py, build_prompt),
+REM  not the issue title, so it would have differed on every instance.
 REM ===================================================================
 
 cd /d "%~dp0"

@@ -73,21 +73,23 @@ between the pipelines that produced them. This paper reports what happens when
 a \emph{single} construction and evaluation pipeline, with no rule changed
 between arms, is pointed at Python and at C\#. From 303 pull requests mined
 across 15 repositories the pipeline produced 70 validated, hand-screened
-instances in 11 of them; 53 were frozen before any model ran and the other 17
-are reported as a separate replication. Three open-weight models were
-evaluated under five repair configurations at matched call budgets, for
-1,554 runs costing \$2.83.
+instances in 11 of them; 53 were frozen before any model ran and the rest
+enter only as an extension of the C\# arm. Three open-weight models were
+evaluated under six configurations, five repair techniques and one ablation,
+at matched call budgets, for 1,554 runs costing \$2.83.
 %
 Three results follow. First, the language changes the benchmark during
-\emph{construction}: in C\# the compiler rejected 7 non-bug candidates before any
-test ran, while in Python the identical candidates satisfied the fail-to-pass
-oracle and had to be removed by hand. Second, the benchmark does not calibrate
+\emph{construction}: in C\# the compiler rejected 27 candidates at the build
+step before any test ran, 20 of them because the test referred to an API the
+pre-fix code did not have, while in Python candidates of that kind satisfied
+the fail-to-pass oracle and had to be removed by hand. Second, the benchmark does not calibrate
 symmetrically: C\# yields a 41\% baseline pass rate while Python yields
 \emph{zero} passes in 533 runs, despite 82\% of Python patches applying
 cleanly. Third, and language-independently, no repair technique beat simply
 retrying at equal budget: being told which check a patch failed was worth
-0 points, a null result that replicated exactly on 21 further instances
-(15/63 both times). Two further analyses qualify these numbers: malformed edit
+0 points, a null result that held when the C\# arm was extended to 21
+instances, 12 of them new: 15 passes in 63 runs with that information and 15
+without. Two further analyses qualify these numbers: malformed edit
 markers were the sole cause of failure in 8 of 906 runs (0.9\%), so strict
 format scoring measures punctuation rather than repair; and manual inspection
 of the 23 distinct passing C\# patches found 4 overfitted to their tests, so
@@ -142,8 +144,8 @@ construction, before any model is involved. The contributions are:
       and has no counterpart in Python, which changes what survives
       construction (Section~\ref{sec:r1}).
 \item A null result on repair technique at matched budget. Feedback is worth
-      zero over blind retry, and this replicated on an independent set of 21 instances
-      (Section~\ref{sec:r3}).
+      zero over blind retry, and this held again when the C\# arm was extended to
+      21 instances, 12 of them new (Section~\ref{sec:r3}).
 \item A measurement showing that edit-format compliance and repair ability are
       independent, so strict-format scoring misranks models
       (Section~\ref{sec:r4}).
@@ -183,9 +185,9 @@ the next attempt}. Section~\ref{sec:r3} tests that premise directly at matched
 budget and does not find it.
 
 The configurations compared in Section~\ref{sec:r3} are deliberately simpler
-than any of these. The point is not to compete with an agent, but to establish
-what the \emph{increments} are worth in isolation and at equal budget, which an
-end-to-end agent comparison cannot separate.
+than any of these: the point is to establish what the \emph{increments} are
+worth in isolation at equal budget, which an end-to-end agent comparison
+cannot separate.
 
 \subsection{Patch overfitting}
 A patch that satisfies the oracle need not be correct. Qi et
@@ -198,6 +200,9 @@ than reporting the pass rate alone.
 \section{Benchmark Construction}
 \label{sec:construction}
 
+Table~\ref{tab:funnel} is the whole construction in one view, and the four
+subsections below are its stages.
+
 \begin{table}[t]
 \caption{Construction funnel. One pipeline, both arms. The lower block
 re-divides the same 70, it does not continue the funnel.}
@@ -209,11 +214,12 @@ stage & Python & C\# & total \\
 \midrule
 candidates mined            & 72 & 231 & 303 \\
 passed fail-to-pass oracle  & 52 &  57 & 109 \\
+queued for manual screening & 52 &  31 &  83 \\
 survived manual screening   & 44 &  26 & \textbf{70} \\
 \midrule
 \multicolumn{4}{l}{\footnotesize\textsc{the same 70, by when they were made}}\\
 \;\;frozen before any model ran      & 44 &  9 & 53 \\
-\;\;added afterwards (replication)   & $+\;0$ & $+\,17$ & $+\,17$ \\
+\;\;added afterwards                 & $+\;0$ & $+\,17$ & $+\,17$ \\
 \cmidrule(l){2-4}
 \;\;the finished benchmark           & 44 & 26 & \textbf{70} \\
 \bottomrule
@@ -221,18 +227,17 @@ survived manual screening   & 44 &  26 & \textbf{70} \\
 \end{table}
 
 \subsection{Mining}
-Repositories were selected against five requirements, all practical rather
-than scientific. A repository had to be public and open-source; a library
-rather than an application, so its suite is unit-level and finishes in
-minutes; tested with a framework the harness can drive, meaning pytest in
-Python and xUnit, NUnit or MSTest in C\#; active enough to supply merged pull
-requests touching code and tests inside the window; and, decisively, able to
-build and run its tests from an arbitrary historical commit. The last fails
-most often, which is why the C\# miner records whether a repository pins an
-SDK through \code{global.json}, and it is what removed
-\code{Humanizr/Humanizer}. No criterion refers to the defects themselves, so
-the selection cannot favour easy bugs, but it does confine the study to
-popular, well-tested libraries, which Section~\ref{sec:threats} records.
+Repositories were selected against five practical requirements. A repository
+had to be public and open-source; a library rather than an application, so its
+suite is unit-level and finishes in minutes; tested with a framework the
+harness can drive, meaning pytest in Python and xUnit, NUnit or MSTest in C\#;
+active enough to supply merged pull requests touching code and tests inside the
+window; and, decisively, able to build and run its tests from an arbitrary
+historical commit. The last fails most often, which is why the C\# miner
+records whether a repository pins an SDK through \code{global.json}, and it is
+what removed \code{Humanizr/Humanizer}. No criterion refers to the defects
+themselves, so the selection cannot favour easy bugs, but it does confine the
+study to popular, well-tested libraries (Section~\ref{sec:threats}).
 
 A miner queried the GitHub API for merged pull requests in a fixed date window
 and kept those that changed at least one test file \emph{and} at least one
@@ -265,40 +270,45 @@ request's test files, run those tests and require failure; check out the merge
 commit, run the same tests and require success. Both must hold. 109 of 303
 candidates survived, and every rejection was recorded with a reason.
 
-The C\# arm required two adaptations that are worth stating because they bear
-on reproducibility. \code{dotnet test} filters by test \emph{name} rather than
-path, so test files were parsed for \code{[Fact]}, \code{[Theory]},
-\code{[Test]} and \code{[TestMethod]} attributes and a filter expression built
-from the method names. Test projects commonly multi-target, so the harness
-reads \code{TargetFrameworks}, selects the highest framework with an installed
-runtime, and pins build and test to it. Separately, \code{NuGetAudit} was
+The C\# arm required two adaptations that bear on reproducibility.
+\code{dotnet test} filters by test \emph{name} rather than path, so test files
+were parsed for \code{[Fact]}, \code{[Theory]}, \code{[Test]} and
+\code{[TestMethod]} attributes and a filter expression built from the method
+names; and because test projects commonly multi-target, the harness reads
+\code{TargetFrameworks}, selects the highest framework with an installed
+runtime and pins build and test to it. Separately, \code{NuGetAudit} was
 disabled: the audit consults a \emph{live} advisory database, so a commit that
 restored cleanly when merged can fail today because an advisory was published
-since, making oracle outcomes depend on the date of execution. Disabling it is
-a reproducibility decision and is listed among the threats in
-Section~\ref{sec:threats}.
+since, making oracle outcomes depend on the date of execution
+(Section~\ref{sec:threats}).
 
 \subsection{Screening}
 The oracle cannot distinguish a bug fix from a feature addition, because a new
-feature's test also fails before and passes after. All 109 surviving diffs
-were therefore read individually against one rule: keep a pull request only if
-it corrects behaviour that was wrong, meaning a crash, an incorrect result or
-a mishandled edge case. The drops fall into six kinds: a feature, flag or
-option added; a pure refactor or rename; a change touching only documentation,
-type hints or formatting; a change touching only tests; a dependency bump; and
-a merge commit rather than a fix. A seventh verdict, \emph{unclear}, also
-drops the instance, on the principle that a case the author cannot argue
-should not become evidence.
+feature's test also fails before and passes after. 83 of the 109 surviving diffs were therefore
+read individually against one rule: keep a pull request only if it corrects
+behaviour that was wrong, meaning a crash, an incorrect result or a mishandled
+edge case. The other 26 were never queued. \code{NLog} supplied 32 of
+the 47 candidates validated in the second C\# pass, so the queue took every
+candidate from \code{Dapper}, \code{FluentAssertions} and \code{MediatR} and
+capped \code{NLog} at its six most recent, rather than let one project supply
+two thirds of the new instances. That cap is on merge date and on nothing about
+the defect, and predates the extended arm. Thirteen of the 83 were dropped, nine from the frozen set and four from the expansion: eight
+added a feature or changed behaviour that was not wrong, two duplicated a fix
+already in the set, one touched only tests, one was a merge commit, and one
+changed behaviour that was already correct. Each drop carries a written reason
+rather than a category code alone, because the categories were not known in
+advance: refactors, documentation-only changes and dependency bumps were all
+anticipated and none occurred, while duplication was not anticipated and
+occurred twice.
 
-The judgement was recorded rather than remembered. A worksheet was generated
-carrying each pull request's body and the title of any issue it closes, and
-every row was marked \code{keep} or \code{drop} with a free-text reason that
-the tooling requires for each drop. 70 instances remained, 44 Python and 26
-C\#, across 11 repositories. The exclusions and their reasons are in
-\code{data/screening/screening\_drops.csv} and the counts in
-\code{docs/screening\_report.md}. A benchmark whose author cannot say what was
-left out is not one that can be trusted, so that record is part of the
-artifact rather than bookkeeping.
+The judgement was recorded rather than remembered. A worksheet carrying each
+pull request's body and the title of any issue it closes was generated, and
+every row marked \code{keep} or \code{drop} with a free-text reason that the
+tooling requires for each drop. 70 instances remained, 44 Python and 26 C\#,
+across 11 repositories; the exclusions and their reasons are in
+\code{data/screening/screening\_drops.csv}. A benchmark whose author cannot say
+what was left out is not one that can be trusted, so that record is part of
+the artifact rather than bookkeeping.
 
 \subsection{Localisation and freezing}
 For each kept instance, \code{git diff -U0 <merge>\textasciitilde1 <merge>}
@@ -311,8 +321,8 @@ defended as a design.
 
 The benchmark was then frozen at 53 instances (44 Python, 9 C\#) before a
 single model call. The remaining 17 C\# instances were mined and screened
-afterwards and are reported only as an independent replication
-(Section~\ref{sec:r3}), never pooled with the frozen set. Adding instances
+afterwards, and the 12 of them that were run appear only in the extended arm of
+Section~\ref{sec:r3}, never pooled with the frozen set. Adding instances
 mid-experiment, when one can already see which bugs the models pass, selects
 data that flatters the result.
 
@@ -326,8 +336,8 @@ repository's dependencies could affect another's. The C\# arm ran on .NET SDK
 to the highest framework for which a runtime is installed rather than letting
 the build choose: across the C\# experiment runs this resolved to \code{net10.0} 60 times,
 \code{net6.0} 20 and \code{net8.0} 4. The two arms were
-executed on different machines, which is immaterial to the comparison because
-no measurement is wall-clock sensitive, but is recorded for completeness.
+executed on different machines, which is immaterial because no measurement is
+wall-clock sensitive.
 
 \subsection{Models and budget}
 Three open-weight models were evaluated through OpenRouter:
@@ -359,28 +369,33 @@ enforced by the character limits rather than by a token guard.
 
 Returned blocks are matched against the file in four tiers (exact, trailing
 whitespace, re-indented, whitespace-only), and a search string matching more
-than once is refused as \code{ambiguous} rather than guessed. Two separate
-things are therefore recorded per run: \code{format\_strict}, whether the reply
-obeyed the exact marker syntax, and \code{applied}, whether a patch could be
-built from it. Section~\ref{sec:r4} shows why conflating them misranks models.
+than once is refused as \code{ambiguous} rather than guessed. Two things are
+therefore recorded per run: \code{format\_strict}, whether the reply obeyed the
+exact marker syntax, and \code{applied}, whether a patch could be built. Section~\ref{sec:r4} shows why conflating them misranks models.
 
 \subsection{Configurations}
-Five configurations, plus one ablation:
+Six configurations: five repair techniques and one ablation.
 \emph{baseline} (one call);
 \emph{context} (baseline plus the failing test's own source);
 \emph{sample} (three independent draws, first passing patch wins);
 \emph{blind-retry} (three turns in one conversation, each attempt able to see
 the rejected ones);
 \emph{feedback} (blind-retry plus a message naming which check the previous
-patch failed). A sixth, \emph{no-test-output}, removes the test output from the
-baseline prompt and exists to confirm the prompt carries signal.
+patch failed). The sixth, \emph{no-test-output}, removes the test output from the
+baseline prompt and exists to confirm the prompt carries signal. The C\# arm
+ran all six; the Python arm ran baseline, context, sample and feedback, which
+is why its matrix is four configurations wide.
 
 \subsection{Outcome tiers}
 Every run is recorded at three tiers: \emph{applied} (a patch was built and
 written), \emph{compiled} (the project still builds) and \emph{passed} (the
 target tests pass). The middle tier exists only in C\#. In Python it is
 recorded blank, never as a pass. That asymmetry is the subject of this paper,
-not a gap in the data.
+not a gap in the data. In the multi-call configurations each tier is recorded
+over \emph{any} attempt rather than the last, so a run can show
+\code{compiled} while its final attempt's recorded reason is
+\code{compile\_failed}; taking the last attempt instead was one of the
+measurement defects of Section~\ref{sec:threats-defects}.
 
 \emph{Passed} is stricter than the fail-to-pass criterion used to admit the
 instance. A patch counts as passing only if the target tests pass \emph{and}
@@ -388,9 +403,8 @@ the project's whole suite then passes as well, so a fix that repairs the
 reported defect while breaking something else is recorded as
 \code{regression\_in\_suite} rather than as a repair. This happened 7 times
 across the runs reported here, once in the main experiment and six in the
-replication. The replication's raw file holds 12, but six of those fall on
-instances screening later rejected and are not counted anywhere in this
-paper. A suite that
+extended arm. That arm's raw file holds 12, but six of those fall on instances
+screening later rejected and are not counted anywhere in this paper. A suite that
 could not be finished inside its timeout is recorded separately as
 \code{suite\_timeout} and never as a regression, since not finishing a check
 is not evidence of breakage; in the event, no run reached that case. Both
@@ -399,10 +413,10 @@ language backends implement this identically.
 The stricter rule is worth isolating because much repair work reports the
 weaker one. Scoring on the target tests alone leaves the main experiment
 almost unchanged, moving only the no-test-output ablation from 37\% to 41\%,
-but it raises the replication's baseline from 21\% to 27\% and its blind retry
+but it raises the extended arm's baseline from 21\% to 27\% and its blind retry
 from 24\% to 27\%, at which point three attempts are no better than one. The
 claim that attempts buy repairs therefore depends on the regression check in
-the replication arm, and is reported here with that dependence stated.
+the extended arm, and is reported here with that dependence stated.
 
 Both results matrices are complete: $9 \times 3 \times 6 = 162$ C\# runs and
 $44 \times 3 \times 4 = 528$ Python runs, with no missing cell and no
@@ -419,19 +433,26 @@ that new test against the pre-fix code.
 In C\#, the project does not compile: the test calls a method that does not yet
 exist. The candidate is rejected at the build step, before any test executes.
 This happened 7 times in the first C\# mining pass and 27 times across both.
+In 20 of those 27 the recorded compiler output names the cause: a member,
+overload or type the test refers to and the pre-fix code does not have
+(\code{CS1061}, \code{CS0117}, \code{CS0122}, \code{CS7036}, \code{CS1503},
+\code{CS1929}, \code{CS0407}). That is the missing-API signature of a feature's
+test compiled against code written before the feature. The other seven recorded
+no diagnostic and may be ordinary build trouble, so they are counted as build
+failures and claimed as nothing more.
 
 In Python, the same test \emph{runs}, raises \code{ImportError} or
 \code{AttributeError}, and that is a test failure, which is precisely what the
 fail-to-pass oracle looks for. The feature therefore passes validation looking
 like a well-formed bug, and the only thing between it and the benchmark is a
 human reading the diff. The Python arm removed \textbf{zero} non-bugs
-automatically; all 9 of the frozen set's non-bugs were caught by hand.
+automatically: all eight of its screening drops, five of them features or
+behaviour changes rather than fixes, were caught by a human reading the diff.
 
-The mechanism generalises beyond this one case and is the paper's organising
-claim: \emph{the compile step converts vague, late failures into precise, early
-ones}. It explains all three results. Here it decides what enters the
-benchmark; in R2 it decides whether the benchmark can discriminate at all; in
-the evaluation it adds a tier at which a patch can die informatively.
+The mechanism is the paper's organising claim: \emph{the compile step converts
+vague, late failures into precise, early ones}. Here it decides what enters the
+benchmark; in R2 whether the benchmark can discriminate at all; in the
+evaluation it adds a tier at which a patch can die informatively.
 
 \subsection{R2: the benchmark does not calibrate symmetrically}
 
@@ -441,7 +462,7 @@ the evaluation it adds a tier at which a patch can die informatively.
 \centering\small
 \begin{tabular}{lrrr}
 \toprule
- & Python & C\# & C\# repl. \\
+ & Python & C\# & C\# extended \\
 \midrule
 runs                      & 528 & 162 & 189 \\
 patch applied             & 82\% & 94\% & 88\% \\
@@ -451,6 +472,7 @@ passed                    & \textbf{0\%} & 48\% & 23\% \\
 \end{tabular}
 \end{table}
 
+Table~\ref{tab:tiers} sets the arms side by side.
 Across 533 Python runs, spanning four configurations, three models and 44
 instances plus a five-instance probe with a substantially stronger model,
 \textbf{not one
@@ -466,15 +488,14 @@ that did apply, 358 matched exactly, 73 needed re-indentation and 3 needed
 trailing-whitespace normalisation, so roughly 17\% of Python patches depended
 on the tolerant matcher to apply at all, and none of them fixed anything.
 
-Two confounds were checked and ruled out. Training contamination cannot
-explain it, since both arms lie after all model cutoffs. Instance size cannot
-either: Python fixes are larger at the median, 14.5 lines against 3, but
-restricting to the 11 instances with fixes of five lines or fewer leaves
-Python at 0 of 132 runs.
+Two confounds were ruled out. Contamination cannot explain it, since both arms
+lie after all model cutoffs; nor can instance size, because although Python
+fixes are larger at the median, 14.5 lines against 3, restricting to the 11
+instances with fixes of five lines or fewer leaves Python at 0 of 132 runs.
 
-The consequence for the project is severe and is stated plainly: half the data
-cannot rank techniques. A floor effect at zero makes every Python configuration
-tie, so Section~\ref{sec:r3} rests on the C\# arm alone.
+The consequence is that half the data cannot rank techniques: a floor effect
+at zero makes every Python configuration tie, so Section~\ref{sec:r3} rests on
+the C\# arm alone.
 
 \subsection{R3: attempts buy repairs; explanations do not}
 \label{sec:r3}
@@ -507,13 +528,35 @@ the final row also tells the model \emph{which check its previous patch
 failed}. That information is worth \textbf{zero points}: not a small gain, but
 the same 15 passes out of 27.
 
-This was replicated on the 17 later instances plus 4 others, an independent set
-of 21 C\# bugs never used to develop the harness, in 189 runs. Baseline 13/63
-(21\%), blind retry 15/63 (24\%), feedback 15/63 (24\%). The equality
-replicated not merely as a percentage but \emph{as the same raw counts}. The
-magnitudes did not replicate, as baseline fell from 41\% to 21\% because nine
-bugs from four mature libraries were easier than 21 across eight, and the
-honest claim is therefore the ordering and the equality, never the levels.
+The C\# arm was then \emph{extended} rather than replicated. The benchmark was
+grown from 9 instances to 30, the 9 frozen ones deliberately kept in so that
+the single-call rate could be checked at larger $n$, and baseline, blind retry
+and feedback were re-run over all of them; \emph{context} was not, so the
+extension compares attempts and explanation only. Of the 270 cells that
+implies, 54 never ran, because six instances were skipped at setup when a
+pre-fix build that had succeeded at validation no longer succeeded months later
+(Section~\ref{sec:threats}). Screening then rejected 3 of the 24 instances that
+did run, and their runs are excluded throughout this paper. What remains is 189
+runs over 21 instances: the 9 frozen ones repeated and 12 of the 17 added
+afterwards.
+
+Baseline 13/63 (21\%), blind retry 15/63 (24\%), feedback 15/63 (24\%). The
+equality held again, and again as the same raw counts. Because the extended arm
+contains the original nine rather than avoiding them, it is decomposed here
+instead of being read as a second independent sample. On those nine it gave
+13/27, 14/27 and 14/27 against the main run's 11/27, 15/27 and 15/27: the same
+instances, the same models, temperature 0, moving by up to two runs, which is
+the only repeated measurement in the study and the same size as the gaps in
+Table~\ref{tab:tech}. On the 12 instances the main experiment had never seen,
+every configuration sat at the floor, 0/36, 1/36 and 1/36, although 92 of those
+108 runs produced a patch that applied and only 45 one that compiled.
+
+What survives is therefore narrow. The equality appears at both sizes of the
+arm and is what is claimed; the levels transfer not at all, falling from 41\%
+to 21\% over the extended arm and to zero on the instances that were new. The
+nine frozen instances, from four mature libraries, are markedly easier than the
+rest of the C\# arm, so every level in Table~\ref{tab:tech} is a property of
+those nine rather than of C\# repair.
 
 The interpretation is that these models, in this setting, \emph{permute rather
 than diagnose}. Retrying helps because it resamples the distribution; being told
@@ -522,24 +565,20 @@ being used to reason about the defect. Given how much iterative repair work
 \cite{bouzenia2025} rests on the opposite assumption, a null result at matched
 budget is worth reporting even at this scale.
 
-A caveat is required: the retry message is terse. It names the failing check
-(\code{compile\_failed}, \code{target\_tests\_fail}) and does not include the
-compiler diagnostic or the assertion text. The finding is therefore that
-\emph{this} level of feedback is worth nothing, not that feedback in general
-is. A richer message is the obvious next experiment.
+One caveat: the retry message is terse. It names the failing check
+(\code{compile\_failed}, \code{target\_tests\_fail}) without the compiler
+diagnostic or the assertion text, so the finding is that \emph{this} level of
+feedback is worth nothing, not that feedback in general is.
 
-\textbf{How evenly the pass rate is earned.} The aggregate hides a skew worth
-stating. Every one of the nine instances passed at least twice, so none is
-unsolvable and the benchmark does discriminate, but the distribution across
-the 18 runs per instance is wide: 18/18 for
-\code{FluentValidation\#2370}, then 13, 12, 10, 8, 7, 4, 4 and 2. The single
-easiest instance, a one-token change from \code{== -1} to \code{< 0},
-contributes 18 of the 78 passes, 23\% of them. Together with
-Section~\ref{sec:r5}, which finds that the passes on two further instances are
-substantially overfitted, this means a minority of the benchmark carries most
-of the measured success. With nine instances that is a property of the sample
-rather than a finding about repair, and it is the strongest argument for the
-larger replication reported above.
+\textbf{How evenly the pass rate is earned.} Every one of the nine instances
+passed at least twice, so none is unsolvable and the benchmark does
+discriminate, but the spread over the 18 runs per instance is wide: 18/18 for
+\code{FluentValidation\#2370}, then 13, 12, 10, 8, 7, 4, 4 and 2. That easiest
+instance, a one-token change from \code{== -1} to \code{< 0}, contributes 18 of
+the 78 passes. With Section~\ref{sec:r5}, which finds the passes on two further
+instances substantially overfitted, a minority of the benchmark carries most of
+the measured success, which is the strongest argument for a benchmark larger
+than nine instances.
 
 \subsection{R4: format compliance and repair ability are independent}
 \label{sec:r4}
@@ -619,14 +658,13 @@ other 20 failed on \emph{quoting}, meaning the search text was not in the file, 
 is the same reason well-formed replies fail. Malformed markers were therefore
 the sole cause of failure in \textbf{8 of 906 runs, 0.9\%}.
 
-A separate concern is whether a marker-like line in the \emph{source} shown to
-the model could be echoed back and mis-parsed. All 1,936 saved replies were
-scanned with the harness's own parser and no such collision occurred. The
-separator pattern requires a line containing nothing but five to nine
-\code{=} characters; in \code{.py} and \code{.cs} sources a banner line carries
-a comment character and cannot match, and the one realistic source of such a
-line, an unresolved merge conflict marker, cannot appear because every
-instance is a clean checkout of a merge commit's parent.
+A marker-like line in the \emph{source} shown to the model could in principle
+be echoed back and mis-parsed. All 1,936 saved replies were scanned with the
+harness's own parser and no such collision occurred: the separator pattern
+requires a line of nothing but five to nine \code{=} characters, a banner line
+in \code{.py} or \code{.cs} carries a comment character and cannot match, and
+an unresolved conflict marker cannot appear because every instance is a clean
+checkout of a merge commit's parent.
 
 \begin{table}[t]
 \caption{What strict marker scoring would have given. C\# pass rate.}
@@ -663,29 +701,23 @@ therefore upper bounds rather than values.
 Within that limit, one observation bears on Section~\ref{sec:r3}. The equality
 between blind retry and feedback does not survive strict scoring. The bounds
 put feedback below blind retry in the main experiment, 37\% against 44\%, and
-above it in the replication, 21\% against 19\%. Bounds order nothing on their
+above it in the extended arm, 21\% against 19\%. Bounds order nothing on their
 own, but they cannot both be tight, so under strict scoring the two
-configurations are not equal in at least one of the two datasets, and the
-sign of the gap is not stable across them. A difference that reverses between
-two datasets is the signature of noise,
-and here its source is identifiable, since it is introduced by discarding
-16\% of runs on a criterion shown above to be unrelated to repair. The
-tolerant equality, by contrast, replicated at identical counts. This is a
+configurations are not equal in at least one of the two runs, and the sign of
+the gap is not stable across them. A difference that reverses between two runs
+is the signature of noise, and here its source is identifiable, since it is
+introduced by discarding 16\% of runs on a criterion shown above to be
+unrelated to repair. The tolerant equality, by contrast, held at identical
+counts in both. This is a
 reason to prefer the tolerant measure rather than a qualification of the
 result, but the dependence is disclosed because the headline finding rests on
 it.
 
-\textbf{Whether the fixes were worse.} Passing is a weaker question than
-correctness, so the manual verdicts of Section~\ref{sec:r5} were crossed
-against formatting. Of the 34 verified passing runs, 30 came from well-formed
-replies and were 70\% correct; the 4 from malformed replies were 25\% correct.
-The direction is unfavourable, but four observations settle nothing, and this
-is recorded as a question the study is too small to answer rather than as a
-result. It is the measurement a larger replication should make first.
-
-The methodological point is that edit-format compliance and repair ability are
-distinct skills, measured by distinct columns, and a benchmark that scores them
-together reports a property of its own parser as a property of the model.
+\textbf{Whether the fixes were worse.} Crossing the manual verdicts of
+Section~\ref{sec:r5} against formatting: of the 34 verified passing runs, the
+30 from well-formed replies were 70\% correct and the 4 from malformed replies
+25\%. The direction is unfavourable, but four observations settle nothing, so
+this is recorded as the measurement a larger study should make first.
 
 \subsection{R5: a quarter of the passes are not repairs}
 \label{sec:r5}
@@ -712,19 +744,19 @@ The 78 passing runs of the C\# main experiment were reduced to the 34 produced
 by single-call configurations, where the saved file is unambiguously the patch
 that passed, and deduplicated to 23 distinct patches across 8 instances. Each
 was compared against the developer's own fix, obtained from the same merge
-commit the harness used.
+commit the harness used, and Table~\ref{tab:verify} gives the verdicts.
 
 Two examples carry the finding. In \code{Polly\#2638}, an integer overflow, the
-developer widens to \code{long} before \code{Math.Min}. Two of the three
-passing patches instead special-case the literal \code{int.MaxValue}; any other
-pair whose sum exceeds \code{int.MaxValue} still overflows. They pass because
-the test uses \code{int.MaxValue} exactly. In \code{AutoMapper\#4645}, a
-cold-start deadlock, the developer moves licence validation to a
-\emph{dedicated} thread and removes a nested blocking wait. Every passing patch
-instead wraps the call in \code{Task.Run}, which schedules on the thread pool
-that the developer's own comment identifies as the starved resource, and leaves
-the nested wait in place. The constructor returns promptly, which is all the
-test asserts, and the deadlock remains reachable.
+developer widens to \code{long} before \code{Math.Min}; two of the three passing
+patches instead special-case the literal \code{int.MaxValue}, so any other pair
+whose sum exceeds it still overflows. They pass because the test uses
+\code{int.MaxValue} exactly. In \code{AutoMapper\#4645}, a cold-start deadlock,
+the developer moves licence validation to a \emph{dedicated} thread and removes
+a nested blocking wait. Every passing patch instead wraps the call in
+\code{Task.Run}, scheduling it on the very thread pool the developer's comment
+identifies as starved, and leaves the nested wait in place. The constructor
+returns promptly, which is all the test asserts, and the deadlock remains
+reachable.
 
 Weighted by run, 24\% of passing runs carried an overfitted patch. Deflating
 the 41\% baseline accordingly gives roughly 31\% genuinely repaired: an
@@ -744,45 +776,55 @@ and should be flagged as such at screening time.
 
 \textbf{Scale.} Nine C\# instances $\times$ three models means every C\# figure
 in Table~\ref{tab:tech} rests on 27 runs, where one changed outcome moves a
-percentage by 3.7 points. The 21-instance replication reduces this to 1.6
-points but does not eliminate it. Only one run per configuration was performed,
-at temperature 0, so no variance estimate exists; technique differences are
+percentage by 3.7 points. The 21-instance extended arm reduces this to 1.6
+points but does not eliminate it. Each configuration was run once per instance
+at temperature 0, so the matrix carries no variance estimate; the one repeat
+that does exist, the nine frozen instances re-run in the extended arm, moved by
+up to two runs out of 27, which is the size of the technique differences
+themselves. Technique differences are therefore
 reported as descriptive and no significance is claimed.
 
 \textbf{Repository confound.} The arms draw on different repositories,
 selected separately, with different teams and testing cultures. The breadth is
 also unequal and narrower than the benchmark's 11 repositories suggest: the
 Python arm's 44 instances come from 3 repositories and the main C\# arm's 9
-from 4, so the headline C\# figures rest on four projects. The replication is
-broader, 21 instances across 8 repositories, which is part of why its
-magnitudes differ.
+from 4, so the headline C\# figures rest on four projects. The extended arm of
+Section~\ref{sec:r3} reaches 21 instances across 8 repositories, but it
+contains those same nine, and the 12 instances outside them return almost no
+passes, so breadth and difficulty move together and cannot be separated here.
 \emph{Nothing here can be attributed to the language itself.} The design that
 would support such a claim, matched repository pairs across languages, is the
 natural continuation of this work.
 
-\textbf{Floor effect.} The Python arm is uniformly zero, so it contributes
-nothing to the technique comparison and its 528 runs should not be read as
-corroborating R3.
+\textbf{Floor effect.} The Python arm is uniformly zero, so its 528 runs
+contribute nothing to the technique comparison and do not corroborate R3.
 
 \textbf{Selection bias in mining.} Source changes were capped at 50 lines and
-only pull requests that add a test are eligible, so large fixes and untested
-fixes are excluded by construction. All eleven repositories are popular,
-well-tested libraries.
+only pull requests adding a test are eligible, so large and untested fixes are
+excluded by construction, and all eleven repositories are popular libraries.
 
 \textbf{Disclosed assumptions.} Perfect fault localisation, tolerant patch
 matching, lenient marker parsing and the disabled NuGet audit each make the
 task easier or the results more reproducible than a strict reading would allow.
 Each is recorded as a column in the results so its effect can be isolated.
 
-\textbf{Oracle reliability.} One repository's suite proved non-deterministic:
-two identical patches on \code{Polly} produced \code{regression\_in\_suite} and
-\code{PASSED} on separate runs. Flaky tests are a known hazard of
-repository-derived benchmarks and were not systematically quantified here.
+\textbf{Oracle reliability.} One suite proved non-deterministic: two identical
+patches on \code{Polly} produced \code{regression\_in\_suite} and \code{PASSED}
+on separate runs. Flaky tests were not systematically quantified here.
 
 \textbf{Unmatched temperature.} Sampling runs at 0.8 while every other
-configuration runs at 0. This is necessary for sampling to produce distinct
-draws, but it means the sampling row of Table~\ref{tab:tech} is not strictly
-budget-matched to the others in all respects.
+configuration runs at 0, which sampling requires to produce distinct draws, so
+its row in Table~\ref{tab:tech} is not matched to the others in every respect.
+
+\textbf{Dependencies moved under the benchmark.} Six of the 30 instances in
+the extended C\# arm could not be run at all: a pre-fix build that had
+succeeded at validation failed at experiment time, because a transitive
+\code{xunit} change removed \code{Xunit.Abstractions} on four \code{MediatR}
+instances, a \code{net6.0} build no longer resolved
+\code{ConfigurationManager}, and an analyzer rule had been promoted to an
+error. Nothing in those repositories changed; the package graph above them did.
+A repository-derived C\# benchmark therefore decays unless its restores are
+pinned, which this harness does not do beyond selecting a target framework.
 
 \textbf{The provider behind each model was not fixed.} The models were
 reached through OpenRouter, which does not host them: it forwards each request
@@ -803,13 +845,12 @@ temperature-0 configurations are only approximately reproducible, since
 commercial inference is not bit-deterministic even at zero.
 
 \textbf{Prompt budget not actively enforced.} Every prompt fitted inside the
-16K window, the largest being 15,485 tokens, but this follows from the
-character budget rather than from a check on token count. A larger source
-region would have exceeded the window without the harness objecting.
+16K window, the largest being 15,485 tokens, but that follows from the
+character budget rather than a token check, so a larger source region would
+have overflowed it silently.
 
 \textbf{Partial verification.} Section~\ref{sec:r5} verified the single-call
-configurations only. Overfitting rates under feedback and sampling are unknown
-and could differ.
+configurations only, so overfitting under feedback and sampling is unknown.
 
 \subsection{Defects in the measurement itself}
 \label{sec:threats-defects}
@@ -821,9 +862,9 @@ instrument.
 
 \begin{enumerate}[leftmargin=1.2em,itemsep=2pt,topsep=3pt]
 \item Whole files were sent instead of the localised region. One
-      \code{click} source file is 149,129 characters; the model saw a leading
-      chunk that did not contain the defect. Fixed by windowing on the
-      developer's own diff, as Section~\ref{sec:construction} describes.
+      \code{click} source file is 149,129 characters, so the model saw a
+      leading chunk without the defect in it. Fixed by windowing on the
+      developer's own diff (Section~\ref{sec:construction}).
 \item Strict edit-block parsing discarded recoverable output and ranked the
       largest model last; admitting it moved Llama from 20\% to 60\% on C\#
       (Section~\ref{sec:r4}).
@@ -853,26 +894,25 @@ cost
 \$2.83. Cheapness is itself the responsible-AI finding. The Python arm produced
 528 patches, 82\% of which applied cleanly to the source, and \emph{zero} of
 which fixed anything, for \$1.07. A tool that emits plausible, well-formed,
-incorrect patches at a tenth of a cent each is not neutral in a review
-workflow: it consumes scarce human reviewer attention at a rate bounded only by
-budget. Vaithilingam et al.~\cite{vaithilingam2022} observed the same asymmetry
-in code-generation tools, where output that looks right costs more to verify
-than it saves to produce. Section~\ref{sec:r5} extends the concern past the
+incorrect patches at a tenth of a cent each is not neutral in review: it
+consumes human attention at a rate bounded only by budget. Vaithilingam et
+al.~\cite{vaithilingam2022} found the same asymmetry in code generation, where
+output that looks right costs more to verify than it saves to produce. Section~\ref{sec:r5} extends the concern past the
 oracle: even the patches that pass are wrong about a quarter of the time, so
 the test-passing signal cannot carry the review burden either.
 
 Direct inference cost understates total cost, which is dominated by
-pretraining; Luccioni et al.~\cite{luccioni2022} estimate the footprint of a
-single 176B-parameter model's training at a scale against which this study's
-inference is negligible. The relevant disclosure is that the figure above is
-marginal, not total.
+pretraining: Luccioni et al.~\cite{luccioni2022} put a single 176B-parameter
+model's training footprint at a scale against which this study's inference is
+negligible. The figure above is marginal, not total.
 
 \section{Conclusion}
 
 One pipeline, run over two languages with no rule changed between them,
-differed at all three stages. In construction, the C\# compiler rejected 7
-non-bugs automatically while Python rejected none, leaving the same work to a
-human reader. In calibration, C\# reached 41\% while Python returned zero
+differed at all three stages. In construction, the C\# compiler rejected 27
+candidates at the build step, 20 of them because the test called an API that
+did not yet exist, while Python rejected none and left that work to a human
+reader. In calibration, C\# reached 41\% while Python returned zero
 passes in 533 runs with 82\% of patches applying. In evaluation, C\# has a
 compile tier where 13\% of applied patches died, and Python has no such tier.
 One mechanism accounts for all three: the compile step turns vague, late
@@ -880,8 +920,8 @@ failures into precise, early ones.
 
 What did \emph{not} differ is the technique result. At equal budget no
 configuration beat retrying, and telling the model which check its patch failed
-was worth zero points, a null result that replicated on 21 independent
-instances as the identical raw count. Two further measurements qualify what a
+was worth zero points, a null result that held at the identical raw count when
+the C\# arm was extended to 21 instances, 12 of them new. Two further measurements qualify what a
 pass rate means: malformed edit markers were fatal in 0.9\% of runs, so strict
 format scoring measures punctuation; and 24\% of passing runs carried a patch
 that leaves the bug reachable, so reported pass rates are upper bounds.
@@ -893,65 +933,58 @@ the projects.
 \section*{Artifact}
 
 Code, data and every intermediate CSV are at
-\url{https://github.com/leina-ab11/soen6141-project}, where the scripts in
-\code{src/analysis/} regenerate the funnel, every headline figure, the marker
-analysis and the patch verification. Every rejected candidate carries a
-written reason.
+\url{https://github.com/leina-ab11/soen6141-project}. The scripts in
+\code{src/analysis/} regenerate every figure here, and every rejected candidate
+carries a written reason.
 
 \section*{Disclosure of AI Assistance}
+% The disclosure overran page 8 by four lines. Two extra lines per column
+% keeps the body within the 8-page limit without cutting the disclosure.
+\enlargethispage{4\baselineskip}
 
-Per the course policy, this section states which tools were used and for what.
-
-\textbf{Origin and direction.} The project is the author's. The research
-question, that a single construction and evaluation pipeline run over two
-languages would show where in the process the language asserts itself, is the
-author's, as was the decision to abandon an earlier topic partway through the
-semester and pursue this one. Claude (Anthropic) was used as a programming and
-writing assistant throughout. The working pattern was an iterative exchange
-rather than dictation in either direction: the author set the direction and
-the constraints, Claude proposed designs and implementations, and the author
-evaluated, challenged and frequently redirected or rejected them. Several
-decisions in this paper came out of that argument rather than from either
+Per course policy, this section states which tools were used and for what.
+\textbf{Origin and direction.} The project, and the research question that one
+pipeline run over two languages would show where the language asserts itself,
+are the author's, as was the decision to abandon an earlier topic mid-semester
+for this one. Claude (Anthropic) assisted with programming and writing
+throughout, as an iterative exchange rather than dictation either way: the
+author set the direction and the constraints, Claude proposed designs and
+implementations, and the author evaluated, challenged and frequently rejected
+them. Several decisions came out of that argument rather than from either
 party alone, among them the treatment of a feature's test failing against
-pre-fix code, which began as a complaint from the author that dropping such
-pull requests seemed arbitrary and ended as R1.
+pre-fix code, which began as the author's complaint that dropping such pull
+requests seemed arbitrary and ended as R1.
 
 \textbf{How the work developed.} The design was refined over the semester
 rather than fixed at the start. It began as a single-language repair baseline
-and became a two-language comparison once the asymmetry in construction became
-visible. The benchmark was frozen at 53 instances before any model was run,
-and the 17 instances added later are reported as a separate replication rather
-than pooled, a discipline adopted deliberately once the risk of selecting on
-the outcome was recognised. Tolerant matching replaced strict parsing after
-strict scoring was found to misrank the models. The manual verification of
-passing patches in Section~\ref{sec:r5} was added after the pass rates were in
-hand, because a pass rate alone could not support the claim being made of it.
-Section~\ref{sec:r4} was extended in response to a question raised during the
+and became a two-language comparison once the construction asymmetry appeared.
+The benchmark was frozen at 53 instances before any model ran, and instances
+added later are reported separately, a discipline adopted once the risk of
+selecting on the outcome was recognised. Tolerant matching replaced strict
+parsing after strict scoring was found to misrank the models. The manual
+verification of Section~\ref{sec:r5} was added after the pass rates were in
+hand, because a pass rate alone could not support the claim being made of it,
+and Section~\ref{sec:r4} was extended in answer to a question raised at the
 final presentation.
 
-\textbf{What Claude did.} It helped design and debug the mining, validation
-and experiment scripts; proposed the four-tier tolerant matching scheme; wrote
-the analysis scripts that produce the tables here; helped find and diagnose
-the six measurement defects in Section~\ref{sec:threats-defects}; assisted
-with the structure and prose of this report and the final presentation; and
-acted as a reviewer of the artifact, where it found that a branch merge had
-silently dropped the 162-run C\# result file behind every figure in
-Table~\ref{tab:tech}.
+\textbf{What Claude did.} Helped design and debug the mining, validation and
+experiment scripts; proposed the four-tier tolerant matching scheme; wrote the
+analysis scripts behind the tables here; helped diagnose the six measurement
+defects of Section~\ref{sec:threats-defects}; assisted with the structure and
+prose of this report and the presentation; and reviewed the artifact, where it
+found that a branch merge had silently dropped the 162-run C\# result file
+behind every figure in Table~\ref{tab:tech}.
 
-\textbf{What the author did without model assistance.} The choice of research
-question and the experimental design; the manual screening of all 109
-validated candidates, including every keep and drop verdict and its written
-justification; the correctness judgements in Section~\ref{sec:r5}; and the
-execution of the C\# arm, which was run on separate hardware.
+\textbf{Without model assistance.} The research question and the experimental
+design; the manual screening of all 83 queued candidates and every written
+verdict; the correctness judgements of Section~\ref{sec:r5}; and the execution
+of the C\# arm.
 
 \textbf{The evaluated models.} Qwen2.5-Coder, Phi-4 and Llama~3.3 are the
-\emph{subjects} of the experiment, accessed through OpenRouter. They had no
-part in producing the analysis. No API key appears in the repository; all
-credentials are read from an untracked \code{.env}.
-
-Every figure in this report is regenerable from the committed data by the
-scripts named above, and the author can explain and defend each script, each
-screening verdict and each correctness judgement.
+\emph{subjects} of the experiment, reached through OpenRouter, and had no part
+in the analysis. No API key appears in the repository. Every figure here is
+regenerable by the scripts named above, and the author can explain and defend
+every one of them.
 
 \begin{thebibliography}{99}
 \footnotesize
