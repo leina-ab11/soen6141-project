@@ -11,8 +11,10 @@ ran.
 
     python src/analysis/audit_report_claims.py        # exits non-zero on any mismatch
 
-Every cell of every table in the report is recomputed here, as are the
-in-text figures, the harness constants and the two worked examples. What is
+Every table cell and in-text figure is parsed out of report/report.tex and
+out of README.md, then recomputed, so neither document can drift from the
+data without this failing. The harness constants and the two worked examples
+are checked against the source and the developer diffs. What is
 NOT asserted, because no committed file can settle it: facts quoted from the
 cited papers, the interpreter and SDK versions the arms ran on, the size of a
 file under the gitignored work/ tree, and the three hand-made judgements (the
@@ -489,6 +491,116 @@ says(r"Of the (\d+) that did apply", sum(1 for r in py if T(r["applied"])), "pri
 says(r"All (\d[\d,]*) saved replies", len(list((R / "data/patches").glob("*.txt"))), "printed: saved replies")
 says(r"(\d+) of those 434 depended on the tolerant", 76, "printed: tolerant-matcher patches")
 says(r"contributes (\d+) of the 78 passes", 18, "printed: easiest instance contribution")
+
+
+# ====================================================================
+# Read the README too. Same principle as the report section above: the
+# numbers checked are the ones the file actually prints.
+# ====================================================================
+MD = (R / "README.md").read_text(encoding="utf-8")
+
+def md_rows():
+    out = {}
+    for line in MD.splitlines():
+        if not line.strip().startswith("|"):
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        cells = [re.sub(r"[*`]", "", c).strip() for c in cells]
+        if len(cells) < 2 or set(cells[0]) <= set("-: "):
+            continue
+        out.setdefault(cells[0], []).append(cells[1:])
+    return out
+
+MDR = md_rows()
+
+def md_nums(label, which=0, contains=None):
+    """Numbers of one README table row. A label can name a row in more than
+    one table, so `contains` picks the occurrence whose cells match it."""
+    candidates = MDR[label]
+    if contains is not None:
+        candidates = [c for c in candidates if any(re.search(contains, x) for x in c)]
+    vals = []
+    for c in candidates[which]:
+        m = re.search(r"-?\d+(?:\.\d+)?", c.replace(",", ""))
+        vals.append(float(m.group(0)) if m else None)
+    return vals
+
+_cs_exp = [r for r in rep if k(r) in {k(x) for x in full if x["lang"] == "csharp"}]
+pc = lambda g, key: float(round(100 * sum(1 for r in g if T(r[key])) / len(g)))
+
+# ---- README 4.1, the funnel
+chk("README funnel: mined", md_nums("candidates mined"), [72.0, 231.0, 303.0])
+chk("README funnel: through the oracle", md_nums("put through the oracle"), [72.0, 170.0, 242.0])
+chk("README funnel: satisfied the oracle", md_nums("satisfied the oracle"), [52.0, 57.0, 109.0])
+chk("README funnel: queued", md_nums("queued for manual screening"), [52.0, 31.0, 83.0])
+chk("README funnel: retained", md_nums("retained after screening"), [44.0, 26.0, 70.0])
+
+# ---- README 4.2, tiers and the failure taxonomy
+chk("README tiers: runs", md_nums("runs"), [float(len(py)), float(len(cs)), float(len(_cs_exp))])
+chk("README tiers: applied", md_nums("patch applied"),
+    [pc(py, "applied"), pc(cs, "applied"), pc(_cs_exp, "applied")])
+chk("README tiers: passed", md_nums("passed"),
+    [pc(py, "passed"), pc(cs, "passed"), pc(_cs_exp, "passed")])
+_base_py = [r for r in py if r["technique"] == "baseline"]
+chk("README taxonomy: would not apply", md_nums("patch would not apply")[0],
+    float(sum(1 for r in _base_py if not T(r["applied"]))))
+chk("README taxonomy: totals", md_nums("total", contains=r"132"), [132.0, 100.0])
+chk("README verdicts: totals", md_nums("total", contains=r"34"), [23.0, 34.0])
+chk("README screening drops: total", md_nums("total", contains=r"^13$")[0], 13.0)
+
+# ---- README 4.3, equal budget
+for label, tech in (("baseline, no test output", "baseline+no-test-output"),
+                    ("baseline", "baseline"), ("context", "context"), ("sample", "sample"),
+                    ("blind retry", "feedback+blind-retry"),
+                    ("feedback (told which check failed)", "feedback")):
+    g = [r for r in cs if r["technique"] == tech]
+    want_passed = float(sum(1 for r in g if T(r["passed"])))
+    got = md_nums(label, contains=r"/27")
+    chk(f"README Table 4.3 {label}: passed", got[1], want_passed)
+    chk(f"README Table 4.3 {label}: rate", got[2], pc(g, "passed"))
+
+# ---- README 4.4, markers and per-model
+_all2 = py + cs + rep
+_wf2 = [r for r in _all2 if T(r["format_strict"])]
+_mf2 = [r for r in _all2 if not T(r["format_strict"])]
+chk("README markers: well-formed", md_nums("markers well-formed"),
+    [float(len(_wf2)), pc(_wf2, "applied"), pc(_wf2, "passed")])
+chk("README markers: malformed", md_nums("markers malformed"),
+    [float(len(_mf2)), pc(_mf2, "applied"), pc(_mf2, "passed")])
+_lcs = [r for r in cs + rep if r["model"] == "llama-70b" and r["lang"] == "csharp"]
+_lw = [r for r in _lcs if T(r["format_strict"])]; _lm = [r for r in _lcs if not T(r["format_strict"])]
+chk("README Llama on C#: well-formed", md_nums("well-formed"),
+    [float(len(_lw)), pc(_lw, "applied"), pc(_lw, "passed")])
+chk("README Llama on C#: malformed", md_nums("malformed"),
+    [float(len(_lm)), pc(_lm, "applied"), pc(_lm, "passed")])
+SHARED3 = {"baseline", "context", "sample", "feedback"}
+for label, mid in (("Qwen2.5-Coder", "qwen-coder-32b"), ("Phi-4", "phi-4"), ("Llama 3.3", "llama-70b")):
+    gp = [r for r in py if r["model"] == mid and r["technique"] in SHARED3]
+    gc = [r for r in cs if r["model"] == mid and r["technique"] in SHARED3]
+    chk(f"README per-model {label}", md_nums(label)[1:],
+        [pc(gp, "format_strict"), pc(gp, "applied"), pc(gc, "format_strict"), pc(gc, "applied")])
+
+# ---- README 4.5, verdicts
+for label, verdict in (("correct (equivalent to the developer fix)", "correct"),
+                       ("overfitted (defect remains reachable)", "overfitted"),
+                       ("divergent (differs outside the test)", "divergent")):
+    chk(f"README verdicts {verdict}: runs", md_nums(label)[1],
+        float(sum(1 for r in verd if r["verdict"] == verdict)))
+
+# ---- README 3.3, the expansion queue rules
+chk("README queue: over the cap", md_nums("over the 6-per-project cap, most recently merged kept")[0], 23.0)
+chk("README queue: queued", md_nums("queued for screening")[0], 21.0)
+
+# ---- README file tables: every row count it claims
+_counts = 0
+for mline in MD.splitlines():
+    m = re.match(r"\|\s*\[?`([^`]+\.(?:csv|json))`\]?[^|]*\|\s*\*{0,2}([0-9,]+)\*{0,2}\s*\|", mline.strip())
+    if not m:
+        continue
+    path, claim = m.group(1), int(m.group(2).replace(",", ""))
+    chk(f"README row count {path}", len(rows(path)), claim)
+    _counts += 1
+chk("README file-count claims checked", _counts >= 20, True)
 
 print(f"PASS {len(OK)}   FAIL {len(BAD)}\n")
 for b in BAD: print("  MISMATCH:", b)

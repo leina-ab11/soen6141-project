@@ -627,7 +627,7 @@ logs/       raw run logs from mining, validation and the experiments
 | Analysis — patch correctness | `src/analysis/verify_passing_patches.py` | `docs/review_passing_patches.md`, `data/analysis/passing_patches.json`, `data/devfix/*.diff` |
 | Analysis — construction asymmetry | `src/analysis/verify_construction_asymmetry.py` | `docs/evidence_construction_asymmetry.md` |
 | Analysis — every reported figure | `src/analysis/report_numbers.py` | printed; with `--json`, machine-readable |
-| Analysis — audit of the prose | `src/analysis/audit_report_claims.py` | 236 assertions. Every cell of every table and every in-text figure is parsed out of `report/report.tex` itself and recomputed from the CSVs, the harness source and the developer diffs, so a typo in the audit cannot pass while the report is wrong. Exits non-zero on a mismatch the CSVs, the harness source and the developer diffs, each at the scope it is quoted at; exits non-zero on a mismatch |
+| Analysis — audit of the prose | `src/analysis/audit_report_claims.py` | 294 assertions. Every table cell and in-text figure is parsed out of `report/report.tex` and out of this README, then recomputed from the CSVs, the harness source and the developer diffs — so a typo in the audit cannot pass while a document says something else. Exits non-zero on a mismatch |
 
 `src/experiments/run_experiments.py` derives its default output file from `--lang`
 (`data/results/results_python.csv`, `data/results/results_csharp.csv`), so the two arms cannot write to a
