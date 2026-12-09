@@ -19,7 +19,7 @@ REM
 REM  'context' is deliberately absent: this run is about whether attempts
 REM  or explanation pay off at larger n, and re-running context as well
 REM  would have tripled the cost of that question. The consequence is
-REM  recorded in the report: the extended arm compares baseline, blind
+REM  recorded in the report: the expansion compares baseline, blind
 REM  retry and feedback only.
 REM
 REM  NOTE: an earlier version of this comment claimed context would be
@@ -60,6 +60,6 @@ python src/analysis/analyze_results.py --results data/results/results_csharp_rep
 
 echo.
 echo ===================== DONE ================================
-echo Paste the analysis output into the chat.
+echo Analysis written to docs/analysis_outcomes_csharp_replication.md.
 echo.
 pause

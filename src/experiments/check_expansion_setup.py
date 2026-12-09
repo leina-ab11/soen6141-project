@@ -13,7 +13,6 @@ spending hours. Run it from the project folder:
 """
 
 import csv
-import os
 import re
 import shutil
 import subprocess

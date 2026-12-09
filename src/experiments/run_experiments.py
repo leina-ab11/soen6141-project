@@ -94,7 +94,7 @@ BUDGET = 3                                # model calls per technique
 INSTANCE_BUDGET_MIN = 25
 
 # The prompt is kept inside the smallest context window across the three
-# models (Phi-4, 16K). Letting Llama use its 131K would make the comparison
+# models (Phi-4, 16K). Letting Llama use its 128K would make the comparison
 # about context size rather than about the technique. This is enforced by the
 # character budget above (MAX_FILE_CHARS and TOTAL_SOURCE_CHARS) rather than
 # by a token guard: the largest prompt the study actually produced was 15,485

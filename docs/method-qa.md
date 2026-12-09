@@ -148,7 +148,7 @@ re-audited; only that one rested on the false trigger.
 | FA#3198 | message verbosity | the assertion's verdict was always correct; 1 item → an arbitrary 10, and the oracle asserts that constant |
 | MediatR#1163 | added diagnostic | adds a `LogWarning` where none existed; the expiration error it fell through to was correct |
 
-Screening was committed to git **before** any replication result was inspected
+Screening was committed to git **before** any expansion result was inspected
 (`1333ea4`, 2026-12-01 15:25). That timestamp is the evidence for the ordering.
 
 ---
@@ -164,10 +164,14 @@ three outcome tiers recorded per row. Nothing is calculated by hand.
 | stage | Python | C# (original) | C# (expansion) |
 |---|---|---|---|
 | mined candidates | 72 | 30 | 201 |
-| after removing a project that would not build | — | — | 138 |
+| after removing a project that would not build | — | — | 140 |
 | passed the fail-to-pass oracle | 52 | 10 | 47 |
 | after mechanical rules + 6-per-project cap | — | — | 21 |
 | survived manual screening | **44** | **9** | **17** |
+
+Two of Humanizer's candidates had already gone through the oracle before the
+project was removed, which is why the expansion column reads 140 and the
+candidate file holds 138.
 
 Frozen benchmark: **53 instances** (44 + 9) — every result in the deck.
 C# arm after the expansion: **26 instances** across 8 projects.
@@ -230,11 +234,12 @@ six configurations, **162 runs total**. So:
 
 **Say the denominators.** "56% versus 56%" is fifteen runs versus fifteen runs.
 That is why the claim defended is the *equality*, not the exact percentages,
-and why the replication at 26 instances exists.
+and why the arm was extended (section 5).
 
 Python: **44 instances × 3 models × 4 techniques = 528 runs**, $1.07, and
-**0 passed** under every condition. The validity figures (76% / 75% / 84% / 94%
-applied) come from the `applied` column of the same file.
+**0 passed** under every condition. The applied rates by technique are 77%
+baseline, 74% context, 84% feedback and 94% sample, from the `applied` column
+of the same file.
 
 ### Numbers that are not percentages of runs
 
@@ -242,9 +247,10 @@ applied) come from the `applied` column of the same file.
   compile. Denominator is applied patches, not runs.
 - **45% wrong-lines** — of 132 Python baseline runs, the share that applied
   cleanly but edited lines the developer never touched, despite perfect fault
-  localisation. From the failure taxonomy over the saved patches in `patches/`.
-- **Median fix size** — Python 15 lines, C# 3.5 lines, from
-  `source_lines_changed` in the validated CSVs. This is why the analysis carries
+  localisation. From the failure taxonomy over the saved patches in `data/patches/`.
+- **Median fix size** — Python 14.5 lines against C# 3 over the nine
+  main-experiment instances (8.5 across all 26 C# instances), from
+  `source_lines_changed`. This is why the analysis carries
   a size-matched cut: Python is still 0 restricted to fixes of ≤5 lines.
 
 ---
@@ -253,27 +259,33 @@ applied) come from the `applied` column of the same file.
 
 **"Isn't n=9 too small?"** Yes, and that is why the headline is a null result
 about an equality rather than a claim about a magnitude, why `limits` states
-that one instance moves a figure 11 points, and why the replication on 26
-instances across 8 projects is running.
+that one instance moves a figure 11 points, and why the arm was extended to 21
+instances across 8 projects.
 
 **"How do you know the models actually fixed the bugs?"** The oracle says the
-tests pass; it cannot say the patch is right. I inspected the passing patches.
-Three of five I would merge; one (AutoMapper#4645) passes but puts license
-validation back on the thread pool, which is the exact dependency the
-developer's fix was written to avoid; one (Polly#2953) removes the `await`
-entirely and would be rejected in review. The oracle scored all five identically.
+tests pass; it cannot say the patch is right, so I read them. The 78 passing
+runs reduce to the 34 from single-call configurations, where the saved file is
+unambiguously the patch that passed, and to 23 distinct patches across 8
+instances. Against the developer's own fix: **15 correct, 4 overfitted, 4
+divergent** (`docs/verification_passing_patches.md`). AutoMapper#4645 passes
+but puts licence validation back on the thread pool, the exact dependency the
+developer's fix was written to avoid; Polly#2638's passing patches
+special-case `int.MaxValue` and still overflow for any other pair. Weighted by
+run, 24% of passing runs carried an overfitted patch.
 
 **"Could your own harness be wrong?"** It was, six times, and each one changed a
 result. Whole files in prompts instead of localised windows; strict edit-block
-parsing that took llama from 20% to 60% on C# once relaxed; PR bodies that
-named the fix on 15 of 53 instances; a restore cache keyed on the repo but not
-the framework; validity recorded from the last attempt instead of any attempt;
-and a miner with no request timeout. All six were found because a number looked
+parsing, which on the committed C# runs costs llama 28 points (56% to 28%) and
+the other two models nothing; PR bodies naming the developer's fix on enough
+instances to leak it on roughly a quarter of the frozen set; a restore cache
+keyed on the repo but not the framework, which silently skipped nine cells
+across three of the nine C# instances; validity recorded from the last attempt
+instead of any attempt; and a miner with no request timeout. All six were found because a number looked
 implausible — none of them crashed.
 
 ---
 
-## 5. The replication — 21 screened C# instances, 189 runs (2026-12-01)
+## 5. The expansion — 21 screened C# instances, 189 runs (2026-12-01)
 
 ### Read this first: the batch ran against the pre-screening benchmark
 
@@ -287,6 +299,12 @@ Five keepers were never run (FA#3150, FA#3151, MediatR#1156, #1171, #1174).
 three non-bugs are excluded. As it happens they contributed **zero** passes, so
 the pass counts are identical either way; only the denominators change.
 
+**Say this before anyone asks: the 21 are not an independent set.** Nine of
+them are the frozen instances re-run, and only 12 are new. The batch was
+designed that way, to check the single-call rate at larger *n* — the runner's
+own header says `does the single-shot rate hold at n=30?`. See the
+decomposition below.
+
 Two things this ordering gets you, and say them in this order:
 
 1. **The screening could not have been influenced by the results**, because it
@@ -296,24 +314,33 @@ Two things this ordering gets you, and say them in this order:
    non-bugs were filtered out afterwards by instance id — a mechanical filter,
    not a judgement made with the results in view.
 
-If asked why five keepers are missing: they were screened in after the batch
-had already been launched. Re-running them is the obvious next step and costs
-about ten cents.
+If asked why five keepers are missing: they were in the batch and the harness
+skipped them. `logs/experiments_csharp.log` records
+`SKIP: setup failed - pre-fix build failed` for all five, plus NLog#1163, 54
+cells in total. A transitive `xunit` change had removed `Xunit.Abstractions`
+on the four MediatR instances, a net6.0 build no longer resolved
+`ConfigurationManager`, and the Meziantou analyzer rule `MA0183` had been
+promoted to an error. Nothing in those repositories changed; the package graph
+above them did. Re-running them needs the restores pinned first.
 
-### What replicated
+### What held
 
-| configuration | passed | of 63 | frozen set (of 27) |
+| configuration | passed | of 63 | the frozen nine (of 27) |
 |---|---|---|---|
 | baseline — 1 try | 13 | **21%** | 11 — 41% |
 | feedback — 3 tries, told why | 15 | **24%** | 15 — 56% |
 | blind-retry — 3 tries, not told why | 15 | **24%** | 15 — 56% |
 
-**The equality replicated exactly.** Feedback and blind-retry are not merely
-the same percentage — they are the same **15 passes**, as they were the same
-15 of 27 on the frozen set. On more than twice the instances, the explanation
-is still worth zero.
+**The equality held again.** Feedback and blind-retry are not merely the same
+percentage — they are the same **15 passes**, as they were the same 15 of 27
+on the frozen set. But decompose it before anyone else does: on the nine
+repeated instances this run gave 13/27, 14/27 and 14/27 against the frozen run's
+11/27, 15/27 and 15/27, the same instances and models at temperature 0 moving
+by up to two runs. On the 12 instances that were new, every configuration sat
+at the floor: 0/36, 1/36 and 1/36. The equality is real at both sizes; the 12
+new ones tie because nothing passes, which is not the same evidence.
 
-**The magnitudes did not replicate.** Baseline fell 41% → 21%. Say it before
+**The magnitudes did not transfer.** Baseline fell 41% → 21%. Say it before
 anyone finds it: nine instances from four mature libraries were easier than
 twenty-one across eight. This is exactly why the deck defends the *ordering*
 and not the spacing.
@@ -341,13 +368,13 @@ Quote both: the structural claim is the tier's existence, not its size.
 Llama obeys the format on under half its replies and still produces the most
 usable patches — the same inversion as Python, now in the other language.
 
-### Pass rate by fix size (all 24 instances the batch ran)
+### Pass rate by fix size (the 21 keepers, same scope as every other figure here)
 
 | fix size | runs | applied | passed |
 |---|---|---|---|
-| 1–5 lines | 99 | 89% | **30%** |
-| 6–15 lines | 72 | 85% | 10% |
-| 16+ lines | 45 | 91% | 13% |
+| 1–5 lines | 90 | 89% | **33%** |
+| 6–15 lines | 63 | 87% | 11% |
+| 16+ lines | 36 | 89% | 17% |
 
 Small fixes pass three times as often — which supports the size-matched cut:
 Python stays at 0 even restricted to ≤5-line fixes, where C# is at its best.

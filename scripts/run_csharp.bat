@@ -58,6 +58,6 @@ python src/analysis/analyze_results.py --md
 
 echo.
 echo ================= DONE ==========================
-echo Paste docs/analysis_outcomes.md into the chat.
+echo Analysis written to docs/analysis_outcomes_csharp.md.
 echo.
 pause

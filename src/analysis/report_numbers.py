@@ -53,6 +53,26 @@ def main():
     S["oracle_total"] = S["oracle_python"] + S["oracle_csharp"]
     # Not every validated candidate reached screening: the second C# pass was
     # capped per repository, so the funnel needs the queued row to close.
+    # Not every mined candidate reached the oracle: Humanizer was excluded
+    # wholesale once its build proved unrunnable, so the funnel needs this row.
+    _oracle_py = len(read("data/validation/validated_python.csv")) + len(read("data/validation/drops_python.csv"))
+    _oracle_cs = sum(len(read(f"data/validation/{n}.csv")) for n in
+                     ("validated_csharp_pass1", "drops_csharp_pass1",
+                      "validated_csharp_pass2", "drops_csharp_pass2"))
+    S["put_through_oracle_python"] = _oracle_py
+    S["put_through_oracle_csharp"] = _oracle_cs
+    S["put_through_oracle_total"] = _oracle_py + _oracle_cs
+
+    # Target framework, as the harness pinned it, per instance rather than per
+    # run: the results files do not carry the column, the validation files do.
+    _fw = {(r["repo"], r["pr_number"]): (r.get("framework") or "")
+           for r in read("data/validation/validated_csharp_pass1.csv")
+           + read("data/validation/validated_csharp_pass2.csv")}
+    for label, keys in (("frozen", {(r["repo"], r["pr_number"]) for r in screened if r.get("lang") == "csharp"}),
+                        ("benchmark", {(r["repo"], r["pr_number"]) for r in screened_final if r.get("lang") == "csharp"})):
+        c = collections.Counter(_fw.get(i) or "not recorded" for i in keys)
+        S[f"frameworks_{label}_csharp"] = dict(sorted(c.items()))
+
     _verdicts = read("data/screening/screening_verdicts_frozen.csv")
     _queue = read("data/screening/screening_queue.csv")
     S["queued_for_screening_python"] = sum(1 for r in _verdicts if r.get("lang") == "python")
@@ -95,6 +115,26 @@ def main():
     py = read(str(ROOT / "data/results/results_python.csv"))
     cs = read(str(ROOT / "data/results/results_csharp.csv"))
     rep = read(str(ROOT / "data/results/results_csharp_replication.csv"))
+
+    # Prompt size, over the single-call configurations where one run is one
+    # prompt; multi-call runs sum their attempts into tokens_in.
+    def _median_tokens(rs_):
+        v = sorted(int(r["tokens_in"]) for r in rs_
+                   if r["tokens_in"] and int(r["calls"] or 1) == 1)
+        return (v[len(v) // 2] if len(v) % 2 else (v[len(v) // 2 - 1] + v[len(v) // 2]) / 2) if v else None
+    S["median_prompt_tokens_python"] = _median_tokens(py)
+    S["median_prompt_tokens_csharp"] = _median_tokens(cs)
+    S["largest_prompt_tokens"] = max(int(r["tokens_in"]) for r in py + cs + rep
+                                     if r["tokens_in"] and int(r["calls"] or 1) == 1)
+
+    # Median size of the developer's own fix, the instance-size confound in R2.
+    def _median_fix(rs_):
+        v = sorted(int(r["source_lines_changed"]) for r in rs_)
+        return (v[len(v) // 2] if len(v) % 2 else (v[len(v) // 2 - 1] + v[len(v) // 2]) / 2) if v else None
+    S["median_fix_lines_python"] = _median_fix([r for r in screened_final if r.get("lang") == "python"])
+    S["median_fix_lines_csharp_main"] = _median_fix([r for r in screened if r.get("lang") == "csharp"])
+    S["median_fix_lines_csharp_all"] = _median_fix([r for r in screened_final if r.get("lang") == "csharp"])
+
     probe = read(str(ROOT / "data/results/results_probe_deepseek.csv"))
     S["runs_python"] = len(py)
     S["runs_csharp"] = len(cs)
@@ -113,9 +153,7 @@ def main():
 
     S["csharp_by_technique"] = tech_table(cs)
 
-    # replication, restricted to the 21 instances that survived screening
-    keep = {(r["repo"], r["pr_number"]) for r in read(str(ROOT / "data/screening/benchmark_expansion_draft.csv"))
-            if r.get("lang") == "csharp"} & {(r["repo"], r["pr_number"]) for r in rep}
+    # The expansion, restricted to the 21 instances that survived screening.
     final_keep = {(r["repo"], r["pr_number"]) for r in screened_final if r.get("lang") == "csharp"}
     rep_screened = [r for r in rep if (r["repo"], r["pr_number"]) in final_keep]
     S["runs_replication"] = len(rep_screened)
@@ -157,15 +195,23 @@ def main():
     S["tiers_replication"] = tiers(rep_screened, "C# replication")
 
     # --------------------------------------------------------------- by model
+    # Table V compares the arms per model, so it uses the four configurations
+    # BOTH arms ran. Python never ran no-test-output or blind-retry, and taking
+    # every C# configuration against Python's baseline alone would compare
+    # different cuts of the two arms.
+    SHARED_TECHNIQUES = {"baseline", "context", "sample", "feedback"}
+    S["by_model_techniques"] = sorted(SHARED_TECHNIQUES)
     S["by_model"] = {}
     for m in sorted({r["model"] for r in py + cs}):
-        gp = [r for r in py if r["model"] == m and r["technique"] == "baseline"]
-        gc = [r for r in cs if r["model"] == m]
+        gp = [r for r in py if r["model"] == m and r["technique"] in SHARED_TECHNIQUES]
+        gc = [r for r in cs if r["model"] == m and r["technique"] in SHARED_TECHNIQUES]
         S["by_model"][m] = {
             "python_strict": pct(sum(1 for r in gp if T(r["format_strict"])), len(gp)),
             "python_applied": pct(sum(1 for r in gp if T(r["applied"])), len(gp)),
             "csharp_strict": pct(sum(1 for r in gc if T(r["format_strict"])), len(gc)),
             "csharp_applied": pct(sum(1 for r in gc if T(r["applied"])), len(gc)),
+            "python_n": len(gp),
+            "csharp_n": len(gc),
         }
 
     # --------------------------------------------------------------- markers

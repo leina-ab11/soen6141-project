@@ -19,7 +19,7 @@ Open the ones marked unclear before you present this number.
 
 Validated Python instances: **52**
 Of those, failed only via a collection/import error: **2**
-Dropped during manual screening: **9**
+Dropped during manual screening: **8**
 
 Overlap - collection-error instances that you also judged not to be bug fixes: **2 of 2**
 

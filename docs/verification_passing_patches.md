@@ -17,7 +17,7 @@ same edit is produced under several configurations. The unit here is the
 
 **Scope.** Only the single-call techniques — `baseline`, `context` and
 `baseline+no-test-output` — are verified. For those the saved file in
-`patches/` *is* the patch that passed, with no ambiguity. `feedback` and
+`data/patches/` *is* the patch that passed, with no ambiguity. `feedback` and
 `sample` write one file per attempt or draw and the results CSV does not record
 which attempt won, so including them would mean guessing which edit was
 responsible for the pass. That subset is 34 passing runs, collapsing to

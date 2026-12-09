@@ -12,10 +12,14 @@ src/validation/validate_candidates_python.py, and manual screening after that.
 Needs GITHUB_TOKEN in .env (see .env.example).
 
     python src/mining/mine_prs_python.py
+    python src/mining/mine_prs_python.py --help
 
-Writes data/candidates/candidates_python.csv.
+Writes data/candidates/candidates_python.csv by default. Run with no
+arguments to reproduce the committed candidate file; the options exist so the
+arm can be extended without touching it.
 """
 
+import argparse
 import os, csv, time, requests
 import sys
 from datetime import datetime
@@ -39,6 +43,7 @@ REPOS = ["pallets/click", "arrow-py/arrow", "encode/httpx",
          "Textualize/rich", "psf/requests"]
 
 SINCE = datetime(2026, 1, 1)
+OUTFILE = "data/candidates/candidates_python.csv"
 MAX_SOURCE_LINES = 50
 
 
@@ -89,8 +94,23 @@ def classify(repo, pr):
     return test_files, src_files, src_lines
 
 def main():
+    global SINCE
+    ap = argparse.ArgumentParser(description=__doc__.strip().split("\n")[0])
+    ap.add_argument("--since", default=SINCE.strftime("%Y-%m-%d"),
+                    help="earliest merge date, YYYY-MM-DD (default 2026-01-01)")
+    ap.add_argument("--repo", action="append", metavar="OWNER/NAME",
+                    help="mine this repository instead of the built-in list; "
+                         "repeat for several")
+    ap.add_argument("--out", default=OUTFILE,
+                    help=f"where to write the candidates (default {OUTFILE}). "
+                         "Use a different file to extend the arm without "
+                         "touching the frozen one.")
+    args = ap.parse_args()
+    SINCE = datetime.strptime(args.since, "%Y-%m-%d")
+    repos = args.repo or REPOS
+
     rows = []
-    for repo in REPOS:
+    for repo in repos:
         repo = repo.strip().lstrip("~")  # cleans stray characters
         print(f"\n{repo}")
         kept = 0
@@ -123,12 +143,13 @@ def main():
         print("No candidates found.")
         return
 
-    with open(str(ROOT / "data/candidates/candidates_python.csv"), "w", newline="", encoding="utf-8") as fh:
+    out_path = args.out if os.path.isabs(args.out) else str(ROOT / args.out)
+    with open(out_path, "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=rows[0].keys())
         w.writeheader()
         w.writerows(rows)
 
-    print(f"\nTotal: {len(rows)} candidates -> data/candidates/candidates_python.csv")
+    print(f"\nTotal: {len(rows)} candidates -> {args.out}")
     for repo in sorted({r["repo"] for r in rows}):
         print(f"  {repo}: {sum(1 for r in rows if r['repo'] == repo)}")
 

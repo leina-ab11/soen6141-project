@@ -74,7 +74,11 @@ def main():
                if "collection" in col(r, "status", "oracle", "fail_mode",
                                       "reason", "note").lower()]
 
-    screened_out = load(str(ROOT / "data/screening/screening_drops.csv"))
+    # This section is about the Python arm only, so the drops have to be
+    # filtered by language: screening_drops.csv also holds the C# drop, and
+    # counting all of them here reported 9 Python drops where there are 8.
+    screened_out = [r for r in load(str(ROOT / "data/screening/screening_drops.csv"))
+                    if col(r, "lang", "language").lower() == "python"]
     dropped_ids = {(col(r, "repo"), col(r, "pr_number", "number"))
                    for r in screened_out}
 
